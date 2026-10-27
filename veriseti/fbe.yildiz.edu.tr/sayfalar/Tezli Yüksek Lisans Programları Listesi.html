@@ -1,0 +1,179 @@
+<html><head><meta charset='utf-8'><title>Tezli Yüksek Lisans Programları Listesi</title></head><body><div id="block-ytu-content">
+<div>
+<div>
+<div>
+<div class="paragraph paragraph--type--prg-text paragraph--view-mode--default">
+<style>
+  .program-search-wrap {
+    margin-bottom: 18px;
+  }
+  .program-search-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.4;
+    outline: none;
+  }
+  .program-search-input:focus {
+    border-color: #0076ff;
+    box-shadow: 0 0 0 3px rgba(0, 118, 255, 0.10);
+  }
+  .program-no-result {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border: 1px solid #e6e6e6;
+    border-radius: 8px;
+    background: #fafafa;
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    color: #555;
+  }
+</style><div class="program-search-wrap"><p><input class="program-search-input" id="programSearchInput" placeholder="Program veya anabilim dalı ara..." type="text"/></p><div class="program-no-result" id="programNoResult">Sonuç bulunamadı.</div></div><script>
+document.addEventListener("DOMContentLoaded", function () {
+  const searchInput = document.getElementById("programSearchInput");
+  const noResultBox = document.getElementById("programNoResult");
+  const root = document.querySelector(".program-accordion");
+  if (!root || !searchInput) return;
+  const topSections = Array.from(root.children).filter(el => el.tagName && el.tagName.toLowerCase() === "details");
+  function getDirectChildDetails(container) {
+    return Array.from(container.children).filter(el => el.tagName && el.tagName.toLowerCase() === "details");
+  }
+  function filterPrograms() {
+    const keyword = searchInput.value.trim().toLowerCase();
+    let totalVisible = 0;
+    topSections.forEach(function (topSection) {
+      const content = topSection.querySelector(":scope > .inner-content");
+      if (!content) return;
+      const departmentBlocks = getDirectChildDetails(content);
+      let visibleInTopSection = 0;
+      departmentBlocks.forEach(function (dept) {
+        const deptText = dept.textContent.toLowerCase();
+        if (keyword === "" || deptText.indexOf(keyword) !== -1) {
+          dept.style.display = "";
+          visibleInTopSection++;
+          if (keyword !== "") {
+            topSection.setAttribute("open", "open");
+            dept.setAttribute("open", "open");
+          } else {
+            dept.removeAttribute("open");
+          }
+        } else {
+          dept.style.display = "none";
+          dept.removeAttribute("open");
+        }
+      });
+      if (visibleInTopSection > 0) {
+        topSection.style.display = "";
+        totalVisible += visibleInTopSection;
+      } else {
+        topSection.style.display = "none";
+      }
+      if (keyword === "") {
+        topSection.style.display = "";
+        topSection.removeAttribute("open");
+      }
+    });
+    noResultBox.style.display = (keyword !== "" && totalVisible === 0) ? "block" : "none";
+  }
+  searchInput.addEventListener("input", filterPrograms);
+});
+</script><style>
+  .program-accordion {
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    color: #000 !important;
+    font-size: 1.125rem;
+    line-height: 1.625rem;
+    text-align: justify;
+  }
+  .program-accordion * {
+    box-sizing: border-box;
+  }
+  .program-accordion details {
+    margin-bottom: 12px;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    background: #fff;
+    overflow: hidden;
+  }
+  .program-accordion summary {
+    cursor: pointer;
+    list-style: none;
+    font-weight: 700;
+    padding: 14px 18px;
+    background: #f7f7f7;
+    border-bottom: 1px solid #e6e6e6;
+    transition: background-color 0.2s ease;
+    position: relative;
+    color: #000 !important;
+  }
+  .program-accordion summary:hover {
+    background: #ececec;
+  }
+  .program-accordion summary::-webkit-details-marker {
+    display: none;
+  }
+  .program-accordion summary::after {
+    content: "+";
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 22px;
+    font-weight: 700;
+    color: #0076ff;
+  }
+  .program-accordion details[open] > summary::after {
+    content: "−";
+  }
+  .program-accordion .inner-content {
+    padding: 14px 18px 6px 18px;
+    text-align: justify;
+  }
+  .program-accordion a,
+  .program-accordion a:visited,
+  .program-accordion .program-link {
+    color: #0076ff !important;
+    text-decoration: none !important;
+  }
+  .program-accordion a:hover,
+  .program-accordion .program-link:hover {
+    color: #0076ff !important;
+    text-decoration: underline !important;
+    cursor: pointer;
+  }
+  .program-accordion ul {
+    margin: 0 0 10px 0;
+    padding-left: 28px !important;
+    text-align: justify;
+    list-style-type: disc !important;
+  }
+  .program-accordion li {
+    margin-bottom: 8px;
+    line-height: 1.6;
+    text-align: justify;
+    color: #000 !important;
+    display: list-item !important;
+    list-style-type: disc !important;
+  }
+  .program-accordion li::before {
+    content: none !important;
+    display: none !important;
+  }
+  .program-accordion li::marker {
+    color: #000 !important;
+  }
+  .program-accordion .plain-title {
+    font-weight: 700;
+    color: #000 !important;
+  }
+</style><div class="program-accordion"><details><summary>Disiplinlerarası Programlar</summary><div class="inner-content"><details><summary><span class="plain-title">Akıllı Ulaşım Sistemleri Anabilim Dalı</span></summary><ul><li data-list-item-id="e00e7fe56269e6dd6b85985bdd5213f6b"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27150" rel="noopener noreferrer" target="_blank">Akıllı Ulaşım Sistemleri Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Aviyonik Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="e1d044aa5f12bf5c9c575c766e04dc9f2"><a href="https://fbe.yildiz.edu.tr/node/27153" target="_blank">Aviyonik Mühendisliği Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Biyoteknoloji Anabilim Dalı</span></summary><ul><li data-list-item-id="ebbc3c2116e21d2fa64b4aa7c6520b13e"><a class="program-link" href="http://fbe.yildiz.edu.tr/node/27189" rel="noopener noreferrer" target="_blank">Biyoteknoloji Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Enerji Teknolojileri Anabilim Dalı</span></summary><ul><li data-list-item-id="ee39ea906c4c791521867e643325d4456"><a href="https://fbe.yildiz.edu.tr/node/27237">Enerji Teknolojileri Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Siber Güvenlik ve Kriptografi Anabilim Dalı</span></summary><ul><li data-list-item-id="e97f321576669a74d4150bd2989ba7e30"><a href="https://fbe.yildiz.edu.tr/node/27537">Siber Güvenlik ve Kriptografi Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Uygulamalı Kent Bilimi ve Kentsel İnovasyon Anabilim Dalı</span></summary><ul><li data-list-item-id="e0674e8d5ff6036ab83003688274f10e7"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27558" rel="noopener noreferrer" target="_blank">Uygulamalı Kent Bilimi ve Kentsel İnovasyon (İngilizce) Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Veri Bilimi ve Büyük Veri Anabilim Dalı</span></summary><ul><li data-list-item-id="ea1e5895e88597f089f008aeb5a406c10"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27561" rel="noopener noreferrer" target="_blank">Veri Bilimi ve Büyük Veri Tezli Yüksek Lisans Programı</a></li></ul></details></div></details><details><summary>Anabilim Dallarına Bağlı Programlar</summary><div class="inner-content"><details><summary><span class="plain-title">Bilgisayar Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="e9f7ad11038ae4ab754320e34eb2dee64"><a href="https://fbe.yildiz.edu.tr/node/27159" target="_blank">Bilgisayar Mühendisliği Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Bilgisayar ve Öğretim Teknolojileri Eğitimi Anabilim Dalı</span></summary><ul><li data-list-item-id="ee4cee7bec852ee9fbf5237eb3ef1b5f6"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27168" rel="noopener noreferrer" target="_blank">Bilgisayar ve Öğretim Teknolojileri Eğitimi Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Biyomedikal Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="e1555ef62dc8b5d0c1ddfee3cf8098047"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27171" rel="noopener noreferrer" target="_blank">Biyomedikal Mühendisliği (İngilizce) Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Biyomühendislik Anabilim Dalı</span></summary><ul><li data-list-item-id="e8e8a853f6268733215d9f4ba79a7695b"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27180" rel="noopener noreferrer" target="_blank">Biyomühendislik Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Çevre Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="ed0956c53847986449e1be6b51e2996ac"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27192" rel="noopener noreferrer" target="_blank">Çevre Mühendisliği Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Elektrik Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="ee294dccd6aa06ca64efaa03518d5b7d1"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27201" rel="noopener noreferrer" target="_blank">Elektrik Makinaları ve Güç Elektroniği Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="eb649e30b75b5d45eb91c075e46f329cc"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27198" rel="noopener noreferrer" target="_blank">Elektrik Tesisleri Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e2f8c28f006d896c8552945af1c1af7b8">Elektrik Mühendisliği Tezli Yüksek Lisans Programı</li></ul></details><details><summary><span class="plain-title">Elektronik ve Haberleşme Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="ed9f636ffa4aad070bb6a4f85cc9de194"><a href="https://fbe.yildiz.edu.tr/node/27135">Elektronik Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e28dea5c2c0ca007da7b2fb2e80b4d177"><a href="https://fbe.yildiz.edu.tr/node/27138">Haberleşme Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Endüstri Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="e43ce14485aa0780006ef9f6abc49ea4a"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27210" rel="noopener noreferrer" target="_blank">Endüstri Mühendisliği Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e9a5dfaa78c15c3bbbdd5dc99234e2236"><a href="https://fbe.yildiz.edu.tr/node/27255" target="_blank">Endüstri Mühendisliği Tezli Yüksek Lisans Programı (II. Öğretim)</a></li><li data-list-item-id="ef100ce448389c424349936b47dc52d98"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27219" rel="noopener noreferrer" target="_blank">Mühendislik Yönetimi Tezli Yüksek Lisans Programı (II. Öğretim)</a></li><li data-list-item-id="e8cc2802b88f5e99675d948865f9d6d7e"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27216" rel="noopener noreferrer" target="_blank">Sistem Mühendisliği Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Fizik Anabilim Dalı</span></summary><ul><li data-list-item-id="e8eee4b1d3f562ba8f64fce5d76e9bf5b"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27243" rel="noopener noreferrer" target="_blank">Fizik Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e9f12afc1c4c520548209b6f202bac435">Fizik (İngilizce) Tezli Yüksek Lisans Programı</li></ul></details><details><summary><span class="plain-title">Gemi İnşaatı ve Gemi Makineleri Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="ef0994c77b234e02e7307b2a33d057dd6"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27249" rel="noopener noreferrer" target="_blank">Gemi İnşaatı ve Gemi Makineleri Mühendisliği Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Gıda Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="ee03c6c33c4502b2f133135eb92e5aa75"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27258" rel="noopener noreferrer" target="_blank">Gıda Mühendisliği Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="ebabeab01e5643dc0eff3752d06979910">Gıda Mühendisliği (İngilizce) Tezli Yüksek Lisans Programı</li></ul></details><details><summary><span class="plain-title">Harita Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="e6bc67ec51e089038a8d7b8be1ac0f76c"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27264" rel="noopener noreferrer" target="_blank">Geomatik Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e7a3c3bc7d40d3285fde2dce93cf9251d"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27270" rel="noopener noreferrer" target="_blank">Uzaktan Algılama ve CBS Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Matematik ve Fen Bilimleri Eğitimi Anabilim Dalı</span></summary><ul><li data-list-item-id="e6ccdba7dfceaa88d880593ee7c2a8ec6"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27444" rel="noopener noreferrer" target="_blank">Fen Bilgisi Eğitimi Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e0a2b07257ec31c404c4d376d96b8b30c"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27450" rel="noopener noreferrer" target="_blank">Fen Bilgisi Eğitimi (İngilizce) Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e6c07c0caa3da10b14314686238ce241c"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27456" rel="noopener noreferrer" target="_blank">Matematik Eğitimi Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">İnşaat Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="efa2144328054619c4deaf464461a482b"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27276" rel="noopener noreferrer" target="_blank">Geoteknik Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e0b0868a07125652ff81b484371cbf171"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27282" rel="noopener noreferrer" target="_blank">Hidrolik Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="eac270a12173d6b57d73f27545ae462f8"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27291" rel="noopener noreferrer" target="_blank">İnşaat Mühendisliği (İngilizce) Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e7c08bf76b67742814f869ac716019f80"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27297" rel="noopener noreferrer" target="_blank">Kıyı ve Liman Mühendisliği Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="ebd923e05a78f910820f15005398715f4"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27303" rel="noopener noreferrer" target="_blank">Mekanik Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e6bd29e2c706a323d1514f59387ef8e1e"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27309" rel="noopener noreferrer" target="_blank">Ulaştırma Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e56f6106874258073295e6cdf100281df"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27315" rel="noopener noreferrer" target="_blank">Yapı Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="eb9c8c4abc40be58e5355fc206726d9fd"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27321" rel="noopener noreferrer" target="_blank">Yapı İşletmesi Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e53fc6833bc2553acdbabee910cf29a42"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27327" rel="noopener noreferrer" target="_blank">Yapı Malzemeleri Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">İstatistik Anabilim Dalı</span></summary><ul><li data-list-item-id="e498d8d89e786d9dc82e1d215fa4b8b4b"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27330" rel="noopener noreferrer" target="_blank">İstatistik Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Kimya Anabilim Dalı</span></summary><ul><li data-list-item-id="e44df8df1e457aaaeede64718b76e7b41"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27336" rel="noopener noreferrer" target="_blank">Analitik Kimya Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e3affd7c6256057794de0d74f3d10ac88"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27342" rel="noopener noreferrer" target="_blank">Anorganik Kimya Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e089a66e4b6318a5c4aee2a29d582c29d"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27348" rel="noopener noreferrer" target="_blank">Biyokimya Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e2a79bd5596368a2e4d12fa2b3397a4b7"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27354" rel="noopener noreferrer" target="_blank">Fizikokimya Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e63de6e0858b118cbdb59181a82016176"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27366" rel="noopener noreferrer" target="_blank">Kimya (İngilizce) Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="ec46f33d4beabde0edcac66d43a89ee61"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27360" rel="noopener noreferrer" target="_blank">Organik Kimya Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Kimya Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="e0f3c7873341ada5cc37809450b22ceb3"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27375" rel="noopener noreferrer" target="_blank">Kimya Mühendisliği Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Kontrol ve Otomasyon Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="ed5885524b98118106452f8119ac22e96"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27381" rel="noopener noreferrer" target="_blank">Kontrol ve Otomasyon Mühendisliği Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Makine Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="e6e5f24fa35a0d5fcb7f2e20949a3f756"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27387" rel="noopener noreferrer" target="_blank">Enerji Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="ede1b9335718cb29431ae2fff4c5c18f2"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27393" rel="noopener noreferrer" target="_blank">Isı Proses Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e55a6b709c6dc974fddd8c47454143ab8"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27399" rel="noopener noreferrer" target="_blank">İmal Usulleri Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e9543a73c3f5a4cdea7203d1ddeb54d5e"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27405" rel="noopener noreferrer" target="_blank">Konstrüksiyon Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="ec0865b3decae339060fe8826d3e3fac9"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27411" rel="noopener noreferrer" target="_blank">Makine Teorisi ve Kontrol Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e689ac0de4a83dc754b03a2df280fa4db"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27417" rel="noopener noreferrer" target="_blank">Otomotiv Mühendisliği Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Matematik Anabilim Dalı</span></summary><ul><li data-list-item-id="ed546bb966759dbe6d2597f6fd22b2094"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27426" rel="noopener noreferrer" target="_blank">Matematik Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e16293d7b88c70743a1d19ae39dab7900"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27432" rel="noopener noreferrer" target="_blank">Matematik (İngilizce) Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Matematik Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="eaadc3ef735ca0ecc0924658bbde749f5"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27438" rel="noopener noreferrer" target="_blank">Matematik Mühendisliği Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Mekatronik Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="e15e4c49c464ebf28a744051b20ac1e5e"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27459" rel="noopener noreferrer" target="_blank">Mekatronik Mühendisliği Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Metalurji ve Malzeme Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="e619960aeaa8f51caef28563f243c5d7c"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27471" rel="noopener noreferrer" target="_blank">Üretim Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e86b215b5964b9fd77fe07c0295a020b3"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27465" rel="noopener noreferrer" target="_blank">Malzeme Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Mimarlık Anabilim Dalı</span></summary><ul><li data-list-item-id="eb47b8fc3afbb5ea6e09b23934d6b25ab"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27486" rel="noopener noreferrer" target="_blank">Bilgisayar Ortamında Mimarlık Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="ead317344b602ce8b2483274a49dcc1ba"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27492" rel="noopener noreferrer" target="_blank">Bina Araştırma ve Planlama Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="ec7095a45ec185ac1a655326525365de8">İç Mekan Tasarımı Tezli Yüksek Lisans Programı</li><li data-list-item-id="e2b9175eb0774e16ea9d082e14296a16f"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27528" rel="noopener noreferrer" target="_blank">Konut Üretimi ve Yapım Yönetimi Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e41d84848de1dc1345859da00dce340b3"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27501" rel="noopener noreferrer" target="_blank">Mimari Tasarım Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="eeea6f167c720c7f44da0b77d925ef405"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27480" rel="noopener noreferrer" target="_blank">Mimarlık Tarihi ve Kuramı Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e0afb4ebad45d603123ea34e789d7023a"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27507" rel="noopener noreferrer" target="_blank">Rölöve ve Restorasyon Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e7a6e40610a96b6e22c59bc055bc93fe3"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27513" rel="noopener noreferrer" target="_blank">Yapı Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e9649e42991044f8552555eded6908ba9"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27519" rel="noopener noreferrer" target="_blank">Yapı Fiziği Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Moleküler Biyoloji ve Genetik Anabilim Dalı</span></summary><ul><li data-list-item-id="ef61a2756ba282a6a4b66a8d912ce2311"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27531" rel="noopener noreferrer" target="_blank">Moleküler Biyoloji ve Genetik Tezli Yüksek Lisans Programı</a></li></ul></details><details><summary><span class="plain-title">Şehir ve Bölge Planlama Anabilim Dalı</span></summary><ul><li data-list-item-id="e07006452d711f5595b7e1019068ac80c"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27555" rel="noopener noreferrer" target="_blank">Bölge Planlama Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e925d902df0257210d7de96d14772a1f1"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27549" rel="noopener noreferrer" target="_blank">Kentsel Dönüşüm ve Planlama Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="ee806a2a9d4c9a91820a0d51c1e653bc7"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27546" rel="noopener noreferrer" target="_blank">Kentsel Koruma ve Planlama Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="ebb97ddbbf63fc517fab1fb7e48df0c04"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27552" rel="noopener noreferrer" target="_blank">Kentsel Mekan Organizasyonu-Tasarım Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e9aa84f0a79d8c34fb95d7f3fe37082e8"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27543" rel="noopener noreferrer" target="_blank">Peyzaj Planlama Tezli Yüksek Lisans Programı</a></li><li data-list-item-id="e64af57e13cb165899691c6a63a9c98ad">Şehir Planlama Tezli Yüksek Lisans Programı</li></ul></details><details><summary><span class="plain-title">Yapay Zeka ve Veri Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="ef937de23168faf445fe293d2c35fab6d"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27594" rel="noopener noreferrer" target="_blank">Yapay Zeka ve Veri Mühendisliği (İngilizce) Tezli Yüksek Lisans Programı </a></li></ul></details></div></details></div>
+</div>
+</div>
+</div>
+
+</div>
+</div></body></html>

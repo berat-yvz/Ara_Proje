@@ -1,0 +1,135 @@
+Soru: Bilgisayar Mühendisliği Lisans Programının amacı nedir?
+Cevap: Bilgisayar Mühendisliği Lisans programının amacı Bilgisayar Mühendisliği ve Bilişim Sistemleri alanında, uluslararası düzeyde rekabet edebilen, temeli sağlam ve bilgilerini güncelleyebilen, düşünen, araştıran ve üreten mühendisler yetiştirmektir.
+
+Soru: Bilgisayar Mühendisliği Lisans Programının kayıt kabul şartları nelerdir?
+Cevap: YTÜ Lisans programlarında öğrenim görebilmek için, Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)’nin yaptığı sınavı kazanmış olmak ve başka bir örgün yükseköğretim programına kayıtlı olmamak gerekir. Yurtdışından kabul edilecek öğrenciler için YTÜ Yurt Dışından Kabul Edilecek Öğrenci Başvuru ve Kayıt Yönergesinde yer alan hükümler uygulanır. En az %30 İngilizce öğretim yapılan lisans programlarına hak kazanan öğrenciler, İngilizce Yeterlilik Sınavına (İYS) girerler. İYS ve hazırlık öğretimi, Eğitim Fakültesi Yabancı Diller Eğitimi Bölümü İngilizce Öğretmenliği Programı hariç, YTÜ Yabancı Diller Yüksekokulu (YDYO) Öğretim ve Sınav Yönergesine ve diğer mevzuat hükümlerine göre yürütülür.
+
+Soru: Bilgisayar Mühendisliği Bölümü ile hangi lisans programlarından öğrenciler çift anadal yapılabilir?
+Cevap: 2026-2027 yılı için çift anadal programında Bilgisayar Mühendisliği ile çap yapılabilecek bölümler; Elektronik ve Haberleşme Müh.,Elektrik Müh.,Kontrol ve Otomasyon Müh.,Matematik Müh.,Endüstri Müh.,Biyomedikal Müh., Mekatronik Müh., Yapay Zeka Müh. olarak belirlenmiştir.
+
+Soru: Bilgisayar Mühendisliği Bölümü öğrencileri hangi lisans programlarında çift anadal yapabilirler?
+Cevap: Bilgisayar Mühendisliği Bölümünden çok az sayıda öğrenci farklı bir bölümde çift anadal veya yandal yapmayı tercih etmektedir. Öğrencilerimiz Mühendislik bölümlerinin hemen hemen hepsinde ve bazı diğer bölümlerde çift anadal yapma imkanına sahiptir. Detaylı bilgi için hedeflenen bölümün çift anadal şartları o bölüm web sayfasından incelenmelidir.
+
+Soru: Bilgisayar Mühendisliği Bölümü Lisans Programı öğrenci kontenjanı kaçtır?
+Cevap: Okul birincisi kontenjanı 3, genel kontenjan ise 100’dur. Toplamda 103 öğrencilik kontenjan bulunmaktadır.
+
+Soru: Bilgisayar Mühendisliği ile yazılım mühendisliği arasındaki farklar nelerdir?
+Cevap: Her iki mühendislik dalının derslerinin önemli bir bölümü kesişse de yazılım mühendisliği, bilgisayar mühendisliğinin alt koludur. Bilgisayar mühendisliği bilgisayar bilimleri, donanım ve yazılım derslerini içerirken, yazılım mühendisliği büyük oranda yazılım ağırlıklı bir programdır. Bu nedenle bilgisayar mühendisliği mezunlarının bilgi yelpazesi daha geniştir. Bu sayede karşılaştıkları problemleri donanım ve yazılım bilgileri sayesinde daha bütüncül bir yaklaşımla ele alabilirler.
+
+Soru: Bilgisayar konusunda çok az bilgim var? Bölüme başladığımda sıkıntı yaşar mıyım?
+Cevap: Bilgisayar Mühendisliği okumak için öncesinde herhangi bir bilginizin bulunması gerekli değildir. Bölüm eğitim programı konu hakkında hiç bilgisi olmayan öğrencilere göre hazırlanmıştır.
+
+Soru: Erasmus+ programı nedir?
+Cevap: Erasmus+ Programı 1 Ocak 2014 itibarıyla uygulanmaya başlayan; eğitim, gençlik ve spor alanlarında farklı yaş grupları ve farklı hedef kitlelere yönelik destekler içeren çatı programın genel adıdır. Erasmus+ Programı içerisinde, önceki programlarda olduğu gibi okul eğitimi, yükseköğretim, mesleki eğitim, yetişkin eğitimi ve gençlik alanına yönelik destekler devam etmekte, bununla birlikte spor alanındaki projelere de hibe desteği sağlanmaktadır.
+
+Soru: Erasmus+ Programı Ne Değildir?
+Cevap: Erasmus+ programı bir "yabancı dil öğrenme programı" değildir.
+Erasmus+ programı bir "burs" programı değildir.
+Erasmus+ programı bir "diploma" programı değildir.
+
+Soru: Y.T.Ü. Bilgisayar Mühendisliği öğrencilerinin ERASMUS+’dan faydalanma şansı yüksek midir?
+Cevap: Evet. Her sene ortalama 20 Bilgisayar Mühendisliği öğrencisi Avrupa’da çeşitli ülkelerde ERASMUS+ programı ile 6 ay ile 1 sene öğrenim görmektedir.
+
+Soru: Bilgisayar Mühendisliği Lisans Programı Türkçe mi?
+Cevap: Hayır, Bölümümüz %30 ingilizcedir. Ancak Bilgisayar Mühendisliğinin doğasından dolayı bütün derslerde mesleki bütün terimler ingilizce olarak kullanılmaktadır.
+
+Soru: Bölüm öğretim üyeleri hangi alanlarda araştırma çalışmaları yapmaktadır?
+Cevap: Bölümümüzde bulunan öğretim üyeleri birçok farklı alanda araştırma yapmaktadırlar. Yapay Zeka, Görüntü ve Ses İşleme, Veri bilimi, Makine Öğrenmesi, Büyük veri ve Bulut bilişimi, Doğal Dil işleme, Robotik, Otonom Araçlar, Sibergüvenlik, Biyomedikal Görüntü işleme, Mobil Teknolojiler, Kablosuz Haberleşme, Bilgisayar Ağları, Akıllı Şehir ve Ulaşım, Yazılım Kalite ve Test Teknikleri, Nesnelerin İnterneti, Bilgisayar İnsan Etkileşimi, Derin Öğrenme vb. alanlarda çalışmalar yapmaktadırlar.
+
+Soru: Bölüm ile ilişkili öğrenci kulüpleri nelerdir?
+Cevap: Skylab ve IEEE Bölümümüz ile doğrudan ilişkili olan öğrenci kulüpleridir.
+
+Soru: Bu kulüplerin ne gibi etkinlikleri vardır?
+Cevap: IEEE’nin düzenlediği RLC günleri her yıl düzenlenen ve çok popüler bir etkinliktir. SKYLAB kulübü ise her yıl SKYDays etkinlikleri düzenlemektedir. Bunun dışında her iki kulüpte birçok workshop, eğitim, seminer ve yarışmalar organize etmektedir.
+
+Soru: Bölüm lisansüstü programları nelerdir?
+Cevap: Bölüm dahilinde 4 adet lisansüstü programı bulunmaktadır. Bunlar Bilgisayar Mühendisliği Anabilim dalı Tezli ve Tezsiz olmak üzere gündüz eğitim verilen iki yüksek lisans programı ve ağırlıklı olarak farklı disiplinlerden öğrencilerin tercih ettiği ücretli eğitim verilen Bilgi Teknolojileri Tezsiz programıdır.
+Bölüm dahilinde ayrıca Bilgisayar Mühendisliği Doktora programı da bulunmaktadır.
+
+Soru: Bölümde Ar-Ge faaliyetleri yürüten hangi araştırma grupları bulunmaktadır?
+Cevap: Bölümümüzde; Akıllı Sistemler, Büyük Veri ve Bulut Bilişim, COSMOS, Doğal Dil İşleme, HI-Lab, İşaret ve Görüntü İşleme, MOSAIC, Olasılıksal Robotik, Yazılım Kalitesi, YTU VISION araştırma grupları faaliyet göstermektedir.
+
+Soru: Bölümün ulusal/uluslararası alanda başarıları nelerdir?
+Cevap: Bölümümüz öğretim üyeleri, lisans ve lisansüstü öğrencileri bugüne kadar katıldıkları birçok ulusal/uluslararası yarışmada önemli dereceler elde etmişlerdir. Dünya çapında ROBOCOP yarışmalarında 10’dan fazla Dünya 1.liği, 2.liği ve 3.lüğü elde eden bölüm öğretim üyeleri ve öğrencilerimize ek olarak TÜBİTAK, IBM Yazılım Akademisi, Microsoft yarışmlarında birçok Türkiye 1.liği, 2.liği, ve 3.lüğü dereceleri kazanılmıştır.
+
+Soru: Lisans eğitimi boyunca hangi programlama dilleri ile eğitim göreceğiz?
+Cevap: Bilgisayar Mühendisliği Lisans Programının temel hedefi, algoritmik düşünce yeteneği son derece gelişmiş, tasarım kabiliyeti yüksek, karmaşık problemleri çözümleyip hızlı ve doğru çözümler üretebilen mezunlar yetiştirmektir. Bölümümüz bu hedefe ulaşmak için programlama dillerini sadece bir araç olarak kullanmaktadır. Derslerde ilk 2 sene ağırlıklı olarak C programlama dili, 2.sınıftan itibaren nesneye dayalı tasarımlar için Java programlama dili öğretilmektedir. 3.sınıftan itibaren Seçmeli dersler, Bilgisayar Projesi ve Bitirme Tezinde öğrencilerimiz R, Python, Javascript, C#, Kotlin, Swift vb. programlama dillerini öğrenme şansına sahip olmaktadır.
+
+Soru: KOOP programı nedir?
+Cevap: KOOP Eğitim Modeli (CO-OP - Cooperative Education) geleneksel stajın yeniden tanımlanmış inovatif halidir. Stajdan çok farklı olan KOOP, üniversite ve iş dünyası arasındaki iş birliğini geliştirmeyi amaçlar. Bu bağlamda altı çizilmesi gereken nokta, belli programlarda var olan stajın bir zorunluluk olduğudur; CO-OP ise gönüllülük esasına dayanır.
+KOOP’un asıl odak noktası okulda verilen kuramsal bilginin alandaki pratik bilgiyle harmanlanması, uygulamaya geçirilebilmesidir. Bu amaçla bölümler kendi alanlarındaki firmalarla KOOP anlaşması yaparlar. Öğrenciler başvuru sırasında bu firmalar arasında tercih yaparlar. KOOP yapmak isteyen öğrenciyle uygun sektördeki işvereni tanıştıran üniversite öğrencisine birçok kapı açmaktadır. Aynı zamansa işveren de aradığı nitelikteki çalışan adayıyla çalışma fırsatı edinir. YTÜ KOOP Eğitimi Modeli öğrenciyi bu süre içerisinde iş hayatına hazırlamış olur. Özetle KOOP’un amacı, üniversite ile iş dünyası arasındaki bağı daha organik biçimde içselleştirerek kuvvetlendirmektir.
+
+Soru: Bölüm mezunları nerelerde çalışabilirler?
+Cevap: Bölüm mezunları, ülkemiz ve yabancı ülke endüstrisinde, çeşitli üniversitelerde, kamu ve özel kurum-kuruluşlarda, araştırma enstitülerinde farklı kademelerde Bilgisayar Mühendisi olarak görev alabilirler.
+
+Soru: Bilgisayar Mühendisliği Lisans Programı mezunlarının edindiği kazanımlar nelerdir?
+Cevap: Temel bilimleri Bilgisayar Mühendisliği alanında kullanabilen, istenilen gereksinimleri karşılayacak sistemleri tasarlayabilen, tasarımları, deneysel yöntemler ile destekleyerek uygulayabilen, bireysel, disiplin içi ve disiplinler arası takımlarda çalışma yürütebilen, analitik düşünce ile mevcut sistemleri inceleme, iyileştirme ve geliştirmeye yönelik algoritmik çözümler üretebilen mezunlar yetişmektedir.
+Aynı zamanda mesleki ve etik sorumluluklara sahip, yetki alabilen ve gereğini yerine getirebilen, Türkçe ve İngilizce etkin sözlü ve yazılı iletişim kurabilen, iş hayatındaki güncel uygulamalar ve eğilimler hakkında bilgi ve farkındalık kazanmış, mühendislik uygulamaları için gerekli teknikleri ve modern mühendislik araçlarını kullanabilen mezunlar yetişmektedir.
+
+Soru: Y.T.Ü. Bilgisayar Mühendisliği öğrencileri için yurtdışı staj imkanları var mıdır?
+Cevap: Öğrencilerimiz lisans eğitimleri sırasında IAESTE Kulübü aracılığıyla dünyada birçok ülkede farklı teknoloji şirketlerinde, önemli üniversitelerin araştırma laboratuvarlarında 2 ay ile 1 sene arasında değişen sürelerde yurt dışı stajı yapabilmektedirler. Her sene bölümümüzden yaklaşık 10 öğrenci bu imkandan yararlanmaktadır. Detaylı bilgi için https://iaesteyildiz.com/ adresini ziyaret edebilirsiniz.
+
+Soru: Mezunlarınız nerelerde çalışıyor?
+Cevap: Mezunlarımızın bir kısmı Apple, IBM, Facebook, Amazon, Microsoft, Oracle gibi dünyanın önde gelen teknoloji şirketlerinde çalışırken önemli bir kısmı Türkiye’nin önde gelen bankalarının teknoloji firmalarında, savunma sanayi firmalarında ve ülke çapında en bilinen teknoloji şirketlerinde çalışmaktadır. Öte yandan bazı mezunlarımız kendi firmalarını kurarak yıllar içerisinde çok büyük şirketler haline getirmeyi başarmışlardır.
+
+Soru: Bölümünüzdeki gelişmeleri yakından takip etmek istiyorum. Ne yapabilirim?
+Cevap: Bölüm hakkındaki en güncel gelişmeleri, web adresimiz www.ce.yildiz.edu.tr, Twitter hesabımızı @ytu_ce ve @ytu_ce instagram hesabımızı takip edebilirsiniz.
+
+Soru: Mezuniyet şartları nelerdir?
+Cevap: Bu programda öğrenim gören öğrencilerin, mezun olabilmek için 4.00 üzerinden en az 2.00 Genel Not Ortalamasına sahip olmaları ve öğretim programlarında öngörülen tüm derslerden en az DC notu alarak başarılı olmaları gerekmektedir. Mezuniyet için kazanılması gereken minimum AKTS, 240’dır. Öğrencilerin aynı zamanda zorunlu stajlarını belirtilen sürede ve özellikte tamamlamaları gerekmektedir.
+
+Soru: Mazeret sınavı nedir, nasıl faydalanılabilir?
+Cevap: Mazeret sınavı, yarıyıl içi sınavı için yapılır. Yarıyıl içinde iki sınav yapılması durumunda öğrenci sadece bunlardan biri için mazeret sınavına girebilir. Öğrencinin bir dersten mazeret sınavına alınıp alınmayacağı ve mazeret sınavlarının nasıl yapılacağı, Senato tarafından belirlenen esaslara göre yürütülür. Yarıyıl sonu sınavı için mazeret sınav hakkı verilmez.
+
+Soru: Bütünleme sınavına girmek için şartlar nelerdir?
+Cevap: Bütünleme sınavına girebilmek için; ilgili derslere sınavın yapılacağı eğitim-öğretim yılında kayıt yaptırmış olmak ve bu derslerin yarıyıl sonu sınavına girebilme şartlarını yerine getirmiş olmak zorunludur. Bütünleme sınavlarına giremeyen öğrencilere bu sınav için mazeret sınav hakkı verilmez.
+
+Soru: Mezuniyet sınavının esasları nelerdir?
+Cevap: Mezuniyet sınavına girebilmek için ilgili dersin yarıyıl sonu sınavına girebilme şartlarını yerine getirmiş olmak zorunludur. Mezuniyet sınavlarına giremeyen öğrencilere bu sınav için mazeret sınav hakkı verilmez.
+Mezuniyetlerine en fazla iki dersi kalan öğrencilere; bütünleme sınavından sonra ve akademik takvimde belirtilen sürede yapılmak üzere, başarısız dersleri için mezuniyet sınavı yapılır. Genel not ortalamaları 2.00 olmadığı için mezun olamayan öğrenciler, seçecekleri koşullu başarılı en fazla iki dersten mezuniyet sınavına girebilir.
+Mezuniyet sınavında başarılı olabilmek için en az CC notu almak zorunludur. Sınavda alınan not, o dersin başarı notu yerine geçer. Ara sınav ve yarıyıl içi çalışmalar değerlendirmeye katılmaz.
+
+Soru: Değişim öğrencisi olarak kimlerin başvurusu kabul edilir?
+Cevap: Lisans 1. sınıf öğrencileri değişimden faydalanamaz.
+Önlisans, lisans, yüksek lisans ve doktora öğrencileri değişimden faydalanabilir.
+Önlisans/Lisans öğrencileri için akademik başarı ortalaması en az 2.20/ 4.00 olmalıdır. Yüksek Lisans ve doktora öğrencileri için akademik başarı ortalaması en az 2.50/4.00 olmalıdır.
+Değerlendirmelerde; öğrenim ve staj hareketliliği için Akademik başarı puanının % 50’si, Yabancı Dil Sınav Sonucunun % 50’si alınarak bölümler bazında sıralama yapılır.
+Öğrenim hareketliliği için: yeterli sayıda ECTS kredi yükü olması gerekmektedir.
+Öğrencinin yükseköğretim kurumu bünyesinde örgün eğitim kademelerinin herhangi birinde (birinci, ikinci veya üçüncü kademe) bir yüksek öğretim programına kayıtlı, tam zamanlı öğrenci olmalıdır.
+
+Soru: Neden %30 İngilizce?
+Cevap: Öğrenciler hazırlık döneminden veya ingilizce yeterlilikten geçse de ingilizce derslerde sıkıntı yaşayabiliyorlar. Bu sıkıntıyı aşmak için önemli ve anlaşılması zor dersler türkçe verilmektedir. Böylece öğrenci temelleri kendi ana dilinde anladıktan sonra ingilizce derslerde daha fazla başarı gösterebilmektedirler.
+
+Soru: %30 İngilizce Ne Demek?
+Cevap: Lisanstan mezun olmak için gereken 157 kredinin %30'u yani yaklaşık olarak 50 kredilik dersi ingilizce olarak verilmesi gerekmektedir.
+
+Soru: %30 İngilizce eğitim yeterli mi?
+Cevap: %30 İngilizce eğitim modeli öğrencilerin temel ve ileri düzey teknik kavramları ana dillerinde daha derinlemesine öğrenmelerini kolaylaştırır. Derslerde kullanılan teknik terimlerin İngilizce karşılıkları da öğretilerek kavramsal bütünlük korunur ve öğrencilerin uluslararası literatüre hâkimiyetleri artırılır. Ayrıca Erasmus ve IAESTE gibi yurt dışı değişim programları sayesinde de öğrenciler İngilizce dil becerilerini geliştirme imkânı bulurlar.
+
+Soru: %30 İngilizce lisans sonrası hayatımda bir sıkıntı yaratır mı?
+Cevap: Hayır yaratmaz. Lisans sonrası yüksek lisans başvurularında hem yerli hem de yabancı üniversiteler ingilizce yeterlilik için sınav sonucu istemektedir. İş bulurken ise yapacağınız mülakatlarda gerekirse ingilizce bilginiz ölçülecektir. Lisansınızın %100 ingilizce veya türkçe olması bir değişiklik yaratmayacaktır. Bilgisayar mühendisliği doğası itibariyle ingilizceyle bütünleşmiş bir meslektir. Dolayısıyla Lisans hayatınız boyunca yardım alacağınız bloglar, forumlar, makaleler, dökümantasyonlar ve ek kaynaklar veya videolar ingilizce olacağı için türkçe alacağınız derslerde bile ingilizce almış gibi gerekli kalıpları ve terimleri öğrenebileceksiniz.
+
+Soru: Bilgisayar mühendislerinin çalışma alanları nelerdir?
+Cevap: Bilgisayar mühendislerinin, yazılım geliştirme, yapay zekâ, veri bilimi, siber güvenlik, gömülü sistemler, bilgisayar ağları, donanım, oyun teknolojileri, akademi, işletim sistemleri tasarımı gibi oldukça geniş bir çalışma alanı vardır.
+
+Soru: Bilgisayar mühendisliğinin yapay zeka mühendisliğinden farkı nedir?
+Cevap: Bilgisayar Mühendisliği eğitimi ile edinilen teknik ve analitik düşünme becerileri, çok çeşitli alanlarda çalışma esnekliği sunar. Mezunlarımız Yapay Zekâ alanında çalışabilecekleri gibi isterlerse siber güvenlik, gömülü sistemler, dağıtık sistemler, oyun geliştirme gibi farklı kariyer yollarına da yönelebilirler. Eğer yapay zekâ uygulamalarına özel bir ilgi duyuyorsanız, Yapay Zekâ Mühendisliğini seçmeniz uygun olur. Fakat daha geniş bir teknik temele sahip olmak ve ileride farklı alanlara geçiş esnekliği kazanmak istiyorsanız Bilgisayar Mühendisliği daha kapsayıcı bir tercih olacaktır.
+
+Soru: Mezunlarınız kolay iş bulabiliyor mu?
+Cevap: Öğrencilerimiz, ikinci sınıftan itibaren ulusal ve uluslararası staj programları ve yarı zamanlı çalışma imkânları sayesinde sektörde erken deneyim kazanırlar. Mezunlarımızın büyük çoğunluğu mezun olduktan sonraki ilk 6 ay içinde iş hayatına atılmış olurlar.
+
+Soru: Bilgisayar Mühendisleri kolay iş bulabiliyor mu?
+Cevap: Yazılım geliştirme, yapay zekâ, veri analitiği, siber güvenlik, mobil uygulamalar, bulut sistemleri ve daha pek çok alanda bilgisayar mühendislerine olan ihtiyaç her geçen gün artıyor. Sağlıktan finansa, eğitimden savunmaya kadar tüm sektörlerde teknolojiyi geliştirecek uzmanlara ihtiyaç var. Bu nedenle iyi yetişmiş bir bilgisayar mühendisi, sadece bugünün değil, geleceğin de en aranan meslek gruplarından birinde yer alacaktır.
+
+Soru: Bölümde akreditasyon var mı?
+Cevap: Bölümümüz, MÜDEK (Mühendislik Eğitim Programları Değerlendirme ve Akreditasyon Derneği) tarafından akredite edilmiştir.
+
+Soru: Bölümden alınan diploma yurt dışında da geçerli mi?
+Cevap: MÜDEK, Washington Accord üyesidir. Dolayısıyla bölümden aldığınız diploma, uluslararası geçerliliğe sahiptir. Bu durum uluslararası iş ve yüksek lisans başvurularında avantaj sağlar.
+
+Soru: Yurt olanakları nelerdir?
+Cevap: Kampüs içinde Fatih Sultan Mehmet KYK yurdu bulunmaktadır. Ayrıca hemen yanında 2022 yılında açılan Gülbahar Hatun Yurdu ise kız öğrencilerin yararlanabileceği bir KYK yurdudur.
+
+Soru: Yapay Zeka kendi kendine program yazabiliyorsa yakın gelecekte Bilgisayar Mühendislerine ihtiyaç kalmayacak mı?
+Cevap: Yapay zekâ belli görevler için bilgisayar programı yazabilir ama ne yazacağını, neden yazacağını, nasıl optimize edeceğini veya gerçek bir sistemde nasıl çalışacağını kendi başına anlayamaz. İhtiyacı analiz etmek, problem çözmek, doğru veriyi seçmek, sistemi tasarlamak, güvenliğini sağlamak ve sonuçları anlamlandırmak gibi çok daha karmaşık görevler için insan zekâsına ve bilgisayar mühendisliği becerilerine ihtiyaç duyulmaya devam edilecektir. Ayrıca, yapay zekâyı geliştiren, yöneten ve güvenliğini sağlayan da yine mühendislerdir.
+

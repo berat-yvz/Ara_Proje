@@ -1,0 +1,7 @@
+proje_tanim_dosyalari
+rapor
+build/
+__pycache__/
+.env
+.vscode
+
