@@ -1,25 +1,97 @@
 # Ara_Proje
 
-RAG ve dil modeli destekli öğrenci işleri chatbot'u.
+RAG ve dil modeli destekli öğrenci işleri chatbot'u (YTÜ Bilgisayar Mühendisliği, BLM3010 Bilgisayar Projesi).
 
-## Veri seti hazırlama
+Chatbot, öğrencilerin ders kaydı, sınav, staj, proje, mezuniyet, yatay geçiş, Erasmus gibi konulardaki
+sorularını üniversitenin resmî dokümanlarına dayanarak ve kaynak göstererek yanıtlar.
+
+Planlanan mimari:
+
+```
+belgeler.jsonl -> chunking -> embedding -> vektör arama -> reranker -> dil modeli -> yanıt + kaynaklar
+                                                                          ^
+                                         linkler.json (bilgi tabanında olmayan belge/form/sayfa bağlantıları)
+```
+
+## Durum
+
+- [x] Veri toplama ve dönüştürme (`veriseti/`)
+- [ ] Chunking ve embedding modeli karşılaştırması
+- [ ] Test soru seti
+- [ ] Retrieval + reranker
+- [ ] Dil modeli seçimi, SFT
+- [ ] Backend servisi ve sohbet arayüzü
+- [ ] Uçtan uca değerlendirme
+
+## Veri seti
+
+### Kaynaklar
+
+| Klasör | Site | İçerik | Belge |
+|---|---|---|---|
+| `ogi.yildiz.edu.tr` | Öğrenci İşleri Daire Başkanlığı | yönetmelik, yönergeler, esaslar, af esasları, iş akışları, akademik takvim, bilgilendirmeler | 70 |
+| `fbe.yildiz.edu.tr` | Fen Bilimleri Enstitüsü | lisansüstü yönetmelik ve esaslar, başvuru, mezuniyet, tez kuralları, kılavuzlar, akademik takvim | 61 |
+| `elk.yildiz.edu.tr` | Elektrik-Elektronik Fakültesi | iletişim, YTÜ Öğrenci Rehberi | 2 |
+| `ce.yildiz.edu.tr` | Bilgisayar Mühendisliği | ara/bitirme projesi, staj belgeleri, ders programları, çok disiplinli tasarım projesi | 22 |
+| `erasmus.yildiz.edu.tr` | Erasmus+ Program Birimi | KA131/KA171 öğrenim ve staj hareketliliği süreçleri, hibe, formlar, el kitapları | 122 |
+
+Toplam **277 belge**. Ham dosyalar (pdf, docx, html, xlsx) site klasörlerinde, işlenmiş hâlleri `veriseti/islenmis/` altındadır.
+
+### Çıktı dosyaları
+
+| Dosya | Açıklama |
+|---|---|
+| `veriseti/islenmis/belgeler.jsonl` | Bilgi tabanı; her satır bir belge. Embedding'e giden veri buradan üretilir. |
+| `veriseti/linkler.json` | Sitelerin link ağacı (~2000 düğüm): site > menü > sayfa > dosya/dış bağlantı/e-posta. Chatbot cevabı bilgi tabanında bulamadığında ya da bir belgenin nereden alınacağı sorulduğunda bağlantı önermek için. |
+| `veriseti/kaynaklar.json` | Her ham dosyanın kaynak URL'si, bulunduğu sayfa ve başlığı. |
+| `veriseti/*/sikca sorulan sorular/sss.jsonl` | Sıkça sorulan sorular (ogi 73, elk 12, ce 41). Bilgi tabanına **dahil edilmez**; SFT ve test seti için ayrı tutulur. |
+
+`belgeler.jsonl` alanları:
+
+| Alan | Açıklama |
+|---|---|
+| `id`, `baslik`, `belge_kodu` | ör. `YÖ-075`, `DD-125`, `İA-134` |
+| `kategori` | `yonetmelik`, `yonerge`, `lisansustu_mevzuat`, `staj`, `erasmus_sayfa` ... |
+| `birim` | `ogi`, `fbe`, `elk`, `ce`, `erasmus`; lisans ve lisansüstü kurallarını ayırt etmek için |
+| `kaynak_url`, `sayfa_url`, `yayin_tarihi`, `revizyon_tarihi` | kaynak gösterimi |
+| `metin` | belgenin tamamı, markdown. Madde/fıkra numaraları korunur, tablolar markdown tablo, köprüler `metin (url)` olarak yerindedir. |
+| `tablolar` | veri tablolarının yapısal hâli `{baslik, sutunlar, satirlar}`; chunking'de satır bazlı embedding metni üretmek için |
+| `baglantilar` | belgedeki köprüler `{metin, url}` |
+
+### Bilgi tabanına alınmayanlar
+
+- Yürürlükten kaldırılmış belgeler (ogi kaldırılan yönergeler, fbe `/mevzuat/arsiv`), eski sürümler (el kitapları, sunumlar, takvimler)
+- Kişisel veri içerenler: Erasmus sınav sonuçları, hibe/yerleştirme listeleri, akran danışmanı listesi
+- Doldurulacak şablonlar (Word/LaTeX tez şablonları), EYK kararları, jüri listeleri, personele yönelik süreçler
+- Çok büyük ya da güvenilir ayrıştırılamayan tablolar: fbe tüm anabilim dalları müfredatı, YÖK program eşdeğerlikleri (bağlantıları `linkler.json`'da)
+- Partner üniversite fact sheet'leri ve bölüm anlaşma dosyaları (bağlantıları `linkler.json`'da)
+- kalite.yildiz.edu.tr belgeleri (form bağlantıları `linkler.json`'da)
+
+## Veri setini yeniden oluşturma
+
+Gereksinimler: Python 3, Windows + Microsoft Office (`.doc`/`.xls` dönüşümü ve Word otomatik numaralandırmasının metne gömülmesi için).
 
 ```
 pip install -r requirements.txt
 
-python scripts/scrape_sss.py       # SSS -> veriseti/.../sikca sorulan sorular/sss.{txt,jsonl}
-python scripts/scrape_site.py      # bilgilendirmeler, iş akışları, akademik takvim, iletişim... + veriseti/kaynaklar.json
-python scripts/scrape_fbe_elk.py   # fbe.yildiz.edu.tr (lisansüstü) ve elk.yildiz.edu.tr sayfaları, ekleri, SSS
-python scripts/scrape_erasmus.py   # erasmus.yildiz.edu.tr öğrenci hareketliliği sayfaları ve ekleri
-python scripts/scrape_ce.py        # ce için elle indirilen belgeleri kaydeder + proje sitesi (Google Sites)
-python scripts/prepare_office.py   # .doc/.xls/.htm -> .docx/.xlsx, otomatik numaralandırmayı metne gömer (Windows + MS Office)
+python scripts/scrape_sss.py       # ogi SSS -> sss.{txt,jsonl}
+python scripts/scrape_site.py      # ogi bilgilendirmeler, iş akışları, akademik takvim, iletişim + kaynaklar.json
+python scripts/scrape_fbe_elk.py   # fbe ve elk sayfaları, ekleri, elk SSS
+python scripts/scrape_erasmus.py   # erasmus öğrenci hareketliliği sayfaları ve ekleri
+python scripts/scrape_ce.py        # ce: elle indirilen belgeleri kaydeder, proje sitesi (Google Sites), ce SSS
+python scripts/prepare_office.py   # .doc/.xls/.htm -> .docx/.xlsx (build/office/)
 python scripts/convert.py          # hepsi -> veriseti/islenmis/belgeler.jsonl
-python scripts/build_link_tree.py  # sitelerin link ağacı -> veriseti/linkler.json
+python scripts/build_link_tree.py  # link ağacı -> veriseti/linkler.json
 ```
 
-Mevzuat dosyaları (`veriseti/ogi.yildiz.edu.tr/mevzuat/`) https://ogi.yildiz.edu.tr/mevzuat adresinden elle indirilmiştir.
+Elle yapılan adımlar:
 
-`belgeler.jsonl` her satırda bir belge içerir: `metin` alanında belgenin tamamı (tablolar
-markdown tablo olarak), `tablolar` alanında veri tablolarının yapısal hâli ve kaynak
-gösterimi için `kaynak_url`, `belge_kodu`, `revizyon_tarihi` gibi metadata.
-SSS bilgi tabanına dahil edilmez; SFT ve test seti için ayrı tutulur.
+- **ogi mevzuat**: `veriseti/ogi.yildiz.edu.tr/mevzuat/` altındaki belgeler https://ogi.yildiz.edu.tr/mevzuat adresinden elle indirildi.
+- **ce.yildiz.edu.tr**: site içeriğini tarayıcıda bir API'den yüklediği için otomatik çekilemiyor. Belgeler
+  `veriseti/ce.yildiz.edu.tr/<klasör>/` altına elle indirilir; klasörlerin kaynak sayfaları `scripts/scrape_ce.py`
+  içindeki `SOURCES` sözlüğündedir. SSS sayfası tarayıcıdan "Web sayfası, tamamı" olarak `veriseti/ce.yildiz.edu.tr/sss/` altına kaydedilir.
+
+Bilinen eksikler:
+
+- `ce/ders programları` altındaki BLM Lisans ve Lisansüstü ders programı PDF'leri taranmış görüntü (OCR gerekir), şimdilik bilgi tabanında yok.
+- `ce/çok disiplinli tasarım projesi` belgelerinin kaynak sayfası bilinmiyor (ce ana sayfası gösteriliyor).
