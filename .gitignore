@@ -3,9 +3,5 @@ rapor
 build/
 __pycache__/
 .env
-# veri seti: ham belgeler (pdf/docx/html...) repoya girmez;
-# sadece embedding ve inference için kullanılan JSON/JSONL dosyaları tutulur
-veriseti/**
-!veriseti/**/
-!veriseti/**/*.json
-!veriseti/**/*.jsonl
+.vscode
+
