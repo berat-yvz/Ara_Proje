@@ -1,0 +1,179 @@
+<html><head><meta charset='utf-8'><title>Doktora Programları Listesi</title></head><body><div id="block-ytu-content">
+<div>
+<div>
+<div>
+<div class="paragraph paragraph--type--prg-text paragraph--view-mode--default">
+<style>
+  .program-search-wrap {
+    margin-bottom: 18px;
+  }
+  .program-search-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.4;
+    outline: none;
+  }
+  .program-search-input:focus {
+    border-color: #0076ff;
+    box-shadow: 0 0 0 3px rgba(0, 118, 255, 0.10);
+  }
+  .program-no-result {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border: 1px solid #e6e6e6;
+    border-radius: 8px;
+    background: #fafafa;
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    color: #555;
+  }
+</style><div class="program-search-wrap"><p><input class="program-search-input" id="programSearchInput" placeholder="Program veya anabilim dalı ara..." type="text"/></p><div class="program-no-result" id="programNoResult">Sonuç bulunamadı.</div></div><script>
+document.addEventListener("DOMContentLoaded", function () {
+  const searchInput = document.getElementById("programSearchInput");
+  const noResultBox = document.getElementById("programNoResult");
+  const root = document.querySelector(".program-accordion");
+  if (!root || !searchInput) return;
+  const topSections = Array.from(root.children).filter(el => el.tagName && el.tagName.toLowerCase() === "details");
+  function getDirectChildDetails(container) {
+    return Array.from(container.children).filter(el => el.tagName && el.tagName.toLowerCase() === "details");
+  }
+  function filterPrograms() {
+    const keyword = searchInput.value.trim().toLowerCase();
+    let totalVisible = 0;
+    topSections.forEach(function (topSection) {
+      const content = topSection.querySelector(":scope > .inner-content");
+      if (!content) return;
+      const departmentBlocks = getDirectChildDetails(content);
+      let visibleInTopSection = 0;
+      departmentBlocks.forEach(function (dept) {
+        const deptText = dept.textContent.toLowerCase();
+        if (keyword === "" || deptText.indexOf(keyword) !== -1) {
+          dept.style.display = "";
+          visibleInTopSection++;
+          if (keyword !== "") {
+            topSection.setAttribute("open", "open");
+            dept.setAttribute("open", "open");
+          } else {
+            dept.removeAttribute("open");
+          }
+        } else {
+          dept.style.display = "none";
+          dept.removeAttribute("open");
+        }
+      });
+      if (visibleInTopSection > 0) {
+        topSection.style.display = "";
+        totalVisible += visibleInTopSection;
+      } else {
+        topSection.style.display = "none";
+      }
+      if (keyword === "") {
+        topSection.style.display = "";
+        topSection.removeAttribute("open");
+      }
+    });
+    noResultBox.style.display = (keyword !== "" && totalVisible === 0) ? "block" : "none";
+  }
+  searchInput.addEventListener("input", filterPrograms);
+});
+</script><style>
+  .program-accordion {
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    color: #000 !important;
+    font-size: 1.125rem;
+    line-height: 1.625rem;
+    text-align: justify;
+  }
+  .program-accordion * {
+    box-sizing: border-box;
+  }
+  .program-accordion details {
+    margin-bottom: 12px;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    background: #fff;
+    overflow: hidden;
+  }
+  .program-accordion summary {
+    cursor: pointer;
+    list-style: none;
+    font-weight: 700;
+    padding: 14px 18px;
+    background: #f7f7f7;
+    border-bottom: 1px solid #e6e6e6;
+    transition: background-color 0.2s ease;
+    position: relative;
+    color: #000 !important;
+  }
+  .program-accordion summary:hover {
+    background: #ececec;
+  }
+  .program-accordion summary::-webkit-details-marker {
+    display: none;
+  }
+  .program-accordion summary::after {
+    content: "+";
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 22px;
+    font-weight: 700;
+    color: #0076ff;
+  }
+  .program-accordion details[open] > summary::after {
+    content: "−";
+  }
+  .program-accordion .inner-content {
+    padding: 14px 18px 6px 18px;
+    text-align: justify;
+  }
+  .program-accordion a,
+  .program-accordion a:visited,
+  .program-accordion .program-link {
+    color: #0076ff !important;
+    text-decoration: none !important;
+  }
+  .program-accordion a:hover,
+  .program-accordion .program-link:hover {
+    color: #0076ff !important;
+    text-decoration: underline !important;
+    cursor: pointer;
+  }
+  .program-accordion ul {
+    margin: 0 0 10px 0;
+    padding-left: 28px !important;
+    text-align: justify;
+    list-style-type: disc !important;
+  }
+  .program-accordion li {
+    margin-bottom: 8px;
+    line-height: 1.6;
+    text-align: justify;
+    color: #000 !important;
+    display: list-item !important;
+    list-style-type: disc !important;
+  }
+  .program-accordion li::before {
+    content: none !important;
+    display: none !important;
+  }
+  .program-accordion li::marker {
+    color: #000 !important;
+  }
+  .program-accordion .plain-title {
+    font-weight: 700;
+    color: #000 !important;
+  }
+</style><div class="program-accordion"><details><summary>Disiplinlerarası Programlar</summary><div class="inner-content"><details><summary><span class="plain-title">Aviyonik Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="e3bab7b719fb9aef0e113723fcc4b16da"><a href="https://fbe.yildiz.edu.tr/node/27156" target="_blank">Aviyonik Mühendisliği Doktora Programı</a></li></ul></details><details><summary><span class="plain-title">Enerji Teknolojileri Anabilim Dalı</span></summary><ul><li data-list-item-id="edfa02c394208bc21aa4e0ec3a67da6ce"><a href="https://fbe.yildiz.edu.tr/node/27240">Enerji Teknolojileri Doktora Programı</a></li></ul></details></div></details><details><summary>Anabilim Dallarına Bağlı Programlar</summary><div class="inner-content"><details><summary><span class="plain-title">Bilgisayar Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="e004466cb7b894a253dd74c6181220505"><a href="https://fbe.yildiz.edu.tr/node/27162" target="_blank">Bilgisayar Mühendisliği Doktora Programı</a></li></ul></details><details><summary><span class="plain-title">Biyomühendislik Anabilim Dalı</span></summary><ul><li data-list-item-id="eba704f67c80fb7434036b2a44fdc09a7"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27183" rel="noopener noreferrer" target="_blank">Biyomühendislik Doktora Programı</a></li></ul></details><details><summary><span class="plain-title">Çevre Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="eca06fb07038f73cbf2d530cf86ee11df"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27195" rel="noopener noreferrer" target="_blank">Çevre Mühendisliği Doktora Programı</a></li></ul></details><details><summary><span class="plain-title">Elektrik Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="ee5e39b9cb227537fbef606623b6912b6"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27207" rel="noopener noreferrer" target="_blank">Elektrik Makinaları ve Güç Elektroniği Doktora Programı</a></li><li data-list-item-id="eca5a8c2e0f89a3ecc4130dd4a772c419"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27204" rel="noopener noreferrer" target="_blank">Elektrik Tesisleri Doktora Programı</a></li><li data-list-item-id="ea3269001d9f6916ec98ba2b89aa4b3d1">Elektrik Mühendisliği Doktora Programı</li></ul></details><details><summary><span class="plain-title">Elektronik ve Haberleşme Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="e7ab5eda7170aaa79fc7004b635c2a375"><a href="https://fbe.yildiz.edu.tr/node/27141">Elektronik Doktora Programı</a></li><li data-list-item-id="ecb2fdada80f9cf2058a83b1f0b68cae3"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27144" rel="noopener noreferrer" target="_blank">Haberleşme Doktora Programı</a></li></ul></details><details><summary><span class="plain-title">Endüstri Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="e66f6a124014d49b9f254ebd29fd353ae"><a href="https://fbe.yildiz.edu.tr/node/27213">Endüstri Mühendisliği Doktora Programı</a></li><li data-list-item-id="e8421105242f7fa0f5be2082739eafd19"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27225" rel="noopener noreferrer" target="_blank">İş Güvenliği ve İşçi Sağlığı Doktora Programı</a></li></ul></details><details><summary><span class="plain-title">Fizik Anabilim Dalı</span></summary><ul><li data-list-item-id="e4f1c26b8020c09109b1d7b06448f05cb"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27246" rel="noopener noreferrer" target="_blank">Fizik Doktora Programı</a></li><li data-list-item-id="eb02f19f9a63cccb417aa0f39e1bf72a8">Fizik (İngilizce) Doktora Programı</li></ul></details><details><summary><span class="plain-title">Gemi İnşaatı ve Gemi Makineleri Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="e1b8bcc4d0d65f460cf594218b3b13640"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27252" rel="noopener noreferrer" target="_blank">Gemi İnşaatı ve Gemi Makineleri Mühendisliği Doktora Programı</a></li></ul></details><details><summary><span class="plain-title">Gıda Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="ef064779e24caeac6e4470cf45f44e54d"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27261" rel="noopener noreferrer" target="_blank">Gıda Mühendisliği Doktora Programı</a></li><li data-list-item-id="ec68bdeb6f4f959b9025492953e4c38e1">Gıda Mühendisliği (İngilizce) Doktora Programı</li></ul></details><details><summary><span class="plain-title">Harita Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="eec616dae11941a5c11028008097488eb"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27267" rel="noopener noreferrer" target="_blank">Geomatik Doktora Programı</a></li><li data-list-item-id="eb87ba5bd6f8a183316b503c06bc77137"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27273" rel="noopener noreferrer" target="_blank">Uzaktan Algılama ve CBS Doktora Programı</a></li></ul></details><details><summary><span class="plain-title">Matematik ve Fen Bilimleri Eğitimi Anabilim Dalı</span></summary><ul><li data-list-item-id="ed348926b350c7cf2ddedb5cf05e271ad"><a href="https://fbe.yildiz.edu.tr/node/27447">Fen Bilgisi Eğitimi Doktora Programı</a></li></ul></details><details><summary><span class="plain-title">İnşaat Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="e86d492b8273498c91d8b38e4e8481cdc"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27279" rel="noopener noreferrer" target="_blank">Geoteknik Doktora Programı</a></li><li data-list-item-id="e77dcb7ddea03edf5812708dd379cf308"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27285" rel="noopener noreferrer" target="_blank">Hidrolik Doktora Programı</a></li><li data-list-item-id="ebd138e0e84c707ecf0c9bd0e6229d99b"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27294" rel="noopener noreferrer" target="_blank">İnşaat Mühendisliği (İngilizce) Doktora Programı</a></li><li data-list-item-id="e88d21cfdcfeea2f1a5a6805c7c8f884e"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27300" rel="noopener noreferrer" target="_blank">Kıyı ve Liman Mühendisliği Doktora Programı</a></li><li data-list-item-id="e09a5fa0ea9a30eee67e1320d8aed01d2"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27306" rel="noopener noreferrer" target="_blank">Mekanik Doktora Programı</a></li><li data-list-item-id="e5f2cf1f7a5a8ed35c78cd4c1089eb057"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27312" rel="noopener noreferrer" target="_blank">Ulaştırma Doktora Programı</a></li><li data-list-item-id="eb25dbaa22be089a1af576533f184ed7c"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27318" rel="noopener noreferrer" target="_blank">Yapı Doktora Programı</a></li><li data-list-item-id="e5b3d9fd283c691542c648ab1c987167f"><a href="https://fbe.yildiz.edu.tr/node/27636">Yapı Malzemeleri Doktora Programı</a></li></ul></details><details><summary><span class="plain-title">İstatistik Anabilim Dalı</span></summary><ul><li data-list-item-id="e25cf85e00222a22118e5b528cc155ca9"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27333" rel="noopener noreferrer" target="_blank">İstatistik Doktora Programı</a></li></ul></details><details><summary><span class="plain-title">Kimya Anabilim Dalı</span></summary><ul><li data-list-item-id="ee14eb3695d66b9fe080c0222e5554f99"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27339" rel="noopener noreferrer" target="_blank">Analitik Kimya Doktora Programı</a></li><li data-list-item-id="e313bd2278999ef6a23aa9ba32a50ce12"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27345" rel="noopener noreferrer" target="_blank">Anorganik Kimya Doktora Programı</a></li><li data-list-item-id="e912eb10e05e2166ee42b41d307d86512"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27351" rel="noopener noreferrer" target="_blank">Biyokimya Doktora Programı</a></li><li data-list-item-id="e78f886350a96b54b8a028a490708dba3"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27357" rel="noopener noreferrer" target="_blank">Fizikokimya Doktora Programı</a></li><li data-list-item-id="e8a1e7c63de7a4ec9fd974bca9ed0106f"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27372" rel="noopener noreferrer" target="_blank">Kimya (İngilizce) Doktora Programı</a></li><li data-list-item-id="ebf05ec92870c938ed744de2fcd702718"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27363" rel="noopener noreferrer" target="_blank">Organik Kimya Doktora Programı</a></li></ul></details><details><summary><span class="plain-title">Kimya Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="edd9e01c85edcdb09b6dc5a58710d8a6c"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27378" rel="noopener noreferrer" target="_blank">Kimya Mühendisliği Doktora Programı</a></li></ul></details><details><summary><span class="plain-title">Kontrol ve Otomasyon Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="e02d298f419c621a4c2aaf03df3a89739"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27384" rel="noopener noreferrer" target="_blank">Kontrol ve Otomasyon Mühendisliği Doktora Programı</a></li></ul></details><details><summary><span class="plain-title">Makine Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="e1ada2233b3c2a0a8f4ae5f2fe7a5b412"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27390" rel="noopener noreferrer" target="_blank">Enerji Doktora Programı</a></li><li data-list-item-id="e0efc64ab6edb3267efe4192f9eb988e7"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27396" rel="noopener noreferrer" target="_blank">Isı Proses Doktora Programı</a></li><li data-list-item-id="e52b90f06beefbcc2d079f4f389fba95c"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27402" rel="noopener noreferrer" target="_blank">İmal Usulleri Doktora Programı</a></li><li data-list-item-id="e2eb0f71e003e79f8a98dd5a82a54def1"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27408" rel="noopener noreferrer" target="_blank">Konstrüksiyon Doktora Programı</a></li><li data-list-item-id="e7548eb31a857561fbc66c54f6cdf9417"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27414" rel="noopener noreferrer" target="_blank">Makine Teorisi ve Kontrol Doktora Programı</a></li><li data-list-item-id="ed83a800abaf25439bf170d589cfacdb5"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27420" rel="noopener noreferrer" target="_blank">Otomotiv Mühendisliği Doktora Programı</a></li></ul></details><details><summary><span class="plain-title">Matematik Anabilim Dalı</span></summary><ul><li data-list-item-id="e481e2de87e07da8f6bf0dc75c58a91ec"><a href="https://fbe.yildiz.edu.tr/node/27429">Matematik Doktora Programı</a></li><li data-list-item-id="efb05e5ecdca99c792694a6b867bd3987"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27435" rel="noopener noreferrer" target="_blank">Matematik (İngilizce) Doktora Programı</a></li></ul></details><details><summary><span class="plain-title">Matematik Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="ea62174d59bb38f8af91ceaa1d0b8ad26"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27441" rel="noopener noreferrer" target="_blank">Matematik Mühendisliği Doktora Programı</a></li></ul></details><details><summary><span class="plain-title">Mekatronik Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="e3e28b0740b41ab44874d575a1338c2ce"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27462" rel="noopener noreferrer" target="_blank">Mekatronik Mühendisliği Doktora Programı</a></li></ul></details><details><summary><span class="plain-title">Metalurji ve Malzeme Mühendisliği Anabilim Dalı</span></summary><ul><li data-list-item-id="e4bc704daa5f0ab7fce0a69e2c503214a"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27471" rel="noopener noreferrer" target="_blank">Üretim Doktora Programı</a></li><li data-list-item-id="ebca4a294db29f0df780010cd8377ee25"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27468" rel="noopener noreferrer" target="_blank">Malzeme Doktora Programı</a></li></ul></details><details><summary><span class="plain-title">Mimarlık Anabilim Dalı</span></summary><ul><li data-list-item-id="e3166e7c1d0308764309ac9d9786f6654"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27498" rel="noopener noreferrer" target="_blank">Bina Araştırma ve Planlama Doktora Programı</a></li><li data-list-item-id="e83b84a6be5d16ec9ada4cc762166f7e7"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27489" rel="noopener noreferrer" target="_blank">Bilgisayar Ortamında Mimarlık Doktora Programı</a></li><li data-list-item-id="e568808127ea9c5f4bf5f15987358e52e"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27504" rel="noopener noreferrer" target="_blank">Mimari Tasarım Doktora Programı</a></li><li data-list-item-id="e6151712429a4e1f3f08b88705d61a902"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27483" rel="noopener noreferrer" target="_blank">Mimarlık Tarihi ve Kuramı Doktora Programı</a></li><li data-list-item-id="e1f5409f2ca55f93a0f05d84d0d5138bd"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27510" rel="noopener noreferrer" target="_blank">Rölöve ve Restorasyon Doktora Programı</a></li><li data-list-item-id="eb19b428c69c17d322fcb0e5b745ee2f3"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27516" rel="noopener noreferrer" target="_blank">Yapı Doktora Programı</a></li><li data-list-item-id="eb5174780a18875e1104c3d5bb1f89955"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27522" rel="noopener noreferrer" target="_blank">Yapı Fiziği Doktora Programı</a></li></ul></details><details><summary><span class="plain-title">Moleküler Biyoloji ve Genetik Anabilim Dalı</span></summary><ul><li data-list-item-id="e934cda4f2fe20492949b73797734036b"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27534" rel="noopener noreferrer" target="_blank">Moleküler Biyoloji ve Genetik Doktora Programı</a></li></ul></details><details><summary><span class="plain-title">Şehir ve Bölge Planlama Anabilim Dalı</span></summary><ul><li data-list-item-id="e182a267e811daf98919bb687d86d5088"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27540" rel="noopener noreferrer" target="_blank">Şehir Planlama Doktora Programı</a></li></ul></details></div></details></div>
+</div>
+</div>
+</div>
+
+</div>
+</div></body></html>

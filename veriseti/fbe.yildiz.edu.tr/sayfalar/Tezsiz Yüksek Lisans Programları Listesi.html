@@ -1,0 +1,189 @@
+<html><head><meta charset='utf-8'><title>Tezsiz Yüksek Lisans Programları Listesi</title></head><body><div id="block-ytu-content">
+<div>
+<div>
+<div>
+<div class="paragraph paragraph--type--prg-text paragraph--view-mode--default">
+<style>
+  .program-search-wrap {
+    margin-bottom: 18px;
+  }
+  .program-search-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.4;
+    outline: none;
+  }
+  .program-search-input:focus {
+    border-color: #0076ff;
+    box-shadow: 0 0 0 3px rgba(0, 118, 255, 0.10);
+  }
+  .program-no-result {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border: 1px solid #e6e6e6;
+    border-radius: 8px;
+    background: #fafafa;
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    color: #555;
+  }
+</style><div class="program-search-wrap"><p><input class="program-search-input" id="programSearchInput" placeholder="Program veya anabilim dalı ara..." type="text"/></p><div class="program-no-result" id="programNoResult">Sonuç bulunamadı.</div></div><script>
+document.addEventListener("DOMContentLoaded", function () {
+  const searchInput = document.getElementById("programSearchInput");
+  const noResultBox = document.getElementById("programNoResult");
+  const root = document.querySelector(".program-accordion");
+  if (!root || !searchInput) return;
+  const topSections = Array.from(root.children).filter(el => el.tagName && el.tagName.toLowerCase() === "details");
+  function filterPrograms() {
+    const keyword = searchInput.value.trim().toLowerCase();
+    let totalVisible = 0;
+    topSections.forEach(function (topSection) {
+      const text = topSection.textContent.toLowerCase();
+      if (keyword === "" || text.indexOf(keyword) !== -1) {
+        topSection.style.display = "";
+        totalVisible++;
+        if (keyword !== "") {
+          topSection.setAttribute("open", "open");
+        } else {
+          topSection.removeAttribute("open");
+        }
+      } else {
+        topSection.style.display = "none";
+        topSection.removeAttribute("open");
+      }
+    });
+    noResultBox.style.display = (keyword !== "" && totalVisible === 0) ? "block" : "none";
+  }
+  searchInput.addEventListener("input", filterPrograms);
+});
+</script><style>
+  .program-accordion {
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    color: #000000;
+    font-size: 1.125rem;
+    line-height: 1.625rem;
+    text-align: justify;
+  }
+  .program-accordion * {
+    box-sizing: border-box;
+  }
+  .program-accordion details {
+    margin-bottom: 12px;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    background: #fff;
+    overflow: hidden;
+  }
+  .program-accordion summary {
+    cursor: pointer;
+    list-style: none;
+    font-weight: 700;
+    padding: 14px 18px;
+    background: #f7f7f7;
+    border-bottom: 1px solid #e6e6e6;
+    transition: background-color 0.2s ease;
+    position: relative;
+    color: #000000;
+  }
+  .program-accordion summary:hover {
+    background: #ececec;
+  }
+  .program-accordion summary::-webkit-details-marker {
+    display: none;
+  }
+  .program-accordion summary::after {
+    content: "+";
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 22px;
+    font-weight: 700;
+    color: #0076ff;
+  }
+  .program-accordion details[open] > summary::after {
+    content: "−";
+  }
+  .program-accordion .inner-content {
+    padding: 14px 18px 6px 18px;
+    text-align: justify;
+  }
+  .program-accordion ul {
+    margin: 0 0 10px 0;
+    padding-left: 22px;
+    text-align: justify;
+  }
+  .program-accordion li {
+    margin-bottom: 8px;
+    line-height: 1.6;
+    text-align: justify;
+    color: #000000;
+  }
+  .program-accordion .plain-title {
+    font-weight: 700;
+    color: #000000;
+  }
+</style><style>
+.program-accordion a:hover {
+  text-decoration: underline !important;
+  cursor: pointer;
+}
+</style><style>
+/* UL'leri zorla liste yap */
+.program-accordion ul {
+  list-style: disc !important;
+  padding-left: 28px !important;
+}
+/* LI'ları tekrar gerçek liste elemanı yap */
+.program-accordion li {
+  display: list-item !important;
+  list-style: disc !important;
+}
+/* Marker (•) görünmesini garantiye al */
+.program-accordion li::marker {
+  color: #000 !important;
+}
+</style><style>
+/* Theme’in eklediği çizgiyi kaldır */
+.program-accordion li::before {
+  content: none !important;
+  display: none !important;
+}
+/* Sadece klasik madde işareti (•) kalsın */
+.program-accordion ul {
+  list-style-type: disc !important;
+  padding-left: 28px !important;
+}
+.program-accordion li {
+  display: list-item !important;
+  list-style-type: disc !important;
+}
+</style><div class="program-accordion"><details><summary><span class="plain-title">Bilgisayar Mühendisliği</span></summary><div class="inner-content"><ul><li data-list-item-id="ec7e66564c9256a1081093e043079fb4c"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27165" rel="noopener noreferrer" style="color:#0076ff !important;text-decoration:none !important;" target="_blank">Bilgi Teknolojileri Tezsiz Yüksek Lisans Programı (II. Öğretim)</a></li><li data-list-item-id="eb2aca483e1911240a1439b7e3804976e">Bilgi Teknolojileri (İngilizce) Tezsiz Yüksek Lisans Programı (II. Öğretim)</li><li data-list-item-id="e99e2f3c345f8e0603ac1544ad5f799fd">Bilgisayar Mühendisliği Tezsiz Yüksek Lisans Programı</li></ul></div></details><details><summary><span class="plain-title">Biyomühendislik</span></summary><div class="inner-content"><ul><li data-list-item-id="e8ffcbfb3db7f261df9568d33b2f23e88">Biyomühendislik Tezsiz Yüksek Lisans Programı (II. Öğretim)</li><li data-list-item-id="e898e99e5e5d9f82ce573b6b913943c84">Biyomühendislik (İngilizce) Tezsiz Yüksek Lisans Programı (II. Öğretim)</li></ul></div></details><details><summary><span class="plain-title">Elektrik Mühendisliği</span></summary><div class="inner-content"><ul><li data-list-item-id="edbdbbb2a7b1686ac06d7f754ceddbe6c">Elektrik Mühendisliği Tezsiz Yüksek Lisans Programı</li><li data-list-item-id="e1b7f90301e26cb386f960fea52c8bfb2">Elektrik Mühendisliği Tezsiz Yüksek Lisans Programı (II. Öğretim)</li><li data-list-item-id="e8fc5072bb83e6a42b1e97a42b55e39cd">Elektrik Mühendisliği (İngilizce) Tezsiz Yüksek Lisans Programı (II. Öğretim)</li></ul></div></details><details><summary><span class="plain-title">Elektronik ve Haberleşme Mühendisliği</span></summary><div class="inner-content"><ul><li data-list-item-id="e33963be9350c9875dd5a4d07fb81eeeb">Elektronik ve Haberleşme Mühendisliği Tezsiz Yüksek Lisans Programı</li><li data-list-item-id="e997d7012e3d4ec378d4307951ab0f3ff"><a href="https://fbe.yildiz.edu.tr/node/27147" style="color:#0076ff !important;text-decoration:none !important;" target="_blank">Elektronik ve Haberleşme Mühendisliği Tezsiz Yüksek Lisans Programı (II. Öğretim)</a></li><li data-list-item-id="edc60be2344104be7caee8e18506e82fc">Elektronik ve Haberleşme Mühendisliği (İngilizce) Tezsiz Yüksek Lisans Programı (II. Öğretim)</li></ul></div></details><details><summary><span class="plain-title">Endüstri Mühendisliği</span></summary><div class="inner-content"><ul><li data-list-item-id="e10e994fae3be4ce90e3d2f3bc0d4b517">İş Güvenliği Tezsiz Yüksek Lisans Programı (II. Öğretim)</li><li data-list-item-id="e4e04f2989c49074f6c230f1129555539"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27231" rel="noopener noreferrer" style="color:#0076ff !important;text-decoration:none !important;" target="_blank">İşletme Mühendisliği Tezsiz Yüksek Lisans (II. Öğretim)</a></li><li data-list-item-id="e6063cee40d0c8cb3bae78d9cbb038ba8"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27234" rel="noopener noreferrer" style="color:#0076ff !important;text-decoration:none !important;" target="_blank">Teknoloji ve İnovasyon Yönetimi Tezsiz Yüksek Lisans (II. Öğretim)</a></li></ul></div></details><details><summary><span class="plain-title">Fizik</span></summary><div class="inner-content"><ul><li data-list-item-id="e250e1d4bd4873301ab6d48bc91793b34">Tıbbi Radyasyon Fiziği Tezsiz Yüksek Lisans Programı (II. Öğretim)</li></ul></div></details><details><summary><span class="plain-title">Gıda Mühendisliği</span></summary><div class="inner-content"><ul><li data-list-item-id="ee24204c99dab6e9b1cb074196b7ef3fc">Gıda Mühendisliği Tezsiz Yüksek Lisans Programı (II. Öğretim)</li></ul></div></details><details><summary><span class="plain-title">Harita Mühendisliği</span></summary><div class="inner-content"><ul><li data-list-item-id="e70a45fd41be05fc108daf1750a3210fe">Taşınmaz Değerleme ve Geliştirme Tezsiz Yüksek Lisans Programı (II. Öğretim)</li></ul></div></details><details><summary><span class="plain-title">Matematik ve Fen Bilimleri Eğitimi</span></summary><div class="inner-content"><ul><li data-list-item-id="e4dfc0db267be94c3e56e970fc15b1c75">Fen Bilgisi Eğitimi Tezsiz Yüksek Lisans Programı</li><li data-list-item-id="ee5c6900acba812b2f83573b4cefe9ed5">Fen Bilgisi Eğitimi Tezsiz Yüksek Lisans Programı (II. Öğretim)</li></ul></div></details><details><summary><span class="plain-title">İnşaat Mühendisliği</span></summary><div class="inner-content"><ul><li data-list-item-id="e2420e4e5cef6b05541ffca898da664b6"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27324" rel="noopener noreferrer" style="color:#0076ff !important;text-decoration:none !important;" target="_blank">Yapı İşletmesi Tezsiz Yüksek Lisans Programı (II. Öğretim)</a></li></ul></div></details><details><summary><span class="plain-title">İstatistik</span></summary><div class="inner-content"><ul><li data-list-item-id="ee4d8e39c6128a2314e59be230299bbf1">İstatistik Tezsiz Yüksek Lisans Programı (II. Öğretim)</li></ul></div></details><details><summary><span class="plain-title">Makine Mühendisliği</span></summary><div class="inner-content"><ul><li data-list-item-id="eff9ba9028a57da8c9aae3f7fdd9d5425">Makine Mühendisliği Tezsiz Yüksek Lisans Programı</li><li data-list-item-id="e1d1636e3db36eec04f23f29cee5e71d9"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27423" rel="noopener noreferrer" style="color:#0076ff !important;text-decoration:none !important;" target="_blank">Makine Mühendisliği Tezsiz Yüksek Lisans Programı (II. Öğretim)</a></li><li data-list-item-id="eccd8c06095cca2e04229fb4eadb9b0ae">Raylı Sistemler Tezsiz Yüksek Lisans Programı (II. Öğretim)</li></ul></div></details><details><summary><span class="plain-title">Matematik Mühendisliği</span></summary><div class="inner-content"><ul><li data-list-item-id="e14d9147bab733483ff0a7d18c6154631">Matematik Mühendisliği Tezsiz Yüksek Lisans Programı (II. Öğretim)</li><li data-list-item-id="ef7b655bcb49521987bf76faf6dbc3693">Matematik Mühendisliği (İngilizce) Tezsiz Yüksek Lisans Programı (II. Öğretim)</li></ul></div></details><details><summary><span class="plain-title">Mekatronik Mühendisliği</span></summary><div class="inner-content"><ul><li data-list-item-id="eca4eb4560b1474309c4e9ab48b1094b8">Mekatronik Mühendisliği (İngilizce) Tezsiz Yüksek Lisans Programı (II. Öğretim)</li></ul></div></details><details><summary><span class="plain-title">Metalurji ve Malzeme Mühendisliği</span></summary><div class="inner-content"><ul><li data-list-item-id="ee79d7b896747a2ee1a2191d8722acb02">Metalurji ve Malzeme Mühendisliği Tezsiz Yüksek Lisans Programı (II. Öğretim)</li></ul></div></details><details><summary><span class="plain-title">Mimarlık</span></summary><div class="inner-content"><ul><li data-list-item-id="e2290fc4b6c2dd3a6a96dbb98fe6f7c07">Bina Araştırma ve Planlama Tezsiz Yüksek Lisans Programı</li><li data-list-item-id="e2c8ff6355c42dcf7750be0d839e99032">Bina Araştırma ve Planlama Tezsiz Yüksek Lisans Programı (II. Öğretim)</li><li data-list-item-id="e1b69ce15caf0615cd74a69fcc3bb1aae"><a class="program-link" href="https://fbe.yildiz.edu.tr/node/27525" rel="noopener noreferrer" style="color:#0076ff !important;text-decoration:none !important;" target="_blank">Yapı Fiziği Tezsiz Yüksek Lisans Programı</a></li><li data-list-item-id="e8e49e6509f413649843a372f71719c5d">Yapı Fiziği Tezsiz Yüksek Lisans Programı (II. Öğretim)</li></ul></div></details></div><script>
+document.addEventListener("DOMContentLoaded", function () {
+  const links = document.querySelectorAll(".program-accordion a");
+  links.forEach(function(link) {
+    // başlangıç stili
+    link.style.color = "#0076ff";
+    link.style.textDecoration = "none";
+    link.style.cursor = "pointer";
+    // hover efekti
+    link.addEventListener("mouseenter", function () {
+      link.style.textDecoration = "underline";
+    });
+    link.addEventListener("mouseleave", function () {
+      link.style.textDecoration = "none";
+    });
+  });
+});
+</script>
+</div>
+</div>
+</div>
+
+</div>
+</div></body></html>

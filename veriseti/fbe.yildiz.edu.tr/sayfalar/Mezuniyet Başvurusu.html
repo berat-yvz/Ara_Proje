@@ -1,0 +1,195 @@
+<html><head><meta charset='utf-8'><title>Mezuniyet Başvurusu</title></head><body><div id="block-ytu-content">
+<div>
+<div>
+<div>
+<div class="paragraph paragraph--type--prg-text paragraph--view-mode--default">
+<style>
+    .mezuniyet-modern {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        color: #222;
+    }
+
+    .mezuniyet-modern * {
+        box-sizing: border-box;
+    }
+
+    /* ORTAK KUTU YAPISI */
+    .mezuniyet-modern .menu-kart,
+    .mezuniyet-modern details {
+        margin-bottom: 14px;
+        border: 1px solid #d8e2ee;
+        border-radius: 10px;
+        background: #ffffff;
+        box-shadow: 0 3px 10px rgba(0, 51, 102, 0.07);
+        overflow: hidden;
+    }
+
+    /* DOĞRUDAN BAĞLANTI OLAN İLK İKİ KUTU */
+    .mezuniyet-modern .menu-kart a {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        padding: 17px 20px;
+        background: linear-gradient(135deg, #f7fbff 0%, #edf4fb 100%);
+        color: #003366;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+    .mezuniyet-modern .menu-kart a:hover {
+        background: #e8f2fa;
+        color: #003366;
+    }
+
+    /* NUMARA ALANI */
+    .mezuniyet-modern .ikon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 40px;
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background: #003366;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .mezuniyet-modern .baslik {
+        flex: 1;
+        color: #003366;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.4;
+    }
+
+    /* AKORDEON BAŞLIKLARI */
+    .mezuniyet-modern summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 17px 20px;
+        background: linear-gradient(135deg, #f7fbff 0%, #edf4fb 100%);
+        color: #003366;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        transition: background 0.2s ease;
+    }
+
+    .mezuniyet-modern summary:hover {
+        background: #e8f2fa;
+    }
+
+    .mezuniyet-modern summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .mezuniyet-modern summary::marker {
+        display: none;
+        content: "";
+    }
+
+    /* AÇILIR-KAPANIR İŞARETİ */
+    .mezuniyet-modern .arti {
+        position: relative;
+        flex: 0 0 28px;
+        width: 28px;
+        height: 28px;
+        margin-left: auto;
+        border: 1px solid #b8cce0;
+        border-radius: 50%;
+    }
+
+    .mezuniyet-modern .arti::before,
+    .mezuniyet-modern .arti::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        background: #003366;
+        transform: translate(-50%, -50%);
+        transition: transform 0.25s ease;
+    }
+
+    .mezuniyet-modern .arti::before {
+        width: 10px;
+        height: 2px;
+    }
+
+    .mezuniyet-modern .arti::after {
+        width: 2px;
+        height: 10px;
+    }
+
+    .mezuniyet-modern details[open] .arti::after {
+        transform: translate(-50%, -50%) rotate(90deg);
+    }
+
+    /* AKORDEON İÇERİĞİ */
+    .mezuniyet-modern .icerik {
+        padding: 18px 22px 20px 22px;
+        background: #ffffff;
+        border-top: 1px solid #e2e9f0;
+    }
+
+    .mezuniyet-modern .icerik ul {
+        margin: 0;
+        padding-left: 22px;
+    }
+
+    .mezuniyet-modern .icerik li {
+        font-size: 16px;
+        line-height: 1.65;
+        margin-bottom: 10px;
+        text-align: justify;
+    }
+
+    .mezuniyet-modern .icerik li:last-child {
+        margin-bottom: 0;
+    }
+
+    .mezuniyet-modern .icerik a {
+        color: #003366;
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+    .mezuniyet-modern .icerik a:hover {
+        color: #0066a6;
+    }
+
+    /* MOBİL */
+    @media (max-width: 600px) {
+        .mezuniyet-modern .menu-kart a,
+        .mezuniyet-modern summary {
+            padding: 14px;
+            gap: 11px;
+        }
+
+        .mezuniyet-modern .ikon {
+            flex-basis: 36px;
+            width: 36px;
+            height: 36px;
+            font-size: 13px;
+        }
+
+        .mezuniyet-modern .baslik {
+            font-size: 15px;
+        }
+
+        .mezuniyet-modern .icerik {
+            padding: 16px;
+        }
+    }
+</style><div class="mezuniyet-modern"><!-- 01 - MEZUNİYET TAKVİMİ --><div class="menu-kart"><a href="https://fbe.yildiz.edu.tr/node/27690"><span class="ikon">01</span> <span class="baslik">Mezuniyet Takvimi</span> </a></div><!-- 02 - YAYIN ŞARTLARI --><div class="menu-kart"><a href="https://fbe.yildiz.edu.tr/node/27693"><span class="ikon">02</span> <span class="baslik">Yayın Şartları</span> </a></div><!-- 03 - BAŞVURU SIRASINDA YÜKLENECEK BELGELER --><details><summary><span class="ikon">03</span> <span class="baslik">Başvuru Sırasında Yüklenecek Belgeler</span> </summary><div class="icerik"><ul><li data-list-item-id="ebfcc4851e1b964c832da5257b85fb45d"><a href="/sites/fbe.yildiz.edu.tr/media/files/Yayın cesidine Gore Sisteme Yuklenmesi Gereken Belgeler EN SON(2)(3)(2).pdf" rel="noopener noreferrer" target="_blank">Sisteme Yüklenecek Belgeler Hakkında </a></li></ul></div></details><!-- 04 - BAŞVURU VE KILAVUZLAR --><details><summary><span class="ikon">04</span> <span class="baslik">Başvuru ve Kılavuzlar</span> </summary><div class="icerik"><ul><li data-list-item-id="ed6e7569b7532ca3cb757471d751fc1a2">Mezuniyet Başvurusu için <a href="https://lisansustu.yildiz.edu.tr/" rel="noopener noreferrer" target="_blank">tıklayınız. </a></li><li data-list-item-id="e206c9e99d5373bf53925b67e5a0057f7">Mezuniyet Başvuru Kılavuzu için <a href="https://fbe.yildiz.edu.tr/iletisim/hizli-erisim/lisansustu-surec-kilavuzlari" rel="noopener noreferrer" target="_blank">tıklayınız. </a></li><li data-list-item-id="ea0c525d7f9784a13fddf70bf47147971">Mezuniyet Akış Şeması için <a href="https://fbe.yildiz.edu.tr/iletisim/hizli-erisim/lisansustu-surec-kilavuzlari" rel="noopener noreferrer" target="_blank">tıklayınız. </a></li><li data-list-item-id="e019209207f686dcc578e5cdf93b2a39c">Mezuniyet Süreç Tanıtım Videosu için <a href="https://youtu.be/gl4f9n3Ye7A" rel="noopener noreferrer" target="_blank">tıklayınız. </a></li></ul></div></details></div>
+</div>
+</div>
+</div>
+
+</div>
+</div></body></html>
