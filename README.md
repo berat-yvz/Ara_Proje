@@ -1,11 +1,19 @@
 # Ara_Proje
 
-RAG ve dil modeli destekli öğrenci işleri chatbot'u (YTÜ Bilgisayar Mühendisliği, BLM3010 Bilgisayar Projesi).
+**Yıldız Teknik Üniversitesi Bilgisayar Mühendisliği Bölümü**  
+**BLM3010 Bilgisayar Projesi (2024–2025 Güz)**
 
-Chatbot, öğrencilerin ders kaydı, sınav, staj, proje, mezuniyet, yatay geçiş, Erasmus gibi konulardaki
-sorularını üniversitenin resmî dokümanlarına dayanarak ve kaynak göstererek yanıtlar.
+* **Proje Başlığı:** RAG ve Dil Modeli Destekli Öğrenci İşleri Chatbot Uygulaması
+* **Danışman:** Öğr. Gör. Dr. Ahmet ELBİR
+* **Geliştiriciler:**
+  * Berat YAVUZ (23011097)
+  * Muhammet Sezai İNCE (23011013)
 
-Planlanan mimari:
+---
+
+Chatbot, öğrencilerin ders kaydı, sınav, staj, proje, mezuniyet, yatay geçiş, Erasmus gibi konulardaki sorularını üniversitenin resmî dokümanlarına dayanarak ve kaynak göstererek yanıtlar.
+
+### Planlanan Mimari
 
 ```
 belgeler.jsonl -> chunking -> embedding -> vektör arama -> reranker -> dil modeli -> yanıt + kaynaklar
@@ -13,15 +21,46 @@ belgeler.jsonl -> chunking -> embedding -> vektör arama -> reranker -> dil mode
                                          linkler.json (bilgi tabanında olmayan belge/form/sayfa bağlantıları)
 ```
 
+## Dizin Yapısı
+
+```
+Ara_Proje/
+├── dokumanlar/
+│   └── literatur/             # 26 makalelik doğrulanmış literatür taraması (Excel, CSV, README)
+├── rapor/                     # Overleaf uyumlu LaTeX ara rapor kaynak dosyaları (RDTemplate.tex, kaynaklar.bib)
+├── veriseti/                  # Ham belgeler, işlenmiş veri seti ve link ağacı
+│   ├── islenmis/
+│   │   └── belgeler.jsonl     # 277 resmi belgeden oluşan ana bilgi tabanı
+│   ├── linkler.json           # 2000+ düğümlü web bağlantı ağacı
+│   └── kaynaklar.json         # Belge URL ve meta verileri
+├── scripts/                   # Veri kazıma, dönüştürme ve link ağacı betikleri
+├── requirements.txt           # Python kütüphane bağımlılıkları
+└── README.md
+```
+
 ## Durum
 
-- [x] Veri toplama ve dönüştürme (`veriseti/`)
-- [ ] Chunking ve embedding modeli karşılaştırması
-- [ ] Test soru seti
-- [ ] Retrieval + reranker
-- [ ] Dil modeli seçimi, SFT
+- [x] Veri toplama ve dönüştürme (`veriseti/` - 277 resmi belge, 126 SSS)
+- [x] Akademik literatür taraması ve kurumsal fizibilite analizi (26 makale, Ara Rapor Bölüm 1 & 2)
+- [ ] Chunking ve embedding modeli karşılaştırması (BGE-M3, TR-MTEB / TurkColBERT, Türkçe MiniLM)
+- [ ] Test soru seti oluşturma
+- [ ] Retrieval + reranker (bge-reranker-v2-m3)
+- [ ] Dil modeli seçimi ve QLoRA adaptasyonu (Gemma 3, Qwen 2.5)
 - [ ] Backend servisi ve sohbet arayüzü
-- [ ] Uçtan uca değerlendirme
+- [ ] Uçtan uca değerlendirme (RAGAS metrikleri ve insan değerlendirmesi)
+
+## Literatür Taraması ve Ara Rapor
+
+Proje kapsamında danışman hocamızın gereksinimlerine uygun olarak 6 ana tema altında **26 hakemli akademik makale** incelenmiş ve doğrulanmıştır:
+1. **RAG Mimarisi ve Evrimi** (Lewis vd., Gao vd., Arslan vd., Jiang vd.)
+2. **Yükseköğretim Chatbotları** (Topallı / EkoBot, Neupane vd. / BARK-PLUG, Wojtasik vd. / PoliChat, Özer vd., Swacha, Németh vd.)
+3. **Yoğun Bilgi Erişimi ve Türkçe Temsil Modelleri** (Karpukhin vd. / DPR, Baysan vd. / TR-MTEB, Ezerceli vd. / TurkColBERT, Chen vd. / BGE-M3)
+4. **Yeniden Sıralama (Reranking) Stratejileri** (Al-Ammar vd., Wang vd., Atagün vd., Çetin)
+5. **Açık Kaynaklı Dil Modelleri ve PEFT/QLoRA** (Gemma 3, Qwen 2.5, Hu vd. / LoRA, Dettmers vd. / QLoRA, Bilgin ve Bozdemir)
+6. **RAG Değerlendirme ve Sadakat Metrikleri** (Es vd. / RAGAS, Yu vd., Liu vd. / Lost in the Middle)
+
+Detaylı 9 sütunlu özet tablosuna [`dokumanlar/literatur/Literatür özet.xlsx`](dokumanlar/literatur/Literatür%20özet.xlsx) ve [`dokumanlar/literatur/README.md`](dokumanlar/literatur/README.md) üzerinden erişilebilir.  
+Overleaf üzerinde hazırlanan ara rapor kaynak dosyaları ise [`rapor/`](rapor/) dizininde yer almaktadır.
 
 ## Veri seti
 
