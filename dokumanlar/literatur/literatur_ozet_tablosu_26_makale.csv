@@ -1,0 +1,231 @@
+﻿"Yayın Bilgileri (Yayın Adı, Yazarlar, Dergi veya konferans bilgileri, vs)","Ne Yapmışlar (Problem tanımı, özgün yanı)?",Kullanılan Yöntem ve Yapılabilirlik,Sistem Başarısı,Çalışmanın Avantajları,Çalışmanın Dezavantajları,Geleceğe Yönelik Öneriler,Bibtex Alıntısı,Link
+"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks
+Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin et al. - Advances in Neural Information Processing Systems (NeurIPS 2020), Vol. 33, pp. 9459–9474",Parametrik bellek (BART) ile parametrik olmayan harici Wikipedia belleğini (DPR) birleştiren ilk uçtan uca RAG mimarisini önermişlerdir.,DPR yoğun geçit erişimi (Dense Passage Retrieval) ve BART dizi üretim modeli birleştirilmiş; RAG-Token ve RAG-Sequence olasılıksal formülasyonları test edilmiştir.,"Açık alan soru-cevap veri setlerinde (Natural Questions, TriviaQA, WebQuestions) saf üretici modelleri geride bırakarak alanında SOTA başarım elde etmiştir.",Model ağırlıklarını yeniden eğitmeden harici bilgi tabanını güncelleyebilme; üretilen yanıtları kaynak belgelere dayandırabilme.,Yoğun vektör araması çıkarım gecikmesini artırır; DPR ve jeneratörün ortak eğitimi yüksek GPU bellek kaynağı gerektirir.,Çok turlu diyalog sistemlerine uyarlanması ve çok dilli (multilingual) bilgi tabanlarında test edilmesi önerilmiştir.,"@inproceedings{lewis2020retrieval,
+  title={Retrieval-augmented generation for knowledge-intensive nlp tasks},
+  author={Lewis, Patrick and Perez, Ethan and Piktus, Aleksandra and Petroni, Fabio and Karpukhin, Vladimir and Goyal, Naman and K{\""u}ttler, Heinrich and Lewis, Mike and Yih, Wen-tau and Rockt{\""a}schel, Tim and others},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  volume={33},
+  pages={9459--9474},
+  year={2020}
+}",https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html
+"Retrieval-Augmented Generation for Large Language Models: A Survey
+Yunfan Gao, Yun Xiong, Xinyu Gao, Kangxiang Jia, Jinliu Pan et al. - arXiv preprint arXiv:2312.10997 / ACM Computing Surveys (2023/2024)","Büyük dil modellerinde RAG yaklaşımlarını sistematik olarak sınıflandırmış; Naive RAG, Advanced RAG ve Modular RAG taksonomisini ortaya koymuşlardır.","Ön-erişim, erişim, erişim-sonrası ve üretim katmanları bileşen bazlı incelenmiş; değerlendirme kıstasları derlenmiştir.",Yüzlerce çalışmayı standart bir çerçeveye oturtarak RAG mimarisinin en kapsamlı referans taksonomisi haline gelmiştir.,"RAG boru hattı tasarımında yeniden sıralama (reranking), bağlam sıkıştırma ve sorgu dönüştürme adımlarını net bir şemaya bağlaması.",Teorik ve kavramsal literatür derlemesidir; ampirik bir kod kıyaslaması içermemektedir.,RAG sistemlerinin ajan tabanlı (agentic) dinamik karar mekanizmalarıyla birleştirilmesi önerilmiştir.,"@article{gao2023retrieval,
+  title={Retrieval-augmented generation for large language models: A survey},
+  author={Gao, Yunfan and Xiong, Yun and Gao, Xinyu and Jia, Kangxiang and Pan, Jinliu and Bi, Yuxi and Dai, Yi and Sun, Jiawei and Wang, Meng and Wang, Haofen},
+  journal={arXiv preprint arXiv:2312.10997},
+  year={2023}
+}",https://arxiv.org/abs/2312.10997
+"A Survey on RAG with LLMs
+Muhammad Arslan, Hussam Ghanem, Saba Munawar, Christophe Cruz - Procedia Computer Science (Elsevier), Vol. 246, pp. 3781–3790 (KES 2024)","Büyük dil modellerinde RAG mimarilerini, vektör veri tabanlarını ve kurumsal bilgi sistemlerindeki pratik kullanım senaryolarını incelemişlerdir.","Vektör veri tabanları, embedding teknikleri ve LLM entegrasyon protokolleri kurumsal bilgi sistemleri bağlamında karşılaştırmalı olarak değerlendirilmiştir.","Halüsinasyon azaltma, kurumsal veri güvenliği ve alan-spesifik soru-cevapta RAG'ın klasik arama ve saf LLM'lere üstünlüğü ortaya konmuştur.","ScienceDirect / Elsevier indeksli olup, akademik teorinin yanında kurumsal bilgi erişimi gereksinimlerine odaklanması.",Düşük kaynaklı diller (Türkçe vb.) için özel optimizasyon veya deneysel metrik sunmamaktadır.,Dinamik veri güncellemesi olan sistemlerde hibrit arama (BM25 + yoğun vektör) stratejilerinin araştırılması önerilmiştir.,"@article{arslan2024survey,
+  title={A Survey on RAG with LLMs},
+  author={Arslan, Muhammad and Ghanem, Hussam and Munawar, Saba and Cruz, Christophe},
+  journal={Procedia Computer Science},
+  volume={246},
+  pages={3781--3790},
+  year={2024},
+  publisher={Elsevier}
+}",https://doi.org/10.1016/j.procs.2024.09.178
+"Active Retrieval Augmented Generation
+Zhengbao Jiang, Frank F. Xu, Luyu Gao, Zhiqing Sun, Qian Liu et al. - Proceedings of EMNLP 2023, pp. 7969–7992","Statik tek seferlik arama yerine, modelin üretim anında ne zaman bilgi çağırması gerektiğine dinamik karar veren FLARE yöntemini geliştirmişlerdir.","Üretilen sonraki cümlenin güven düzeyi düşükse, potansiyel gelecek cümle sorgu yapılarak harici bellekten ilgili parça dinamik olarak çağrılır.","Uzun metin üretimi ve çok adımlı akıl yürütme kıyaslamalarında (2WikiMultihopQA, HotpotQA) klasik RAG yöntemlerini geride bırakmıştır.",Gereksiz bağlam kirliliğini önler; sadece dil modelinin emin olmadığı anlarda hedef odaklı arama yapar.,Çıkarım sırasında sürekli güven denetimi yapıldığından yanıt süresi ve gecikme artar.,Daha hafif doğrulama mekanizmalarıyla gecikmenin azaltılması ve konuşma bazlı sistemlerde test edilmesi önerilmiştir.,"@inproceedings{jiang2023active,
+  title={Active Retrieval Augmented Generation},
+  author={Jiang, Zhengbao and Xu, Frank F and Gao, Luyu and Sun, Zhiqing and Liu, Qian and Dwivedi-Yu, Jane and Yang, Yiming and Callan, Jamie and Neubig, Graham},
+  booktitle={Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages={7969--7992},
+  year={2023}
+}",https://aclanthology.org/2023.emnlp-main.495/
+"EkoBot: Türkçe Destekli Akıllı Sanal Akademik Danışman
+Ayça Topallı - International Journal of Advances in Engineering and Pure Sciences (JEPS), Cilt 37, Sayı 2, ss. 196–205 (2025)",Türkçe üniversite eğitim-öğretim ve sınav yönetmeliklerine dayalı olarak öğrencilerin sorularını yanıtlayan RAG tabanlı sanal akademik danışman geliştirmişlerdir.,Üniversite mevzuat dokümanları parçalanıp vektör veri tabanına aktarılmış; LLM entegrasyonuyla web arayüzü üzerinden soru-cevap prototipi oluşturulmuştur.,Oluşturulan 100 soruluk test setinde top-5 bağlam ile %100 erişim doğruluğu ve 0.82 cevap-bağlam benzerliği elde edilmiştir.,Doğrudan Türkçe üniversite mevzuatı üzerinde çalışan ve kaynak gösteren ilk hakemli akademik çalışmalardan biri olması.,Tablo ve form verileri ayrıştırılmamış; açık kaynak modeller yerine ticari API desteği kullanılmıştır.,"Görsel/tablo temsili, farklı embedding modellerinin karşılaştırılması ve fakülte düzeyinde genişletilmesi önerilmiştir.","@article{topalli2025ekobot,
+  title={EkoBot: T{\""u}rk{\c{c}}e Destekli Ak{\i}ll{\i} Sanal Akademik Dan{\i}{\c{s}}man},
+  author={Topall{\i}, Ay{\c{c}}a},
+  journal={International Journal of Advances in Engineering and Pure Sciences},
+  volume={37},
+  number={2},
+  pages={196--205},
+  year={2025},
+  doi={10.7240/jeps.1553974}
+}",https://dergipark.org.tr/tr/pub/jeps/article/1553974
+"From Questions to Insightful Answers: Building an Informed Chatbot for University Resources
+Subash Neupane, Elias Hossain, Jason Keith, Himanshu Tripathi et al. - 2024 IEEE Frontiers in Education Conference (FIE 2024)","Üniversite kampüs kaynakları, akademik bölüm kuralları ve öğrenci rehberleri için BARK-PLUG V.2 adlı RAG tabanlı kurumsal chatbot geliştirmişlerdir.","Kampüs web siteleri ve PDF kılavuzları taranmış, FAISS vektör indeksi oluşturulmuş; sorgu zenginleştirme ve kaynak doğrulama adımları uygulanmıştır.",Mississippi State Üniversitesi kampüs kaynakları üzerinde test edilmiş; anket ve kullanıcı geri bildirimleriyle yanıt kalitesi ve faktüel doğruluk doğrulanmıştır.,"Kurumsal akademik belgelerden veri toplama, temizleme ve canlı kullanıcı arayüzü deneyimini ayrıntılı raporlaması.",İngilizce odaklıdır; morfolojik zengin diller için arama ve embedding optimizasyonu içermemektedir.,"Çok modlu (kampüs haritası, formlar) sorguların desteklenmesi ve yetkilendirme tabanlı erişim eklenmesi önerilmiştir.","@inproceedings{neupane2024questions,
+  title={From Questions to Insightful Answers: Building an Informed Chatbot for University Resources},
+  author={Neupane, Subash and Hossain, Elias and Keith, Jason and Tripathi, Himanshu and Ghiasi, Farbod and Golilarz, Noorbakhsh Amiri and Amirlatifi, Amin and Mittal, Sudip and Rahimi, Shahram},
+  booktitle={2024 IEEE Frontiers in Education Conference (FIE)},
+  year={2024},
+  organization={IEEE},
+  doi={10.1109/FIE61694.2024.10892994}
+}",https://doi.org/10.1109/FIE61694.2024.10892994
+"PoliChat: Generative AI Assistant Grounded in University Regulations with Document Verification
+Konrad Wojtasik, Filip Janiak, Szymon Gołębiowski, Mateusz Gniewkowski, Piotr Szymański - ICCS 2025, Springer LNCS, pp. 250–264","Wrocław Teknik Üniversitesi mevzuat ve idari kuralları için öğrencilere yönelik, katı belge doğrulama ve atıf (citation) mekanizmalı PoliChat sistemini geliştirmişlerdir.","Resmî tüzükler etiketlenmiş, özel bir kıyaslama veri seti kurulmuş; erişim doğruluğu ve cevap sadakati (faithfulness) uzman değerlendirmesiyle ölçülmüştür.",Uydurma kaynak (halüsinasyon) üretimini engelleyen doğrulanmış kaynak atıf başarımı elde edilmiştir.,Yönetmelik maddelerinin birebir kaynak bağlantısı ve paragraf numarasıyla eşleşmesini sağlayan titiz doğrulama mimarisi sunması.,Lehçe ve İngilizce ile sınırlıdır; çok adımlı doğrulama nedeniyle yanıt üretim hızı düşüktür.,Farklı üniversite tüzüklerine aktarımı kolaylaştıran şablon dönüştürücüler geliştirilmesi önerilmiştir.,"@inproceedings{wojtasik2025polichat,
+  title={PoliChat: Generative AI Assistant Grounded in University Regulations with Document Verification},
+  author={Wojtasik, Konrad and Janiak, Filip and Go{\l}{\k{e}}biowski, Szymon and Gniewkowski, Mateusz and Szyma{\'n}ski, Piotr},
+  booktitle={International Conference on Computational Science (ICCS 2025)},
+  pages={250--264},
+  year={2025},
+  publisher={Springer},
+  doi={10.1007/978-3-031-97570-7_21}
+}",https://doi.org/10.1007/978-3-031-97570-7_21
+"Dijital Öğrenci Hizmetleri: Yapay Zekâ ve RAG Modeli Destekli Akıllı Sohbet Robotu Sistemleri
+Muhammed Fatih Özer, Musab Talha Akpınar, Semih Ceyhan - Girişimcilik ve İnovasyon Yönetimi Dergisi (DergiPark, 2025)",Üniversite öğrenci işleri birimlerinde öğrencilerin bürokratik engellerini analiz ederek RAG destekli akıllı danışman modeli kurgulamışlardır.,20 lisans öğrencisiyle odak grup görüşmesi yapılarak sistem gereksinimleri çıkarılmış; öğrenci işleri konularında açık kaynak LLM ile prototip denenmiştir.,"Kayıt yenileme, ders seçimi ve harç süreçlerinde öğrenci sorularına hızlı ve tutarlı yanıt üretimi sağlanmıştır.",Kullanıcı odaklı tasarım (UCD) süreci ve öğrenci işleri soru tiplerinin nitel analizi için güçlü bir çerçeve sunması.,"Metrik bazlı teknik başarım (BLEU, RAGAS) analizleri sınırlı tutulmuştur.",Geliştirilen prototipin kurumsal Öğrenci Bilgi Sistemi (ÖBS) ile API üzerinden entegre edilmesi önerilmiştir.,"@article{ozer2025dijital,
+  title={Dijital {\""O}{\u{g}}renci Hizmetleri: Yapay Zek{\^a} ve RAG Modeli Destekli Ak{\i}ll{\i} Sohbet Robotu Sistemleri},
+  author={{\""O}zer, Muhammed Fatih and Akp{\i}nar, Musab Talha and Ceyhan, Semih},
+  journal={Giri{\c{s}}imcilik ve {\.I}novasyon Y{\""o}netimi Dergisi},
+  year={2025}
+}",https://dergipark.org.tr/tr/download/article-file/5960362
+"Retrieval-Augmented Generation (RAG) Chatbots for Education: A Survey of Applications
+Jakub Swacha, Michał Gracel - Applied Sciences (MDPI), Vol. 15, No. 8, Article 4234 (2025)","Eğitim alanında son yıllarda geliştirilen RAG tabanlı sohbet robotlarını kapsamlı bir anket çalışmasıyla incelemiş, mimarilerini sınıflandırmışlardır.","Eğitim odaklı RAG çalışmalarını idari destek, özel ders ve mevzuat rehberliği kategorilerinde gruplayarak mimari bileşenlerini incelemişlerdir.","Eğitim alanındaki güncel 50+ RAG chatbot uygulamasının veri kaynakları, embedding modelleri ve değerlendirme ölçütleri haritalandırılmıştır.",Eğitim bağlamında halüsinasyon risklerini önleme stratejileri üzerine odaklanan ilk sistematik rehberlerden biridir.,Yeni bir deneysel model veya kod tabanı önermemektedir.,Eğitim chatbot'larında doğrulanabilir kaynak gösteriminin zorunlu standart haline getirilmesi önerilmiştir.,"@article{swacha2025retrieval,
+  title={Retrieval-Augmented Generation (RAG) Chatbots for Education: A Survey of Applications},
+  author={Swacha, Jakub and Gracel, Micha{\l}},
+  journal={Applied Sciences},
+  volume={15},
+  number={8},
+  pages={4234},
+  year={2025},
+  doi={10.3390/app15084234}
+}",https://doi.org/10.3390/app15084234
+"Exploring the use of retrieval-augmented generation models in higher education: A pilot study on artificial intelligence-based tutoring
+Renáta Németh, Annamária Tátrai, Miklós Szabó, Péter Tibor Zaletnyik, Árpád Tamási - Social Sciences & Humanities Open (Elsevier), Vol. 12, Article 101751 (2025)",Yükseköğretimde RAG tabanlı yapay zekâ asistanlarının akademik ders materyalleri ve idari yönergeler üzerindeki güvenilirliğini deneysel olarak test etmişlerdir.,Farklı erişim parametreleri altında RAG mimarisi uygulanmış; yanıt doğruluğu ve halüsinasyon oranları uzman değerlendirmesiyle incelenmiştir.,"İki üniversitede pilot olarak denenmiş, RAG entegrasyonunun standart modele kıyasla pedagojik doğruluğu belirgin biçimde artırdığı saptanmıştır.","ScienceDirect / Elsevier kalitesinde, yükseköğretim ortamında titiz deneysel metodoloji ve hata analizi sunması.",Veri kümesi sınırlı sayıda pilot ders materyaliyle yürütülmüştür.,Farklı fakültelerin karmaşık yönetmelik metinleri üzerinde geniş ölçekli testlerin yapılması tavsiye edilmiştir.,"@article{nemeth2025exploring,
+  title={Exploring the use of retrieval-augmented generation models in higher education: A pilot study on artificial intelligence-based tutoring},
+  author={N{\'e}meth, Ren{\'a}ta and T{\'a}trai, Annam{\'a}ria and Szab{\'o}, Mikl{\'o}s and Zaletnyik, P{\'e}ter Tibor and Tam{\'a}si, {\'A}rp{\'a}d},
+  journal={Social Sciences \& Humanities Open},
+  volume={12},
+  pages={101751},
+  year={2025},
+  publisher={Elsevier},
+  doi={10.1016/j.ssaho.2025.101751}
+}",https://doi.org/10.1016/j.ssaho.2025.101751
+"Dense Passage Retrieval for Open-Domain Question Answering (DPR)
+Vladimir Karpukhin, Barlas Oğuz, Sewon Min, Patrick Lewis et al. - Proceedings of EMNLP 2020, pp. 6769–6781",Soru-cevap sistemlerinde geleneksel TF-IDF/BM25 kelime eşleme yerine iki kuleli (dual-encoder) yoğun vektör temsiline dayalı DPR modelini önermişlerdir.,Soru ve pasaj kodlayıcılar BERT tabanlı ayrı ağlarla eğitilmiş; negatif örnek madenciliği (in-batch negatives) ile anlamsal kosinüs benzerliği maksimize edilmiştir.,Top-20 pasaj getirme başarımında BM25'i mutlak %9-19 farkla geride bırakmış ve modern anlamsal aramanın temel standardı olmuştur.,Kelimeler birebir eşleşmese dahi kavramsal ve anlamsal benzerliği yüksek doğrulukla yakalayabilmesi.,Nadir teknik terimler veya belge kodlarında (örn. YÖ-075) saf BM25'e göre bazen hassasiyeti düşebilir.,Yoğun semantik aramanın seyrek anahtar kelime aramasıyla (hibrit arama) birleştirilmesinin araştırılması önerilmiştir.,"@inproceedings{karpukhin2020dense,
+  title={Dense Passage Retrieval for Open-Domain Question Answering},
+  author={Karpukhin, Vladimir and O{\u{g}}uz, Barlas and Min, Sewon and Lewis, Patrick and Wu, Ledell and Edunov, Sergey and Chen, Danqi and Yih, Wen-tau},
+  booktitle={Proceedings of EMNLP},
+  pages={6769--6781},
+  year={2020}
+}",https://aclanthology.org/2020.emnlp-main.550/
+"TR-MTEB: A Comprehensive Benchmark and Embedding Model Suite for Turkish Sentence Representations
+Mehmet Selman Baysan, Tunga Güngör - Findings of EMNLP 2025, pp. 8867–8887",Türkçe için ilk kapsamlı Cümle Temsili Kıyaslama Paketini (TR-MTEB) ve Türkçe optimize edilmiş embedding modellerini tanıtmışlardır.,"6 görev (sınıflandırma, kümeleme, çift-sınıflandırma, anlamsal metin benzerliği STS, bilgi erişimi retrieval vb.) ve 26 veri seti üzerinde modeller test edilmiştir.",Türkçe embedding modellerinin başarım farklarını niceliksel ortaya koymuş; özel eğitilmiş Türkçe modeller çok dilli modellere üstünlük sağlamıştır.,Türkçe RAG sistemleri için en uygun embedding modelini ampirik kanıtlarla seçmeyi sağlayan ilk yetkin referans kaynaktır.,Kurumsal mevzuat ve idari yasal metinlere özgü ayrı bir alt test seti bulunmamaktadır.,"Alana özgü (hukuk, mevzuat) Türkçe veri kümeleriyle benchmark'ın genişletilmesi hedeflenmektedir.","@inproceedings{baysan2025trmteb,
+  title={{TR-MTEB}: A Comprehensive Benchmark and Embedding Model Suite for Turkish Sentence Representations},
+  author={Baysan, Mehmet Selman and G{\""u}ng{\""o}r, Tunga},
+  booktitle={Findings of the Association for Computational Linguistics: EMNLP 2025},
+  pages={8867--8887},
+  year={2025},
+  doi={10.18653/v1/2025.findings-emnlp.471}
+}",https://doi.org/10.18653/v1/2025.findings-emnlp.471
+"TurkColBERT: A Benchmark of Dense and Late-Interaction Models for Turkish Information Retrieval
+Özay Ezerceli, Mahmoud ElHussieni, Selva Taş - arXiv preprint arXiv:2511.16528 (NewMind AI, 2025)",Türkçe bilgi erişimi için yoğun bi-encoder modelleri ile belirteç düzeyinde geç etkileşim (late-interaction / ColBERT) mimarilerini karşılaştıran ilk Türkçe kıyaslamayı yapmışlardır.,"BGE-M3, MiniLM, BERTurk ve TurkColBERT modelleri Türkçe erişim test setlerinde NDCG@10, MRR@10 ve sorgu gecikmesi ölçütleriyle değerlendirilmiştir.",Geç etkileşimli TurkColBERT modelinin yoğun bi-encoder'lara kıyasla ince taneli eşleşmelerde ve teknik sorgularda daha yüksek erişim skoru verdiği gösterilmiştir.,Türkçe'nin zengin çekim ve yapım eki yapısında token düzeyinde etkileşimin bilgi erişimindeki belirleyici gücünü ispatlaması.,ColBERT tarzı indeksler diskte ve bellekte standart vektör indekslerine göre belirgin derecede daha fazla yer kaplar.,Gecikme ve bellek kısıtlı sistemlerde iki aşamalı hibrit mimarilerin (yoğun arama + reranker) incelenmesi önerilmiştir.,"@article{ezerceli2025turkcolbert,
+  title={TurkColBERT: A Benchmark of Dense and Late-Interaction Models for Turkish Information Retrieval},
+  author={Ezerceli, {\""O}zay and ElHussieni, Mahmoud and Ta{\c{s}}, Selva},
+  journal={arXiv preprint arXiv:2511.16528},
+  year={2025}
+}",https://arxiv.org/abs/2511.16528
+"BGE M3-Embedding: Multi-Lingual, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation
+Jianlv Chen, Shitao Xiao, Peitian Zhang, Kun Luo, Defu Lian, Zheng Liu - Findings of ACL 2024, pp. 2318–2335","100'den fazla dilde yoğun, seyrek (BM25 ağırlıklı) ve çok vektörlü (ColBERT benzeri) erişimi tek bir modelde birleştiren BGE-M3 mimarisini geliştirmişlerdir.",Kendi kendine bilgi damıtma (self-knowledge distillation) ve çoklu granülaritede ön eğitim uygulanmış; 8192 token'a kadar uzun bağlam desteklenmiştir.,"Çok dilli bilgi erişim benchmark'larında (MIRACL, MKQA) ve çapraz dilli görevlerde lider başarım elde etmiştir.",Tek bir embedding modeliyle hem anlamsal vektör araması hem de kelime eşleme (seyrek) temsili üretebilmesi.,Büyük model boyutu nedeniyle gömme ve indeksleme aşamasında yüksek bellek gerektirir.,Düşük kaynaklı dillerde küçük boyutlu öğrenci modellerine damıtılması (distillation) önerilmiştir.,"@inproceedings{chen2024bgem3,
+  title={{BGE} {M}3-Embedding: Multi-Lingual, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation},
+  author={Chen, Jianlv and Xiao, Shitao and Zhang, Peitian and Luo, Kun and Lian, Defu and Liu, Zheng},
+  booktitle={Findings of the Association for Computational Linguistics: ACL 2024},
+  pages={2318--2335},
+  year={2024}
+}",https://aclanthology.org/2024.findings-acl.131/
+"Knowledge-grounded task-oriented conversational agents based on improved retrieval-augmented generation
+Mai Al-Ammar, Hend Al-Khalifa, Khalil El Hindi - Applied Soft Computing (Elsevier), Vol. 203, Article 116011 (2026)","Görev odaklı diyalog sistemlerinde semantik metin bölütleme (chunking), erişim topluluğu ve yeniden sıralamayı (reranking) birleştiren RAG önermişlerdir.",Siamese BERT anlamsal benzerlikte (STS) eğitilerek semantik chunking geliştirilmiş; birden çok retriever çıktısı cross-encoder reranker ile birleştirilmiştir.,Standart sabit karakterli chunking ve tekli retriever kullanan klasik RAG hatlarına kıyasla diyalog doğruluğu ve erişim kalitesinde belirgin artış sağlamıştır.,ScienceDirect / Elsevier Q1 dergisidir; chunking ve reranking optimizasyonunun RAG üzerindeki etkisini doğrudan kanıtlaması.,Dinamik semantik parçalama ön işleme süresini ve hesaplama yükünü artırır.,Daha hafif embedding modelleriyle optimize edilmiş gerçek zamanlı sohbet arayüzlerinde doğrulanması önerilmiştir.,"@article{alammar2026knowledge,
+  title={Knowledge-grounded task-oriented conversational agents based on improved retrieval-augmented generation},
+  author={Al-Ammar, Mai and Al-Khalifa, Hend and El Hindi, Khalil},
+  journal={Applied Soft Computing},
+  volume={203},
+  pages={116011},
+  year={2026},
+  publisher={Elsevier},
+  doi={10.1016/j.asoc.2026.116011}
+}",https://doi.org/10.1016/j.asoc.2026.116011
+"Searching for Best Practices in Retrieval-Augmented Generation
+Xiaohua Wang, Zhenghua Wang, Xuan Gao, Feiran Huang et al. - Proceedings of EMNLP 2024, pp. 17716–17736","RAG hattındaki tüm bileşenleri (chunk size, arama yöntemi, sorgu genişletme, yeniden sıralama) sistematik deneylerle test ederek en iyi pratikleri belirlemişlerdir.","Farklı parça büyüklükleri, hibrit arama (BM25 + yoğun vektör), HyDE ve MonoT5/cross-encoder reranking kombinasyonları ampirik olarak kıyaslanmıştır.",Gelişigüzel kurulan RAG hatlarına kıyasla hibrit arama + reranker kombinasyonunun F1 ve doğruluk skorlarında kararlı ve belirgin artış sağladığı belgelenmiştir.,RAG mimarisi kuran mühendisler için hangi tasarım kararının ne kadar etki ettiğini gösteren en yetkin ampirik kılavuzdur.,Yalnızca İngilizce dilli çok adımlı soru setleri üzerinde deneyler yürütülmüştür.,Önerilen en iyi pratiklerin morfolojik dillerde ve düşük hesaplama bütçeli uç sistemlerde geçerliliğinin test edilmesi.,"@inproceedings{wang2024searching,
+  title={Searching for Best Practices in Retrieval-Augmented Generation},
+  author={Wang, Xiaohua and Wang, Zhenghua and Gao, Xuan and Huang, Feiran and others},
+  booktitle={Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages={17716--17736},
+  year={2024}
+}",https://aclanthology.org/2024.emnlp-main.981/
+"Retrieval-Augmented Generation in Turkish Natural Language Understanding: A Comparative Study of Large Language Models
+Ercan Atagün, Merve Güllü, Serdar Biroğul, Necaattin Barışçı - Mugla Journal of Science and Technology, Cilt 11, Sayı 2, ss. 56–65 (2025)","Türkçe NLU görevlerinde açık kaynaklı büyük dil modellerinin (Qwen-14B, Gemma3-12B, LLaMA3.1-8B, DeepSeek-R1-14B) RAG soru-cevap başarımlarını karşılaştırmışlardır.","Türkçe soru-cevap veri setleri üzerinden bilgi getirme ve yanıt üretimi kurgulanmış; BLEU, ROUGE ve anlamsal doğruluk kriterleriyle modeller kıyaslanmıştır.",Gemma3 ve Qwen modellerinin Türkçe bağlam anlama ve kurallara dayalı yanıtta LLaMA tabanlı modellere göre belirgin üstünlüğü tespit edilmiştir.,Proje Form-2 önerimizdeki Gemma ve Qwen modellerinin Türkçe RAG başarım kıyaslaması hedefine doğrudan temel teşkil eden güncel bir yerli yayındır.,"Yalnızca genel soru-cevap verisi kullanılmış; mevzuat, yönetmelik gibi hiyerarşik belgelere özgü test yapılmamıştır.",Üniversite öğrenci işleri ve hukuk gibi özel uzmanlık alanlarında açık kaynak modellerin LoRA ile ince ayarlanması önerilmiştir.,"@article{atagun2025retrieval,
+  title={Retrieval-Augmented Generation in Turkish Natural Language Understanding: A Comparative Study of Large Language Models},
+  author={Atag{\""u}n, Ercan and G{\""u}ll{\""u}, Merve and Biro{\u{g}}ul, Serdar and Bar{\i}{\c{s}}{\c{c}}{\i}, Necaattin},
+  journal={Mugla Journal of Science and Technology},
+  volume={11},
+  number={2},
+  pages={56--65},
+  year={2025},
+  doi={10.22531/muglajsci.1781095}
+}",https://doi.org/10.22531/muglajsci.1781095
+"Yükseköğretimde Türkçe Doğal Dil İşleme için Büyük Dil Modellerinin Performans Karşılaştırması
+Berkay Çetin - İzmir Ekonomi Üniversitesi Lisansüstü Eğitim Enstitüsü, Yüksek Lisans Tezi (2025)","Yükseköğretim ortamında Türkçe konuşma robotu geliştirmek amacıyla büyük dil modelleri, vektör veri tabanları, gömme modelleri ve benzerlik yöntemlerini kapsamlı karşılaştırmışlardır.","Farklı LLM omurgaları, embedding modelleri ve benzerlik ölçütleri üniversite idari ve akademik soru-cevap senaryolarında ampirik olarak test edilmiştir.",Türkçe yükseköğretim belgelerinde hangi embedding ve model kombinasyonunun en düşük hata oranıyla çalıştığını ortaya koymuştur.,"Doğrudan Türk yükseköğretim alanında model, embedding ve vektör veri tabanı seçimini gerekçelendiren en kapsamlı yerli tez çalışmasıdır.","Tek bir kurumun verisiyle sınırlı olup, üretim ortamı için canlı yük testleri içermemektedir.",Farklı üniversite yönetmeliklerini kapsayan ortak bir açık kaynak değerlendirme seti oluşturulması tavsiye edilmiştir.,"@mastersthesis{cetin2025yuksekogretimde,
+  title={Y{\""u}ksek{\""o}{\u{g}}retimde T{\""u}rk{\c{c}}e Do{\u{g}}al Dil {\.I}{\c{s}}leme i{\c{c}}in B{\""u}y{\""u}k Dil Modellerinin Performans Kar{\c{s}}{\i}la{\c{s}}t{\i}rmas{\i}},
+  author={{\c{C}}etin, Berkay},
+  school={{\.I}zmir Ekonomi {\""U}niversitesi},
+  year={2025}
+}",https://gcris.ieu.edu.tr/handle/20.500.14365/6392
+"Gemma 3 Technical Report
+Gemma Team, Google DeepMind - arXiv preprint arXiv:2503.19786 (2025)","1B'den 27B'ye kadar parametre boyutlarında, tüketici sınıfı donanımda ve tek GPU'da verimli çalışabilen açık ağırlıklı Gemma 3 model ailesini sunmuşlardır.","Çok dilli veri setleriyle eğitilmiş, 128k bağlam penceresini destekleyen ve bilgi erişim görevlerine uyarlanmış hafif mimari geliştirilmiştir.","Kendi parametre sınıfındaki modeller arasında (LLaMA 3 vb.) çok dilli anlama, kodlama ve talimat takip etmede lider skorlar elde etmiştir.",Dizüstü bilgisayarlarda ve laboratuvar GPU'larında (RTX serisi) rahatlıkla yerel çıkarım (local inference) yapılabilmesi.,"Küçük boyutlu varyantlarında (1B, 4B) çok adımlı bürokratik akıl yürütmede bazen bilgi atlama görülebilir.","Alana özgü metinlerle (yönetmelik, hukuk) LoRA/QLoRA ince ayarı yapılarak kullanılması tavsiye edilmiştir.","@article{gemmateam2025gemma3,
+  title={Gemma 3 Technical Report},
+  author={{Gemma Team, Google DeepMind}},
+  journal={arXiv preprint arXiv:2503.19786},
+  year={2025}
+}",https://arxiv.org/abs/2503.19786
+"Qwen2.5 Technical Report
+Qwen Team, Alibaba Cloud - arXiv preprint arXiv:2412.15115 (2024/2025)","0.5B ile 72B arasında değişen, 128k bağlamı ve 100'den fazla dili destekleyen açık kaynaklı Qwen2.5 model ailesini tanıtmışlardır.","Büyük ölçekli çok dilli sentetik ve doğal metinlerle ön eğitilmiş; talimat takibi, yapısal çıktı üretimi (JSON) ve RAG görevleri için optimize edilmiştir.",Açık kaynak modeller arasında Türkçe dahil çok dilli anlama ve RAG soru-cevap görevlerinde en üst sıralarda yer almıştır.,Türkçe tokenizasyon verimliliği ve Türkçe dil desteği açısından mevcut açık kaynak modeller arasındaki en güçlü alternatiflerden biri olması.,"Büyük modelleri (32B, 72B) yüksek donanım kaynağı gerektirir; 7B/14B modelleri tercih edilmelidir.",Türkçe öğrenci işleri soru setleri üzerinde LoRA ile alan uyarlaması yapılması.,"@article{qwen2024qwen25,
+  title={Qwen2.5 Technical Report},
+  author={{Qwen Team}},
+  journal={arXiv preprint arXiv:2412.15115},
+  year={2024}
+}",https://arxiv.org/abs/2412.15115
+"LoRA: Low-Rank Adaptation of Large Language Models
+Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu et al. - International Conference on Learning Representations (ICLR 2022)","Model ağırlıklarını dondurup, ağırlık değişimlerini düşük dereceli (low-rank) iki matris çarpımı olarak eğiten PEFT yöntemini geliştirmişlerdir.","Öz-dikkat projeksiyon matrislerine rank r << d boyutunda eğitilebilir matrisler eklenerek model parametrelerinin %0,1'inden azı güncellenir.","Tam model ince ayarına kıyasla eğitilebilir parametreleri 10.000 kat, GPU belleğini 3 kat azaltırken eşdeğer doğruluk sağlamıştır.",Öğrenci işleri gibi alan-spesifik verilerde tek bir tüketici GPU'su ile modelin üslup ve formata adapte edilmesini mümkün kılması.,Rank hiperparametresi ve hedef katman seçimleri performansı doğrudan etkiler; dikkatli doğrulama gerektirir.,Düşük bitli kuantizasyonla (QLoRA) birleştirilerek bellek tasarrufunun en üst seviyeye çıkarılması.,"@inproceedings{hu2022lora,
+  title={LoRA: Low-Rank Adaptation of Large Language Models},
+  author={Hu, Edward J and Shen, Yelong and Wallis, Phillip and Allen-Zhu, Zeyuan and Li, Yuanzhi and Wang, Shean and Wang, Lu and Chen, Weizhu},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2022}
+}",https://arxiv.org/abs/2106.09685
+"QLoRA: Efficient Finetuning of Quantized LLMs
+Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, Luke Zettlemoyer - Advances in Neural Information Processing Systems (NeurIPS 2023), Vol. 36","4-bit NormalFloat (NF4) kuantizasyonu ve çift kuantizasyon teknikleriyle, 65B parametreli modellerin bile tek bir 48GB GPU'da ince ayarlanmasını sağlamışlardır.",Dondurulmuş 4-bit ağırlıklar üzerinden geri yayılım yapılarak LoRA adaptörleri eğitilir; bellek taşmasını önlemek için sayfalanmış optimize ediciler kullanılır.,16-bit tam ince ayar başarımını korurken GPU bellek tüketimini dramatik biçimde düşürerek akademik laboratuvarlar için SOTA olmuştur.,Üniversite laboratuvarlarındaki standart GPU'larda (16GB-24GB) 7B ve 14B açık kaynak modellerin rahatlıkla ince ayarlanabilmesi.,Kuantizasyon ve dekuantizasyon işlemleri eğitim süresini saf LoRA'ya kıyasla bir miktar uzatabilir.,Düşük kaynaklı dillerde alan-spesifik SSS veri setleriyle ince ayar pratiklerinin geliştirilmesi.,"@inproceedings{dettmers2023qlora,
+  title={QLoRA: Efficient Finetuning of Quantized LLMs},
+  author={Dettmers, Tim and Pagnoni, Artidoro and Holtzman, Ari and Zettlemoyer, Luke},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  volume={36},
+  year={2023}
+}",https://proceedings.neurips.cc/paper_files/paper/2023/hash/1feb87871436031bdc0f2beaa62a049b-Abstract.html
+"A comparative evaluation of retrieval-augmented generation and retrieval-augmented fine-tuning methods for SQL query generation
+Metin Bilgin, Mehmet Bozdemir - Journal of the Faculty of Engineering and Architecture of Gazi University (SCI-E / TR Dizin), Cilt 41, Sayı 2, ss. 1273–1288 (2026)",Doğal dilden SQL üretimi görevinde saf RAG yaklaşımı ile erişim destekli ince ayar (RAFT) yöntemlerini Türkçe dilinde karşılaştırmışlardır.,İnce ayar sürecinde modele bağlam içerisinden doğru bilgiyi çıkarma ve alakasız çeldirici bağlamları yok sayma yeteneği CoT adımlarıyla öğretilmiştir.,Karmaşık ilişkisel sorgularda RAFT yaklaşımının standart RAG'a kıyasla daha yüksek doğruluk sağladığı ve çeldirici parçalardan etkilenmediği kanıtlanmıştır.,"SCI-Expanded indeksli prestijli bir Türk mühendislik dergisinde yayınlanmış olup, RAG ile Fine-Tuning hibritini gösteren nadir Türkçe kaynaktır.",Görev odaklı SQL üretimine odaklanmıştır; açık uçlu metin üretimi için ayrı veri hazırlığı gerektirir.,RAFT stratejisinin üniversite ve hukuk gibi katı kurallı idari metinlerin soru-cevap hatlarına uyarlanması önerilmiştir.,"@article{bilgin2026comparative,
+  title={A comparative evaluation of retrieval-augmented generation and retrieval-augmented fine-tuning methods for SQL query generation},
+  author={Bilgin, Metin and Bozdemir, Mehmet},
+  journal={Journal of the Faculty of Engineering and Architecture of Gazi University},
+  volume={41},
+  number={2},
+  pages={1273--1288},
+  year={2026},
+  doi={10.17341/gazimmfd.1796962}
+}",https://doi.org/10.17341/gazimmfd.1796962
+"RAGAS: Automated Evaluation of Retrieval Augmented Generation
+Shahul Es, Jithin James, Luis Espinosa-Anke, Steven Schockaert - Proceedings of EACL 2024: System Demonstrations, pp. 150–158",RAG boru hatlarını insan etiketli referans cevaplara ihtiyaç duymadan otomatik olarak değerlendiren standart RAGAS çerçevesini geliştirmişlerdir.,"Sistemi 3 temel boyutta ölçer: Sadakat (Faithfulness - cevabın bağlama uygunluğu), Cevap Alakası (Answer Relevance) ve Bağlam Alakası (Context Relevance).",İnsan uzman değerlendirmeleriyle yüksek korelasyon göstererek RAG sistemlerinin küresel test standardı haline gelmiştir.,Chatbot çıktılarındaki halüsinasyonu ve yanlış bilgi aktarımını matematiksel/algoritmik metriklerle otomatik denetlemeyi sağlaması.,Metrik hesaplamalarında hakem olarak güçlü bir LLM kullanıldığından değerlendirme maliyeti ve token tüketimi gerektirir.,Düşük kaynaklı dillerde değerlendirici modelin tutarlılığını artıran özel istem şablonlarının tasarlanması.,"@inproceedings{es2024ragas,
+  title={RAGAS: Automated Evaluation of Retrieval Augmented Generation},
+  author={Es, Shahul and James, Jithin and Espinosa-Anke, Luis and Schockaert, Steven},
+  booktitle={Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics (EACL 2024): System Demonstrations},
+  pages={150--158},
+  year={2024}
+}",https://aclanthology.org/2024.eacl-demo.16/
+"Evaluation of Retrieval-Augmented Generation: A Survey
+Hao Yu, Aoxiao Chen, Shengjie Jiang, Meng Han, Jiacheng Liu et al. - Knowledge Science, Engineering and Management (KSEM 2024), Springer LNCS / arXiv:2405.07437","RAG sistemlerinin değerlendirilmesine yönelik metrikleri, benchmark'ları ve değerlendirme çerçevelerini kapsamlı bir taksonomide derlemişlerdir.","Retrieval kalitesi (Recall, Precision, MRR, NDCG) ile Generation kalitesi (Faithfulness, Groundedness, Hallucination) iki ana eksende incelenmiştir.",RAG değerlendirmesi üzerine dünyada yayınlanan en güncel ve kapsamlı kıyaslama rehberini oluşturmuştur.,"Hangi RAG bileşeninin (arama mı, üretim mi) hangi metrikle test edilmesi gerektiğini net bir şemayla açıklaması.","Yeni bir değerlendirme metriği önermemekte, mevcut araç ve literatürü sentezlemektedir.",Alan-spesifik RAG değerlendirmelerinde hibrit metriklerin (otomatik metrik + insan uzman paneli) birleştirilmesi tavsiye edilmiştir.,"@inproceedings{yu2024evaluation,
+  title={Evaluation of Retrieval-Augmented Generation: A Survey},
+  author={Yu, Hao and Chen, Aoxiao and Jiang, Shengjie and Han, Meng and Liu, Jiacheng and others},
+  booktitle={International Conference on Knowledge Science, Engineering and Management (KSEM)},
+  pages={112--128},
+  year={2024},
+  publisher={Springer},
+  doi={10.1007/978-981-96-1024-2_8}
+}",https://doi.org/10.1007/978-981-96-1024-2_8
+"Lost in the Middle: How Language Models Use Long Contexts
+Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua et al. - Transactions of the Association for Computational Linguistics (TACL), Vol. 12, pp. 157–173 (2024)","Büyük dil modellerinin uzun bağlam penceresi içindeki bilgiyi kullanırken, bilginin ortada olması durumunda başarımı dramatik şekilde kaybettiğini ispatlamışlardır.",Farklı konumlara yerleştirilen ilgili kanıt parçalarıyla çoklu belge soru-cevap ve anahtar-değer erişim testleri gerçekleştirilmiştir.,Modellerin U-şekilli bir dikkat eğrisine sahip olduğunu (en baş ve en sondakileri hatırlayıp ortadakileri unuttuğunu) ortaya koymuştur.,RAG sistemlerinde top-k sayısı belirlenirken ve reranker sırası prompt'a dizilirken en alakalı parçanın konumu için teorik temel sunar.,Tek başına bir algoritma sunmaktan ziyade mevcut mimarilerin temel bilişsel sınırını ortaya koyar.,Reranker çıktılarının prompt içine yerleştirilirken bilginin başa ve sona dağıtılması stratejisinin uygulanması.,"@article{liu2024lost,
+  title={Lost in the Middle: How Language Models Use Long Contexts},
+  author={Liu, Nelson F and Lin, Kevin and Hewitt, John and Paranjape, Ashwin and Bevilacqua, Michele and Petroni, Fabio and Liang, Percy},
+  journal={Transactions of the Association for Computational Linguistics},
+  volume={12},
+  pages={157--173},
+  year={2024},
+  doi={10.1162/tacl_a_00638}
+}",https://doi.org/10.1162/tacl_a_00638
