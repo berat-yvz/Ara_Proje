@@ -1,7 +1,19 @@
 proje_tanim_dosyalari
-rapor
 build/
 __pycache__/
 .env
 .vscode
 
+# LaTeX gecici ve derleme dosyalari
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# Ham zip dosyalari (rapor icerigi acildiktan sonra zip'in repoya girmemesi icin)
+*.zip
