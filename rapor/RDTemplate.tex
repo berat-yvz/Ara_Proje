@@ -1,0 +1,542 @@
+\documentclass[11pt,a4paper]{article}
+
+% =====================================================================
+%   PAKETLER (Önce paketler yüklenmelidir)
+% =====================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,left=2.7cm,right=2.7cm,top=2.8cm,bottom=2.8cm,headsep=12pt,headheight=14pt]{geometry}
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\IfFileExists{lmodern.sty}{\usepackage{microtype}}{\usepackage[expansion=false]{microtype}}
+
+\usepackage{etoolbox}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{titling}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{amsmath,amssymb}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise]{cleveref}
+\usepackage{csquotes}
+\usepackage{setspace}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage[numbers,sort&compress]{natbib}
+
+\usepackage[turkish,english]{babel}
+
+% =====================================================================
+%   KONTROL BAYRAĞI / CONTROL FLAG
+% =====================================================================
+%   DİL VE DERS BAYRAĞI:
+%     1 = Türkçe kapak / üst bilgi / başlıklar ve BLM3010 -- Bilgisayar Projesi
+%     0 = İngilizce kapak / üst bilgi / başlıklar ve BLM9000 -- Bitirme Çalışması
+%    Aşağıdaki DILBAYRAGI{1} kısmını dersinize göre 0 ya da 1 olarak derse göre seçiniz
+% -------------------------------------------------------------
+\def\DILBAYRAGI{1}
+
+\newtoggle{TURKCE}
+\newtoggle{BLMUC}
+
+\ifnum\DILBAYRAGI=1
+  \toggletrue{TURKCE}
+  \toggletrue{BLMUC}
+  \selectlanguage{turkish}
+\else
+  \togglefalse{TURKCE}
+  \togglefalse{BLMUC}
+  \selectlanguage{english}
+\fi
+
+% --- Dil bayrağına göre İçindekiler / Şekil / Tablo başlıkları ---
+\iftoggle{TURKCE}{
+  \renewcommand{\contentsname}{İçindekiler}
+  \renewcommand{\listfigurename}{Şekiller}
+  \renewcommand{\listtablename}{Tablolar}
+  \renewcommand{\figurename}{Şekil}
+  \renewcommand{\tablename}{Tablo}
+}{
+  \renewcommand{\contentsname}{Contents}
+  \renewcommand{\listfigurename}{List of Figures}
+  \renewcommand{\listtablename}{List of Tables}
+  \renewcommand{\figurename}{Figure}
+  \renewcommand{\tablename}{Table}
+}
+
+% =====================================================================
+%   RENK PALETİ
+% =====================================================================
+\definecolor{anacolor}{RGB}{0,0,0}
+\definecolor{vurgucolor}{RGB}{0,0,0}
+\definecolor{acikgri}{RGB}{245,245,245}
+\definecolor{kodgri}{RGB}{250,250,250}
+\definecolor{cizgi}{RGB}{0,0,0}
+
+% =====================================================================
+%   BAŞLIK BİÇİMLERİ
+% =====================================================================
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{anacolor}}
+  {\thesection}{0.6em}{}
+  [\vspace{-2pt}{\color{cizgi}\titlerule[1.1pt]}]
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{anacolor!85!black}}
+  {\thesubsection}{0.6em}{}
+
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\color{vurgucolor}}
+  {\thesubsubsection}{0.6em}{}
+
+\titlespacing*{\section}{0pt}{22pt}{12pt}
+\titlespacing*{\subsection}{0pt}{14pt}{8pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{6pt}
+
+% =====================================================================
+%   ÜST / ALT BİLGİ (HEADER / FOOTER)
+% =====================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancyhead[L]{\small\color{gray}\projebasligikisa}
+\fancyhead[R]{\small\color{gray}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\color{gray}\thepage}
+
+\fancypagestyle{ilksayfa}{
+  \fancyhf{}
+  \fancyfoot[C]{\small\color{gray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.3pt}
+}
+
+% =====================================================================
+%   KOD BLOKLARI (listings)
+% =====================================================================
+\lstdefinestyle{kodstil}{
+  backgroundcolor=\color{kodgri},
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{anacolor}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{vurgucolor},
+  numberstyle=\tiny\color{gray},
+  numbers=left,
+  numbersep=8pt,
+  frame=single,
+  rulecolor=\color{cizgi},
+  framesep=6pt,
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=2,
+  captionpos=b
+}
+\lstset{style=kodstil}
+
+% =====================================================================
+%   BİLGİ KUTUSU
+% =====================================================================
+\newtcolorbox{bilgikutu}[1][]{
+  colback=acikgri, colframe=anacolor,
+  boxrule=0.6pt, arc=2pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries\color{white}, colbacktitle=anacolor,
+  #1
+}
+
+% =====================================================================
+%   KAPAK SAYFASI METİNLERİ / COVER PAGE TEXT
+% =====================================================================
+\newcommand{\txtUniversite}{\iftoggle{TURKCE}{YILDIZ TEKNİK ÜNİVERSİTESİ}{YILDIZ TECHNICAL UNIVERSITY}}
+\newcommand{\txtFakulte}{\iftoggle{TURKCE}{ELEKTRİK-ELEKTRONİK FAKÜLTESİ}{Faculty of Electrical and Electronics}}
+\newcommand{\txtBolum}{\iftoggle{TURKCE}{Bilgisayar Mühendisliği Bölümü}{Department of Computer Engineering}}
+
+\newcommand{\txtRaporTuru}{%
+  \iftoggle{BLMUC}{%
+    \iftoggle{TURKCE}{BLM3010 -- Bilgisayar Projesi}{BLM3010 -- Computer Project}%
+  }{%
+    \iftoggle{TURKCE}{BLM9000 -- Bitirme Çalışması}{BLM9000 -- Graduation Thesis}%
+  }%
+}
+
+\newcommand{\txtOgrenciNo}{\iftoggle{TURKCE}{Öğrenci No}{Student ID}}
+\newcommand{\txtDanismanEt}{\iftoggle{TURKCE}{Danışman}{Advisor}}
+\newcommand{\txtAyYil}{\iftoggle{TURKCE}{Aralık 2026}{December 2026}}
+
+% =====================================================================
+%   BAŞLIK / YAZAR BİLGİLERİ
+% =====================================================================
+\newcommand{\projebasligikisa}{\txtRaporTuru}
+
+\title{\vspace{-1.2cm}
+  {\color{anacolor}\rule{\linewidth}{1.3pt}}\\[10pt]
+  {\Huge\bfseries\color{anacolor} PROJE BAŞLIĞINI BURAYA YAZINIZ}\\[6pt]
+  {\large\color{vurgucolor} Alt Başlık / İngilizce Başlık (isteğe bağlı)}\\[10pt]
+  {\color{anacolor}\rule{\linewidth}{1.3pt}}\\[4pt]
+  {\normalsize \txtBolum\ -- \txtRaporTuru}
+}
+
+\author{
+  \large \textbf{Ali Berkay GÜVEN} \\[2pt]
+  \small \txtOgrenciNo: 000000000\\[10pt]
+  \large \textbf{\txtDanismanEt:} Dr. Ahmet ELBİR \\[14pt]
+  \normalsize \txtUniversite \\
+  \normalsize \txtFakulte\ -- \txtBolum
+}
+
+\date{\normalsize \txtAyYil}
+
+% =====================================================================
+%   BELGE BAŞLANGICI
+% =====================================================================
+\begin{document}
+
+\pagenumbering{gobble}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{0.5cm}
+
+\resizebox{5cm}{!}{\includegraphics{assets/logo.png}}\\[1cm]
+
+{\large \txtUniversite}\\[2pt]
+{\large \txtFakulte}\\[2pt]
+{\large \txtBolum}\\[2.2cm]
+
+{\color{anacolor}\rule{0.85\linewidth}{1.4pt}}\\[14pt]
+{\Huge\bfseries\color{anacolor} RAG ve Dil Modeli Destekli   \\[4pt] Öğrenci İşleri Chatbot Uygulaması}\\[14pt]
+{\color{anacolor}\rule{0.85\linewidth}{1.4pt}}\\[1.6cm]
+
+{\Large \txtRaporTuru}\\[2.2cm]
+
+\begin{tabular}{c}
+\large \textbf{Berat Yavuz} \\
+\small \txtOgrenciNo: 23011097\\
+\large \textbf{Muhammet Sezai İnce}\\
+\small \txtOgrenciNo: 23011013\end{tabular}\\[1.4cm]
+
+\begin{tabular}{c}
+\large \textbf{\txtDanismanEt} \\
+Dr. Ahmet ELBİR
+\end{tabular}
+
+\vfill
+
+{\normalsize \txtAyYil}\\[0.6cm]
+
+\end{center}
+\end{titlepage}
+
+\pagenumbering{roman}
+\setcounter{page}{2}
+
+% ---------------- ÖZET VE ABSTRACT ----------------
+\section*{Özet}
+\addcontentsline{toc}{section}{Özet}
+Üniversite öğrencileri; ders kayıtları, sınavlar, staj, proje ve mezuniyet koşulları gibi konulardaki sorularının yanıtlarını çoğunlukla dağınık yönetmelik ve yönerge dokümanları arasında aramak zorunda kalmaktadır. Bu projede, Yıldız Teknik Üniversitesi Bilgisayar Mühendisliği öğrencilerinin eğitim-öğretim süreçlerine ilişkin sorularına hızlı, güvenilir ve kaynak gösterilebilir yanıtlar verebilen, Erişim Destekli Üretim (\textit{Retrieval-Augmented Generation}, RAG) ve dil modeli tabanlı bir öğrenci işleri chatbot uygulaması geliştirilmektedir. Çalışmada yönetmelik, yönerge, staj ve proje kurallarından oluşan resmi dokümanlar ön işlemeden geçirilerek parçalara ayrılmakta ve embedding vektörlerine dönüştürülerek anlamsal aramaya uygun bir bilgi tabanı oluşturulmaktadır. Kullanıcı sorusuyla anlamsal olarak en ilişkili doküman parçaları getirilmekte ve bağlam olarak açık kaynaklı bir dil modeline verilerek yanıt üretilmektedir. Model seçiminde Gemma ve Qwen gibi açık kaynaklı Hugging Face modelleri performans, kaynak tüketimi ve Türkçe desteği açısından karşılaştırılmakta; gerekli görülmesi halinde öğrenci işleri alanına yönelik soru-cevap verileriyle ince ayar (\textit{fine-tuning}) yapılması planlanmaktadır. Geliştirilen sistem, backend servisi ve sohbet arayüzüyle uçtan uca bir prototip olarak sunulmakta, yanıtlar kullanılan kaynak dokümanlarla birlikte gösterilmektedir. Sistem; doğruluk, kaynağa uygunluk ve yanıt süresi ölçütleriyle, hazırlanan bir test soru seti üzerinde değerlendirilecektir. 
+
+\vspace{6pt}
+\noindent\textbf{Anahtar Kelimeler:} RAG, Dil Modelleri, Chatbot, Anlamsal Arama, Öğrenci İşleri
+
+\vspace{1cm}
+
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+University students often have to search through scattered regulations and guideline documents to find answers about course registration, exams, internships, projects, and graduation requirements. This project develops a student affairs chatbot based on Retrieval-Augmented Generation (RAG) and a language model, designed to give fast, reliable, and source-cited answers to the academic and administrative questions of Computer Engineering students at Yıldız Technical University. Official documents such as regulations, directives, and internship and project rules are preprocessed, split into chunks, and converted into embedding vectors to build a knowledge base suitable for semantic search. For each user question, the semantically most relevant document chunks are retrieved and passed as context to an open-source language model, which generates the answer. Open-source Hugging Face models such as Gemma and Qwen are compared in terms of performance, resource consumption, and Turkish language support, and fine-tuning on student-affairs question--answer data is planned if required. The system is delivered as an end-to-end prototype consisting of a backend service and a chat interface, and every answer is displayed together with the source documents used. The system will be evaluated on a prepared test question set using accuracy, source faithfulness, and response time as metrics.
+ 
+
+\vspace{6pt}
+\noindent\textbf{Keywords:} RAG, Language Models, Chatbot, Semantic Search, Student Affairs
+
+\newpage
+% ---------------- İÇİNDEKİLER ----------------
+\selectlanguage{turkish}
+\tableofcontents
+\newpage
+\listoffigures
+\listoftables
+\newpage
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% =====================================================================
+%   BÖLÜM-1: GİRİŞ
+% =====================================================================
+\section{Giriş}
+\label{sec:giris}
+
+\subsection{Amaç ve Kapsam}
+\label{subsec:amac_kapsam}
+Bu projenin temel amacı, üniversite öğrencilerinin eğitim-öğretim süreçleri, ders kayıtları, sınavlar, staj, proje ve mezuniyet koşulları ile ilgili akademik ve idari yönetmelikler hakkında yönelttikleri sorulara hızlı, güvenilir, gerekçeli ve kaynak gösterilebilir yanıtlar verebilen yapay zekâ destekli bir chatbot uygulaması geliştirmektir. Öğrenciler bu bilgilere çoğunlukla birbirinden bağımsız yayımlanan uzun yönetmelik ve yönerge dokümanlarını tarayarak ulaşmaktadır. Bu durum hem zaman kaybına hem de yanlış veya eksik bilgiye ulaşma riskine yol açmaktadır. Önerilen sistem, öğrencilerin sorularını doğal dilde sormasına ve yanıtı ilgili kaynakla birlikte almasına olanak tanıyarak bu sorunu gidermeyi hedeflemektedir.
+
+Projenin hedefleri şu şekilde özetlenebilir:
+
+\begin{itemize}
+    \item Üniversitenin eğitim-öğretim, staj, proje, ders kayıt, sınav ve mezuniyet süreçlerine ilişkin resmi dokümanlarından oluşan aranabilir bir bilgi tabanı oluşturmak,
+    \item Bu bilgi tabanı üzerinde, kullanıcı sorusuyla ilgili doküman parçalarını getirebilen RAG (Retrieval-Augmented Generation) tabanlı bir bilgi erişim sistemi geliştirmek,
+    \item Getirilen bilgileri bağlam olarak kullanarak yanıt üreten bir dil modelini sisteme entegre etmek,
+    \item Yanıtların mümkün olduğunca ilgili yönetmelik, yönerge veya dokümanlara dayandırılmasını ve kullanılan kaynakların kullanıcıya gösterilmesini sağlamak,
+    \item Sistemin doğruluk, yanıt kalitesi, kaynaklara uygunluk ve yanıt süresi gibi ölçütlerle değerlendirilmesini sağlamak.
+\end{itemize}
+Projenin kapsamı; yönetmelik, yönerge, staj kuralları, proje kuralları, ders kayıt ve mezuniyet koşulları gibi dokümanlardan bir veri seti hazırlanmasını, bu dokümanların ön işlemeden geçirilip parçalara ayrılmasını ve embedding vektörlerine dönüştürülerek anlamsal aramaya hazır hale getirilmesini içermektedir. Dil modeli tarafında Hugging Face üzerinden erişilebilen açık kaynaklı modellerden (Gemma, Qwen veya benzerleri) yararlanılacak. Bu modeller performans, kaynak tüketimi ve Türkçe dil desteği açısından karşılaştırılacak, gerekmesi halinde öğrenci işleri alanına yönelik soru-cevap verileriyle ince ayar yapılacaktır. Sistem backend tabanlı bir servis olarak geliştirilecek ve basit bir chatbot arayüzü üzerinden kullanıcılara sunulacaktır. Çalışma, uçtan uca bir prototipin geliştirilmesi ve hazırlanacak test soru seti üzerinde değerlendirilmesiyle sınırlıdır. Üniversitenin mevcut bilgi sistemleriyle (örneğin öğrenci bilgi sistemi) entegrasyon ve öğrencilere özel kişisel verilerin işlenmesi proje kapsamı dışındadır.
+
+ 
+
+\subsection{Literatür Analizi}
+\label{subsec:literatur}
+Bu alt bölümde, projenizle ilgili yapılmış önceki çalışmalar incelenir ve projenizin bu çalışmalar arasındaki konumu belirtilir \cite{ornek2023}.
+
+% =====================================================================
+%   BÖLÜM-2: SİSTEM ANALİZİ VE FİZİBİLİTE
+% =====================================================================
+\newpage
+\section{Sistem Analizi ve Fizibilite}
+\label{sec:analiz_fizibilite}
+
+\subsection{Sistem Analizi}
+\label{subsec:sistem_analizi}
+Yıldız Teknik Üniversitesi'nde öğrencileri ilgilendiren eğitim-öğretim kuralları; Öğrenci İşleri Daire Başkanlığı, fakülte ve bölüm web sitelerinde yayımlanan yönetmelik, yönerge, esas, iş akışı, akademik takvim ve bilgilendirme dokümanlarına dağılmış durumdadır. Bu dokümanlar Word, PDF, Excel ve HTML gibi farklı formatlarda yayımlanmakta, aynı konu (örneğin yatay geçiş veya mezuniyet koşulları) birden fazla dokümanda farklı ayrıntı düzeylerinde ele alınmaktadır. Öğrencinin bir sorusunun cevabını bulabilmesi için hangi dokümana bakması gerektiğini bilmesi ve ilgili maddeyi uzun metinler içinde araması gerekmektedir. Sıkça sorulan sorular sayfaları ise sınırlı sayıda soruyu kapsamaktadır. Anahtar kelime tabanlı arama, sorunun dokümandaki ifadeden farklı kelimelerle sorulduğu durumlarda yetersiz kalmaktadır.
+
+Önerilen sistemde öğrenci, sorusunu doğal dilde ve Türkçe olarak sohbet arayüzüne yazar. Sistem, soruyla anlamsal olarak ilişkili doküman chunk'larını bilgi tabanından getirir, bu chunk'lara dayanarak bir yanıt üretir ve yanıtı kullandığı kaynaklarla birlikte sunar. Sistemin iki tür kullanıcısı bulunmaktadır: soru soran \textbf{öğrenci} ve yeni doküman eklendiğinde ya da mevcut dokümanlar güncellendiğinde bilgi tabanını yeniden oluşturan \textbf{sistem yöneticisi}. Sistemden beklenen gereksinimler Tablo~\ref{tab:gereksinimler} ile verilmiştir.
+
+\begin{table}[H]
+\centering
+\caption{Sistem gereksinimleri.}
+\label{tab:gereksinimler}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.3cm} >{\raggedright\arraybackslash}p{4.2cm} X}
+\toprule
+\textbf{Kod} & \textbf{Gereksinim} & \textbf{Açıklama} \\
+\midrule
+\multicolumn{3}{l}{\textit{Fonksiyonel gereksinimler}} \\
+FG-1 & Doğal dilde soru alma & Kullanıcı, sorusunu Türkçe ve serbest metin olarak sohbet arayüzüne yazabilmelidir. \\
+FG-2 & İlgili içeriğin getirilmesi & Soruyla anlamsal olarak en ilişkili doküman chunk'ları embedding tabanlı arama ile bulunmalı ve reranker ile yeniden sıralanmalıdır. \\
+FG-3 & Kaynağa dayalı yanıt üretme & Yanıt, dil modelinin önceden öğrendiği bilgiye değil, getirilen doküman chunk'larına dayanarak üretilmelidir. \\
+FG-4 & Kaynak gösterme & Her yanıtla birlikte kullanılan dokümanın adı, ilgili madde veya bölüm ve dokümanın bağlantısı gösterilmelidir. \\
+FG-5 & Cevap bulunamadığını belirtme & Bilgi tabanında sorunun cevabı bulunmuyorsa sistem tahmin yürütmek yerine bunu belirtmeli ve kullanıcıyı ilgili birimin iletişim bilgilerine yönlendirmelidir. \\
+FG-6 & Bilgi tabanının güncellenmesi & Yeni doküman eklendiğinde veya bir doküman güncellendiğinde bilgi tabanı, veri hazırlama betikleri ile yeniden oluşturulabilmelidir. \\
+\midrule
+\multicolumn{3}{l}{\textit{Fonksiyonel olmayan gereksinimler}} \\
+FOG-1 & Doğruluk ve kaynağa uygunluk & Yanıtlar, dayandırıldığı doküman içeriğiyle çelişmemelidir. \\
+FOG-2 & Yanıt süresi & Sohbet arayüzünde etkileşimli kullanıma uygun sürede yanıt verilmelidir. \\
+FOG-3 & Türkçe dil desteği & Kullanılan embedding, reranker ve dil modelleri Türkçe metinlerde yeterli başarım göstermelidir. \\
+FOG-4 & Kaynak kısıtına uygunluk & Sistem, kişisel bilgisayar ve ücretsiz bulut platformlarının donanım sınırları içinde çalışabilmelidir. \\
+FOG-5 & Gizlilik & Sistem öğrencilere ait kişisel verileri işlememeli ve saklamamalıdır. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Sistemin tasarımı aşağıdaki kısıtlar altında yapılacaktır:
+\begin{itemize}
+    \item Bilgi tabanı yalnızca üniversitenin kamuya açık olarak yayımladığı resmi dokümanlardan oluşturulacaktır.
+    \item Sistemin verdiği yanıtlar, bilgi tabanının oluşturulduğu tarihteki doküman sürümleriyle sınırlıdır. Akademik takvim gibi yıla bağlı bilgiler için yalnızca güncel eğitim-öğretim yılına ait dokümanlar kullanılacaktır.
+    \item Öğrenci bilgi sistemi gibi üniversite sistemleriyle entegrasyon yapılmayacağından sistem, öğrenciye özel durumlara (not ortalaması, kayıtlı dersler vb.) ilişkin soruları yanıtlayamaz; bu tür sorularda genel kuralı açıklamakla yetinir. Öğrencinin bu gibi durumlar için kendisinin sohbette context vermesi gerekir.
+    \item Kullanılacak modeller açık kaynaklı olmalı ve proje donanımı (Bölüm~\ref{subsubsec:donanim_fizibilitesi}) üzerinde çalıştırılabilmelidir.
+\end{itemize}
+
+Sistemin girdi ve çıktıları Tablo~\ref{tab:girdi_cikti} ile özetlenmiştir.
+
+\begin{table}[H]
+\centering
+\caption{Sistemin girdi ve çıktıları.}
+\label{tab:girdi_cikti}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{4.4cm} X}
+\toprule
+\textbf{Tür} & \textbf{Tanım} & \textbf{Biçim} \\
+\midrule
+Girdi & Kullanıcı sorusu & Türkçe serbest metin \\
+Girdi & Kaynak dokümanlar & Yönetmelik, yönerge, esas, iş akışı, akademik takvim ve bilgilendirme dokümanları (Word, PDF, Excel, HTML) \\
+Ara çıktı & Bilgi tabanı & Tablo ve madde yapısı korunmuş dokümanlardan oluşan JSON dosyası, bu dokümanlardan üretilen chunk'lar ve chunk'ların embedding vektörleri \\
+Çıktı & Yanıt & Türkçe metin \\
+Çıktı & Kaynaklar & Yanıtta kullanılan dokümanların adı, ilgili madde/bölüm ve bağlantısı \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Fizibilite}
+\label{subsec:fizibilite}
+Projenin gerçekleştirilebilirliği yazılım, donanım ve zaman açısından aşağıdaki alt başlıklarda değerlendirilmiştir. Projede kullanılacak tüm yazılım bileşenleri açık kaynaklıdır ve hesaplama ihtiyacı kişisel bilgisayar ile ücretsiz bulut platformları üzerinden karşılanacaktır; bu nedenle proje ek bir maliyet gerektirmemektedir.
+
+\subsubsection{Yazılım Fizibilitesi}
+\label{subsubsec:yazilim_fizibilitesi}
+Sistemin tüm bileşenleri, makine öğrenmesi ve doğal dil işleme alanında yaygın olarak kullanılan Python ekosistemi üzerinde geliştirilecektir. Veri toplama ve ön işleme aşaması için gerekli araçlar proje kapsamında denenmiş; üniversite web sitelerinden yönetmelik, yönerge, iş akışı ve bilgilendirme dokümanları toplanarak Word, PDF, Excel ve HTML formatlarındaki \textcolor{red}{[XX]} doküman tek bir JSON tabanlı bilgi tabanına dönüştürülmüştür. % TODO: veri toplama bitince doküman sayısı girilecek
+Dokümanlardaki tablolar ve madde numaralandırmaları bu dönüşümde korunmuştur. Embedding, reranker ve dil modelleri Hugging Face Model Hub üzerinden açık olarak erişilebilir durumdadır; dil modelinin fine-tune edilmesi için LoRA \cite{hu2022lora} ve QLoRA \cite{dettmers2023qlora} gibi parameter-efficient fine-tuning (PEFT) yöntemleri hazır kütüphanelerle desteklenmektedir.
+
+Bilgi tabanının boyutu birkaç bin chunk ile sınırlı kalacağından ayrı bir vektör veritabanı kullanılmayacaktır. Chunk'ların embedding vektörleri tek bir matris olarak dosyada saklanacak, chunk metinleri ve kaynak bilgileri ayrı bir JSON dosyasında tutulacaktır. Arama, soru vektörünün bu matristeki tüm vektörlerle kosinüs benzerliğinin hesaplanmasıyla yapılacaktır. Bu yöntem yaklaşık değil tam arama yaptığından en ilişkili chunk'ların gözden kaçmasına yol açmaz ve bu ölçekte milisaniyeler içinde tamamlanır. Kullanılması planlanan yazılım bileşenleri Tablo~\ref{tab:yazilim} ile özetlenmiştir.
+
+\begin{table}[H]
+\centering
+\caption{Yazılım bileşenleri.}
+\label{tab:yazilim}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{4.2cm} X}
+\toprule
+\textbf{Amaç} & \textbf{Araç} & \textbf{Gerekçe} \\
+\midrule
+Programlama dili & Python 3 & Hugging Face ve PyTorch ekosisteminin ana dili \\
+Veri toplama & BeautifulSoup & Web sayfalarından içerik ve ek dosyaların çekilmesi \\
+Doküman dönüştürme & python-docx, pdfplumber, openpyxl, Microsoft Office (COM) & Word, PDF ve Excel belgelerinin tablo yapısı korunarak metne dönüştürülmesi \\
+Model altyapısı & PyTorch, Hugging Face Transformers & Açık kaynaklı dil modellerine (Gemma, Qwen vb.) tek arayüzden erişim \\
+Embedding ve reranker & Sentence-Transformers & Çok dilli embedding ve cross-encoder reranker modellerinin kullanımı \\
+Vektör arama & NumPy & Embedding matrisinin saklanması ve kosinüs benzerliği ile tam arama \\
+Quantization & bitsandbytes & Modellerin 4-bit quantize edilerek sınırlı GPU belleğine sığdırılması \\
+Fine-tune (SFT) & PEFT, TRL & LoRA/QLoRA ile düşük bellekte fine-tune \\
+Lokal model çalıştırma & Ollama / llama.cpp & Kişisel bilgisayarda quantize modellerin çalıştırılması \\
+Backend servisi & FastAPI, Uvicorn & Chatbot'un REST API olarak sunulması \\
+Sohbet arayüzü & Gradio veya Streamlit & Yanıtların kaynaklarıyla birlikte gösterildiği basit web arayüzü \\
+Sürüm kontrolü & Git, GitHub & Kod ve veri hazırlama betiklerinin izlenebilirliği \\
+Raporlama & \LaTeX & Raporun hazırlanması \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Donanım Fizibilitesi}
+\label{subsubsec:donanim_fizibilitesi}
+Projenin donanım ihtiyacı, geliştirme ve deney aşaması ile sistemin çalıştırıldığı sorgu aşaması için ayrı ayrı değerlendirilmiştir. Geliştirme, veri hazırlama, embedding ve reranker denemeleri ile küçük ölçekli (1--4 milyar parametreli, 4-bit quantize) dil modellerinin çalıştırılması kişisel bilgisayarda yapılacaktır. Daha büyük modellerin karşılaştırılması ve fine-tune gibi yüksek GPU belleği gerektiren işler ise ücretsiz bulut platformları olan Kaggle veya Google Colab üzerinde yürütülecektir. Kullanılacak donanım kaynakları Tablo~\ref{tab:donanim} ile verilmiştir.
+
+\begin{table}[H]
+\centering
+\caption{Donanım kaynakları.}
+\label{tab:donanim}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.4cm} X >{\raggedright\arraybackslash}p{4.4cm}}
+\toprule
+\textbf{Ortam} & \textbf{Özellikler} & \textbf{Kullanım} \\
+\midrule
+Kişisel bilgisayar & AMD Ryzen 7 7840HS işlemci, 16 GB RAM, NVIDIA GeForce RTX 4050 Laptop GPU (6 GB VRAM) & Geliştirme, veri işleme, embedding/reranker, küçük modellerle denemeler, prototipin çalıştırılması \\
+Kaggle Notebooks & NVIDIA Tesla T4 (2$\times$16 GB) veya P100 (16 GB); haftalık GPU kotası ve oturum süresi sınırlı & Model karşılaştırmaları, fine-tune, toplu değerlendirme \\
+Google Colab & NVIDIA Tesla T4 (16 GB); ücretsiz sürümde kullanım süresi sınırlı ve değişken & Kaggle kotasının yetmediği durumlarda alternatif \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Bellek ihtiyacı yaklaşık olarak parametre sayısı ile parametre başına bayt miktarının çarpımıyla tahmin edilmiştir (16-bit için 2 bayt, 4-bit için yaklaşık 0,5 bayt). Buna göre işlerin hangi ortamda yapılacağı Tablo~\ref{tab:bellek} ile gösterilmiştir.
+
+\begin{table}[H]
+\centering
+\caption{Bileşenlerin tahmini GPU belleği ihtiyacı ve çalıştırılacağı ortam.}
+\label{tab:bellek}
+\small
+\begin{tabularx}{\linewidth}{X >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{3.8cm}}
+\toprule
+\textbf{Bileşen} & \textbf{Tahmini bellek} & \textbf{Ortam} \\
+\midrule
+Embedding ve reranker modelleri ($\sim$0,3--0,6 milyar parametre) & 1--1,5 GB (16-bit) & Kişisel bilgisayar \\
+Küçük dil modeli (1--4 milyar parametre) & 1--3 GB (4-bit), 2--8 GB (16-bit) & Kişisel bilgisayar (4-bit), bulut (16-bit) \\
+Orta ölçekli dil modeli (7--9 milyar parametre) & 4--6 GB (4-bit), 14--18 GB (16-bit) & Kaggle / Colab \\
+QLoRA ile fine-tune (7--9 milyar parametre) & 10--14 GB & Kaggle / Colab \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Sorgu aşamasında bir soru sırasıyla şu adımlardan geçer: sorunun embedding vektörüne dönüştürülmesi, embedding matrisinde en benzer chunk'ların bulunması, bu adayların reranker ile soruya göre yeniden puanlanması ve en ilgili chunk'ların dil modeline bağlam olarak verilerek yanıtın üretilmesi. Bu adımların tamamı backend servisi içinde çalışır. Embedding ve reranker modelleri küçük olduğundan kişisel bilgisayarda her sorguda düşük gecikmeyle çalıştırılabilir. Dil modeli ise ihtiyaç duyulan bellek nedeniyle iki şekilde çalıştırılabilecektir: küçük ve quantize bir model seçilmesi durumunda backend, sohbet arayüzü ve dil modeli birlikte kişisel bilgisayarda çalışır; daha büyük bir model seçilmesi durumunda ise model Kaggle veya Colab üzerinde ayağa kaldırılarak bir tünel üzerinden erişime açılır ve kişisel bilgisayardaki backend servisi yanıt üretimi için bu modele istek gönderir. Bulut oturumlarının süreli olması nedeniyle ikinci yöntem deney ve gösterim amaçlı kullanılacaktır.
+
+Bulut platformlarının ücretsiz sürümlerinde oturum süresi ve haftalık kullanım kotası bulunmaktadır. Bu kısıtın etkisini azaltmak için model ağırlıkları ve fine-tune checkpoint'leri oturumlar arasında saklanacak, uzun eğitimler son checkpoint'ten devam ettirilebilecek şekilde planlanacaktır.
+
+\subsubsection{Zaman Fizibilitesi}
+\label{subsubsec:zaman_fizibilitesi}
+Proje, 7 Ekim 2026 ile 25 Aralık 2026 tarihleri arasında, Pazartesi başlangıçlı 12 haftalık bir takvimde yürütülecektir (H1: 7--11 Ekim, H12: 21--25 Aralık). Takvim, ara rapor teslim tarihlerine (6 Kasım ve 4 Aralık 2026) göre düzenlenmiştir: birinci ara rapora kadar problem tanımı, literatür taraması ve fizibilite çalışması; ikinci ara rapora kadar veri kümesi, chunking, embedding ve retrieval yöntemlerinin belirlenmesi tamamlanacak, deneysel sonuçlar ise son üç haftada elde edilecektir. İş paketleri ve süreleri Tablo~\ref{tab:is_paketleri} ile, iş planı ise Şekil~\ref{fig:gantt} ile verilmiştir.
+
+\begin{table}[H]
+\centering
+\caption{İş paketleri ve zaman aralıkları.}
+\label{tab:is_paketleri}
+\small
+\begin{tabularx}{\linewidth}{c X >{\centering\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{3.6cm}}
+\toprule
+\textbf{No} & \textbf{İş paketi} & \textbf{Hafta} & \textbf{Tarih aralığı} \\
+\midrule
+1 & Problem tanımı ve literatür taraması & H1--H3 & 7 Eki -- 25 Eki \\
+2 & Veri seti hazırlığı ve ön işleme & H2--H6 & 12 Eki -- 15 Kas \\
+3 & Chunking ve embedding modeli karşılaştırması & H3--H6 & 19 Eki -- 15 Kas \\
+4 & Test soru setinin hazırlanması & H6--H8 & 9 Kas -- 29 Kas \\
+5 & Retrieval + reranker entegrasyonu ve değerlendirmesi & H6--H9 & 9 Kas -- 6 Ara \\
+6 & Dil modeli seçimi ve karşılaştırması & H7--H10 & 16 Kas -- 13 Ara \\
+7 & Fine-tune (SFT) & H8--H11 & 23 Kas -- 20 Ara \\
+8 & Backend servisi ve sohbet arayüzü & H9--H11 & 30 Kas -- 20 Ara \\
+9 & Uçtan uca test ve değerlendirme & H9--H12 & 30 Kas -- 25 Ara \\
+10 & Raporlama (Ara Rapor-1 / Ara Rapor-2 / Final) & H4--H5, H8--H9, H11--H12 & 26 Eki -- 6 Kas, 23 Kas -- 4 Ara, 14 Ara -- 25 Ara \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+% babel-turkish "=" işaretini kısayol yaptığından [width=...] yerine \resizebox kullanılmıştır
+\resizebox{\linewidth}{!}{\includegraphics{assets/ara_proje_gantt.png}}
+\caption{Proje iş planı (Gantt diyagramı). Üst eksende haftaların başlangıç günleri gösterilmiştir; gri sütunlar hafta sonlarını belirtmektedir.}
+\label{fig:gantt}
+\end{figure}
+
+İki kişilik ekipte birbirine bağımlı olmayan işler paralel yürütülecektir: test soru setinin hazırlanması retrieval çalışmalarıyla, backend ve arayüz geliştirme ise fine-tune çalışmalarıyla eş zamanlı planlanmıştır. Projedeki en riskli adım, gerekli görülmesi halinde yapılacak fine-tune işlemidir; bu adım aksarsa sistem, fine-tune edilmemiş model ve RAG ile çalışmaya devam edebilecek şekilde tasarlanmıştır. Uçtan uca test ve değerlendirme iş paketinin son haftaya kadar uzatılması da olası gecikmeler için zaman payı bırakmaktadır.
+
+% =====================================================================
+%   BÖLÜM-3: SİSTEM TASARIMI
+% =====================================================================
+\newpage
+\section{Sistem Tasarımı / System Design}
+\label{sec:tasarim}
+
+\subsection{Sistemin Genel Görünümü ve Önerilen Metot / Overview of the System and Proposed Method}
+\label{subsec:onerilen_metot}
+Sistemin önerilen metodolojisi ve verinin sistem içindeki akışını gösteren blok diyagramlar bu bölümde açıklanır.
+
+\subsection{Materyal ve Veri Kümesi / Material and Dataset}
+\label{subsec:materyal_veri}
+Kullanılan veri kümesinin kaynağı, boyutu, öznitelikleri ve ön işleme adımları burada açıklanır.
+
+\subsection{Kullanılan Yöntemler / Methods Used}
+\label{subsec:kullanilan_yontemler}
+Projede kullanılan yapay zekâ modelleri, algoritmalar ve matematiksel modeller detaylı olarak anlatılır.
+
+% =====================================================================
+%   BÖLÜM-4: DENEYSEL SONUÇLAR
+% =====================================================================
+\newpage
+\section{Deneysel Sonuçlar / Experimental Results}
+\label{sec:sonuclar}
+
+\subsection{Performans Analizi / Performance Analysis}
+\label{subsec:performans_analizi}
+Gerçekleştirilen deneyler, kullanılan değerlendirme ölçütleri (doğruluk, F1 skoru vb.) ve elde edilen sonuçlar yorumlanır.
+
+\subsection{Karşılaştırmalı Analiz / Comparative Analysis}
+\label{subsec:karsilastirmali_analiz}
+Elde edilen sonuçlar literatürdeki diğer çalışmalar veya temel (baseline) modeller ile karşılaştırılır.
+
+% =====================================================================
+%   BÖLÜM-5: SONUÇ VE TARTIŞMA
+% =====================================================================
+\newpage
+\section{Sonuç ve Tartışma / Conclusion and Discussion}
+\label{sec:sonuc_tartisma}
+Bu bölümde projenin genel bir değerlendirmesi yapılır, sağlanan katkılar, karşılaşılan kısıtlar ve gelecekte yapılabilecek çalışmalar özetlenir.
+
+% =====================================================================
+%   KAYNAKÇA
+% =====================================================================
+\newpage
+\renewcommand{\bibname}{References / Kaynakça}
+\bibliographystyle{unsrtnat}
+\bibliography{kaynaklar}
+
+% =====================================================================
+%   EKLER (İsteğe bağlı)
+% =====================================================================
+\newpage
+\appendix
+\section{Ekler/ Appendices}
+Çalışmanın GitHub Reposu, Video Linki/QR Kodu : GitHub Repository, Video Link/QR Code
+
+\end{document}
