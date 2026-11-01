@@ -352,10 +352,10 @@ Yu vd. \cite{yu2024evaluation}, RAG sistemlerinde bilgi erişim kalitesi ile hal
 \label{tab:literatur_karsilastirma}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{1.7cm} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{1.9cm} >{\centering\arraybackslash}p{1.0cm} >{\centering\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{1.8cm} c c >{\raggedright\arraybackslash}X}
 \toprule
-\textbf{Çalışma} & \textbf{Dil / Alan} & \textbf{Erişim (Retrieval)} & \textbf{Model (LLM)} & \textbf{Reranker} & \textbf{Kaynak Atfı} & \textbf{Kısıtlar / Araştırma Boşluğu} \\
+\textbf{Çalışma} & \textbf{Dil / Alan} & \textbf{Erişim (Retrieval)} & \textbf{Model (LLM)} & \textbf{Reranker} & \textbf{\shortstack{Kaynak\\Atfı}} & \textbf{Kısıtlar / Araştırma Boşluğu} \\
 \midrule
 Topallı (2025) \cite{topalli2025ekobot} & Türkçe / İEÜ Kampüs & Niyet Sınıflandırma (BERTurk) & Üretken Model Yok & Yok & Kısmi & Yalnızca tanımlı niyetlere cevap verir; mevzuat değiştikçe yeniden eğitim gerekir. \\
 \addlinespace
@@ -367,7 +367,7 @@ Atagün vd. (2025) \cite{atagun2025retrieval} & Türkçe / Genel DDİ & Yoğun V
 \addlinespace
 Bilgin ve Bozdemir (2026) \cite{bilgin2026comparative} & Türkçe / Text-to-SQL & Erişim Yok (Salt LLM) & Llama 3.1 (LoRA) & Yok & Yok & Yalnızca SQL ince ayarını kapsar; harici bilgi getirme (RAG) ve halüsinasyon denetimi yoktur. \\
 \midrule
-\textbf{Önerilen Sistem (Bu Çalışma)} & \textbf{Türkçe / YTÜ Mevzuatı} & \textbf{BGE-M3 (Yoğun + Seyrek)} & \textbf{Gemma 3 / Qwen 2.5 (QLoRA)} & \textbf{Var (bge)} & \textbf{Var (Madde/URL)} & \textbf{277 resmi mevzuat + 126 SSS ile hiyerarşik RAG, halüsinasyon önleme ve RAGAS tabanlı değerlendirme.} \\
+\textbf{Önerilen Sistem (Bu Çalışma)} & \textbf{Türkçe / YTÜ Mevzuatı} & \textbf{BGE-M3 (Yoğun + Seyrek)} & \textbf{Gemma 3 / Qwen 2.5 (QLoRA)} & \textbf{Var} & \textbf{Var} & \textbf{277 resmi mevzuat + 126 SSS ile hiyerarşik RAG, halüsinasyon önleme ve RAGAS tabanlı değerlendirme.} \\
 \bottomrule
 \end{tabularx}
 \end{table}
