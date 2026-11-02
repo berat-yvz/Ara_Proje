@@ -288,7 +288,7 @@ Projenin hedefleri şu şekilde özetlenebilir:
     \item Yanıtların mümkün olduğunca ilgili yönetmelik, yönerge veya dokümanlara dayandırılmasını ve kullanılan kaynakların kullanıcıya gösterilmesini sağlamak,
     \item Sistemin doğruluk, yanıt kalitesi, kaynaklara uygunluk ve yanıt süresi gibi ölçütlerle değerlendirilmesini sağlamak.
 \end{itemize}
-Projenin kapsamı; yönetmelik, yönerge, staj kuralları, proje kuralları, ders kayıt ve mezuniyet koşulları gibi dokümanlardan bir veri seti hazırlanmasını, bu dokümanların ön işlemeden geçirilip parçalara ayrılmasını ve embedding vektörlerine dönüştürülerek anlamsal aramaya hazır hale getirilmesini içermektedir. Dil modeli tarafında Hugging Face üzerinden erişilebilen açık kaynaklı modellerden (Gemma, Qwen veya benzerleri) yararlanılmaktadır. Bu modeller performans, kaynak tüketimi ve Türkçe dil desteği açısından karşılaştırılacaktır. Sistem backend tabanlı bir servis olarak geliştirilecek ve basit bir chatbot arayüzü üzerinden kullanıcılara sunulacaktır. Çalışma, uçtan uca bir prototipin geliştirilmesi ve hazırlanmış test soru seti üzerinde değerlendirilmesiyle sınırlıdır. Üniversitenin mevcut bilgi sistemleriyle (örneğin öğrenci bilgi sistemi) entegrasyon ve öğrencilere özel kişisel verilerin işlenmesi proje kapsamı dışındadır.
+Projenin kapsamı; yönetmelik, yönerge, staj kuralları, proje kuralları, ders kayıt ve mezuniyet koşulları gibi dokümanlardan bir veri seti hazırlanmasını, bu dokümanların ön işlemeden geçirilip parçalara ayrılmasını ve embedding vektörlerine dönüştürülerek anlamsal aramaya hazır hale getirilmesini içermektedir. Dil modeli tarafında Hugging Face üzerinden erişilebilen açık kaynaklı modellerden (Gemma, Qwen veya benzerleri) yararlanılmaktadır. Bu modeller performans, kaynak tüketimi ve Türkçe dil desteği açısından karşılaştırılacaktır. Sistem backend tabanlı bir servis olarak geliştirilecek ve basit bir chatbot arayüzü üzerinden kullanıcılara sunulacaktır. Çalışma, uçtan uca bir prototipin geliştirilmesi ve hazırlanmış test soru seti üzerinde değerlendirilecektir.
 
 Proje kapsamında yanıtlanması hedeflenen temel araştırma soruları (AS) şunlardır:
 \begin{itemize}
@@ -300,7 +300,7 @@ Proje kapsamında yanıtlanması hedeflenen temel araştırma soruları (AS) şu
 
 Bu doğrultuda çalışmanın literatüre ve kurumsal uygulamaya yönelik başlıca özgün katkıları şunlardır:
 \begin{enumerate}
-    \item[(i)] \textbf{Kapsamlı ve Hiyerarşik Türkçe Mevzuat Külliyatı:} YTÜ Öğrenci İşleri Daire Başkanlığı, Enstitüler, Fakülteler ve Erasmus Koordinatörlüğü'ne ait 277 resmi mevzuat dokümanı ve 126 sıkça sorulan sorudan oluşan, hiyerarşik madde ve tablo yapısı korunmuş özgün bir Türkçe akademik mevzuat veri tabanı oluşturulması.
+    \item[(i)] \textbf{Kapsamlı ve Hiyerarşik Türkçe Mevzuat Külliyatı:} YTÜ Öğrenci İşleri Daire Başkanlığı, Enstitüler, Fakülteler ve Erasmus Koordinatörlüğü'ne ait resmi mevzuat dokümanları ve sıkça sorulan sorulardan oluşan, hiyerarşik madde ve tablo yapısı korunmuş özgün bir Türkçe akademik mevzuat veri tabanı oluşturulması.
     \item[(ii)] \textbf{Türkçe İdari Alana Özel Karşılaştırmalı Erişim Mimarisi:} Türkçe doğal dil işleme literatüründeki en güncel çok dilli ve Türkçe odaklı temsil modellerinin üniversite idari belgeleri üzerindeki bilgi erişim başarımının karşılaştırmalı deneysel analizi.
     \item[(iii)] \textbf{Çapraz Doğrulama ve Güvenilir Yanıt Üretimi:} Reranker entegrasyonu ve katı bağlam kısıtlamaları ile dil modellerinin mevzuat dışı spekülatif yanıt üretmesini engelleyen, cevapsızlık durumunu şeffafça bildiren ve her iddiayı resmi maddeye bağlayan güvenli RAG mimarisi.
     \item[(iv)] \textbf{Sistematik RAG Değerlendirme Çerçevesi:} RAGAS metriği (Doğruluk, Cevap Uygunluğu, Bağlam İsabeti) ve insan değerlendirmesi bir arada kullanılarak Türkçe akademik chatbot literatürüne nesnel ve tekrarlanabilir bir değerlendirme standardı kazandırılması.
@@ -367,7 +367,7 @@ Atagün vd. (2025) \cite{atagun2025retrieval} & Türkçe / Genel DDİ & Yoğun V
 \addlinespace
 Bilgin ve Bozdemir (2026) \cite{bilgin2026comparative} & Türkçe / Text-to-SQL & Erişim Yok (Salt LLM) & Llama 3.1 (LoRA) & Yok & Yok & Yalnızca SQL ince ayarını kapsar; harici bilgi getirme (RAG) ve halüsinasyon denetimi yoktur. \\
 \midrule
-\textbf{Önerilen Sistem (Bu Çalışma)} & \textbf{Türkçe / YTÜ Mevzuatı} & \textbf{BGE-M3 (Yoğun + Seyrek)} & \textbf{Gemma 4 / Qwen 3 (QLoRA)} & \textbf{Var} & \textbf{Var} & \textbf{277 resmi mevzuat + 126 SSS ile hiyerarşik RAG, halüsinasyon önleme ve RAGAS tabanlı değerlendirme.} \\
+\textbf{Önerilen Sistem (Bu Çalışma)} & \textbf{Türkçe / YTÜ Mevzuatı} & \textbf{BGE-M3 (Yoğun + Seyrek)} & \textbf{Gemma 4 / Qwen 3 (QLoRA)} & \textbf{Var} & \textbf{Var} & \textbf{Resmi mevzuat + SSS ile hiyerarşik RAG, halüsinasyon önleme ve RAGAS tabanlı değerlendirme.} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -446,7 +446,7 @@ Projenin gerçekleştirilebilirliği yazılım, donanım ve zaman açısından a
 
 \subsubsection{Yazılım Fizibilitesi}
 \label{subsubsec:yazilim_fizibilitesi}
-Sistemin tüm bileşenleri, makine öğrenmesi ve doğal dil işleme alanında yaygın olarak kullanılan Python ekosistemi üzerinde geliştirilecektir. Veri toplama ve ön işleme aşaması için gerekli araçlar proje kapsamında denenmiş; üniversite web sitelerinden yönetmelik, yönerge, iş akışı ve bilgilendirme dokümanları toplanarak Word, PDF, Excel ve HTML formatlarındaki 277 resmi mevzuat dokümanı ve 126 sıkça sorulan soru tek bir JSON tabanlı bilgi tabanına dönüştürülmüştür. % TODO: veri toplama bitince doküman sayısı girilecek
+Sistemin tüm bileşenleri, makine öğrenmesi ve doğal dil işleme alanında yaygın olarak kullanılan Python ekosistemi üzerinde geliştirilecektir. Veri toplama ve ön işleme aşaması için gerekli araçlar proje kapsamında denenmiş; üniversite web sitelerinden yönetmelik, yönerge, iş akışı ve bilgilendirme dokümanları toplanarak Word, PDF, Excel ve HTML formatlarındaki resmi mevzuat dokümanları ve sıkça sorulan sorular tek bir JSON tabanlı bilgi tabanına dönüştürülmüştür. % TODO: veri toplama bitince doküman sayısı girilecek
 Dokümanlardaki tablolar ve madde numaralandırmaları bu dönüşümde korunmuştur. Embedding, reranker ve dil modelleri Hugging Face Model Hub üzerinden açık olarak erişilebilir durumdadır; dil modelinin fine-tune edilmesi için LoRA \cite{hu2022lora} ve QLoRA \cite{dettmers2023qlora} gibi parameter-efficient fine-tuning (PEFT) yöntemleri hazır kütüphanelerle desteklenmektedir.
 
 Bilgi tabanının boyutu birkaç bin chunk ile sınırlı kalacağından ayrı bir vektör veritabanı kullanılmayacaktır. Chunk'ların embedding vektörleri tek bir matris olarak dosyada saklanacak, chunk metinleri ve kaynak bilgileri ayrı bir JSON dosyasında tutulacaktır. Arama, soru vektörünün bu matristeki tüm vektörlerle kosinüs benzerliğinin hesaplanmasıyla yapılacaktır. Bu yöntem yaklaşık değil tam arama yaptığından en ilişkili chunk'ların gözden kaçmasına yol açmaz ve bu ölçekte milisaniyeler içinde tamamlanır. Kullanılması planlanan yazılım bileşenleri Tablo~\ref{tab:yazilim} ile özetlenmiştir.
