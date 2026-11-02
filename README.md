@@ -45,7 +45,7 @@ Ara_Proje/
 - [ ] Chunking ve embedding modeli karşılaştırması (BGE-M3, TR-MTEB / TurkColBERT, Türkçe MiniLM)
 - [ ] Test soru seti oluşturma
 - [ ] Retrieval + reranker (bge-reranker-v2-m3)
-- [ ] Dil modeli seçimi ve QLoRA adaptasyonu (Gemma 3, Qwen 2.5)
+- [ ] Dil modeli seçimi ve QLoRA adaptasyonu (Gemma 4, Qwen 3)
 - [ ] Backend servisi ve sohbet arayüzü
 - [ ] Uçtan uca değerlendirme (RAGAS metrikleri ve insan değerlendirmesi)
 
@@ -56,7 +56,7 @@ Proje kapsamında danışman hocamızın gereksinimlerine uygun olarak 6 ana tem
 2. **Yükseköğretim Chatbotları** (Topallı / EkoBot, Neupane vd. / BARK-PLUG, Wojtasik vd. / PoliChat, Özer vd., Swacha, Németh vd.)
 3. **Yoğun Bilgi Erişimi ve Türkçe Temsil Modelleri** (Karpukhin vd. / DPR, Baysan vd. / TR-MTEB, Ezerceli vd. / TurkColBERT, Chen vd. / BGE-M3)
 4. **Yeniden Sıralama (Reranking) Stratejileri** (Al-Ammar vd., Wang vd., Atagün vd., Çetin)
-5. **Açık Kaynaklı Dil Modelleri ve PEFT/QLoRA** (Gemma 3, Qwen 2.5, Hu vd. / LoRA, Dettmers vd. / QLoRA, Bilgin ve Bozdemir)
+5. **Açık Kaynaklı Dil Modelleri ve PEFT/QLoRA** (Gemma 4, Qwen 3, Hu vd. / LoRA, Dettmers vd. / QLoRA, Bilgin ve Bozdemir)
 6. **RAG Değerlendirme ve Sadakat Metrikleri** (Es vd. / RAGAS, Yu vd., Liu vd. / Lost in the Middle)
 
 Detaylı 9 sütunlu özet tablosuna [`dokumanlar/literatur/Literatür özet.xlsx`](dokumanlar/literatur/Literatür%20özet.xlsx) ve [`dokumanlar/literatur/README.md`](dokumanlar/literatur/README.md) üzerinden erişilebilir.  

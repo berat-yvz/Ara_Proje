@@ -42,8 +42,8 @@ Bu dizin, Yıldız Teknik Üniversitesi Bilgisayar Mühendisliği Bölümü **BL
 #### 4. Açık Kaynak Büyük Dil Modelleri ve Türkçe Karşılaştırmalı Analiz
 * **Atagün vd. (2025)** – *Retrieval-Augmented Generation in Turkish Natural Language Understanding: A Comparative Study of Large Language Models* (Mugla Journal of Science and Technology, TR Dizin)
 * **Çetin (2025)** – *Yükseköğretimde Türkçe Doğal Dil İşleme için Büyük Dil Modellerinin Performans Karşılaştırması* (İzmir Ekonomi Üniversitesi, Yüksek Lisans Tezi)
-* **Gemma Team (2025)** – *Gemma 3 Technical Report* (Google DeepMind)
-* **Qwen Team (2024/2025)** – *Qwen2.5 Technical Report* (Alibaba Cloud)
+* **Gemma Team (2026)** – *Gemma 4 Technical Report* (Google DeepMind)
+* **Qwen Team (2025)** – *Qwen3 Technical Report* (Alibaba Cloud)
 
 #### 5. Hafif İnce Ayar (PEFT / Fine-Tuning / RAFT)
 * **Hu vd. (2022)** – *LoRA: Low-Rank Adaptation of Large Language Models* (ICLR 2022)
