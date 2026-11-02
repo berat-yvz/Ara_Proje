@@ -1,4 +1,4 @@
-﻿"Yayın Bilgileri (Yayın Adı, Yazarlar, Dergi veya konferans bilgileri, vs)","Ne Yapmışlar (Problem tanımı, özgün yanı)?",Kullanılan Yöntem ve Yapılabilirlik,Sistem Başarısı,Çalışmanın Avantajları,Çalışmanın Dezavantajları,Geleceğe Yönelik Öneriler,Bibtex Alıntısı,Link
+"Yayın Bilgileri (Yayın Adı, Yazarlar, Dergi veya konferans bilgileri, vs)","Ne Yapmışlar (Problem tanımı, özgün yanı)?",Kullanılan Yöntem ve Yapılabilirlik,Sistem Başarısı,Çalışmanın Avantajları,Çalışmanın Dezavantajları,Geleceğe Yönelik Öneriler,Bibtex Alıntısı,Link
 "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks
 Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin et al. - Advances in Neural Information Processing Systems (NeurIPS 2020), Vol. 33, pp. 9459–9474",Parametrik bellek (BART) ile parametrik olmayan harici Wikipedia belleğini (DPR) birleştiren ilk uçtan uca RAG mimarisini önermişlerdir.,DPR yoğun geçit erişimi (Dense Passage Retrieval) ve BART dizi üretim modeli birleştirilmiş; RAG-Token ve RAG-Sequence olasılıksal formülasyonları test edilmiştir.,"Açık alan soru-cevap veri setlerinde (Natural Questions, TriviaQA, WebQuestions) saf üretici modelleri geride bırakarak alanında SOTA başarım elde etmiştir.",Model ağırlıklarını yeniden eğitmeden harici bilgi tabanını güncelleyebilme; üretilen yanıtları kaynak belgelere dayandırabilme.,Yoğun vektör araması çıkarım gecikmesini artırır; DPR ve jeneratörün ortak eğitimi yüksek GPU bellek kaynağı gerektirir.,Çok turlu diyalog sistemlerine uyarlanması ve çok dilli (multilingual) bilgi tabanlarında test edilmesi önerilmiştir.,"@inproceedings{lewis2020retrieval,
   title={Retrieval-augmented generation for knowledge-intensive nlp tasks},
@@ -53,16 +53,17 @@ Subash Neupane, Elias Hossain, Jason Keith, Himanshu Tripathi et al. - 2024 IEEE
   organization={IEEE},
   doi={10.1109/FIE61694.2024.10892994}
 }",https://doi.org/10.1109/FIE61694.2024.10892994
-"PoliChat: Generative AI Assistant Grounded in University Regulations with Document Verification
-Konrad Wojtasik, Filip Janiak, Szymon Gołębiowski, Mateusz Gniewkowski, Piotr Szymański - ICCS 2025, Springer LNCS, pp. 250–264","Wrocław Teknik Üniversitesi mevzuat ve idari kuralları için öğrencilere yönelik, katı belge doğrulama ve atıf (citation) mekanizmalı PoliChat sistemini geliştirmişlerdir.","Resmî tüzükler etiketlenmiş, özel bir kıyaslama veri seti kurulmuş; erişim doğruluğu ve cevap sadakati (faithfulness) uzman değerlendirmesiyle ölçülmüştür.",Uydurma kaynak (halüsinasyon) üretimini engelleyen doğrulanmış kaynak atıf başarımı elde edilmiştir.,Yönetmelik maddelerinin birebir kaynak bağlantısı ve paragraf numarasıyla eşleşmesini sağlayan titiz doğrulama mimarisi sunması.,Lehçe ve İngilizce ile sınırlıdır; çok adımlı doğrulama nedeniyle yanıt üretim hızı düşüktür.,Farklı üniversite tüzüklerine aktarımı kolaylaştıran şablon dönüştürücüler geliştirilmesi önerilmiştir.,"@inproceedings{wojtasik2025polichat,
-  title={PoliChat: Generative AI Assistant Grounded in University Regulations with Document Verification},
-  author={Wojtasik, Konrad and Janiak, Filip and Go{\l}{\k{e}}biowski, Szymon and Gniewkowski, Mateusz and Szyma{\'n}ski, Piotr},
-  booktitle={International Conference on Computational Science (ICCS 2025)},
-  pages={250--264},
-  year={2025},
-  publisher={Springer},
-  doi={10.1007/978-3-031-97570-7_21}
-}",https://doi.org/10.1007/978-3-031-97570-7_21
+"AI-Powered GPT-Based University-Specific Chat Assistant: UniROBO
+Serdar Budak, Serpil Aslan - NATURENGS (MTU Journal of Engineering and Natural Sciences), Vol. 5, No. 2, pp. 56–62 (2024)","Malatya Turgut Özal Üniversitesi öğrencileri ve personeli için eğitim programları, akademik takvim, yemek menüleri ve kampüs duyurularına yönelik GPT ve RAG tabanlı UniROBO sohbet asistanını geliştirmişlerdir.",Üniversite web sitesi ve idari dokümanlar taranarak Azure AI Search üzerine indekslenmiş; FastAPI arka yüzü ve React Native mobil arayüzü ile OpenAI GPT API entegre edilerek RAG mimarisi oluşturulmuştur.,"Harici bilgi getirme desteği sayesinde doğrudan parametrik model üretimlerine kıyasla idari yanıtlarda halüsinasyon belirgin şekilde azaltılmış, öğrencilerin bilgiye erişim süresi kısaltılmıştır.","Türkçe üniversite ortamında uçtan uca çalışan mobil/web mimarisi, FastAPI servis katmanı ve kurumsal arama motoru entegrasyonunu somut olarak sunması.",Kapalı kaynaklı ticari API (OpenAI) ve bulut arama (Azure) bağımlılığı içermesi; yerel çapraz kodlayıcı reranker ve hiyerarşik mevzuat segmentasyonu barındırmaması.,"Gelecek çalışmalarda açık kaynaklı yerel dil modellerinin kullanılması, veri tabanının doğrudan öğrenci bilgi sistemine (ÖBS) bağlanması ve sesli etkileşim eklenmesi önerilmiştir.","@article{budak2024unirobo,
+  title={{AI}-Powered {GPT}-Based University-Specific Chat Assistant: {UniROBO}},
+  author={Budak, Serdar and Aslan, Serpil},
+  journal={NATURENGS (Natural and Applied Science Journal)},
+  volume={5},
+  number={2},
+  pages={56--62},
+  year={2024},
+  doi={10.46572/naturengs.1587879}
+}",https://doi.org/10.46572/naturengs.1587879
 "Dijital Öğrenci Hizmetleri: Yapay Zekâ ve RAG Modeli Destekli Akıllı Sohbet Robotu Sistemleri
 Muhammed Fatih Özer, Musab Talha Akpınar, Semih Ceyhan - Girişimcilik ve İnovasyon Yönetimi Dergisi (DergiPark, 2025)",Üniversite öğrenci işleri birimlerinde öğrencilerin bürokratik engellerini analiz ederek RAG destekli akıllı danışman modeli kurgulamışlardır.,20 lisans öğrencisiyle odak grup görüşmesi yapılarak sistem gereksinimleri çıkarılmış; öğrenci işleri konularında açık kaynak LLM ile prototip denenmiştir.,"Kayıt yenileme, ders seçimi ve harç süreçlerinde öğrenci sorularına hızlı ve tutarlı yanıt üretimi sağlanmıştır.",Kullanıcı odaklı tasarım (UCD) süreci ve öğrenci işleri soru tiplerinin nitel analizi için güçlü bir çerçeve sunması.,"Metrik bazlı teknik başarım (BLEU, RAGAS) analizleri sınırlı tutulmuştur.",Geliştirilen prototipin kurumsal Öğrenci Bilgi Sistemi (ÖBS) ile API üzerinden entegre edilmesi önerilmiştir.,"@article{ozer2025dijital,
   title={Dijital {\""O}{\u{g}}renci Hizmetleri: Yapay Zek{\^a} ve RAG Modeli Destekli Ak{\i}ll{\i} Sohbet Robotu Sistemleri},
@@ -155,26 +156,26 @@ Ercan Atagün, Merve Güllü, Serdar Biroğul, Necaattin Barışçı - Mugla Jou
   doi={10.22531/muglajsci.1781095}
 }",https://doi.org/10.22531/muglajsci.1781095
 "Yükseköğretimde Türkçe Doğal Dil İşleme için Büyük Dil Modellerinin Performans Karşılaştırması
-Berkay Çetin - İzmir Ekonomi Üniversitesi Lisansüstü Eğitim Enstitüsü, Yüksek Lisans Tezi (2025)","Yükseköğretim ortamında Türkçe konuşma robotu geliştirmek amacıyla büyük dil modelleri, vektör veri tabanları, gömme modelleri ve benzerlik yöntemlerini kapsamlı karşılaştırmışlardır.","Farklı LLM omurgaları, embedding modelleri ve benzerlik ölçütleri üniversite idari ve akademik soru-cevap senaryolarında ampirik olarak test edilmiştir.",Türkçe yükseköğretim belgelerinde hangi embedding ve model kombinasyonunun en düşük hata oranıyla çalıştığını ortaya koymuştur.,"Doğrudan Türk yükseköğretim alanında model, embedding ve vektör veri tabanı seçimini gerekçelendiren en kapsamlı yerli tez çalışmasıdır.","Tek bir kurumun verisiyle sınırlı olup, üretim ortamı için canlı yük testleri içermemektedir.",Farklı üniversite yönetmeliklerini kapsayan ortak bir açık kaynak değerlendirme seti oluşturulması tavsiye edilmiştir.,"@mastersthesis{cetin2025yuksekogretimde,
+Egecan Çetin - İzmir Ekonomi Üniversitesi Lisansüstü Eğitim Enstitüsü, Yüksek Lisans Tezi (2025)","Yükseköğretim ortamında Türkçe konuşma robotu geliştirmek amacıyla büyük dil modelleri, vektör veri tabanları, gömme modelleri ve benzerlik yöntemlerini kapsamlı karşılaştırmışlardır.","Farklı LLM omurgaları, embedding modelleri ve benzerlik ölçütleri üniversite idari ve akademik soru-cevap senaryolarında ampirik olarak test edilmiştir.",Türkçe yükseköğretim belgelerinde hangi embedding ve model kombinasyonunun en düşük hata oranıyla çalıştığını ortaya koymuştur.,"Doğrudan Türk yükseköğretim alanında model, embedding ve vektör veri tabanı seçimini gerekçelendiren en kapsamlı yerli tez çalışmasıdır.","Tek bir kurumun verisiyle sınırlı olup, üretim ortamı için canlı yük testleri içermemektedir.",Farklı üniversite yönetmeliklerini kapsayan ortak bir açık kaynak değerlendirme seti oluşturulması tavsiye edilmiştir.,"@mastersthesis{cetin2025yuksekogretimde,
   title={Y{\""u}ksek{\""o}{\u{g}}retimde T{\""u}rk{\c{c}}e Do{\u{g}}al Dil {\.I}{\c{s}}leme i{\c{c}}in B{\""u}y{\""u}k Dil Modellerinin Performans Kar{\c{s}}{\i}la{\c{s}}t{\i}rmas{\i}},
-  author={{\c{C}}etin, Berkay},
-  school={{\.I}zmir Ekonomi {\""U}niversitesi},
+  author={{\c{C}}etin, Egecan},
+  school={{\.I}zmir Ekonomi {\""U}niversitesi, Lisans{\""u}st{\""u} E{\u{g}}itim Enstit{\""u}s{\""u}},
   year={2025}
 }",https://gcris.ieu.edu.tr/handle/20.500.14365/6392
-"Gemma 3 Technical Report
-Gemma Team, Google DeepMind - arXiv preprint arXiv:2503.19786 (2025)","1B'den 27B'ye kadar parametre boyutlarında, tüketici sınıfı donanımda ve tek GPU'da verimli çalışabilen açık ağırlıklı Gemma 3 model ailesini sunmuşlardır.","Çok dilli veri setleriyle eğitilmiş, 128k bağlam penceresini destekleyen ve bilgi erişim görevlerine uyarlanmış hafif mimari geliştirilmiştir.","Kendi parametre sınıfındaki modeller arasında (LLaMA 3 vb.) çok dilli anlama, kodlama ve talimat takip etmede lider skorlar elde etmiştir.",Dizüstü bilgisayarlarda ve laboratuvar GPU'larında (RTX serisi) rahatlıkla yerel çıkarım (local inference) yapılabilmesi.,"Küçük boyutlu varyantlarında (1B, 4B) çok adımlı bürokratik akıl yürütmede bazen bilgi atlama görülebilir.","Alana özgü metinlerle (yönetmelik, hukuk) LoRA/QLoRA ince ayarı yapılarak kullanılması tavsiye edilmiştir.","@article{gemmateam2025gemma3,
-  title={Gemma 3 Technical Report},
+"Gemma 4 Technical Report
+Gemma Team, Google DeepMind - arXiv preprint arXiv:2607.02770 (2026)","2.3B'den 31B'ye yoğun (dense) ve 26B-A4B uzmanlar karması (MoE) mimarilerini kapsayan, yerleşik akıl yürütme (thinking mode) ve doğal çok modlu Gemma 4 model ailesini sunmuşlardır.","Yerleşik düşünme modu, 5:1 yerel/küresel kayan pencereli dikkat, p-RoPE konum kodlaması ile KV önbelleğinde %37.5 tasarruf, 12B için kodlayıcısız mimari ve QAT (kuantizasyon odaklı eğitim) uygulanmıştır.","STEM, çok modlu anlama ve uzun bağlam benchmark'larında Gemma 3'e kıyasla belirgin sıçrama sağlamış; 31B modeli Chatbot Arena lider tablosunda önde gelen yoğun açık modeller arasına girmiştir.",Uç cihazlar ve tüketici GPU'larında düşük gecikme ve bellek ayak iziyle (E2B/E4B modelleri) yerel çalıştırılabilmesi; QAT ile 4-bit ve 8-bit verimliliği.,Düşünme modu çıkarım sırasında belirteç üretim miktarını ve gecikmeyi artırabilir; küçük varyantlarda aşırı düşünme sınırlandırılmalıdır.,İdari ve hukuki mevzuat metinlerinde düşünme modunun ve LoRA/QLoRA ince ayarının bilgi getirme ile birlikte test edilmesi.,"@article{gemmateam2026gemma4,
+  title={Gemma 4 Technical Report},
   author={{Gemma Team, Google DeepMind}},
-  journal={arXiv preprint arXiv:2503.19786},
-  year={2025}
-}",https://arxiv.org/abs/2503.19786
-"Qwen2.5 Technical Report
-Qwen Team, Alibaba Cloud - arXiv preprint arXiv:2412.15115 (2024/2025)","0.5B ile 72B arasında değişen, 128k bağlamı ve 100'den fazla dili destekleyen açık kaynaklı Qwen2.5 model ailesini tanıtmışlardır.","Büyük ölçekli çok dilli sentetik ve doğal metinlerle ön eğitilmiş; talimat takibi, yapısal çıktı üretimi (JSON) ve RAG görevleri için optimize edilmiştir.",Açık kaynak modeller arasında Türkçe dahil çok dilli anlama ve RAG soru-cevap görevlerinde en üst sıralarda yer almıştır.,Türkçe tokenizasyon verimliliği ve Türkçe dil desteği açısından mevcut açık kaynak modeller arasındaki en güçlü alternatiflerden biri olması.,"Büyük modelleri (32B, 72B) yüksek donanım kaynağı gerektirir; 7B/14B modelleri tercih edilmelidir.",Türkçe öğrenci işleri soru setleri üzerinde LoRA ile alan uyarlaması yapılması.,"@article{qwen2024qwen25,
-  title={Qwen2.5 Technical Report},
+  journal={arXiv preprint arXiv:2607.02770},
+  year={2026}
+}",https://arxiv.org/abs/2607.02770
+"Qwen3 Technical Report
+Qwen Team - arXiv preprint arXiv:2505.09388 (2025)","0.6B'den 235B'ye uzanan yoğun ve MoE mimarilerini kapsayan, düşünme ve düşünmeme modlarını tek çatıda birleştiren (Thinking Mode Fusion) Qwen3 model ailesini tanıtmışlardır.",36 trilyon belirteçle 119 dilde ön eğitim; düşünme bütçesi (thinking budget) mekanizması; küçük modeller için güçlüden zayıfa damıtma (Strong-to-Weak Distillation); RAG senaryolarında halüsinasyonu önleyici ödül sinyalleri.,"Kodlama, matematik, çok dilli anlama ve RAG soru-cevapta açık kaynak SOTA seviyesine ulaşmış; 235B-A22B ve 32B modelleri o1, DeepSeek-R1 ve GPT-4o ile rekabet etmiştir.",119 dil desteğiyle güçlü Türkçe morfolojik yetenek; düşünme bütçesiyle gecikme/kalite dengesini ayarlayabilme; RAG'a özel halüsinasyon azaltma optimizasyonu.,Büyük modelleri yüksek VRAM gerektirir; yerel donanımda 0.6B-8B veya 4-bit kuantize edilmiş sürümleri kullanılmalıdır.,Türkçe mevzuat sorgularında düşünme bütçesinin getirme doğruluğu üzerindeki etkisinin incelenmesi.,"@article{qwen2025qwen3,
+  title={Qwen3 Technical Report},
   author={{Qwen Team}},
-  journal={arXiv preprint arXiv:2412.15115},
-  year={2024}
-}",https://arxiv.org/abs/2412.15115
+  journal={arXiv preprint arXiv:2505.09388},
+  year={2025}
+}",https://arxiv.org/abs/2505.09388
 "LoRA: Low-Rank Adaptation of Large Language Models
 Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu et al. - International Conference on Learning Representations (ICLR 2022)","Model ağırlıklarını dondurup, ağırlık değişimlerini düşük dereceli (low-rank) iki matris çarpımı olarak eğiten PEFT yöntemini geliştirmişlerdir.","Öz-dikkat projeksiyon matrislerine rank r << d boyutunda eğitilebilir matrisler eklenerek model parametrelerinin %0,1'inden azı güncellenir.","Tam model ince ayarına kıyasla eğitilebilir parametreleri 10.000 kat, GPU belleğini 3 kat azaltırken eşdeğer doğruluk sağlamıştır.",Öğrenci işleri gibi alan-spesifik verilerde tek bir tüketici GPU'su ile modelin üslup ve formata adapte edilmesini mümkün kılması.,Rank hiperparametresi ve hedef katman seçimleri performansı doğrudan etkiler; dikkatli doğrulama gerektirir.,Düşük bitli kuantizasyonla (QLoRA) birleştirilerek bellek tasarrufunun en üst seviyeye çıkarılması.,"@inproceedings{hu2022lora,
   title={LoRA: Low-Rank Adaptation of Large Language Models},

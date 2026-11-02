@@ -12,6 +12,7 @@ Bu dizin, Yıldız Teknik Üniversitesi Bilgisayar Mühendisliği Bölümü **BL
 
 1. **`Literatür özet.xlsx`**: Danışmanın 9 sütunlu değerlendirme şablonuna göre hazırlanmış tam Excel tablosu (26 doğrulanmış akademik makale).
 2. **`literatur_ozet_tablosu_26_makale.csv`**: Excel tablosunun UTF-8 BOM kodlamalı metin/diff versiyonu.
+3. **`Kaynaklar/`**: İncelenen 26 akademik makalenin tam metin PDF dosyalarını içeren arşiv dizini ([01] - [26]).
 
 ---
 
@@ -26,7 +27,7 @@ Bu dizin, Yıldız Teknik Üniversitesi Bilgisayar Mühendisliği Bölümü **BL
 #### 2. Üniversite & Yönetmelik Odaklı RAG Chatbot'lar
 * **Topallı (2025)** – *EkoBot: Türkçe Destekli Akıllı Sanal Akademik Danışman* (JEPS / DergiPark)
 * **Neupane vd. (2024)** – *From Questions to Insightful Answers: Building an Informed Chatbot for University Resources (BARK-PLUG V.2)* (IEEE FIE 2024)
-* **Wojtasik vd. (2025)** – *PoliChat: Generative AI Assistant Grounded in University Regulations with Document Verification* (ICCS 2025, Springer)
+* **Budak ve Aslan (2024)** – *AI-Powered GPT-Based University-Specific Chat Assistant: UniROBO* (NATURENGS, DergiPark)
 * **Özer vd. (2025)** – *Dijital Öğrenci Hizmetleri: Yapay Zekâ ve RAG Modeli Destekli Akıllı Sohbet Robotu Sistemleri* (Girişimcilik ve İnovasyon Yönetimi Dergisi)
 * **Swacha & Gracel (2025)** – *Retrieval-Augmented Generation (RAG) Chatbots for Education: A Survey of Applications* (Applied Sciences, MDPI)
 * **Németh vd. (2025)** – *Exploring the use of retrieval-augmented generation models in higher education: A pilot study on artificial intelligence-based tutoring* (Social Sciences & Humanities Open, Elsevier)
@@ -42,8 +43,8 @@ Bu dizin, Yıldız Teknik Üniversitesi Bilgisayar Mühendisliği Bölümü **BL
 #### 4. Açık Kaynak Büyük Dil Modelleri ve Türkçe Karşılaştırmalı Analiz
 * **Atagün vd. (2025)** – *Retrieval-Augmented Generation in Turkish Natural Language Understanding: A Comparative Study of Large Language Models* (Mugla Journal of Science and Technology, TR Dizin)
 * **Çetin (2025)** – *Yükseköğretimde Türkçe Doğal Dil İşleme için Büyük Dil Modellerinin Performans Karşılaştırması* (İzmir Ekonomi Üniversitesi, Yüksek Lisans Tezi)
-* **Gemma Team (2025)** – *Gemma 3 Technical Report* (Google DeepMind)
-* **Qwen Team (2024/2025)** – *Qwen2.5 Technical Report* (Alibaba Cloud)
+* **Gemma Team (2026)** – *Gemma 4 Technical Report* (Google DeepMind)
+* **Qwen Team (2025)** – *Qwen3 Technical Report* (Alibaba Cloud)
 
 #### 5. Hafif İnce Ayar (PEFT / Fine-Tuning / RAFT)
 * **Hu vd. (2022)** – *LoRA: Low-Rank Adaptation of Large Language Models* (ICLR 2022)
