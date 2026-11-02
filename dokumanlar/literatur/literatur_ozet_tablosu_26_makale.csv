@@ -53,16 +53,17 @@ Subash Neupane, Elias Hossain, Jason Keith, Himanshu Tripathi et al. - 2024 IEEE
   organization={IEEE},
   doi={10.1109/FIE61694.2024.10892994}
 }",https://doi.org/10.1109/FIE61694.2024.10892994
-"PoliChat: Generative AI Assistant Grounded in University Regulations with Document Verification
-Konrad Wojtasik, Filip Janiak, Szymon Gołębiowski, Mateusz Gniewkowski, Piotr Szymański - ICCS 2025, Springer LNCS, pp. 250–264","Wrocław Teknik Üniversitesi mevzuat ve idari kuralları için öğrencilere yönelik, katı belge doğrulama ve atıf (citation) mekanizmalı PoliChat sistemini geliştirmişlerdir.","Resmî tüzükler etiketlenmiş, özel bir kıyaslama veri seti kurulmuş; erişim doğruluğu ve cevap sadakati (faithfulness) uzman değerlendirmesiyle ölçülmüştür.",Uydurma kaynak (halüsinasyon) üretimini engelleyen doğrulanmış kaynak atıf başarımı elde edilmiştir.,Yönetmelik maddelerinin birebir kaynak bağlantısı ve paragraf numarasıyla eşleşmesini sağlayan titiz doğrulama mimarisi sunması.,Lehçe ve İngilizce ile sınırlıdır; çok adımlı doğrulama nedeniyle yanıt üretim hızı düşüktür.,Farklı üniversite tüzüklerine aktarımı kolaylaştıran şablon dönüştürücüler geliştirilmesi önerilmiştir.,"@inproceedings{wojtasik2025polichat,
-  title={PoliChat: Generative AI Assistant Grounded in University Regulations with Document Verification},
-  author={Wojtasik, Konrad and Janiak, Filip and Go{\l}{\k{e}}biowski, Szymon and Gniewkowski, Mateusz and Szyma{\'n}ski, Piotr},
-  booktitle={International Conference on Computational Science (ICCS 2025)},
-  pages={250--264},
-  year={2025},
-  publisher={Springer},
-  doi={10.1007/978-3-031-97570-7_21}
-}",https://doi.org/10.1007/978-3-031-97570-7_21
+"AI-Powered GPT-Based University-Specific Chat Assistant: UniROBO
+Serdar Budak, Serpil Aslan - NATURENGS (MTU Journal of Engineering and Natural Sciences), Vol. 5, No. 2, pp. 56–62 (2024)","Malatya Turgut Özal Üniversitesi öğrencileri ve personeli için eğitim programları, akademik takvim, yemek menüleri ve kampüs duyurularına yönelik GPT ve RAG tabanlı UniROBO sohbet asistanını geliştirmişlerdir.",Üniversite web sitesi ve idari dokümanlar taranarak Azure AI Search üzerine indekslenmiş; FastAPI arka yüzü ve React Native mobil arayüzü ile OpenAI GPT API entegre edilerek RAG mimarisi oluşturulmuştur.,"Harici bilgi getirme desteği sayesinde doğrudan parametrik model üretimlerine kıyasla idari yanıtlarda halüsinasyon belirgin şekilde azaltılmış, öğrencilerin bilgiye erişim süresi kısaltılmıştır.","Türkçe üniversite ortamında uçtan uca çalışan mobil/web mimarisi, FastAPI servis katmanı ve kurumsal arama motoru entegrasyonunu somut olarak sunması.",Kapalı kaynaklı ticari API (OpenAI) ve bulut arama (Azure) bağımlılığı içermesi; yerel çapraz kodlayıcı reranker ve hiyerarşik mevzuat segmentasyonu barındırmaması.,"Gelecek çalışmalarda açık kaynaklı yerel dil modellerinin kullanılması, veri tabanının doğrudan öğrenci bilgi sistemine (ÖBS) bağlanması ve sesli etkileşim eklenmesi önerilmiştir.","@article{budak2024unirobo,
+  title={{AI}-Powered {GPT}-Based University-Specific Chat Assistant: {UniROBO}},
+  author={Budak, Serdar and Aslan, Serpil},
+  journal={NATURENGS (Natural and Applied Science Journal)},
+  volume={5},
+  number={2},
+  pages={56--62},
+  year={2024},
+  doi={10.46572/naturengs.1587879}
+}",https://doi.org/10.46572/naturengs.1587879
 "Dijital Öğrenci Hizmetleri: Yapay Zekâ ve RAG Modeli Destekli Akıllı Sohbet Robotu Sistemleri
 Muhammed Fatih Özer, Musab Talha Akpınar, Semih Ceyhan - Girişimcilik ve İnovasyon Yönetimi Dergisi (DergiPark, 2025)",Üniversite öğrenci işleri birimlerinde öğrencilerin bürokratik engellerini analiz ederek RAG destekli akıllı danışman modeli kurgulamışlardır.,20 lisans öğrencisiyle odak grup görüşmesi yapılarak sistem gereksinimleri çıkarılmış; öğrenci işleri konularında açık kaynak LLM ile prototip denenmiştir.,"Kayıt yenileme, ders seçimi ve harç süreçlerinde öğrenci sorularına hızlı ve tutarlı yanıt üretimi sağlanmıştır.",Kullanıcı odaklı tasarım (UCD) süreci ve öğrenci işleri soru tiplerinin nitel analizi için güçlü bir çerçeve sunması.,"Metrik bazlı teknik başarım (BLEU, RAGAS) analizleri sınırlı tutulmuştur.",Geliştirilen prototipin kurumsal Öğrenci Bilgi Sistemi (ÖBS) ile API üzerinden entegre edilmesi önerilmiştir.,"@article{ozer2025dijital,
   title={Dijital {\""O}{\u{g}}renci Hizmetleri: Yapay Zek{\^a} ve RAG Modeli Destekli Ak{\i}ll{\i} Sohbet Robotu Sistemleri},

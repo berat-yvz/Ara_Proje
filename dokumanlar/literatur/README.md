@@ -26,7 +26,7 @@ Bu dizin, Yıldız Teknik Üniversitesi Bilgisayar Mühendisliği Bölümü **BL
 #### 2. Üniversite & Yönetmelik Odaklı RAG Chatbot'lar
 * **Topallı (2025)** – *EkoBot: Türkçe Destekli Akıllı Sanal Akademik Danışman* (JEPS / DergiPark)
 * **Neupane vd. (2024)** – *From Questions to Insightful Answers: Building an Informed Chatbot for University Resources (BARK-PLUG V.2)* (IEEE FIE 2024)
-* **Wojtasik vd. (2025)** – *PoliChat: Generative AI Assistant Grounded in University Regulations with Document Verification* (ICCS 2025, Springer)
+* **Budak ve Aslan (2024)** – *AI-Powered GPT-Based University-Specific Chat Assistant: UniROBO* (NATURENGS, DergiPark)
 * **Özer vd. (2025)** – *Dijital Öğrenci Hizmetleri: Yapay Zekâ ve RAG Modeli Destekli Akıllı Sohbet Robotu Sistemleri* (Girişimcilik ve İnovasyon Yönetimi Dergisi)
 * **Swacha & Gracel (2025)** – *Retrieval-Augmented Generation (RAG) Chatbots for Education: A Survey of Applications* (Applied Sciences, MDPI)
 * **Németh vd. (2025)** – *Exploring the use of retrieval-augmented generation models in higher education: A pilot study on artificial intelligence-based tutoring* (Social Sciences & Humanities Open, Elsevier)
