@@ -155,10 +155,10 @@ Ercan Atagün, Merve Güllü, Serdar Biroğul, Necaattin Barışçı - Mugla Jou
   doi={10.22531/muglajsci.1781095}
 }",https://doi.org/10.22531/muglajsci.1781095
 "Yükseköğretimde Türkçe Doğal Dil İşleme için Büyük Dil Modellerinin Performans Karşılaştırması
-Berkay Çetin - İzmir Ekonomi Üniversitesi Lisansüstü Eğitim Enstitüsü, Yüksek Lisans Tezi (2025)","Yükseköğretim ortamında Türkçe konuşma robotu geliştirmek amacıyla büyük dil modelleri, vektör veri tabanları, gömme modelleri ve benzerlik yöntemlerini kapsamlı karşılaştırmışlardır.","Farklı LLM omurgaları, embedding modelleri ve benzerlik ölçütleri üniversite idari ve akademik soru-cevap senaryolarında ampirik olarak test edilmiştir.",Türkçe yükseköğretim belgelerinde hangi embedding ve model kombinasyonunun en düşük hata oranıyla çalıştığını ortaya koymuştur.,"Doğrudan Türk yükseköğretim alanında model, embedding ve vektör veri tabanı seçimini gerekçelendiren en kapsamlı yerli tez çalışmasıdır.","Tek bir kurumun verisiyle sınırlı olup, üretim ortamı için canlı yük testleri içermemektedir.",Farklı üniversite yönetmeliklerini kapsayan ortak bir açık kaynak değerlendirme seti oluşturulması tavsiye edilmiştir.,"@mastersthesis{cetin2025yuksekogretimde,
+Egecan Çetin - İzmir Ekonomi Üniversitesi Lisansüstü Eğitim Enstitüsü, Yüksek Lisans Tezi (2025)","Yükseköğretim ortamında Türkçe konuşma robotu geliştirmek amacıyla büyük dil modelleri, vektör veri tabanları, gömme modelleri ve benzerlik yöntemlerini kapsamlı karşılaştırmışlardır.","Farklı LLM omurgaları, embedding modelleri ve benzerlik ölçütleri üniversite idari ve akademik soru-cevap senaryolarında ampirik olarak test edilmiştir.",Türkçe yükseköğretim belgelerinde hangi embedding ve model kombinasyonunun en düşük hata oranıyla çalıştığını ortaya koymuştur.,"Doğrudan Türk yükseköğretim alanında model, embedding ve vektör veri tabanı seçimini gerekçelendiren en kapsamlı yerli tez çalışmasıdır.","Tek bir kurumun verisiyle sınırlı olup, üretim ortamı için canlı yük testleri içermemektedir.",Farklı üniversite yönetmeliklerini kapsayan ortak bir açık kaynak değerlendirme seti oluşturulması tavsiye edilmiştir.,"@mastersthesis{cetin2025yuksekogretimde,
   title={Y{\""u}ksek{\""o}{\u{g}}retimde T{\""u}rk{\c{c}}e Do{\u{g}}al Dil {\.I}{\c{s}}leme i{\c{c}}in B{\""u}y{\""u}k Dil Modellerinin Performans Kar{\c{s}}{\i}la{\c{s}}t{\i}rmas{\i}},
-  author={{\c{C}}etin, Berkay},
-  school={{\.I}zmir Ekonomi {\""U}niversitesi},
+  author={{\c{C}}etin, Egecan},
+  school={{\.I}zmir Ekonomi {\""U}niversitesi, Lisans{\""u}st{\""u} E{\u{g}}itim Enstit{\""u}s{\""u}},
   year={2025}
 }",https://gcris.ieu.edu.tr/handle/20.500.14365/6392
 "Gemma 4 Technical Report
