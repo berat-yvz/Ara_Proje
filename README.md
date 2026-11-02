@@ -59,7 +59,7 @@ Proje kapsamında danışman hocamızın gereksinimlerine uygun olarak 6 ana tem
 5. **Açık Kaynaklı Dil Modelleri ve PEFT/QLoRA** (Gemma 4, Qwen 3, Hu vd. / LoRA, Dettmers vd. / QLoRA, Bilgin ve Bozdemir)
 6. **RAG Değerlendirme ve Sadakat Metrikleri** (Es vd. / RAGAS, Yu vd., Liu vd. / Lost in the Middle)
 
-Detaylı 9 sütunlu özet tablosuna [`dokumanlar/literatur/Literatür özet.xlsx`](dokumanlar/literatur/Literatür%20özet.xlsx) ve [`dokumanlar/literatur/README.md`](dokumanlar/literatur/README.md) üzerinden erişilebilir.  
+Detaylı 9 sütunlu özet tablosuna [`dokumanlar/literatur/Literatür özet.xlsx`](dokumanlar/literatur/Literatür%20özet.xlsx), tam metin PDF dosyalarına [`dokumanlar/literatur/Kaynaklar/`](dokumanlar/literatur/Kaynaklar/) ve detaylı açıklamaya [`dokumanlar/literatur/README.md`](dokumanlar/literatur/README.md) üzerinden erişilebilir.  
 Overleaf üzerinde hazırlanan ara rapor kaynak dosyaları ise [`rapor/`](rapor/) dizininde yer almaktadır.
 
 ## Veri seti

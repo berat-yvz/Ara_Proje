@@ -12,6 +12,7 @@ Bu dizin, Yıldız Teknik Üniversitesi Bilgisayar Mühendisliği Bölümü **BL
 
 1. **`Literatür özet.xlsx`**: Danışmanın 9 sütunlu değerlendirme şablonuna göre hazırlanmış tam Excel tablosu (26 doğrulanmış akademik makale).
 2. **`literatur_ozet_tablosu_26_makale.csv`**: Excel tablosunun UTF-8 BOM kodlamalı metin/diff versiyonu.
+3. **`Kaynaklar/`**: İncelenen 26 akademik makalenin tam metin PDF dosyalarını içeren arşiv dizini ([01] - [26]).
 
 ---
 
