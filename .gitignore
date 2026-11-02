@@ -17,3 +17,7 @@ __pycache__/
 
 # Ham zip dosyalari (rapor icerigi acildiktan sonra zip'in repoya girmemesi icin)
 *.zip
+
+# Excel gecici kilit dosyalari
+~$*.xlsx
+~$*.docx
