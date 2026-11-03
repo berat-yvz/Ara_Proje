@@ -243,25 +243,6 @@ Dr. Ahmet ELBİR
 \pagenumbering{roman}
 \setcounter{page}{2}
 
-% ---------------- ÖZET VE ABSTRACT ----------------
-\section*{Özet}
-\addcontentsline{toc}{section}{Özet}
-Üniversite öğrencileri; ders kayıtları, sınavlar, staj, proje ve mezuniyet koşulları gibi konulardaki sorularının yanıtlarını çoğunlukla dağınık yönetmelik ve yönerge dokümanları arasında aramak zorunda kalmaktadır. Bu projede, Yıldız Teknik Üniversitesi Bilgisayar Mühendisliği öğrencilerinin eğitim-öğretim süreçlerine ilişkin sorularına hızlı, güvenilir ve kaynak gösterilebilir yanıtlar verebilen, Erişim Destekli Üretim (\textit{Retrieval-Augmented Generation}, RAG) ve dil modeli tabanlı bir öğrenci işleri chatbot uygulaması geliştirilmektedir. Çalışmada yönetmelik, yönerge, staj ve proje kurallarından oluşan resmi dokümanlar ön işlemeden geçirilerek parçalara ayrılmakta ve embedding vektörlerine dönüştürülerek anlamsal aramaya uygun bir bilgi tabanı oluşturulmaktadır. Kullanıcı sorusuyla anlamsal olarak en ilişkili doküman parçaları getirilmekte ve bağlam olarak açık kaynaklı bir dil modeline verilerek yanıt üretilmektedir. Model seçiminde Gemma ve Qwen gibi açık kaynaklı Hugging Face modelleri performans, kaynak tüketimi ve Türkçe desteği açısından karşılaştırılmaktadır. Geliştirilen sistem, backend servisi ve sohbet arayüzüyle uçtan uca bir prototip olarak sunulmakta, yanıtlar kullanılan kaynak dokümanlarla birlikte gösterilmektedir. Sistem; doğruluk, kaynağa uygunluk ve yanıt süresi ölçütleriyle, hazırlanan bir test soru seti üzerinde değerlendirilmektedir. 
-
-\vspace{6pt}
-\noindent\textbf{Anahtar Kelimeler:} RAG, Dil Modelleri, Chatbot, Anlamsal Arama, Öğrenci İşleri
-
-\vspace{1cm}
-
-\section*{Abstract}
-\addcontentsline{toc}{section}{Abstract}
-University students often have to search through scattered regulations and guideline documents to find answers to questions about course registration, exams, internships, projects, and graduation requirements. This project develops a student affairs chatbot based on Retrieval-Augmented Generation (RAG) and language models, designed to provide fast, reliable, and source-cited answers to the academic and administrative questions of Computer Engineering students at Yıldız Technical University. Official documents, including regulations, directives, and internship and project guidelines, are preprocessed, split into chunks, and converted into embedding vectors to create a knowledge base suitable for semantic search. For each user query, the most semantically relevant document chunks are retrieved and provided as context to an open-source language model, which generates the response. Open-source models available on Hugging Face, such as Gemma and Qwen, are compared in terms of performance, resource consumption, and Turkish language support. The system is developed as an end-to-end prototype consisting of a backend service and a chat interface, with each response accompanied by the source documents used to generate it. The system is evaluated using a prepared test question set based on accuracy, source faithfulness, and response time.
- 
-
-\vspace{6pt}
-\noindent\textbf{Keywords:} RAG, Language Models, Chatbot, Semantic Search, Student Affairs
-
-\newpage
 % ---------------- İÇİNDEKİLER ----------------
 \selectlanguage{turkish}
 \tableofcontents
@@ -598,7 +579,29 @@ Proje, 7 Ekim 2026 ile 25 Aralık 2026 tarihleri arasında, Pazartesi başlangı
 % Projede kullanılan yapay zekâ modelleri, algoritmalar ve matematiksel modeller detaylı olarak anlatılır.
 
 % ---------------------------------------------------------------------
-% --- FİNAL RAPORU KAPSAMI: BÖLÜM-4, BÖLÜM-5 VE EKLER ---
+% --- FİNAL RAPORU KAPSAMI:
+% (Final raporunda Özet ve Abstract başa taşınacaktır)
+% % ---------------- ÖZET VE ABSTRACT ----------------
+% \section*{Özet}
+% \addcontentsline{toc}{section}{Özet}
+% Üniversite öğrencileri; ders kayıtları, sınavlar, staj, proje ve mezuniyet koşulları gibi konulardaki sorularının yanıtlarını çoğunlukla dağınık yönetmelik ve yönerge dokümanları arasında aramak zorunda kalmaktadır. Bu projede, Yıldız Teknik Üniversitesi Bilgisayar Mühendisliği öğrencilerinin eğitim-öğretim süreçlerine ilişkin sorularına hızlı, güvenilir ve kaynak gösterilebilir yanıtlar verebilen, Erişim Destekli Üretim (\textit{Retrieval-Augmented Generation}, RAG) ve dil modeli tabanlı bir öğrenci işleri chatbot uygulaması geliştirilmektedir. Çalışmada yönetmelik, yönerge, staj ve proje kurallarından oluşan resmi dokümanlar ön işlemeden geçirilerek parçalara ayrılmakta ve embedding vektörlerine dönüştürülerek anlamsal aramaya uygun bir bilgi tabanı oluşturulmaktadır. Kullanıcı sorusuyla anlamsal olarak en ilişkili doküman parçaları getirilmekte ve bağlam olarak açık kaynaklı bir dil modeline verilerek yanıt üretilmektedir. Model seçiminde Gemma ve Qwen gibi açık kaynaklı Hugging Face modelleri performans, kaynak tüketimi ve Türkçe desteği açısından karşılaştırılmaktadır. Geliştirilen sistem, backend servisi ve sohbet arayüzüyle uçtan uca bir prototip olarak sunulmakta, yanıtlar kullanılan kaynak dokümanlarla birlikte gösterilmektedir. Sistem; doğruluk, kaynağa uygunluk ve yanıt süresi ölçütleriyle, hazırlanan bir test soru seti üzerinde değerlendirilmektedir. 
+%
+% \vspace{6pt}
+% \noindent\textbf{Anahtar Kelimeler:} RAG, Dil Modelleri, Chatbot, Anlamsal Arama, Öğrenci İşleri
+%
+% \vspace{1cm}
+%
+% \section*{Abstract}
+% \addcontentsline{toc}{section}{Abstract}
+% University students often have to search through scattered regulations and guideline documents to find answers to questions about course registration, exams, internships, projects, and graduation requirements. This project develops a student affairs chatbot based on Retrieval-Augmented Generation (RAG) and language models, designed to provide fast, reliable, and source-cited answers to the academic and administrative questions of Computer Engineering students at Yıldız Technical University. Official documents, including regulations, directives, and internship and project guidelines, are preprocessed, split into chunks, and converted into embedding vectors to create a knowledge base suitable for semantic search. For each user query, the most semantically relevant document chunks are retrieved and provided as context to an open-source language model, which generates the response. Open-source models available on Hugging Face, such as Gemma and Qwen, are compared in terms of performance, resource consumption, and Turkish language support. The system is developed as an end-to-end prototype consisting of a backend service and a chat interface, with each response accompanied by the source documents used to generate it. The system is evaluated using a prepared test question set based on accuracy, source faithfulness, and response time.
+%
+%
+% \vspace{6pt}
+% \noindent\textbf{Keywords:} RAG, Language Models, Chatbot, Semantic Search, Student Affairs
+%
+% \newpage
+%
+% BÖLÜM-4, BÖLÜM-5 VE EKLER ---
 % ---------------------------------------------------------------------
 % \newpage
 % \section{Deneysel Sonuçlar / Experimental Results}
