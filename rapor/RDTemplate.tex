@@ -285,7 +285,7 @@ Dr. Ahmet ELBİR
 
 \subsection{Amaç ve Kapsam}
 \label{subsec:amac_kapsam}
-Bu projenin temel amacı, üniversite öğrencilerinin eğitim-öğretim süreçleri, ders kayıtları, sınavlar, staj, proje ve mezuniyet koşulları ile ilgili akademik ve idari yönetmelikler hakkında yönelttikleri sorulara hızlı, güvenilir, gerekçeli ve kaynak gösterilebilir yanıtlar verebilen yapay zekâ destekli bir chatbot uygulaması geliştirmektir. Öğrenciler bu bilgilere çoğunlukla birbirinden bağımsız yayımlanan uzun yönetmelik ve yönerge dokümanlarını tarayarak ulaşmakta, fakültelerinin öğrenci işleri birimleri ile sorularının cevaplarını almak üzere iletişim kurmakta ve bu birimleri meşgul etmektedir. Bu durum hem zaman kaybına hem de yanlış veya eksik bilgiye ulaşma riskine yol açmaktadır. Önerilen sistem, öğrencilerin sorularını doğal dilde sormasına ve yanıtı ilgili kaynakla birlikte almasına olanak tanıyarak bu sorunu gidermeyi hedeflemektedir.
+Bu projenin temel amacı, üniversite öğrencilerinin eğitim-öğretim süreçleri, ders kayıtları, sınavlar, staj, proje ve mezuniyet koşulları ile ilgili akademik ve idari yönetmelikler hakkında yönelttikleri sorulara hızlı, güvenilir, gerekçeli ve kaynak gösterilebilir yanıtlar verebilen yapay zekâ destekli bir chatbot uygulaması geliştirmektir. Öğrenciler bu bilgilere çoğunlukla birbirinden bağımsız yayımlanan uzun yönetmelik ve yönerge dokümanlarını tarayarak ulaşmakta veya öğrenci işleri ve bölüm sekreterliklerine başvurmakta; bu durum özellikle ders kayıt, yatay geçiş ve sınav dönemlerinde birimlerde ciddi bir operasyonel iş yükü yoğunluğuna ve iletişim kuyruklarına yol açmaktadır. Bu durum hem zaman kaybına hem de yanlış veya eksik bilgiye ulaşma riskine yol açmaktadır. Önerilen sistem, öğrencilerin sorularını doğal dilde sormasına ve yanıtı ilgili kaynakla birlikte almasına olanak tanıyarak bu sorunu gidermeyi hedeflemektedir.
 
 Projenin hedefleri şu şekilde özetlenebilir:
 
@@ -296,7 +296,7 @@ Projenin hedefleri şu şekilde özetlenebilir:
     \item Yanıtların mümkün olduğunca ilgili yönetmelik, yönerge veya dokümanlara dayandırılmasını ve kullanılan kaynakların kullanıcıya gösterilmesini sağlamak,
     \item Sistemin doğruluk, yanıt kalitesi, kaynaklara uygunluk ve yanıt süresi gibi ölçütlerle değerlendirilmesini sağlamak.
 \end{itemize}
-Projenin kapsamı; yönetmelik, yönerge, staj kuralları, proje kuralları, ders kayıt ve mezuniyet koşulları gibi dokümanlardan bir veri seti hazırlanmasını, bu dokümanların ön işlemeden geçirilip parçalara ayrılmasını ve embedding vektörlerine dönüştürülerek anlamsal aramaya hazır hale getirilmesini içermektedir. Dil modeli tarafında Hugging Face üzerinden erişilebilen açık kaynaklı modellerden (Gemma, Qwen veya benzerleri) yararlanılmaktadır. Bu modeller performans, kaynak tüketimi ve Türkçe dil desteği açısından karşılaştırılacaktır. Sistem backend tabanlı bir servis olarak geliştirilecek ve basit bir chatbot arayüzü üzerinden kullanıcılara sunulacaktır. Çalışma, uçtan uca bir prototipin geliştirilmesi ve hazırlanmış test soru seti üzerinde değerlendirilecektir.
+Projenin kapsamı; yönetmelik, yönerge, staj kuralları, proje kuralları, ders kayıt ve mezuniyet koşulları gibi dokümanlardan bir veri seti hazırlanmasını, bu dokümanların ön işlemeden geçirilip parçalara ayrılmasını ve embedding vektörlerine dönüştürülerek anlamsal aramaya hazır hale getirilmesini içermektedir. Dil modeli tarafında Hugging Face üzerinden açık kaynaklı modellerden (Gemma, Qwen vb.) yararlanılması; bu modellerin doğruluk, VRAM tüketimi ve Türkçe yeterlilik kıstaslarıyla deneysel olarak karşılaştırılması planlanmaktadır. Sistem backend tabanlı bir servis olarak geliştirilecek ve hafif istemci sohbet arayüzü üzerinden kullanıcılara sunulacaktır. Çalışma, uçtan uca bir prototipin geliştirilmesi ve hazırlanmış test soru seti üzerinde değerlendirilecektir.
 
 Proje kapsamında yanıtlanması hedeflenen temel araştırma soruları (AS) şunlardır:
 \begin{itemize}
@@ -436,7 +436,7 @@ Quantization & bitsandbytes & Modellerin 4-bit quantize edilerek sınırlı GPU 
 Fine-tune (SFT) & PEFT, TRL & LoRA/QLoRA ile düşük bellekte fine-tune \\
 Lokal model çalıştırma & Ollama / llama.cpp & Kişisel bilgisayarda quantize modellerin çalıştırılması \\
 Backend servisi & FastAPI, Uvicorn & Chatbot'un REST API olarak sunulması \\
-Sohbet arayüzü & Gradio veya Streamlit & Yanıtların kaynaklarıyla birlikte gösterildiği basit web arayüzü \\
+Sohbet arayüzü & Gradio veya Streamlit & Yanıtların kaynaklarıyla birlikte gösterildiği web tabanlı etkileşim arayüzü \\
 Sürüm kontrolü & Git, GitHub & Kod ve veri hazırlama betiklerinin izlenebilirliği \\
 Raporlama & \LaTeX & Raporun hazırlanması \\
 \bottomrule
