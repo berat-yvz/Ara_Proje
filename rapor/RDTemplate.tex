@@ -169,24 +169,26 @@
 
 \newcommand{\txtOgrenciNo}{\iftoggle{TURKCE}{Öğrenci No}{Student ID}}
 \newcommand{\txtDanismanEt}{\iftoggle{TURKCE}{Danışman}{Advisor}}
-\newcommand{\txtAyYil}{\iftoggle{TURKCE}{Aralık 2026}{December 2026}}
+\newcommand{\txtAyYil}{\iftoggle{TURKCE}{Kasım 2026}{November 2026}}
 
 % =====================================================================
 %   BAŞLIK / YAZAR BİLGİLERİ
 % =====================================================================
-\newcommand{\projebasligikisa}{\txtRaporTuru}
+\newcommand{\projebasligikisa}{\iftoggle{TURKCE}{BLM3010 -- Ara Rapor 1}{BLM3010 -- Midterm Report 1}}
 
 \title{\vspace{-1.2cm}
   {\color{anacolor}\rule{\linewidth}{1.3pt}}\\[10pt]
-  {\Huge\bfseries\color{anacolor} PROJE BAŞLIĞINI BURAYA YAZINIZ}\\[6pt]
-  {\large\color{vurgucolor} Alt Başlık / İngilizce Başlık (isteğe bağlı)}\\[10pt]
+  {\Huge\bfseries\color{anacolor} RAG ve Dil Modeli Destekli \\[4pt] Öğrenci İşleri Chatbot Uygulaması}\\[6pt]
+  {\large\color{vurgucolor} RAG and LLM Supported Student Affairs Chatbot Application}\\[10pt]
   {\color{anacolor}\rule{\linewidth}{1.3pt}}\\[4pt]
-  {\normalsize \txtBolum\ -- \txtRaporTuru}
+  {\normalsize \txtBolum\ -- \txtRaporTuru\ -- Ara Rapor 1}
 }
 
 \author{
-  \large \textbf{Ali Berkay GÜVEN} \\[2pt]
-  \small \txtOgrenciNo: 000000000\\[10pt]
+  \large \textbf{Berat YAVUZ} \\[2pt]
+  \small \txtOgrenciNo: 23011097\\[6pt]
+  \large \textbf{Muhammet Sezai İNCE} \\[2pt]
+  \small \txtOgrenciNo: 23011013\\[10pt]
   \large \textbf{\txtDanismanEt:} Dr. Ahmet ELBİR \\[14pt]
   \normalsize \txtUniversite \\
   \normalsize \txtFakulte\ -- \txtBolum
@@ -216,13 +218,15 @@
 {\Huge\bfseries\color{anacolor} RAG ve Dil Modeli Destekli   \\[4pt] Öğrenci İşleri Chatbot Uygulaması}\\[14pt]
 {\color{anacolor}\rule{0.85\linewidth}{1.4pt}}\\[1.6cm]
 
-{\Large \txtRaporTuru}\\[2.2cm]
+{\Large \txtRaporTuru}\\[8pt]
+{\LARGE\bfseries Ara Rapor -- 1}\\[2.0cm]
 
 \begin{tabular}{c}
 \large \textbf{Berat Yavuz} \\
-\small \txtOgrenciNo: 23011097\\
+\small \txtOgrenciNo: 23011097\\[6pt]
 \large \textbf{Muhammet Sezai İnce}\\
-\small \txtOgrenciNo: 23011013\end{tabular}\\[1.4cm]
+\small \txtOgrenciNo: 23011013
+\end{tabular}\\[1.4cm]
 
 \begin{tabular}{c}
 \large \textbf{\txtDanismanEt} \\
@@ -520,7 +524,7 @@ Sorgu aşamasında bir soru sırasıyla şu adımlardan geçer: sorunun embeddin
 
 Bulut platformlarının ücretsiz sürümlerinde oturum süresi ve haftalık kullanım kotası bulunmaktadır. Bu kısıtın etkisini azaltmak için model ağırlıkları ve fine-tune checkpoint'leri oturumlar arasında saklanacak, uzun eğitimler son checkpoint'ten devam ettirilebilecek şekilde planlanacaktır.
 
-\subsubsection{Zaman Fizibilitesi}
+\subsubsection{Zaman Fizibilitesi (Gantt)}
 \label{subsubsec:zaman_fizibilitesi}
 Proje, 7 Ekim 2026 ile 25 Aralık 2026 tarihleri arasında, Pazartesi başlangıçlı 12 haftalık bir takvimde yürütülecektir (H1: 7--11 Ekim, H12: 21--25 Aralık). Takvim, ara rapor teslim tarihlerine (6 Kasım ve 4 Aralık 2026) göre düzenlenmiştir: birinci ara rapora kadar problem tanımı, literatür taraması ve fizibilite çalışması; ikinci ara rapora kadar veri kümesi, chunking, embedding ve retrieval yöntemlerinin belirlenmesi tamamlanacak, deneysel sonuçlar ise son üç haftada elde edilecektir. İş paketleri ve süreleri Tablo~\ref{tab:is_paketleri} ile, iş planı ise Şekil~\ref{fig:gantt} ile verilmiştir.
 
@@ -558,61 +562,64 @@ Proje, 7 Ekim 2026 ile 25 Aralık 2026 tarihleri arasında, Pazartesi başlangı
 İki kişilik ekipte birbirine bağımlı olmayan işler paralel yürütülecektir: test soru setinin hazırlanması retrieval çalışmalarıyla, backend ve arayüz geliştirme ise fine-tune çalışmalarıyla eş zamanlı planlanmıştır. Projedeki en riskli adım, gerekli görülmesi halinde yapılacak fine-tune işlemidir; bu adım aksarsa sistem, fine-tune edilmemiş model ve RAG ile çalışmaya devam edebilecek şekilde tasarlanmıştır. Uçtan uca test ve değerlendirme iş paketinin son haftaya kadar uzatılması da olası gecikmeler için zaman payı bırakmaktadır.
 
 % =====================================================================
-%   BÖLÜM-3: SİSTEM TASARIMI
+%   KAYNAKÇA (Ara Rapor-1'de atıf yapılan çalışmalar)
 % =====================================================================
 \newpage
-\section{Sistem Tasarımı / System Design}
-\label{sec:tasarim}
-
-\subsection{Sistemin Genel Görünümü ve Önerilen Metot / Overview of the System and Proposed Method}
-\label{subsec:onerilen_metot}
-Sistemin önerilen metodolojisi ve verinin sistem içindeki akışını gösteren blok diyagramlar bu bölümde açıklanır.
-
-\subsection{Materyal ve Veri Kümesi / Material and Dataset}
-\label{subsec:materyal_veri}
-Kullanılan veri kümesinin kaynağı, boyutu, öznitelikleri ve ön işleme adımları burada açıklanır.
-
-\subsection{Kullanılan Yöntemler / Methods Used}
-\label{subsec:kullanilan_yontemler}
-Projede kullanılan yapay zekâ modelleri, algoritmalar ve matematiksel modeller detaylı olarak anlatılır.
-
-% =====================================================================
-%   BÖLÜM-4: DENEYSEL SONUÇLAR
-% =====================================================================
-\newpage
-\section{Deneysel Sonuçlar / Experimental Results}
-\label{sec:sonuclar}
-
-\subsection{Performans Analizi / Performance Analysis}
-\label{subsec:performans_analizi}
-Gerçekleştirilen deneyler, kullanılan değerlendirme ölçütleri (doğruluk, F1 skoru vb.) ve elde edilen sonuçlar yorumlanır.
-
-\subsection{Karşılaştırmalı Analiz / Comparative Analysis}
-\label{subsec:karsilastirmali_analiz}
-Elde edilen sonuçlar literatürdeki diğer çalışmalar veya temel (baseline) modeller ile karşılaştırılır.
-
-% =====================================================================
-%   BÖLÜM-5: SONUÇ VE TARTIŞMA
-% =====================================================================
-\newpage
-\section{Sonuç ve Tartışma / Conclusion and Discussion}
-\label{sec:sonuc_tartisma}
-Bu bölümde projenin genel bir değerlendirmesi yapılır, sağlanan katkılar, karşılaşılan kısıtlar ve gelecekte yapılabilecek çalışmalar özetlenir.
-
-% =====================================================================
-%   KAYNAKÇA
-% =====================================================================
-\newpage
-\renewcommand{\bibname}{References / Kaynakça}
+\renewcommand{\refname}{Kaynakça}
+\renewcommand{\bibname}{Kaynakça}
+\addcontentsline{toc}{section}{Kaynakça}
 \bibliographystyle{unsrtnat}
 \bibliography{kaynaklar}
 
 % =====================================================================
-%   EKLER (İsteğe bağlı)
+%   GELECEK AŞAMALAR (ARA RAPOR-2 VE FİNAL İÇİN AYRILMIŞ BÖLÜMLER)
+%   Bölüm kılavuzuna (AR-GE) göre Ara Rapor-1 yalnızca Bölüm-1 ve
+%   Bölüm-2'yi kapsamaktadır. Aşağıdaki bölümler Ara Rapor-2 ve Final
+%   teslim aşamalarında doldurulup aktif hale getirilecektir.
 % =====================================================================
-\newpage
-\appendix
-\section{Ekler/ Appendices}
-Çalışmanın GitHub Reposu, Video Linki/QR Kodu : GitHub Repository, Video Link/QR Code
+
+% ---------------------------------------------------------------------
+% --- ARA RAPOR-2 KAPSAMI: BÖLÜM-3 SİSTEM TASARIMI ---
+% ---------------------------------------------------------------------
+% \newpage
+% \section{Sistem Tasarımı / System Design}
+% \label{sec:tasarim}
+% 
+% \subsection{Sistemin Genel Görünümü ve Önerilen Metot / Overview of the System and Proposed Method}
+% \label{subsec:onerilen_metot}
+% Sistemin önerilen metodolojisi ve verinin sistem içindeki akışını gösteren blok diyagramlar bu bölümde açıklanır.
+% 
+% \subsection{Materyal ve Veri Kümesi / Material and Dataset}
+% \label{subsec:materyal_veri}
+% Kullanılan veri kümesinin kaynağı, boyutu, öznitelikleri ve ön işleme adımları burada açıklanır.
+% 
+% \subsection{Kullanılan Yöntemler / Methods Used}
+% \label{subsec:kullanilan_yontemler}
+% Projede kullanılan yapay zekâ modelleri, algoritmalar ve matematiksel modeller detaylı olarak anlatılır.
+
+% ---------------------------------------------------------------------
+% --- FİNAL RAPORU KAPSAMI: BÖLÜM-4, BÖLÜM-5 VE EKLER ---
+% ---------------------------------------------------------------------
+% \newpage
+% \section{Deneysel Sonuçlar / Experimental Results}
+% \label{sec:sonuclar}
+% 
+% \subsection{Performans Analizi / Performance Analysis}
+% \label{subsec:performans_analizi}
+% Gerçekleştirilen deneyler, kullanılan değerlendirme ölçütleri (doğruluk, F1 skoru vb.) ve elde edilen sonuçlar yorumlanır.
+% 
+% \subsection{Karşılaştırmalı Analiz / Comparative Analysis}
+% \label{subsec:karsilastirmali_analiz}
+% Elde edilen sonuçlar literatürdeki diğer çalışmalar veya temel (baseline) modeller ile karşılaştırılır.
+% 
+% \newpage
+% \section{Sonuç ve Tartışma / Conclusion and Discussion}
+% \label{sec:sonuc_tartisma}
+% Bu bölümde projenin genel bir değerlendirmesi yapılır, sağlanan katkılar, karşılaşılan kısıtlar ve gelecekte yapılabilecek çalışmalar özetlenir.
+% 
+% \newpage
+% \appendix
+% \section{Ekler/ Appendices}
+% Çalışmanın GitHub Reposu, Video Linki/QR Kodu : GitHub Repository, Video Link/QR Code
 
 \end{document}
