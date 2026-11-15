@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algoritma Şeması</title>
+<style>
+  body { margin: 0; background: #ffffff; color: #222; font-family: Segoe UI, Arial, sans-serif; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 20px; margin: 8px 0 4px; }
+  p { margin: 0 0 12px; font-size: 14px; color: #555; }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { fill: #222; font-family: Segoe UI, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>RAG ve Dil Modeli Destekli Öğrenci İşleri Chatbot'u — Algoritma Şeması</h1>
+<p>Sol: bilgi tabanının çevrimdışı hazırlanması. Sağ: bir sorunun backend servisinde cevaplanması.</p>
+<svg id="sema" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" role="img" aria-label="Algoritma şeması">
+<defs><marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 Z" fill="#222"/></marker></defs>
+<rect width="1280" height="900" fill="#ffffff"/>
+<rect x="20" y="20" width="560" height="790" rx="10" fill="#f7f7f7" stroke="#bbb"/>
+<rect x="600" y="20" width="660" height="790" rx="10" fill="#f7f7f7" stroke="#bbb"/>
+<text x="300" y="46.0" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" style="fill:#222">A. Çevrimdışı: Bilgi tabanının hazırlanması</text>
+<text x="930" y="46.0" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" style="fill:#222">B. Çevrimiçi: Soru-cevap (backend servisi)</text>
+<rect x="155.0" y="76.0" width="150" height="38" rx="19.0" fill="#222" stroke="#222"/>
+<text x="230" y="95.0" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" style="fill:#fff">Başla</text>
+<polygon points="74.0,136.0 414.0,136.0 386.0,184.0 46.0,184.0" fill="#eeeeee" stroke="#222" stroke-width="1.4"/>
+<text x="230" y="151.6" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">Web siteleri ve dokümanlar</text>
+<text x="230" y="168.5" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">ogi · fbe · elk · ce · erasmus</text>
+<rect x="70.0" y="211.0" width="320" height="48" rx="4" fill="#ffffff" stroke="#222" stroke-width="1.4"/>
+<text x="230" y="226.6" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">Veri toplama</text>
+<text x="230" y="243.5" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">(sayfalar, PDF/Word/Excel ekleri)</text>
+<rect x="70.0" y="286.0" width="320" height="58" rx="4" fill="#ffffff" stroke="#222" stroke-width="1.4"/>
+<text x="230" y="298.1" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">Ön işleme ve dönüştürme</text>
+<text x="230" y="315.0" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">metin, madde/fıkra numaraları,</text>
+<text x="230" y="331.9" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">tablolar, köprüler</text>
+<polygon points="59.0,383.0 229.0,383.0 201.0,427.0 31.0,427.0" fill="#eeeeee" stroke="#222" stroke-width="1.4"/>
+<text x="130" y="405.0" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">belgeler.jsonl</text>
+<polygon points="249.0,383.0 399.0,383.0 371.0,427.0 221.0,427.0" fill="#eeeeee" stroke="#222" stroke-width="1.4"/>
+<text x="310" y="405.0" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">linkler.json</text>
+<polygon points="419.0,383.0 559.0,383.0 531.0,427.0 391.0,427.0" fill="#eeeeee" stroke="#222" stroke-width="1.4"/>
+<text x="475" y="405.0" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">sss.jsonl</text>
+<rect x="50.0" y="464.0" width="300" height="52" rx="4" fill="#ffffff" stroke="#222" stroke-width="1.4"/>
+<text x="200" y="481.6" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">Chunking</text>
+<text x="200" y="498.4" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">(madde/fıkra sınırları, tablo satırları)</text>
+<rect x="50.0" y="551.0" width="300" height="48" rx="4" fill="#ffffff" stroke="#222" stroke-width="1.4"/>
+<text x="200" y="566.5" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">Embedding modeli ile</text>
+<text x="200" y="583.4" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">chunk&#x27;ların vektörleştirilmesi</text>
+<path d="M50.0,644.0 A150.0,9 0 0 1 350.0,644.0 V696.0 A150.0,9 0 0 1 50.0,696.0 Z" fill="#eeeeee" stroke="#222" stroke-width="1.4"/>
+<path d="M50.0,644.0 A150.0,9 0 0 0 350.0,644.0" fill="none" stroke="#222" stroke-width="1.4"/>
+<text x="200" y="666.0" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">Embedding matrisi (.npy)</text>
+<text x="200" y="682.9" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">+ chunk metni ve kaynak bilgisi</text>
+<rect x="100.0" y="736.0" width="200" height="38" rx="19.0" fill="#222" stroke="#222"/>
+<text x="200" y="755.0" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" style="fill:#fff">Bilgi tabanı hazır</text>
+<rect x="400.0" y="545.0" width="150" height="60" rx="4" fill="#ffffff" stroke="#222" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="475" y="566.5" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">SFT (gerekirse)</text>
+<text x="475" y="583.4" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">LoRA / QLoRA</text>
+<path d="M230,114 L230,136" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M230,184 L230,211" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M230,259 L230,286" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M230,344 L230,362 L130,362 L130,383" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M230,362 L310,362 L310,383" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M230,362 L475,362 L475,383" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M130,427 L130,445 L200,445 L200,464" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M200,516 L200,551" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M200,599 L200,635" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M200,705 L200,736" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M475,427 L475,545" fill="none" stroke="#222" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ok)"/>
+<rect x="765.0" y="76.0" width="230" height="38" rx="19.0" fill="#222" stroke="#222"/>
+<text x="880" y="95.0" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" style="fill:#fff">Kullanıcı sorusu</text>
+<rect x="715.0" y="141.0" width="330" height="48" rx="4" fill="#ffffff" stroke="#222" stroke-width="1.4"/>
+<text x="880" y="156.6" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">Sorunun aynı embedding modeli ile</text>
+<text x="880" y="173.5" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">vektörleştirilmesi</text>
+<rect x="715.0" y="221.0" width="330" height="48" rx="4" fill="#ffffff" stroke="#222" stroke-width="1.4"/>
+<text x="880" y="236.6" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">Kosinüs benzerliği ile</text>
+<text x="880" y="253.5" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">en benzer k chunk (k ≈ 20)</text>
+<rect x="715.0" y="301.0" width="330" height="48" rx="4" fill="#ffffff" stroke="#222" stroke-width="1.4"/>
+<text x="880" y="316.6" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">Reranker (cross-encoder) ile</text>
+<text x="880" y="333.4" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">soru–chunk çiftlerinin yeniden sıralanması</text>
+<polygon points="880,377.0 1010.0,425 880,473.0 750.0,425" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<text x="880" y="416.6" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">En yüksek reranker</text>
+<text x="880" y="433.4" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">skoru ≥ eşik?</text>
+<rect x="715.0" y="506.0" width="330" height="58" rx="4" fill="#ffffff" stroke="#222" stroke-width="1.4"/>
+<text x="880" y="526.5" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">Prompt: en ilgili n chunk</text>
+<text x="880" y="543.4" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">+ kaynak bilgisi + ilgili bağlantılar</text>
+<rect x="715.0" y="596.0" width="330" height="48" rx="4" fill="#ffffff" stroke="#222" stroke-width="1.4"/>
+<text x="880" y="611.5" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">Dil modeli ile</text>
+<text x="880" y="628.4" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">bağlama dayalı yanıt üretimi</text>
+<polygon points="729.0,676.0 1059.0,676.0 1031.0,724.0 701.0,724.0" fill="#eeeeee" stroke="#222" stroke-width="1.4"/>
+<text x="880" y="691.5" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">Yanıt + kaynaklar</text>
+<text x="880" y="708.4" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">(belge, madde, bağlantı)</text>
+<rect x="1055.0" y="487.0" width="190" height="96" rx="4" fill="#ffffff" stroke="#222" stroke-width="1.4"/>
+<text x="1150" y="509.6" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">Belgelerde</text>
+<text x="1150" y="526.5" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">bulunamadı uyarısı</text>
+<text x="1150" y="543.4" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">+ ilgili sayfa/form</text>
+<text x="1150" y="560.4" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="normal" style="fill:#222">bağlantısı ve iletişim</text>
+<rect x="810.0" y="756.0" width="140" height="38" rx="19.0" fill="#222" stroke="#222"/>
+<text x="880" y="775.0" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" style="fill:#fff">Bitiş</text>
+<path d="M880,114 L880,141" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M880,189 L880,221" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M880,269 L880,301" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M880,349 L880,377" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M880,473 L880,506" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#ok)"/>
+<text x="902" y="492" font-size="12" font-style="italic" text-anchor="middle">Evet</text>
+<path d="M1010,425 L1150,425 L1150,487" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#ok)"/>
+<text x="1080" y="415" font-size="12" font-style="italic" text-anchor="middle">Hayır</text>
+<path d="M880,564 L880,596" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M880,644 L880,676" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M880,724 L880,756" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M1150,583 L1150,775 L950,775" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M350,670 L650,670 L650,245 L715,245" fill="none" stroke="#222" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ok)"/>
+<text x="530" y="660" font-size="12" font-style="italic" text-anchor="middle">vektör okuma</text>
+<path d="M310,427 L310,440 L590,440 L590,535 L715,535" fill="none" stroke="#222" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ok)"/>
+<path d="M550,575 L620,575 L620,620 L715,620" fill="none" stroke="#222" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ok)"/>
+<rect x="40" y="829" width="34" height="18" rx="9" fill="#222"/>
+<text x="84" y="838" dominant-baseline="central" font-size="12">Başlangıç / bitiş</text>
+<rect x="219" y="829" width="34" height="18" rx="3" fill="#fff" stroke="#222"/>
+<text x="263" y="838" dominant-baseline="central" font-size="12">İşlem</text>
+<polygon points="319,829 351,829 343,847 311,847" fill="#eee" stroke="#222"/>
+<text x="358" y="838" dominant-baseline="central" font-size="12">Veri / çıktı</text>
+<rect x="458" y="828" width="34" height="20" rx="6" fill="#eee" stroke="#222"/>
+<text x="502" y="838" dominant-baseline="central" font-size="12">Kalıcı depo</text>
+<polygon points="612,827 629,838 612,849 595,838" fill="#fff" stroke="#222"/>
+<text x="639" y="838" dominant-baseline="central" font-size="12">Karar</text>
+<path d="M690,838 L724,838" stroke="#222" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ok)"/>
+<text x="734" y="838" dominant-baseline="central" font-size="12">Okunan veri / isteğe bağlı adım</text>
+</svg>
+</div>
+</body>
+</html>
