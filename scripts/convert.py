@@ -91,9 +91,6 @@ SKIP = {
     "1.5.4982.pdf",  # Bilgi Edinme Hakkı Kanunu, öğrenci işleriyle doğrudan ilgili değil
     "tum-anabilim-dallari-egitim-mufredati-2.xlsx",  # çok büyük tablo; chatbot link ağacındaki bağlantıya yönlendirir
     "sss",  # ce: tarayıcıdan kaydedilen SSS sayfası (soru-cevaplar scrape_ce.py ile sss.jsonl'a çıkarılır)
-    # taranmış görüntü, metin katmanı yok (OCR gerekir)
-    "2627_GUZ_BLM_LisansV6-d3d3b1d7-f832-4065-a981-d95a2b341f93.pdf",
-    "2627_GUZ_BLM_LisansustuV4-a8504ff2-391c-473b-9296-6ae6276596a5.pdf",
 }
 # boş, sadece ":" / "İmza:" gibi doldurulacak etiket ya da onay kutusu içeren hücre
 FORM_CELL = re.compile(r"^(|[:\s.…_]*|.{0,40}:\s*|:.*|□.*|İmza:?)$", re.S)

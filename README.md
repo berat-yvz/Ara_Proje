@@ -26,11 +26,15 @@ belgeler.jsonl -> chunking -> embedding -> vektör arama -> reranker -> dil mode
 ```
 Ara_Proje/
 ├── dokumanlar/
-│   └── literatur/             # 26 makalelik doğrulanmış literatür taraması (Excel, CSV, README)
+│   ├── literatur/             # 26 makalelik doğrulanmış literatür taraması (Excel, CSV, README)
+│   ├── mimari/                # 3 katmanlı RAG sistem mimarisi ve geri dönüş diyagramları
+│   └── modeller/              # Gemma 3/4 ve Qwen 3 (1B–9B) dil modeli araştırma tablosu
 ├── rapor/                     # Overleaf uyumlu LaTeX ara rapor kaynak dosyaları (RDTemplate.tex, kaynaklar.bib)
-├── veriseti/                  # Ham belgeler, işlenmiş veri seti ve link ağacı
+├── veriseti/                  # Ham belgeler, işlenmiş veri seti, değerlendirme seti ve link ağacı
 │   ├── islenmis/
-│   │   └── belgeler.jsonl     # 277 resmi belgeden oluşan ana bilgi tabanı
+│   │   └── belgeler.jsonl     # 279 resmi belgeden oluşan ana bilgi tabanı
+│   ├── degerlendirme/
+│   │   └── test_seti_1_parti.jsonl # 105 soruluk etiketli 1. parti test soru seti (80 kaynaklı + 10 karşılaştırma + 15 kapsam dışı)
 │   ├── linkler.json           # 2000+ düğümlü web bağlantı ağacı
 │   └── kaynaklar.json         # Belge URL ve meta verileri
 ├── scripts/                   # Veri kazıma, dönüştürme ve link ağacı betikleri
@@ -40,11 +44,13 @@ Ara_Proje/
 
 ## Durum
 
-- [x] Veri toplama ve dönüştürme (`veriseti/` - 277 resmi belge, 126 SSS)
+- [x] Veri toplama ve dönüştürme (`veriseti/` - 279 resmi belge, 126 SSS)
 - [x] Akademik literatür taraması ve kurumsal fizibilite analizi (26 makale, Ara Rapor Bölüm 1 & 2)
 - [ ] Chunking ve embedding modeli karşılaştırması (BGE-M3, TR-MTEB / TurkColBERT, Türkçe MiniLM)
-- [ ] Test soru seti oluşturma
+- [x] Test soru seti oluşturma — 1. Parti (`veriseti/degerlendirme/test_seti_1_parti.jsonl` - 80 standart soru + 10 lisans/lisansüstü farklı soru + 15 kapsam dışı soru = 105 soru)
+- [ ] Test soru seti — 2. Parti (Staj, Erasmus ve FBE odaklı +50 soru ile ~155 soruya tamamlama)
 - [ ] Retrieval + reranker (bge-reranker-v2-m3)
+- [x] Dil modeli araştırma tablosu (`dokumanlar/modeller/dil_modeli_arastirma_tablosu.md` - Gemma 3/4 ve Qwen 3 1B–9B ailesi)
 - [ ] Dil modeli seçimi ve QLoRA adaptasyonu (Gemma 4, Qwen 3)
 - [ ] Backend servisi ve sohbet arayüzü
 - [ ] Uçtan uca değerlendirme (RAGAS metrikleri ve insan değerlendirmesi)
@@ -71,19 +77,21 @@ Overleaf üzerinde hazırlanan ara rapor kaynak dosyaları ise [`rapor/`](rapor/
 | `ogi.yildiz.edu.tr` | Öğrenci İşleri Daire Başkanlığı | yönetmelik, yönergeler, esaslar, af esasları, iş akışları, akademik takvim, bilgilendirmeler | 70 |
 | `fbe.yildiz.edu.tr` | Fen Bilimleri Enstitüsü | lisansüstü yönetmelik ve esaslar, başvuru, mezuniyet, tez kuralları, kılavuzlar, akademik takvim | 61 |
 | `elk.yildiz.edu.tr` | Elektrik-Elektronik Fakültesi | iletişim, YTÜ Öğrenci Rehberi | 2 |
-| `ce.yildiz.edu.tr` | Bilgisayar Mühendisliği | ara/bitirme projesi, staj belgeleri, ders programları, çok disiplinli tasarım projesi | 22 |
+| `ce.yildiz.edu.tr` | Bilgisayar Mühendisliği | ara/bitirme projesi, staj belgeleri, ders programları, çok disiplinli tasarım projesi | 24 |
 | `erasmus.yildiz.edu.tr` | Erasmus+ Program Birimi | KA131/KA171 öğrenim ve staj hareketliliği süreçleri, hibe, formlar, el kitapları | 122 |
 
-Toplam **277 belge**. Ham dosyalar (pdf, docx, html, xlsx) site klasörlerinde, işlenmiş hâlleri `veriseti/islenmis/` altındadır.
+Toplam **279 belge**. Ham dosyalar (pdf, docx, html, xlsx) site klasörlerinde, işlenmiş hâlleri `veriseti/islenmis/` altındadır.
 
 ### Çıktı dosyaları
 
 | Dosya | Açıklama |
 |---|---|
 | `veriseti/islenmis/belgeler.jsonl` | Bilgi tabanı; her satır bir belge. Embedding'e giden veri buradan üretilir. |
+| `veriseti/degerlendirme/test_seti_1_parti.jsonl` | Etiketli değerlendirme test soru seti (1. parti, 105 soru): 80 belge/SSS kaynaklı soru, 10 lisans/lisansüstü cevabı farklı karşılaştırma sorusu ve 15 bilgi tabanında olmayan kapsam dışı soru; her soru için doğru cevap, kaynak belge ve madde numarası içerir (`test_seti.jsonl` ile eşleniktir). |
 | `veriseti/linkler.json` | Sitelerin link ağacı (~2000 düğüm): site > menü > sayfa > dosya/dış bağlantı/e-posta. Chatbot cevabı bilgi tabanında bulamadığında ya da bir belgenin nereden alınacağı sorulduğunda bağlantı önermek için. |
 | `veriseti/kaynaklar.json` | Her ham dosyanın kaynak URL'si, bulunduğu sayfa ve başlığı. |
 | `veriseti/*/sikca sorulan sorular/sss.jsonl` | Sıkça sorulan sorular (ogi 73, elk 12, ce 41). Bilgi tabanına **dahil edilmez**; SFT ve test seti için ayrı tutulur. |
+| `dokumanlar/modeller/dil_modeli_arastirma_tablosu.md` | Gemma 3/4 ve Qwen 3 (1B–9B) modellerinin Türkçe/çok dilli kıyaslama skorları, FP16/INT8/NF4 VRAM gereksinimleri, lisansları, kuantize sürümleri ve RTX 4050 (6 GB) / Colab T4 (16 GB) / Kaggle 2xT4 (32 GB) donanım uyumluluk analizi. |
 
 `belgeler.jsonl` alanları:
 
@@ -129,8 +137,3 @@ Elle yapılan adımlar:
 - **ce.yildiz.edu.tr**: site içeriğini tarayıcıda bir API'den yüklediği için otomatik çekilemiyor. Belgeler
   `veriseti/ce.yildiz.edu.tr/<klasör>/` altına elle indirilir; klasörlerin kaynak sayfaları `scripts/scrape_ce.py`
   içindeki `SOURCES` sözlüğündedir. SSS sayfası tarayıcıdan "Web sayfası, tamamı" olarak `veriseti/ce.yildiz.edu.tr/sss/` altına kaydedilir.
-
-Bilinen eksikler:
-
-- `ce/ders programları` altındaki BLM Lisans ve Lisansüstü ders programı PDF'leri taranmış görüntü (OCR gerekir), şimdilik bilgi tabanında yok.
-- `ce/çok disiplinli tasarım projesi` belgelerinin kaynak sayfası bilinmiyor (ce ana sayfası gösteriliyor).

@@ -27,7 +27,7 @@ SOURCES = {
     "ara_bitirme": PROJECTS_SITE,
     "staj belgeleri": f"https://{HOST}/genel-sayfa/tr/6101be266e7d0a23894f3bf8/staj-belgeleri",
     "ders programları": f"https://{HOST}/genel-sayfa/tr/6101be266e7d0a23894f3bf8/ders-programlari",
-    "çok disiplinli tasarım projesi": f"https://{HOST}",
+    "çok disiplinli tasarım projesi": f"https://{HOST}/genel-sayfa/tr/6101be266e7d0a23894f3bf8/cdtp",
     "sss": SSS_URL,
 }
 # Dosya adlarının sonundaki ce sitesi dosya kimliği: "...-d3d3b1d7-f832-4065-a981-d95a2b341f93"

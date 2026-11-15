@@ -166,7 +166,10 @@ def erasmus_site(kb_urls, saved_pages):
 
 def ce_site(kb_urls, saved_pages):
     host = "ce.yildiz.edu.tr"
-    tree = [{"baslik": "Sıklıkla Sorulan Sorular", "url": f"https://{host}/siklikla-sorulan-sorular", "tur": "sayfa"}]
+    tree = [
+        {"baslik": "Sıklıkla Sorulan Sorular", "url": f"https://{host}/siklikla-sorulan-sorular", "tur": "sayfa"},
+        {"baslik": "Çok Disiplinli Tasarım Projesi", "url": f"https://{host}/genel-sayfa/tr/6101be266e7d0a23894f3bf8/cdtp", "tur": "sayfa"},
+    ]
     for url, (title, body) in saved_pages.get(host, {}).items():
         node = {"baslik": title, "url": url, "tur": "sayfa", "bilgi_tabaninda": url in kb_urls}
         links = page_links(body, url, urllib.parse.urlparse(url).netloc, kb_urls)
