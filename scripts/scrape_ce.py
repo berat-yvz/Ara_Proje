@@ -12,6 +12,7 @@ Kullanım:
 import html
 import json
 import re
+import unicodedata
 
 from bs4 import BeautifulSoup
 
@@ -29,6 +30,18 @@ SOURCES = {
     "ders programları": f"https://{HOST}/genel-sayfa/tr/6101be266e7d0a23894f3bf8/ders-programlari",
     "çok disiplinli tasarım projesi": f"https://{HOST}/genel-sayfa/tr/6101be266e7d0a23894f3bf8/cdtp",
     "sss": SSS_URL,
+}
+# Doğrudan bağlantısı bilinen dosyalar (dosya adı -> kaynak_url); diğerlerinde yalnızca sayfa_url kaydedilir
+FILE_URLS = {
+    "EEF+Staj+Uygulama+İlkeleri_07_2023 - Kopya-e1d25e71-ecbf-434c-ad23-c14ef8c76edd.pdf":
+        f"https://{HOST}:8080/content-images/62bc056f2cf4630012f603d0/EEF+Staj+Uygulama+%C4%B0lkeleri_07_2023%20-%20Kopya-e1d25e71-ecbf-434c-ad23-c14ef8c76edd.pdf",
+    "Staj Yönergesi Ek Belgeler-f185095e-012e-4651-b1c7-86d8da07f751.pdf":
+        f"https://{HOST}:8080/content-images/62bc056f2cf4630012f603d0/Staj%20Y%C3%B6nergesi%20Ek%20Belgeler-f185095e-012e-4651-b1c7-86d8da07f751.pdf",
+    "Adım Adım Staj İşlemleri_25 Ocak_2026-ffdd598f-e268-4a69-a7c9-fc568f6f6d5d.pdf":
+        f"https://{HOST}:8080/content-images/666ae9422cf4630012004481/Ad%C4%B1m%20Ad%C4%B1m%20Staj%20%C4%B0%C5%9Flemleri_25%20Ocak_2026-ffdd598f-e268-4a69-a7c9-fc568f6f6d5d.pdf",
+    # proje sitesindeki "Proje raporlarında bölüm olarak olması gerekenler" tablosu
+    "ara_bitirme_yeni_rapor_bulunması_gerekenler.html":
+        "https://docs.google.com/spreadsheets/d/e/2PACX-1vTKVzzlNrhIvZ12p434GKwlywDvpnlk5OKUCF9FbSM5CP_UbGBudSGpy9omeTvcknNTmSJq1Yfi9X1x/pubhtml",
 }
 # Dosya adlarının sonundaki ce sitesi dosya kimliği: "...-d3d3b1d7-f832-4065-a981-d95a2b341f93"
 UUID_SUFFIX = re.compile(r"(-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})+")
@@ -106,7 +119,8 @@ def main():
         folder = f.relative_to(SITE_DIR).parts[0]
         title = UUID_SUFFIX.sub("", f.stem).replace("+", " ").replace("_", " ")
         title = re.sub(r"\s*\(\d+\)$|\.docx$| - Kopya", "", title).strip()
-        entries[rel] = {"baslik": title, "kaynak_url": None, "sayfa_url": SOURCES.get(folder, f"https://{HOST}")}
+        entries[rel] = {"baslik": title, "kaynak_url": FILE_URLS.get(unicodedata.normalize("NFC", f.name)),
+                        "sayfa_url": SOURCES.get(folder, f"https://{HOST}")}
         print("  +", rel, "|", title)
     update_manifest(entries, f"{HOST}/")
 
