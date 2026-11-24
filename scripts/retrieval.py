@@ -79,6 +79,50 @@ def rrf(rankings, k=20, c=60):
     return np.array(top), np.array([score[i] for i in top])
 
 
+# ---------------------------------------------------------------- reranker
+
+# Embedding aileleriyle eşleşen 1B altı reranker'lar. Hepsi Apache-2.0, trust_remote_code gerekmez.
+# e5 ve Gemma ailesinin 1B altında reranker'ı yok (Gemma tabanlı bge-reranker-v2-gemma 2.5B, 6 GB'a sığmıyor).
+RERANKERS = {
+    "bge-v2-m3": "BAAI/bge-reranker-v2-m3",                  # 568M, çok dilli cross-encoder (raporda seçilen)
+    "qwen3-0.6b": "Qwen/Qwen3-Reranker-0.6B",                 # 0.6B, LLM tabanlı; skorlar logit
+    "cosmos-tr": "ytu-ce-cosmos/modernbert-tr-reranker",      # 150M, Türkçe; Qwen3-Reranker-8B'den damıtılmış
+}
+
+
+def load_reranker(key, max_length=1024):
+    import torch
+    from sentence_transformers import CrossEncoder
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    return CrossEncoder(RERANKERS[key], device=device, max_length=max_length,
+                        model_kwargs={"torch_dtype": torch.float16} if device == "cuda" else {})
+
+
+def rerank(model, query, cand_idx, chunks, batch_size=16, top_n=None):
+    """Aday chunk'ları (query, embed_metin) çiftleriyle yeniden puanlar; (indeksler, skorlar) büyükten küçüğe döner."""
+    cand_idx = list(cand_idx)
+    scores = np.asarray(model.predict([(query, chunks[i]["embed_metin"]) for i in cand_idx],
+                                      batch_size=batch_size, show_progress_bar=False), dtype=np.float32)
+    order = np.argsort(-scores)[:top_n]
+    return np.array(cand_idx)[order], scores[order]
+
+
+def auc(pos, neg):
+    """pos skorlarının neg skorlarından büyük olma olasılığı (ROC AUC); eşik seçiminden bağımsız ayrım ölçüsü."""
+    pos, neg = np.asarray(pos), np.asarray(neg)
+    return float(((pos[:, None] > neg[None, :]).sum() + 0.5 * (pos[:, None] == neg[None, :]).sum()) / (len(pos) * len(neg)))
+
+
+def best_threshold(pos, neg):
+    """Kapsam içi (pos) ve kapsam dışı (neg) top-1 skorlarını en iyi ayıran eşik (dengeli doğruluğa göre)."""
+    best = (0, None)
+    for t in sorted(set(np.concatenate([pos, neg]))):
+        bal = ((np.asarray(pos) >= t).mean() + (np.asarray(neg) < t).mean()) / 2
+        if bal > best[0]:
+            best = (bal, t)
+    return best[1], best[0]
+
+
 # ---------------------------------------------------------------- değerlendirme
 
 def load_test_set():

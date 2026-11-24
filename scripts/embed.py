@@ -24,14 +24,21 @@ ROOT = Path(__file__).resolve().parent.parent / "veriseti" / "islenmis"
 CHUNKS = ROOT / "chunks.jsonl"
 EMB_DIR = ROOT / "embeddings"
 
-# query/doc: modelin beklediği önekler (e5) ya da prompt adları (EmbeddingGemma 2)
+# Her ailenin 1B altındaki en güncel embedding modeli.
+# query/doc: modelin beklediği önekler (prompt) ya da model içinde tanımlı prompt adları (prompt_name).
+RETRIEVAL_TASK = "Given a web search query, retrieve relevant passages that answer the query"
 MODELS = {
     "bge-m3": {"hf": "BAAI/bge-m3", "dtype": torch.float16, "query": None, "doc": None},
-    "e5-large": {"hf": "intfloat/multilingual-e5-large", "dtype": torch.float16,
-                 "query": {"prompt": "query: "}, "doc": {"prompt": "passage: "}, "max_len": 512},
+    "e5-instruct": {"hf": "intfloat/multilingual-e5-large-instruct", "dtype": torch.float16,
+                    "query": {"prompt": f"Instruct: {RETRIEVAL_TASK}\nQuery: "}, "doc": None, "max_len": 512},
     # model kartı float16 yerine bfloat16/float32 öneriyor
     "gemma2": {"hf": "google/embeddinggemma-2", "dtype": torch.bfloat16,
                "query": {"prompt_name": "Retrieval-query"}, "doc": {"prompt_name": "Retrieval-document"}},
+    "qwen3-0.6b": {"hf": "Qwen/Qwen3-Embedding-0.6B", "dtype": torch.bfloat16,
+                   "query": {"prompt_name": "query"}, "doc": None},
+    # YTÜ CE COSMOS, ModernBERT-TR tabanlı Türkçe embedding modeli
+    "cosmos-tr": {"hf": "ytu-ce-cosmos/modernbert-tr-embed", "dtype": torch.float16,
+                  "query": {"prompt_name": "query"}, "doc": {"prompt_name": "document"}},
 }
 
 

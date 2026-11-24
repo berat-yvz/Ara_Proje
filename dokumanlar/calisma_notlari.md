@@ -198,3 +198,115 @@ Gözlemler:
 - Reranker ilk 20 adayı yeniden sıralayacağı için kritik metrik Hit@20. Hibrit yöntemlerde belge düzeyinde 0,97–0,98, yani doğru belge neredeyse her zaman aday listesine giriyor.
 - **Kapsam dışı sorular:** Kapsam dışı soruların top-1 embedding skoru ortalamada daha düşük (bge-m3: 0,60 ve 0,72; e5: 0,85 ve 0,88). Ancak dağılımlar örtüşüyor; örneğin bge-m3'te kapsam içi en düşük skor 0,63, kapsam dışı en yüksek skor 0,75. Embedding skoru tek başına güvenilir bir eşik değil, eşik reranker skoru üzerinden belirlenecek. e5 skorları dar bir aralıkta toplandığı için eşik koymaya en az uygun model.
 - Kaçırılan sorularda benzer belgeler karışıyor: YÖK ve YTÜ not dönüşüm tabloları, Çift Anadal/Yan Dal yönergesi ile lisans yönetmeliği. Bu tür hatalar reranker ile düzelebilir.
+
+---
+
+## 5. Reranker (H8)
+
+### 5.1 Aday modeller (ilk deneme)
+
+Türkçe desteği olan, 6 GB VRAM'e sığan, açık lisanslı (Apache-2.0) ve `trust_remote_code` gerektirmeden yüklenebilen dört reranker seçildi:
+
+| Anahtar | Model | Boyut | Neden seçildi |
+|---|---|---|---|
+| bge-v2-m3 | BAAI/bge-reranker-v2-m3 | 568M | En yaygın kullanılan açık çok dilli cross-encoder; raporda öngörülen model |
+| cosmos-tr | ytu-ce-cosmos/modernbert-tr-reranker | 150M | Türkçeye özel; YTÜ Bilgisayar Mühendisliği COSMOS grubu, Qwen3-Reranker-8B'den damıtılmış |
+| qwen3-0.6b | Qwen/Qwen3-Reranker-0.6B | 0.6B | LLM tabanlı; Qwen'in kendi çok dilli ölçümlerinde bge-v2-m3'ün önünde |
+| mxbai-base-v2 | mixedbread-ai/mxbai-rerank-base-v2 | 0.5B | Qwen2 tabanlı, çok dilli |
+
+Dışarıda bırakılanlar: Alibaba-NLP/gte-multilingual-reranker-base (model deposundaki kodun çalıştırılmasını, yani `trust_remote_code`'u gerektiriyor), Jina reranker'ları (CC BY-NC, ticari olmayan lisans), 2B ve üzeri modeller (dil modeliyle birlikte VRAM'e sığmaz).
+
+### 5.2 Yöntem
+
+- Her soru için üç embedding modelinin hibrit (dense + BM25, RRF) ilk 20 adayı alındı. Her reranker bu adayları (soru, chunk `embed_metin`) çiftleri olarak puanladı.
+- Kod: `scripts/retrieval.py` (`RERANKERS`, `rerank`, `auc`, `best_threshold`), `notebooks/02_reranker_karsilastirma.ipynb`.
+
+### 5.3 Sonuçlar (90 kapsam içi soru)
+
+| Aday | Reranker | Belge Hit@1 | Belge Hit@3 | Belge MRR | Madde Hit@3 | Madde Hit@5 | Lisans/Lisansüstü Recall@5 | Süre (20 aday) | Tepe VRAM |
+|---|---|---|---|---|---|---|---|---|---|
+| bge-m3+bm25 | **bge-v2-m3** | 0,767 | **0,944** | 0,847 | 0,844 | **0,906** | 0,817 | 0,30 sn | 2,85 GB |
+| gemma2+bm25 | bge-v2-m3 | **0,778** | 0,933 | **0,851** | 0,844 | 0,891 | **0,833** | | |
+| e5-large+bm25 | bge-v2-m3 | 0,767 | 0,933 | 0,843 | 0,828 | 0,891 | **0,833** | | |
+| gemma2+bm25 | qwen3-0.6b | 0,733 | 0,911 | 0,826 | **0,859** | 0,875 | 0,750 | 1,39 sn | 1,62 GB |
+| e5-large+bm25 | cosmos-tr | 0,733 | 0,878 | 0,813 | 0,797 | 0,875 | 0,817 | **0,20 sn** | **0,69 GB** |
+| gemma2+bm25 | mxbai-base-v2 | 0,733 | 0,889 | 0,815 | 0,812 | 0,828 | 0,717 | 0,80 sn | 1,54 GB |
+| e5-large+bm25 | (rerank yok) | 0,689 | 0,867 | 0,789 | 0,734 | 0,828 | 0,683 | | |
+| bge-m3+bm25 | (rerank yok) | 0,633 | 0,856 | 0,757 | 0,719 | 0,750 | 0,683 | | |
+
+Gözlemler:
+- **Dört reranker da isabeti artırıyor.** En büyük kazanç bge-v2-m3'te: bge-m3+bm25 ile Madde Hit@5 0,75 → 0,91, Belge Hit@3 0,86 → 0,94.
+- **Rerank sonrasında embedding modelinin etkisi çok azalıyor.** Aynı reranker ile üç aday kaynağı arasındaki farklar 1–2 soru. Bu yüzden embedding modeli için bge-m3 ile devam etmek mantıklı: rerank sonrası en iyi Madde Hit@5 ve Belge Hit@3 onunla elde edildi; 8192 token desteği var; kapsam dışı soruları ayırmada embedding'ler içinde en iyisi.
+- Qwen3-0.6B madde düzeyinde bge-v2-m3'e yakın, ancak 4,6 kat yavaş ve lisans/lisansüstü ayrımında zayıf.
+- cosmos-tr en hızlı ve en hafif model (0,69 GB). Dil modeli VRAM'i doldurursa yedek seçenek.
+- mxbai-base-v2 en zayıf sonucu verdi; kapsam dışı sorulara da yüksek skor veriyor.
+
+### 5.4 Eşik ("bulunamadı" kararı, FG-5)
+
+Rerank sonrası en yüksek skor (e5-large+bm25 adayları üzerinde):
+
+| Reranker | AUC | Kapsam içi medyan | Kapsam dışı medyan | En iyi eşik | Eşik altında kalan kapsam içi | Eşiği geçen kapsam dışı |
+|---|---|---|---|---|---|---|
+| bge-v2-m3 | 0,890 | 0,997 | 0,206 | 0,833 | 3 / 90 | 4 / 15 |
+| cosmos-tr | 0,889 | 0,994 | 0,485 | 0,978 | 14 / 90 | 2 / 15 |
+| qwen3-0.6b | 0,880 | 8,93 (logit) | 4,18 | 5,93 | 1 / 90 | 4 / 15 |
+| mxbai-base-v2 | 0,849 | 0,999 | 0,968 | 0,989 | 7 / 90 | 5 / 15 |
+
+- bge-v2-m3 skorları iki uca ayrışıyor (kapsam içi yaklaşık 1, kapsam dışı yaklaşık 0,2). Bu yüzden eşik koymaya en uygun model o.
+- **Eşiği geçen 4 kapsam dışı soru aslında yanlış alarm değil.** Getirilen chunk'larda sorulan şeyin bağlantısı var: müfredat sayfası, Formlar ve Dilekçeler sayfası, Erasmus süreç takvimi, bilgi edinme sayfası. Bu sorularda beklenen davranış zaten "link yönlendirme" olduğu için dil modeli bu chunk'lardaki bağlantıyı verebilir. Gerçek yanlış eşleşme yalnızca TS-101'de (YÖK eşdeğerlik sorusuna YTÜ program tablosu geldi, skor 0,816).
+- Başlangıç eşiği olarak **0,8–0,85** uygun görünüyor. Kesin değer, test setinin 2. partisindeki kapsam dışı sorularla doğrulanacak.
+
+### 5.5 Genişletilmiş karşılaştırma: embedding × reranker matrisi
+
+"Aynı ailenin embedding ve reranker modelleri birlikte daha mı iyi çalışıyor?" sorusunu test etmek için her ailenin **1B altındaki en güncel** modelleri çapraz olarak denendi. mxbai çıkarıldı; e5-large yerine güncel e5-large-instruct alındı.
+
+- Embedding (5): bge-m3, multilingual-e5-large-instruct, EmbeddingGemma 2, Qwen3-Embedding-0.6B, ytu-ce-cosmos/modernbert-tr-embed.
+- Reranker (3): bge-reranker-v2-m3, Qwen3-Reranker-0.6B, ytu-ce-cosmos/modernbert-tr-reranker.
+- e5 ve Gemma ailelerinin 1B altında reranker'ı yok. Gemma tabanlı tek reranker (BAAI/bge-reranker-v2-gemma) 2,5B parametreli; fp16'da 6 GB'a sığmadı (tepe 7,2 GB, paylaşımlı belleğe taştı), bu yüzden kapsam dışı bırakıldı.
+
+Yeni embedding modellerinin üretimi: e5-instruct 28 sn / 1,3 GB, Qwen3-Embedding 109 sn / 2,8 GB, COSMOS 23 sn / 1,9 GB.
+
+**Madde Hit@5** (aynı aile `*`):
+
+| Embedding | dense | hibrit | bge-v2-m3 | qwen3-0.6b | cosmos-tr |
+|---|---|---|---|---|---|
+| bge-m3 | 0,703 | 0,750 | **0,906*** | 0,875 | 0,875 |
+| e5-instruct | 0,781 | 0,797 | **0,906** | 0,875 | 0,891 |
+| gemma2 | 0,750 | 0,812 | **0,906** | 0,875 | 0,891 |
+| qwen3-0.6b | 0,781 | 0,859 | **0,891** | 0,875* | 0,891 |
+| cosmos-tr | 0,766 | 0,828 | **0,906** | 0,875 | 0,875* |
+
+**Belge Hit@3**:
+
+| Embedding | dense | hibrit | bge-v2-m3 | qwen3-0.6b | cosmos-tr |
+|---|---|---|---|---|---|
+| bge-m3 | 0,822 | 0,856 | **0,944*** | 0,911 | 0,867 |
+| e5-instruct | 0,844 | 0,889 | **0,944** | 0,889 | 0,889 |
+| gemma2 | 0,844 | 0,856 | **0,933** | 0,900 | 0,867 |
+| qwen3-0.6b | 0,856 | 0,856 | **0,933** | 0,900* | 0,878 |
+| cosmos-tr | 0,811 | 0,878 | **0,933** | 0,889 | 0,867* |
+
+**Aynı aile etkisi** (reranker'ın kendi ailesinin adaylarıyla sonucu ve diğer dört embedding'in ortalaması):
+
+| Reranker | Metrik | Aynı aile | Diğerleri (ort.) |
+|---|---|---|---|
+| bge-v2-m3 | Madde Hit@5 | 0,906 | 0,902 |
+| qwen3-0.6b | Madde Hit@5 | 0,875 | 0,875 |
+| cosmos-tr | Madde Hit@5 | 0,875 | 0,887 |
+| bge-v2-m3 | Belge MRR | 0,847 | 0,848 |
+| qwen3-0.6b | Belge MRR | 0,814 | 0,826 |
+| cosmos-tr | Belge MRR | 0,811 | 0,812 |
+
+Gözlemler:
+- **Aynı aile avantajı yok.** Reranker yalnızca soru ve chunk metnini görür; embedding'in etkisi sadece aday listesi üzerinden olur. Fark her reranker'da en fazla 1 soru, Qwen ve COSMOS'ta aynı aile ortalamanın altında bile.
+- **Sonucu belirleyen reranker.** bge-v2-m3 her embedding ile en iyi sonucu veriyor (Madde Hit@5 0,89–0,91, Belge Hit@3 0,93–0,94). Rerank sonrasında embedding'ler arasındaki fark en fazla 1 soru.
+- Qwen3-Reranker madde MRR'da biraz önde (0,72–0,74 ve 0,72), ancak 4,6 kat yavaş ve lisans/lisansüstü ayrımında belirgin şekilde zayıf.
+- **Reranker'sız (hibrit) aşamada** yeni modeller bge-m3'ten iyi: Qwen3-Embedding Madde Hit@5 0,86, e5-instruct Belge MRR 0,81, bge-m3 ise 0,75 ve 0,76. Bu fark reranker sonrasında kapanıyor. Hibrit adayların ilk 20'sinde doğru belgenin bulunma oranı e5-instruct'ta 1,00, bge-m3'te 0,98; aday havuzu açısından e5-instruct bir soru daha iyi.
+- Eşik için embedding skorlarının ayırma gücü (AUC): bge-m3 0,90, Qwen3-Embedding 0,90, e5-instruct 0,86, Gemma 0,84, COSMOS 0,81. Reranker'larda AUC 0,88–0,89, ancak bge-v2-m3 skorları iki uca ayrıştığı için eşik koymaya en elverişli model.
+
+### 5.6 Seçim
+
+**Embedding: bge-m3 + BM25 (RRF), reranker: bge-reranker-v2-m3, eşik yaklaşık 0,83.**
+- Reranker sonrası en iyi sonuç (Madde Hit@5 0,906, Belge Hit@3 0,944) bu eşleşmeyle elde edildi ve diğer embedding'lerle fark yok. Bu yüzden embedding değiştirmek bir kazanç sağlamıyor.
+- Raporda öngörülen bileşenlerle örtüşüyor.
+- Alternatif: e5-instruct + BM25 (aday havuzunda doğru belge oranı 1,00). Test setinin 2. partisinde bge-m3'ün aday havuzunda belge kaçırması artarsa değerlendirilecek.
