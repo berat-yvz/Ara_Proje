@@ -123,6 +123,34 @@ def best_threshold(pos, neg):
     return best[1], best[0]
 
 
+# ---------------------------------------------------------------- uçtan uca arama hattı
+
+ESIK = 0.83  # bge-reranker-v2-m3 top-1 skoru; altında kalan soru "bulunamadı" sayılır (bkz. calisma_notlari.md 5.4)
+
+
+class Retriever:
+    """Soru -> hibrit arama (dense + BM25, RRF) -> reranker -> sıralı chunk'lar ve skorlar."""
+
+    def __init__(self, emb_key="bge-m3", reranker_key="bge-v2-m3", k=20, chunks=None):
+        import embed
+        self.embed = embed
+        self.chunks = chunks or embed.load_chunks()
+        self.emb_key, self.k = emb_key, k
+        self.E, _ = embed.load_embeddings(emb_key, self.chunks)
+        self.emb_model = embed.load_model(emb_key)
+        self.bm25 = BM25([c["embed_metin"] for c in self.chunks])
+        self.reranker = load_reranker(reranker_key) if reranker_key else None
+
+    def search(self, query, top_n=10):
+        q = self.embed.encode(self.emb_model, self.emb_key, [query], "query")[0]
+        dense_idx, _ = dense_search(q, self.E, self.k)
+        bm_idx, _ = self.bm25.search(query, self.k)
+        cand, scores = rrf([dense_idx, bm_idx], self.k)
+        if self.reranker is not None:
+            cand, scores = rerank(self.reranker, query, cand, self.chunks)
+        return [(self.chunks[int(i)], float(s)) for i, s in list(zip(cand, scores))[:top_n]]
+
+
 # ---------------------------------------------------------------- değerlendirme
 
 def load_test_set():

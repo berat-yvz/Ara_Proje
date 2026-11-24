@@ -310,3 +310,46 @@ Gözlemler:
 - Reranker sonrası en iyi sonuç (Madde Hit@5 0,906, Belge Hit@3 0,944) bu eşleşmeyle elde edildi ve diğer embedding'lerle fark yok. Bu yüzden embedding değiştirmek bir kazanç sağlamıyor.
 - Raporda öngörülen bileşenlerle örtüşüyor.
 - Alternatif: e5-instruct + BM25 (aday havuzunda doğru belge oranı 1,00). Test setinin 2. partisinde bge-m3'ün aday havuzunda belge kaçırması artarsa değerlendirilecek.
+
+---
+
+## 6. Dil modeli deneyleri (H8–H9)
+
+### 6.1 Düzen
+
+- **Bağlamlar önceden hazırlanıyor** (`scripts/build_contexts.py`). Her embedding (bge-m3, EmbeddingGemma 2, COSMOS) için test sorularına hibrit arama + bge-reranker-v2-m3 uygulanıyor; ilk 10 chunk, top-1 skoru ve eşik kararı `veriseti/degerlendirme/baglamlar/<embedding>.jsonl` dosyasına yazılıyor. Böylece tüm dil modelleri birebir aynı bağlamla karşılaştırılıyor ve Colab'de yalnızca dil modeli çalışıyor.
+- **Prompt** (`scripts/prompt.py`): Reranker sonrası ilk 5 chunk numaralandırılarak veriliyor ([1]…[5]); her chunk'ın başında birim, belge, bölüm, madde ve kaynak bağlantısı var. Sistem talimatının kuralları:
+  - yalnızca belgelere dayanmak, belgede yoksa "bilgi bulunamadı" demek ve varsa bağlantı önermek,
+  - her bilgiye [n] ile atıf yapmak,
+  - lisans/lisansüstü ayrımına dikkat etmek,
+  - sayı ve tarihleri belgedeki gibi aktarmak,
+  - kısa yanıt vermek.
+- **Üretim** (`scripts/generate.py`): greedy decoding (örnekleme yok), en fazla 400 token, düşünme modu kapalı. Hassasiyet: full (bf16/fp16), 8bit (LLM.int8), 4bit (NF4). Yarıda kalan deney kaldığı yerden devam ediyor.
+- **Colab** (`notebooks/03_dil_modeli_colab.ipynb`): Her deney için yalnızca deney numarası değişiyor. Sonuçlar Drive'a yazılıyor (`<deney>.jsonl` ve `deneyler_ozet.csv`).
+- Lokal doğrulama: Qwen3.5-0.8B ile 3 soruda hat uçtan uca çalıştı (girdi yaklaşık 2500–3000 token, 2,5 GB VRAM).
+
+### 6.2 Model seçimi
+
+| Aile | Küçük (≈4B) | Büyük | Neden |
+|---|---|---|---|
+| Qwen | Qwen3.5-4B | Qwen3.5-9B | Ailenin en güncel sürümü (Şubat 2026), Apache-2.0, 200'den fazla dil |
+| Gemma | Gemma 4 E4B-it | Gemma 4 12B-it | En güncel Gemma (Mart/Mayıs 2026), Apache-2.0 |
+| Mistral | Ministral 3 3B | Ministral 3 8B | Aralık 2025 sürümü, Apache-2.0, erişim onayı gerektirmiyor; 3B/8B/14B boyutlarında aynı aile. Resmî dil listesinde Türkçe yok, deneyle ölçülecek |
+
+Değerlendirilip seçilmeyenler:
+- **Aya (Cohere):** Tiny Aya ve Aya Expanse Türkçeyi destekliyor, ancak CC BY-NC lisanslı ve Hugging Face'te erişim onayı (lisans kabulü ve token) gerektiriyor. Kurulum kolaylığı için Ministral 3 tercih edildi.
+- **Phi-4 (Microsoft):** Phi-4-mini (3,8B) resmî olarak Türkçeyi destekliyor, ancak Şubat 2025 sürümü; büyük modeli Phi-4 (14B) ise ağırlıklı olarak İngilizce. Ministral 3 Türkçede zayıf kalırsa yedek aile.
+- **GLM (Zhipu):** En küçük metin modeli GLM-4.7-Flash, 31B parametreli MoE (bf16'da 62 GB). GLM-4.6V-Flash (10B) ise görsel model.
+- **DeepSeek:** Güncel modeller (V4) yüzlerce milyar parametreli. Tek küçük model DeepSeek-R1-0528-Qwen3-8B; Qwen3-8B'den damıtılmış ve sürekli düşünme modunda çalışan bir akıl yürütme modeli, aslında Qwen ailesinden.
+- **Kimi (Moonshot):** En küçükleri 16B MoE (Moonlight-16B-A3B, Kimi-VL-A3B; 2025). Küçük boyutlu bir modelleri yok, Türkçe desteği belirtilmemiş ve model deposundaki kodun çalıştırılmasını (`trust_remote_code`) gerektiriyor.
+- Bu üç ailenin hiçbiri hedef dağıtım ortamına (6 GB VRAM) sığmıyor.
+- **COSMOS Turkish-Gemma-4b-T1-Scout:** Türkçe ama web arama ajanı olarak (araç çağrısı) eğitilmiş; RAG soru-cevap için uygun değil.
+
+### 6.3 Deney planı
+
+1. aşamada embedding bge-m3 sabit tutularak:
+- 4B modeller full ve 4bit (6 deney),
+- büyük modeller full ve 4bit (6 deney, Colab Pro A100),
+- isteğe bağlı olarak 4B modellerin 8bit hâli (2 deney).
+
+2. aşamada en iyi model, EmbeddingGemma 2 ve COSMOS bağlamlarıyla tekrar çalıştırılacak. Embedding'lerin reranker sonrası farkı 1 soru civarında olduğundan, dil modeli seçimi önce sabit bağlamla yapılıyor.
