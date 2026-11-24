@@ -140,3 +140,61 @@ Ham PDF ve DOCX dosyaları sayfa başına metin miktarı ve sayfanın en az dör
 - **Taranmış belgeler** (gerçek OCR adayları): "Tezlerin Elektronik Ortam İşlemleri" (metin katmanı bozuk, bilgi tabanından çıkarıldı) ve ce'nin iki ders programı PDF'i (zaten bilgi tabanı dışında). Toplam 3 belge, öncelik düşük.
 
 Sonuç: Bilgi tabanının neredeyse tamamı metin; OCR ya da görsel embedding gerektiren önemli bir içerik yok.
+
+---
+
+## 4. Embedding (H8)
+
+### 4.1 Ortam
+
+- Donanım: NVIDIA RTX 4050 Laptop GPU, 6 GB VRAM. PyTorch 2.11 (CUDA 12.8) GPU'yu görüyor.
+- Kütüphaneler: sentence-transformers 6.3, transformers 5.24. EmbeddingGemma 2 (`embedding_gemma2` mimarisi) eski sürümlerde (transformers 5.6, sentence-transformers 5.5) yüklenmediği için yükseltildi.
+- Ölçülen VRAM kullanımı: bge-m3 float16 yaklaşık 1,1 GB, EmbeddingGemma 2 bfloat16 yaklaşık 1,5 GB. Embedding modelleri 6 GB'a rahatça sığıyor.
+
+### 4.2 Ollama yerine sentence-transformers
+
+Embedding üretimi Ollama yerine doğrudan sentence-transformers ile GPU'da yapıldı:
+- Karşılaştırılan üç modelin ikisi (multilingual-e5-large, EmbeddingGemma 2) Ollama'da resmî olarak bulunmuyor. Ollama'daki modeller GGUF formatında quantize edilmiş olduğundan sonuçlar orijinal modelle birebir aynı olmayabilir.
+- Modellerin beklediği sorgu ve belge önekleri (e5: `query: ` / `passage: `, EmbeddingGemma 2: `Retrieval-query` / `Retrieval-document` prompt'ları) sentence-transformers'ta doğrudan kontrol edilebiliyor.
+- 2678 chunk toplu (batch) olarak encode ediliyor; ek bir sunucu gerekmiyor.
+
+Ollama, dil modelinin lokalde sunulması aşamasında değerlendirilecek.
+
+### 4.3 Kod
+
+- `scripts/embed.py`: model tanımları (önekler, dtype), chunk'ların encode edilmesi. Matrisler `veriseti/islenmis/embeddings/<model>.npy` (L2 normalize, float16) olarak saklanıyor. Yanındaki `<model>.json` model bilgisini, süreleri, VRAM'i ve chunk sırasını tutuyor; chunks.jsonl değişirse eski matrisin kullanılması engelleniyor.
+- `scripts/retrieval.py`:
+  - **Dense arama:** kosinüs benzerliği ile tam arama.
+  - **BM25:** Türkçe küçük harf dönüşümü (İ→i, I→ı) ve ilk 5 karakterle kök bulma.
+  - **Hibrit:** Reciprocal Rank Fusion.
+  - **Değerlendirme:** belge düzeyinde Hit@k/MRR, madde düzeyinde Hit@k/MRR, lisans/lisansüstü çoklu belge Recall@k.
+- `notebooks/01_embedding_karsilastirma.ipynb`: üç modelin embedding'lerini üretiyor, dense/BM25/hibrit yöntemlerini test setiyle karşılaştırıyor; birim kırılımını, kaçırılan soruları ve kapsam dışı soruların skor dağılımını gösteriyor.
+
+### 4.4 İlk karşılaştırma (test seti 1. parti, 90 kapsam içi soru)
+
+Embedding üretimi (2678 chunk, RTX 4050):
+
+| Model | Boyut | Encode süresi | Tepe VRAM |
+|---|---|---|---|
+| bge-m3 (fp16) | 1024 | 28 sn | 1,35 GB |
+| multilingual-e5-large (fp16) | 1024 | 28 sn | 1,33 GB |
+| EmbeddingGemma 2 (bf16) | 768 | 56 sn | 2,90 GB |
+
+Retrieval sonuçları (hibrit = dense + BM25, RRF):
+
+| Yöntem | Belge Hit@1 | Belge Hit@5 | Belge Hit@20 | Belge MRR | Madde Hit@5 | Madde Hit@10 | Lisans/Lisansüstü Recall@10 |
+|---|---|---|---|---|---|---|---|
+| e5-large + BM25 | 0,689 | 0,922 | 0,978 | **0,789** | **0,828** | **0,891** | **0,900** |
+| gemma2 + BM25 | 0,689 | 0,878 | 0,967 | 0,780 | 0,812 | 0,891 | 0,850 |
+| e5-large | 0,689 | 0,856 | 0,944 | 0,762 | 0,750 | 0,812 | 0,817 |
+| bge-m3 | 0,667 | 0,856 | 0,956 | 0,759 | 0,703 | 0,781 | 0,800 |
+| bge-m3 + BM25 | 0,633 | 0,922 | 0,978 | 0,757 | 0,750 | 0,891 | 0,850 |
+| gemma2 | 0,611 | 0,889 | 0,956 | 0,738 | 0,750 | 0,844 | 0,750 |
+| BM25 | 0,578 | 0,933 | 0,978 | 0,726 | 0,797 | 0,875 | 0,850 |
+
+Gözlemler:
+- **BM25 eklemek her modelde madde düzeyindeki isabeti artırıyor** (örneğin bge-m3: Madde Hit@10 0,78 → 0,89). Mevzuat sorularındaki terimler (AGNO, kredi, yatay geçiş, madde numaraları) birebir eşleşmeden fayda görüyor. Hibrit aramanın kullanılması destekleniyor.
+- En iyi sonuç e5-large + BM25. Ancak test seti küçük: 90 soruda bir soru yaklaşık 1,1 puan ediyor ve modeller arasındaki farklar çoğunlukla 1–3 soru. Kesin seçim, test setinin 2. partisi ve reranker eklendikten sonra yapılacak.
+- Reranker ilk 20 adayı yeniden sıralayacağı için kritik metrik Hit@20. Hibrit yöntemlerde belge düzeyinde 0,97–0,98, yani doğru belge neredeyse her zaman aday listesine giriyor.
+- **Kapsam dışı sorular:** Kapsam dışı soruların top-1 embedding skoru ortalamada daha düşük (bge-m3: 0,60 ve 0,72; e5: 0,85 ve 0,88). Ancak dağılımlar örtüşüyor; örneğin bge-m3'te kapsam içi en düşük skor 0,63, kapsam dışı en yüksek skor 0,75. Embedding skoru tek başına güvenilir bir eşik değil, eşik reranker skoru üzerinden belirlenecek. e5 skorları dar bir aralıkta toplandığı için eşik koymaya en az uygun model.
+- Kaçırılan sorularda benzer belgeler karışıyor: YÖK ve YTÜ not dönüşüm tabloları, Çift Anadal/Yan Dal yönergesi ile lisans yönetmeliği. Bu tür hatalar reranker ile düzelebilir.
