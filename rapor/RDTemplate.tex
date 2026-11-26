@@ -285,7 +285,7 @@ Dr. Ahmet ELBİR
 
 \subsection{Amaç ve Kapsam}
 \label{subsec:amac_kapsam}
-Bu projenin temel amacı, üniversite öğrencilerinin eğitim-öğretim süreçleri, ders kayıtları, sınavlar, staj, proje ve mezuniyet koşulları ile ilgili akademik ve idari yönetmelikler hakkında yönelttikleri sorulara hızlı, güvenilir, gerekçeli ve kaynak gösterilebilir yanıtlar verebilen yapay zekâ destekli bir chatbot uygulaması geliştirmektir. Öğrenciler bu bilgilere çoğunlukla birbirinden bağımsız yayımlanan uzun yönetmelik ve yönerge dokümanlarını tarayarak ulaşmakta veya öğrenci işleri ve bölüm sekreterliklerine başvurmakta; bu durum özellikle ders kayıt, yatay geçiş ve sınav dönemlerinde birimlerde ciddi bir operasyonel iş yükü yoğunluğuna ve iletişim kuyruklarına yol açmaktadır. Bu durum hem zaman kaybına hem de yanlış veya eksik bilgiye ulaşma riskine yol açmaktadır. Önerilen sistem, öğrencilerin sorularını doğal dilde sormasına ve yanıtı ilgili kaynakla birlikte almasına olanak tanıyarak bu sorunu gidermeyi hedeflemektedir.
+Bu projenin temel amacı, üniversite öğrencilerinin eğitim-öğretim süreçleri, ders kayıtları, sınavlar, staj, proje ve mezuniyet koşulları ile ilgili akademik ve idari yönetmelikler hakkında yönelttikleri sorulara hızlı, güvenilir, gerekçeli ve kaynak gösterilebilir yanıtlar verebilen yapay zekâ destekli bir chatbot uygulaması geliştirmektir. Öğrenciler bu bilgilere çoğunlukla birbirinden bağımsız yayımlanan uzun yönetmelik ve yönerge dokümanlarını tarayarak ulaşmakta, fakültelerinin öğrenci işleri birimleri ile sorularının cevaplarını almak üzere iletişim kurmakta ve bu birimleri meşgul etmektedir. Bu durum hem zaman kaybına hem de yanlış veya eksik bilgiye ulaşma riskine yol açmaktadır. Önerilen sistem, öğrencilerin sorularını doğal dilde sormasına ve yanıtı ilgili kaynakla birlikte almasına olanak tanıyarak bu sorunu gidermeyi hedeflemektedir.
 
 Projenin hedefleri şu şekilde özetlenebilir:
 
@@ -296,7 +296,7 @@ Projenin hedefleri şu şekilde özetlenebilir:
     \item Yanıtların mümkün olduğunca ilgili yönetmelik, yönerge veya dokümanlara dayandırılmasını ve kullanılan kaynakların kullanıcıya gösterilmesini sağlamak,
     \item Sistemin doğruluk, yanıt kalitesi, kaynaklara uygunluk ve yanıt süresi gibi ölçütlerle değerlendirilmesini sağlamak.
 \end{itemize}
-Projenin kapsamı; yönetmelik, yönerge, staj kuralları, proje kuralları, ders kayıt ve mezuniyet koşulları gibi dokümanlardan bir veri seti hazırlanmasını, bu dokümanların ön işlemeden geçirilip parçalara ayrılmasını ve embedding vektörlerine dönüştürülerek anlamsal aramaya hazır hale getirilmesini içermektedir. Dil modeli tarafında Hugging Face üzerinden açık kaynaklı modellerden (Gemma, Qwen vb.) yararlanılması; bu modellerin doğruluk, VRAM tüketimi ve Türkçe yeterlilik kıstaslarıyla deneysel olarak karşılaştırılması planlanmaktadır. Sistem backend tabanlı bir servis olarak geliştirilecek ve hafif istemci sohbet arayüzü üzerinden kullanıcılara sunulacaktır. Çalışma, uçtan uca bir prototipin geliştirilmesi ve hazırlanmış test soru seti üzerinde değerlendirilecektir.
+Projenin kapsamı; yönetmelik, yönerge, staj kuralları, proje kuralları, ders kayıt ve mezuniyet koşulları gibi dokümanlardan bir veri seti hazırlanmasını, bu dokümanların ön işlemeden geçirilip parçalara ayrılmasını ve embedding vektörlerine dönüştürülerek anlamsal aramaya hazır hale getirilmesini içermektedir. Dil modeli tarafında Hugging Face üzerinden erişilebilen açık kaynaklı modellerden (Gemma, Qwen veya benzerleri) yararlanılmaktadır. Bu modeller performans, kaynak tüketimi ve Türkçe dil desteği açısından karşılaştırılacaktır. Sistem backend tabanlı bir servis olarak geliştirilecek ve basit bir chatbot arayüzü üzerinden kullanıcılara sunulacaktır. Çalışma, uçtan uca bir prototipin geliştirilmesi ve hazırlanmış test soru seti üzerinde değerlendirilecektir.
 
 Proje kapsamında yanıtlanması hedeflenen temel araştırma soruları (AS) şunlardır:
 \begin{itemize}
@@ -367,7 +367,7 @@ FG-2 & İlgili içeriğin getirilmesi & Soruyla anlamsal olarak en ilişkili dok
 FG-3 & Kaynağa dayalı yanıt üretme & Yanıt, dil modelinin önceden öğrendiği bilgiye değil, getirilen doküman chunk'larına dayanarak üretilmelidir. \\
 FG-4 & Kaynak gösterme & Her yanıtla birlikte kullanılan dokümanın adı, ilgili madde veya bölüm ve dokümanın bağlantısı gösterilmelidir. \\
 FG-5 & Cevap bulunamadığını belirtme & Bilgi tabanında sorunun cevabı bulunmuyorsa sistem tahmin yürütmek yerine bunu belirtmeli ve kullanıcıyı ilgili birimin iletişim bilgilerine yönlendirmelidir. \\
-FG-6 & Bilgi tabanının güncellenmesi & Yeni doküman eklendiğinde veya bir doküman güncellendiğinde bilgi tabanı, veri hazırlama betikleri ile yeniden oluşturulabilmelidir. \\
+FG-6 & Bilgi tabanının güncellenmesi & Yeni doküman eklendiğinde veya bir doküman güncellendiğinde bilgi tabanı, veri hazırlama script'leri ile yeniden oluşturulabilmelidir. \\
 \midrule
 \multicolumn{3}{l}{\textit{Fonksiyonel olmayan gereksinimler}} \\
 FOG-1 & Doğruluk ve kaynağa uygunluk & Yanıtlar, dayandırıldığı doküman içeriğiyle çelişmemelidir. \\
@@ -413,7 +413,8 @@ Projenin gerçekleştirilebilirliği yazılım, donanım ve zaman açısından a
 
 \subsubsection{Yazılım Fizibilitesi}
 \label{subsubsec:yazilim_fizibilitesi}
-Sistemin tüm bileşenleri, makine öğrenmesi ve doğal dil işleme alanında yaygın olarak kullanılan Python ekosistemi üzerinde geliştirilecektir. Veri toplama ve ön işleme aşaması için gerekli araçlar proje kapsamında denenmiş; üniversite web sitelerinden yönetmelik, yönerge, iş akışı ve bilgilendirme dokümanları toplanarak Word, PDF, Excel ve HTML formatlarındaki resmi mevzuat dokümanları ve sıkça sorulan sorular tek bir JSON tabanlı bilgi tabanına dönüştürülmüştür. Dokümanlardaki tablolar ve madde numaralandırmaları bu dönüşümde korunmuştur. Embedding, reranker ve dil modelleri Hugging Face üzerinden açık kaynaklı olarak temin edilebilmektedir; dil modelinin ince ayarı (fine-tuning) için LoRA \cite{hu2022lora} ve QLoRA \cite{dettmers2023qlora} gibi parametre-verimli yöntemler (PEFT) hazır kütüphanelerle desteklenmektedir.
+Sistemin tüm bileşenleri, makine öğrenmesi ve doğal dil işleme alanında yaygın olarak kullanılan Python ekosistemi üzerinde geliştirilecektir. Veri toplama ve ön işleme aşaması için gerekli araçlar proje kapsamında denenmiş; üniversite web sitelerinden yönetmelik, yönerge, iş akışı ve bilgilendirme dokümanları toplanarak Word, PDF, Excel ve HTML formatlarındaki resmi mevzuat dokümanları ve sıkça sorulan sorular tek bir JSON tabanlı bilgi tabanına dönüştürülmüştür. % TODO: veri toplama bitince doküman sayısı girilecek
+Dokümanlardaki tablolar ve madde numaralandırmaları bu dönüşümde korunmuştur. Embedding, reranker ve dil modelleri Hugging Face Model Hub üzerinden açık olarak erişilebilir durumdadır; dil modelinin fine-tune edilmesi için LoRA \cite{hu2022lora} ve QLoRA \cite{dettmers2023qlora} gibi parameter-efficient fine-tuning (PEFT) yöntemleri hazır kütüphanelerle desteklenmektedir.
 
 Bilgi tabanının boyutu birkaç bin chunk ile sınırlı kalacağından ayrı bir vektör veritabanı kullanılmayacaktır. Chunk'ların embedding vektörleri tek bir matris olarak dosyada saklanacak, chunk metinleri ve kaynak bilgileri ayrı bir JSON dosyasında tutulacaktır. Arama, sorudaki anahtar kelimelerin TF-IDF tabanlı BM25 arama algoritması ve soru vektörünün bu matristeki tüm vektörlerle kosinüs benzerliğinin hesaplanmasıyla yapılacaktır. Bu yöntem yaklaşık değil tam arama yaptığından en ilişkili chunk'ların gözden kaçmasına yol açmaz ve bu ölçekte milisaniye mertebesinde tamamlanmaktadır. Kullanılması planlanan yazılım bileşenleri Tablo~\ref{tab:yazilim} ile özetlenmiştir.
 
@@ -432,12 +433,11 @@ Doküman dönüştürme & python-docx, pdfplumber, openpyxl, Microsoft Office (C
 Model altyapısı & PyTorch, Hugging Face Transformers & Açık kaynaklı dil modellerine (Gemma, Qwen vb.) tek arayüzden erişim \\
 Embedding ve reranker & Sentence-Transformers & Çok dilli embedding ve cross-encoder reranker modellerinin kullanımı \\
 Vektör arama & NumPy & Embedding matrisinin saklanması ve kosinüs benzerliği ile tam arama \\
-Quantization & bitsandbytes & Modellerin 4-bit quantize edilerek sınırlı GPU belleğine sığdırılması \\
-Fine-tune (SFT) & PEFT, TRL & LoRA/QLoRA ile düşük bellekte fine-tune \\
+Fine-tune (SFT) & PEFT, TRL, bitsandbytes & LoRA/QLoRA ile düşük bellekte fine-tune \\
 Lokal model çalıştırma & Ollama / llama.cpp & Kişisel bilgisayarda quantize modellerin çalıştırılması \\
 Backend servisi & FastAPI, Uvicorn & Chatbot'un REST API olarak sunulması \\
 Sohbet arayüzü & Gradio veya Streamlit & Yanıtların kaynaklarıyla birlikte gösterildiği web tabanlı etkileşim arayüzü \\
-Sürüm kontrolü & Git, GitHub & Kod ve veri hazırlama betiklerinin izlenebilirliği \\
+Sürüm kontrolü & Git, GitHub & Kod ve veri hazırlama script'lerinin izlenebilirliği \\
 Raporlama & \LaTeX & Raporun hazırlanması \\
 \bottomrule
 \end{tabularx}

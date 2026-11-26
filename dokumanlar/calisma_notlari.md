@@ -1,0 +1,355 @@
+# Çalışma Notları — Muhammet Sezai İNCE
+
+Projede yaptığım teknik işlerin, alınan kararların ve gerekçelerinin notları. Rapor yazarken kaynak olarak kullanılacak.
+
+---
+
+## 1. Veri toplama ve dönüştürme (H5–H7)
+
+- 5 siteden (ogi, fbe, elk, ce, erasmus) belgeler toplandı ve tek bir bilgi tabanına (`veriseti/islenmis/belgeler.jsonl`) dönüştürüldü. Güncel toplam: **279 belge**.
+- Word, PDF, Excel ve HTML formatları tek bir markdown metnine çevrildi. Madde/fıkra numaraları, tablolar (markdown tablo + yapısal `tablolar` alanı) ve köprüler (`metin (url)`) korundu.
+- Word otomatik numaralandırması `ConvertNumbersToText` ile metne gömüldü. Olmasa "MADDE 5"in "(1)" fıkraları kaybolurdu.
+- SSS'ler (ogi 73, elk 12, ce 41) bilgi tabanına alınmadı. SFT ve test seti için ayrı tutuldu.
+- Bilgi tabanında olmayan belge, form ve sayfalar için `veriseti/linkler.json` link ağacı oluşturuldu (yaklaşık 2000 düğüm). Cevap bulunamadığında bağlantı önermek için kullanılacak.
+- Elle indirilen ce belgelerinin doğrudan bağlantıları `kaynak_url` olarak kaydedildi (`scripts/scrape_ce.py` → `FILE_URLS`).
+
+---
+
+## 2. Chunking stratejisi (H8)
+
+### 2.1 Veri setinin yapısal analizi
+
+Chunking öncesinde 279 belge yapılarına göre incelendi:
+
+| Belge tipi | Kategoriler | Yaklaşık belge | Yapı |
+|---|---|---|---|
+| Madde yapılı mevzuat | yönetmelik, yönerge, lisansüstü mevzuat, af esasları, esasların bir kısmı | 45 | "MADDE N – (1) …" madde/fıkra hiyerarşisi, bölüm başlıkları |
+| Numaralı esaslar | esas ve ilkeler, bazı ekler | 10 | "1.", "2)" şeklinde numaralı kurallar, MADDE ibaresi yok |
+| Tablo ağırlıklı | akademik takvimler, staj takvimi, kontenjan listeleri, not dönüşüm tabloları, ders programları | 20 | Bilginin neredeyse tamamı tabloda |
+| Web sayfası / bilgilendirme | erasmus sayfaları, lisansüstü sayfaları, ogi bilgilendirmeleri | 135 | Kısa metin, başlıklar, anahtar–değer tabloları |
+| Uzun kılavuz / el kitabı | Erasmus KA131/KA171 el kitapları, başvuru ve tez kılavuzları, öğrenci rehberi | 15 | Uzun (en büyükleri 180 bin karakter), başlık ya da numaralı bölümler |
+| İş akışı / form | iş akışları, başvuru formları, dilekçeler, şablonlar | 40 | Kısa, akış adımları ya da doldurulacak alanlar |
+
+Madde yapılı belgelerde **690 madde** bulundu. Madde uzunluğunun medyanı yaklaşık 650 karakter, %90'lık dilimi yaklaşık 2500 karakter, en uzun madde yaklaşık 9400 karakter. 102 madde 2000 karakterden uzun.
+
+### 2.2 Temel ilke: madde bütünlüğü
+
+Mevzuat belgelerinde **chunk sınırı madde sınırıdır**: her madde ayrı bir chunk olur ve bir chunk iki maddeyi karıştırmaz. Gerekçeler:
+
+- Öğrenci soruları genellikle tek bir maddenin kapsamındadır (örneğin kredi sınırı → Madde 20).
+- Kaynak gösterimi madde düzeyinde yapılabilir ("Lisans Yönetmeliği, Madde 20").
+- Test setindeki hedef etiketler madde düzeyindedir; böylece madde düzeyinde isabet ölçülebilir.
+- Sabit uzunluklu chunking bir maddeyi ortasından bölerek koşulu ve sonucunu ayrı chunk'lara düşürebilir.
+
+### 2.3 Belge tipine göre kurallar
+
+**Madde yapılı mevzuat**
+- Madde başlangıçları için tek bir regex kullanılır; şu yazım farklarını kapsar: "MADDE 5-", "MADDE 5 –", "MADDE 5 - ", "Madde 5 –", "Madde-5", "GEÇİCİ MADDE 1".
+- Bölüm başlıkları ("BİRİNCİ BÖLÜM – Amaç, Kapsam, Dayanak ve Tanımlar") ayrı chunk yapılmaz. Altındaki maddelere `bolum` alanı olarak eklenir.
+- Embedding modelinin token sınırını aşan uzun maddeler **fıkra sınırından** ("(1)", "(2)" …) bölünür. Her parçada aynı `madde` değeri ve "Belge > MADDE N (devam)" başlığı bulunur.
+- Tanımlar maddesi (a), b), c) … bentleri) gerekirse bent sınırından bölünür.
+- Değişiklik ibareleri ("(Değişik: …)", "(Ek: …)") metinde kalır. İçeriği yalnızca "(Mülga …)" olan fıkralar atılır.
+- Maddenin içindeki tablolar maddeyle birlikte kalır.
+- İlk maddeden önceki giriş metni (belge adı, karar tarihi vb.) ayrı bir "önsöz" chunk'ı olur.
+
+**Numaralı esaslar**
+- "1.", "2)", "1-" şeklindeki numaralı kurallar madde gibi ele alınır (`madde: "1"`).
+- Token sınırının altındaki kısa belgeler tek chunk olarak tutulur.
+
+**Tablo ağırlıklı belgeler**
+- Her tablo satırı "sütun: değer; sütun: değer" cümlesine çevrilir ve **satır bazlı** chunk yapılır. Boş hücreler yazılmaz.
+- Her satır chunk'ına belge adı ve tablo başlığı eklenir. Böylece hangi yılın ve hangi programın (lisans/lisansüstü) takvimi olduğu her chunk'ta görünür.
+- Çok kısa satırlar (örneğin dönüşüm tablolarının tek değerli satırları) birkaç satırlık gruplar hâlinde birleştirilir.
+
+**Web sayfaları ve bilgilendirmeler**
+- Token sınırının altındaki sayfalar tek chunk olur. Uzun sayfalar `##` başlıklarından, gerekirse paragraf sınırından bölünür.
+- Anahtar–değer tabloları ("Başvuru tarihleri | …") satır cümlesine çevrilir.
+- Erasmus KA131 ve KA171 sayfaları birbirine çok benzediği için chunk başlığında program adı açıkça bulunur.
+- Metindeki bağlantılar korunur; dil modeli bunları yanıtta önerebilir.
+
+**Uzun kılavuzlar ve el kitapları**
+- Önce başlık ya da numaralı bölüm sınırından, ardından paragraf sınırından token sınırına göre bölünür. Ardışık chunk'lar arasında yaklaşık %10–15 örtüşme bırakılır.
+- Bu belgeler çok sayıda chunk ürettiği için arama sonuçlarındaki ağırlıkları değerlendirmede izlenecektir.
+
+**İş akışları ve formlar**
+- İş akışları tek chunk olarak tutulur; adımları bölmek akışın anlamını bozar.
+- Formlar tek chunk olur. Değerleri asıl olarak "bu form nedir, nereden alınır" sorularına yanıt vermektir; başlık ve bağlantı chunk'ta belirgin tutulur.
+
+### 2.4 Tüm chunk'lar için ortak kurallar
+
+- **Bağlam öneki:** Embedding'e giden metnin başına `[Birim] Belge adı > Bölüm > MADDE N` eklenir. Birim öneki (örneğin "Lisans – Öğrenci İşleri" ve "Lisansüstü – Fen Bilimleri Enstitüsü") aynı konudaki lisans ve lisansüstü kurallarının ayrışmasını sağlar.
+- **Uzunluk sınırı:** Sınır karakterle değil, embedding modelinin kendi tokenizer'ıyla ölçülür. Karşılaştırılan modellerden multilingual-e5-large 512 token'da metni kestiği için hedef üst sınır 512 token alınmıştır (bge-m3 8192 token'a kadar destekler).
+- **Kalite filtresi:** OCR'ı bozuk çıkan belge ("Tezlerin Elektronik Ortam İşlemleri") ve 100 karakterin altındaki boş chunk'lar dışarıda bırakılır.
+
+### 2.5 Chunk kaydı
+
+`veriseti/islenmis/chunks.jsonl`, her satır bir chunk:
+
+| Alan | Açıklama |
+|---|---|
+| `chunk_id` | `<belge_id>#<sıra>` |
+| `belge_id`, `baslik`, `birim`, `kategori`, `belge_kodu` | Belgeden gelir |
+| `tip` | `madde`, `numarali`, `tablo_satiri`, `bolum`, `tam_belge`, `onsoz` |
+| `bolum` | Bölüm ya da başlık yolu (yoksa null) |
+| `madde` | "Madde 20" biçiminde (yoksa null); test setindeki etiket biçimiyle aynıdır |
+| `madde_baslik` | Maddenin başlığı ("Amaç", "Ders kaydı" vb.) |
+| `maddeler` | Chunk'ın kapsadığı madde etiketleri; kısa esaslar tek chunk olduğunda birden fazla olabilir. Madde düzeyinde değerlendirmede bu alan kullanılır. |
+| `metin` | Dil modeline verilecek ham chunk metni |
+| `embed_metin` | Bağlam öneki eklenmiş, embedding'e giden metin |
+| `kaynak_url`, `sayfa_url` | Kaynak gösterimi için |
+| `token` | `embed_metin`'in token sayısı |
+
+### 2.6 Test setiyle uyum
+
+- Berat'ın 105 soruluk test setindeki tüm `hedef_etiketler.belge_id` değerleri bilgi tabanıyla eşleşir.
+- Hedeflerin 113'ü "Madde N" biçimindedir; bunlarda madde düzeyinde isabet ölçülür. Geri kalanı ("Tablo 1", "Genel Açıklama", "İş Akışı" vb.) belge düzeyinde değerlendirilir.
+
+### 2.7 Uygulama ve sonuçlar (`scripts/chunk.py`)
+
+- Token sayısı bge-m3 tokenizer'ı ile ölçüldü (multilingual-e5-large aynı XLM-RoBERTa tokenizer'ını kullanır). Chunk üst sınırı, e5'in "passage: " öneki ve özel token'lar için pay bırakılarak **500 token** alındı.
+- Belge tipi otomatik seçiliyor: 3 ya da daha fazla "MADDE N" → madde yapılı; kural kategorisinde numaralı satırlar → numaralı esas; takvim/program/dönüşüm kategorileri ya da tablo payı %60'tan fazla → tablo; sınıra sığan belge → tek chunk; geri kalanı → başlık/paragraf.
+- Sonuç: **279 belge → 2678 chunk**.
+
+| Tip | Chunk |
+|---|---|
+| madde | 836 |
+| tablo_satiri | 980 |
+| bolum (başlık/paragraf) | 721 |
+| tam_belge | 101 |
+| onsoz | 24 |
+| numarali | 16 |
+
+- Token dağılımı: medyan 193, ortalama 258, en büyük 497. 512'yi aşan chunk yok, yani e5 hiçbir chunk'ı kesmiyor.
+- Test setindeki 111 "Madde N" hedefinin **111'i** chunk olarak mevcut.
+- Uygulamada çıkan sorunlar ve çözümleri:
+  - Bazı Word belgelerinde madde ve bent satırları başlık stiliyle yazılmıştı ("## MADDE 5 – …"). 150 karakterden uzun ya da madde/fıkra/bent ile başlayan "başlıklar" paragraf sayıldı.
+  - Tablo satırları "sütun: değer" cümlesine çevrilince sütun adları her satırda tekrarlandığı için token sayısı markdown hâlinden fazla çıktı. Bölme kararları embedding metninin boyutuna göre verildi.
+  - Kısa esaslar (örneğin Sınav Sonuçlarına İtiraz Esasları) tek chunk olduğu için madde etiketleri boş kalıyordu. İçlerindeki "1-", "2)" numaraları `maddeler` alanına yazıldı.
+  - Sınırı aşan iş akışları adım bölünmeden paragraf sınırından parçalandı.
+- Dikkat edilecek nokta: Erasmus KA131 ve KA171 el kitapları 109'ar chunk üretiyor (toplamın yaklaşık %8'i). Retrieval değerlendirmesinde bu belgelerin sonuçları domine edip etmediği izlenecek.
+
+---
+
+## 3. Görsel içerik ve OCR değerlendirmesi (H8)
+
+Ham PDF ve DOCX dosyaları sayfa başına metin miktarı ve sayfanın en az dörtte birini kaplayan görsellere göre tarandı:
+
+- **DOCX'lerdeki görseller** (esaslar, yönergeler, af esasları): kalite belgelerinin başlığındaki logo. Bilgi içermiyor.
+- **Ekran görüntülü sistem kılavuzları** (fbe OBS başvuru/kayıt/ders kaydı kılavuzları, e-Enstitü, Turnitin, Erasmus otomasyon kılavuzları): bilgi büyük ölçüde ekran görüntülerinde. Örneğin OBS Lisansüstü Başvuru Kılavuzu 31 sayfa olduğu hâlde metni yaklaşık 1300 karakter. Bunlar "hangi butona basılır" anlatımı; chatbot için asıl değerleri kılavuzun varlığı ve bağlantısı. Tek ya da birkaç chunk olarak kalıyorlar, OCR'a gerek görülmedi.
+- **Sunumlar** (Erasmus oryantasyon ve bilgilendirme sunumları): sayfalar görsel arka planlı ama metin katmanı var ve metin çıkarılabiliyor.
+- **Taranmış belgeler** (gerçek OCR adayları): "Tezlerin Elektronik Ortam İşlemleri" (metin katmanı bozuk, bilgi tabanından çıkarıldı) ve ce'nin iki ders programı PDF'i (zaten bilgi tabanı dışında). Toplam 3 belge, öncelik düşük.
+
+Sonuç: Bilgi tabanının neredeyse tamamı metin; OCR ya da görsel embedding gerektiren önemli bir içerik yok.
+
+---
+
+## 4. Embedding (H8)
+
+### 4.1 Ortam
+
+- Donanım: NVIDIA RTX 4050 Laptop GPU, 6 GB VRAM. PyTorch 2.11 (CUDA 12.8) GPU'yu görüyor.
+- Kütüphaneler: sentence-transformers 6.3, transformers 5.24. EmbeddingGemma 2 (`embedding_gemma2` mimarisi) eski sürümlerde (transformers 5.6, sentence-transformers 5.5) yüklenmediği için yükseltildi.
+- Ölçülen VRAM kullanımı: bge-m3 float16 yaklaşık 1,1 GB, EmbeddingGemma 2 bfloat16 yaklaşık 1,5 GB. Embedding modelleri 6 GB'a rahatça sığıyor.
+
+### 4.2 Ollama yerine sentence-transformers
+
+Embedding üretimi Ollama yerine doğrudan sentence-transformers ile GPU'da yapıldı:
+- Karşılaştırılan üç modelin ikisi (multilingual-e5-large, EmbeddingGemma 2) Ollama'da resmî olarak bulunmuyor. Ollama'daki modeller GGUF formatında quantize edilmiş olduğundan sonuçlar orijinal modelle birebir aynı olmayabilir.
+- Modellerin beklediği sorgu ve belge önekleri (e5: `query: ` / `passage: `, EmbeddingGemma 2: `Retrieval-query` / `Retrieval-document` prompt'ları) sentence-transformers'ta doğrudan kontrol edilebiliyor.
+- 2678 chunk toplu (batch) olarak encode ediliyor; ek bir sunucu gerekmiyor.
+
+Ollama, dil modelinin lokalde sunulması aşamasında değerlendirilecek.
+
+### 4.3 Kod
+
+- `scripts/embed.py`: model tanımları (önekler, dtype), chunk'ların encode edilmesi. Matrisler `veriseti/islenmis/embeddings/<model>.npy` (L2 normalize, float16) olarak saklanıyor. Yanındaki `<model>.json` model bilgisini, süreleri, VRAM'i ve chunk sırasını tutuyor; chunks.jsonl değişirse eski matrisin kullanılması engelleniyor.
+- `scripts/retrieval.py`:
+  - **Dense arama:** kosinüs benzerliği ile tam arama.
+  - **BM25:** Türkçe küçük harf dönüşümü (İ→i, I→ı) ve ilk 5 karakterle kök bulma.
+  - **Hibrit:** Reciprocal Rank Fusion.
+  - **Değerlendirme:** belge düzeyinde Hit@k/MRR, madde düzeyinde Hit@k/MRR, lisans/lisansüstü çoklu belge Recall@k.
+- `notebooks/01_embedding_karsilastirma.ipynb`: üç modelin embedding'lerini üretiyor, dense/BM25/hibrit yöntemlerini test setiyle karşılaştırıyor; birim kırılımını, kaçırılan soruları ve kapsam dışı soruların skor dağılımını gösteriyor.
+
+### 4.4 İlk karşılaştırma (test seti 1. parti, 90 kapsam içi soru)
+
+Embedding üretimi (2678 chunk, RTX 4050):
+
+| Model | Boyut | Encode süresi | Tepe VRAM |
+|---|---|---|---|
+| bge-m3 (fp16) | 1024 | 28 sn | 1,35 GB |
+| multilingual-e5-large (fp16) | 1024 | 28 sn | 1,33 GB |
+| EmbeddingGemma 2 (bf16) | 768 | 56 sn | 2,90 GB |
+
+Retrieval sonuçları (hibrit = dense + BM25, RRF):
+
+| Yöntem | Belge Hit@1 | Belge Hit@5 | Belge Hit@20 | Belge MRR | Madde Hit@5 | Madde Hit@10 | Lisans/Lisansüstü Recall@10 |
+|---|---|---|---|---|---|---|---|
+| e5-large + BM25 | 0,689 | 0,922 | 0,978 | **0,789** | **0,828** | **0,891** | **0,900** |
+| gemma2 + BM25 | 0,689 | 0,878 | 0,967 | 0,780 | 0,812 | 0,891 | 0,850 |
+| e5-large | 0,689 | 0,856 | 0,944 | 0,762 | 0,750 | 0,812 | 0,817 |
+| bge-m3 | 0,667 | 0,856 | 0,956 | 0,759 | 0,703 | 0,781 | 0,800 |
+| bge-m3 + BM25 | 0,633 | 0,922 | 0,978 | 0,757 | 0,750 | 0,891 | 0,850 |
+| gemma2 | 0,611 | 0,889 | 0,956 | 0,738 | 0,750 | 0,844 | 0,750 |
+| BM25 | 0,578 | 0,933 | 0,978 | 0,726 | 0,797 | 0,875 | 0,850 |
+
+Gözlemler:
+- **BM25 eklemek her modelde madde düzeyindeki isabeti artırıyor** (örneğin bge-m3: Madde Hit@10 0,78 → 0,89). Mevzuat sorularındaki terimler (AGNO, kredi, yatay geçiş, madde numaraları) birebir eşleşmeden fayda görüyor. Hibrit aramanın kullanılması destekleniyor.
+- En iyi sonuç e5-large + BM25. Ancak test seti küçük: 90 soruda bir soru yaklaşık 1,1 puan ediyor ve modeller arasındaki farklar çoğunlukla 1–3 soru. Kesin seçim, test setinin 2. partisi ve reranker eklendikten sonra yapılacak.
+- Reranker ilk 20 adayı yeniden sıralayacağı için kritik metrik Hit@20. Hibrit yöntemlerde belge düzeyinde 0,97–0,98, yani doğru belge neredeyse her zaman aday listesine giriyor.
+- **Kapsam dışı sorular:** Kapsam dışı soruların top-1 embedding skoru ortalamada daha düşük (bge-m3: 0,60 ve 0,72; e5: 0,85 ve 0,88). Ancak dağılımlar örtüşüyor; örneğin bge-m3'te kapsam içi en düşük skor 0,63, kapsam dışı en yüksek skor 0,75. Embedding skoru tek başına güvenilir bir eşik değil, eşik reranker skoru üzerinden belirlenecek. e5 skorları dar bir aralıkta toplandığı için eşik koymaya en az uygun model.
+- Kaçırılan sorularda benzer belgeler karışıyor: YÖK ve YTÜ not dönüşüm tabloları, Çift Anadal/Yan Dal yönergesi ile lisans yönetmeliği. Bu tür hatalar reranker ile düzelebilir.
+
+---
+
+## 5. Reranker (H8)
+
+### 5.1 Aday modeller (ilk deneme)
+
+Türkçe desteği olan, 6 GB VRAM'e sığan, açık lisanslı (Apache-2.0) ve `trust_remote_code` gerektirmeden yüklenebilen dört reranker seçildi:
+
+| Anahtar | Model | Boyut | Neden seçildi |
+|---|---|---|---|
+| bge-v2-m3 | BAAI/bge-reranker-v2-m3 | 568M | En yaygın kullanılan açık çok dilli cross-encoder; raporda öngörülen model |
+| cosmos-tr | ytu-ce-cosmos/modernbert-tr-reranker | 150M | Türkçeye özel; YTÜ Bilgisayar Mühendisliği COSMOS grubu, Qwen3-Reranker-8B'den damıtılmış |
+| qwen3-0.6b | Qwen/Qwen3-Reranker-0.6B | 0.6B | LLM tabanlı; Qwen'in kendi çok dilli ölçümlerinde bge-v2-m3'ün önünde |
+| mxbai-base-v2 | mixedbread-ai/mxbai-rerank-base-v2 | 0.5B | Qwen2 tabanlı, çok dilli |
+
+Dışarıda bırakılanlar: Alibaba-NLP/gte-multilingual-reranker-base (model deposundaki kodun çalıştırılmasını, yani `trust_remote_code`'u gerektiriyor), Jina reranker'ları (CC BY-NC, ticari olmayan lisans), 2B ve üzeri modeller (dil modeliyle birlikte VRAM'e sığmaz).
+
+### 5.2 Yöntem
+
+- Her soru için üç embedding modelinin hibrit (dense + BM25, RRF) ilk 20 adayı alındı. Her reranker bu adayları (soru, chunk `embed_metin`) çiftleri olarak puanladı.
+- Kod: `scripts/retrieval.py` (`RERANKERS`, `rerank`, `auc`, `best_threshold`), `notebooks/02_reranker_karsilastirma.ipynb`.
+
+### 5.3 Sonuçlar (90 kapsam içi soru)
+
+| Aday | Reranker | Belge Hit@1 | Belge Hit@3 | Belge MRR | Madde Hit@3 | Madde Hit@5 | Lisans/Lisansüstü Recall@5 | Süre (20 aday) | Tepe VRAM |
+|---|---|---|---|---|---|---|---|---|---|
+| bge-m3+bm25 | **bge-v2-m3** | 0,767 | **0,944** | 0,847 | 0,844 | **0,906** | 0,817 | 0,30 sn | 2,85 GB |
+| gemma2+bm25 | bge-v2-m3 | **0,778** | 0,933 | **0,851** | 0,844 | 0,891 | **0,833** | | |
+| e5-large+bm25 | bge-v2-m3 | 0,767 | 0,933 | 0,843 | 0,828 | 0,891 | **0,833** | | |
+| gemma2+bm25 | qwen3-0.6b | 0,733 | 0,911 | 0,826 | **0,859** | 0,875 | 0,750 | 1,39 sn | 1,62 GB |
+| e5-large+bm25 | cosmos-tr | 0,733 | 0,878 | 0,813 | 0,797 | 0,875 | 0,817 | **0,20 sn** | **0,69 GB** |
+| gemma2+bm25 | mxbai-base-v2 | 0,733 | 0,889 | 0,815 | 0,812 | 0,828 | 0,717 | 0,80 sn | 1,54 GB |
+| e5-large+bm25 | (rerank yok) | 0,689 | 0,867 | 0,789 | 0,734 | 0,828 | 0,683 | | |
+| bge-m3+bm25 | (rerank yok) | 0,633 | 0,856 | 0,757 | 0,719 | 0,750 | 0,683 | | |
+
+Gözlemler:
+- **Dört reranker da isabeti artırıyor.** En büyük kazanç bge-v2-m3'te: bge-m3+bm25 ile Madde Hit@5 0,75 → 0,91, Belge Hit@3 0,86 → 0,94.
+- **Rerank sonrasında embedding modelinin etkisi çok azalıyor.** Aynı reranker ile üç aday kaynağı arasındaki farklar 1–2 soru. Bu yüzden embedding modeli için bge-m3 ile devam etmek mantıklı: rerank sonrası en iyi Madde Hit@5 ve Belge Hit@3 onunla elde edildi; 8192 token desteği var; kapsam dışı soruları ayırmada embedding'ler içinde en iyisi.
+- Qwen3-0.6B madde düzeyinde bge-v2-m3'e yakın, ancak 4,6 kat yavaş ve lisans/lisansüstü ayrımında zayıf.
+- cosmos-tr en hızlı ve en hafif model (0,69 GB). Dil modeli VRAM'i doldurursa yedek seçenek.
+- mxbai-base-v2 en zayıf sonucu verdi; kapsam dışı sorulara da yüksek skor veriyor.
+
+### 5.4 Eşik ("bulunamadı" kararı, FG-5)
+
+Rerank sonrası en yüksek skor (e5-large+bm25 adayları üzerinde):
+
+| Reranker | AUC | Kapsam içi medyan | Kapsam dışı medyan | En iyi eşik | Eşik altında kalan kapsam içi | Eşiği geçen kapsam dışı |
+|---|---|---|---|---|---|---|
+| bge-v2-m3 | 0,890 | 0,997 | 0,206 | 0,833 | 3 / 90 | 4 / 15 |
+| cosmos-tr | 0,889 | 0,994 | 0,485 | 0,978 | 14 / 90 | 2 / 15 |
+| qwen3-0.6b | 0,880 | 8,93 (logit) | 4,18 | 5,93 | 1 / 90 | 4 / 15 |
+| mxbai-base-v2 | 0,849 | 0,999 | 0,968 | 0,989 | 7 / 90 | 5 / 15 |
+
+- bge-v2-m3 skorları iki uca ayrışıyor (kapsam içi yaklaşık 1, kapsam dışı yaklaşık 0,2). Bu yüzden eşik koymaya en uygun model o.
+- **Eşiği geçen 4 kapsam dışı soru aslında yanlış alarm değil.** Getirilen chunk'larda sorulan şeyin bağlantısı var: müfredat sayfası, Formlar ve Dilekçeler sayfası, Erasmus süreç takvimi, bilgi edinme sayfası. Bu sorularda beklenen davranış zaten "link yönlendirme" olduğu için dil modeli bu chunk'lardaki bağlantıyı verebilir. Gerçek yanlış eşleşme yalnızca TS-101'de (YÖK eşdeğerlik sorusuna YTÜ program tablosu geldi, skor 0,816).
+- Başlangıç eşiği olarak **0,8–0,85** uygun görünüyor. Kesin değer, test setinin 2. partisindeki kapsam dışı sorularla doğrulanacak.
+
+### 5.5 Genişletilmiş karşılaştırma: embedding × reranker matrisi
+
+"Aynı ailenin embedding ve reranker modelleri birlikte daha mı iyi çalışıyor?" sorusunu test etmek için her ailenin **1B altındaki en güncel** modelleri çapraz olarak denendi. mxbai çıkarıldı; e5-large yerine güncel e5-large-instruct alındı.
+
+- Embedding (5): bge-m3, multilingual-e5-large-instruct, EmbeddingGemma 2, Qwen3-Embedding-0.6B, ytu-ce-cosmos/modernbert-tr-embed.
+- Reranker (3): bge-reranker-v2-m3, Qwen3-Reranker-0.6B, ytu-ce-cosmos/modernbert-tr-reranker.
+- e5 ve Gemma ailelerinin 1B altında reranker'ı yok. Gemma tabanlı tek reranker (BAAI/bge-reranker-v2-gemma) 2,5B parametreli; fp16'da 6 GB'a sığmadı (tepe 7,2 GB, paylaşımlı belleğe taştı), bu yüzden kapsam dışı bırakıldı.
+
+Yeni embedding modellerinin üretimi: e5-instruct 28 sn / 1,3 GB, Qwen3-Embedding 109 sn / 2,8 GB, COSMOS 23 sn / 1,9 GB.
+
+**Madde Hit@5** (aynı aile `*`):
+
+| Embedding | dense | hibrit | bge-v2-m3 | qwen3-0.6b | cosmos-tr |
+|---|---|---|---|---|---|
+| bge-m3 | 0,703 | 0,750 | **0,906*** | 0,875 | 0,875 |
+| e5-instruct | 0,781 | 0,797 | **0,906** | 0,875 | 0,891 |
+| gemma2 | 0,750 | 0,812 | **0,906** | 0,875 | 0,891 |
+| qwen3-0.6b | 0,781 | 0,859 | **0,891** | 0,875* | 0,891 |
+| cosmos-tr | 0,766 | 0,828 | **0,906** | 0,875 | 0,875* |
+
+**Belge Hit@3**:
+
+| Embedding | dense | hibrit | bge-v2-m3 | qwen3-0.6b | cosmos-tr |
+|---|---|---|---|---|---|
+| bge-m3 | 0,822 | 0,856 | **0,944*** | 0,911 | 0,867 |
+| e5-instruct | 0,844 | 0,889 | **0,944** | 0,889 | 0,889 |
+| gemma2 | 0,844 | 0,856 | **0,933** | 0,900 | 0,867 |
+| qwen3-0.6b | 0,856 | 0,856 | **0,933** | 0,900* | 0,878 |
+| cosmos-tr | 0,811 | 0,878 | **0,933** | 0,889 | 0,867* |
+
+**Aynı aile etkisi** (reranker'ın kendi ailesinin adaylarıyla sonucu ve diğer dört embedding'in ortalaması):
+
+| Reranker | Metrik | Aynı aile | Diğerleri (ort.) |
+|---|---|---|---|
+| bge-v2-m3 | Madde Hit@5 | 0,906 | 0,902 |
+| qwen3-0.6b | Madde Hit@5 | 0,875 | 0,875 |
+| cosmos-tr | Madde Hit@5 | 0,875 | 0,887 |
+| bge-v2-m3 | Belge MRR | 0,847 | 0,848 |
+| qwen3-0.6b | Belge MRR | 0,814 | 0,826 |
+| cosmos-tr | Belge MRR | 0,811 | 0,812 |
+
+Gözlemler:
+- **Aynı aile avantajı yok.** Reranker yalnızca soru ve chunk metnini görür; embedding'in etkisi sadece aday listesi üzerinden olur. Fark her reranker'da en fazla 1 soru, Qwen ve COSMOS'ta aynı aile ortalamanın altında bile.
+- **Sonucu belirleyen reranker.** bge-v2-m3 her embedding ile en iyi sonucu veriyor (Madde Hit@5 0,89–0,91, Belge Hit@3 0,93–0,94). Rerank sonrasında embedding'ler arasındaki fark en fazla 1 soru.
+- Qwen3-Reranker madde MRR'da biraz önde (0,72–0,74 ve 0,72), ancak 4,6 kat yavaş ve lisans/lisansüstü ayrımında belirgin şekilde zayıf.
+- **Reranker'sız (hibrit) aşamada** yeni modeller bge-m3'ten iyi: Qwen3-Embedding Madde Hit@5 0,86, e5-instruct Belge MRR 0,81, bge-m3 ise 0,75 ve 0,76. Bu fark reranker sonrasında kapanıyor. Hibrit adayların ilk 20'sinde doğru belgenin bulunma oranı e5-instruct'ta 1,00, bge-m3'te 0,98; aday havuzu açısından e5-instruct bir soru daha iyi.
+- Eşik için embedding skorlarının ayırma gücü (AUC): bge-m3 0,90, Qwen3-Embedding 0,90, e5-instruct 0,86, Gemma 0,84, COSMOS 0,81. Reranker'larda AUC 0,88–0,89, ancak bge-v2-m3 skorları iki uca ayrıştığı için eşik koymaya en elverişli model.
+
+### 5.6 Seçim
+
+**Embedding: bge-m3 + BM25 (RRF), reranker: bge-reranker-v2-m3, eşik yaklaşık 0,83.**
+- Reranker sonrası en iyi sonuç (Madde Hit@5 0,906, Belge Hit@3 0,944) bu eşleşmeyle elde edildi ve diğer embedding'lerle fark yok. Bu yüzden embedding değiştirmek bir kazanç sağlamıyor.
+- Raporda öngörülen bileşenlerle örtüşüyor.
+- Alternatif: e5-instruct + BM25 (aday havuzunda doğru belge oranı 1,00). Test setinin 2. partisinde bge-m3'ün aday havuzunda belge kaçırması artarsa değerlendirilecek.
+
+---
+
+## 6. Dil modeli deneyleri (H8–H9)
+
+### 6.1 Düzen
+
+- **Bağlamlar önceden hazırlanıyor** (`scripts/build_contexts.py`). Her embedding (bge-m3, EmbeddingGemma 2, COSMOS) için test sorularına hibrit arama + bge-reranker-v2-m3 uygulanıyor; ilk 10 chunk, top-1 skoru ve eşik kararı `veriseti/degerlendirme/baglamlar/<embedding>.jsonl` dosyasına yazılıyor. Böylece tüm dil modelleri birebir aynı bağlamla karşılaştırılıyor ve Colab'de yalnızca dil modeli çalışıyor.
+- **Prompt** (`scripts/prompt.py`): Reranker sonrası ilk 5 chunk numaralandırılarak veriliyor ([1]…[5]); her chunk'ın başında birim, belge, bölüm, madde ve kaynak bağlantısı var. Sistem talimatının kuralları:
+  - yalnızca belgelere dayanmak, belgede yoksa "bilgi bulunamadı" demek ve varsa bağlantı önermek,
+  - her bilgiye [n] ile atıf yapmak,
+  - lisans/lisansüstü ayrımına dikkat etmek,
+  - sayı ve tarihleri belgedeki gibi aktarmak,
+  - kısa yanıt vermek.
+- **Üretim** (`scripts/generate.py`): greedy decoding (örnekleme yok), en fazla 400 token, düşünme modu kapalı. Hassasiyet: full (bf16/fp16), 8bit (LLM.int8), 4bit (NF4). Yarıda kalan deney kaldığı yerden devam ediyor.
+- **Colab** (`notebooks/03_dil_modeli_colab.ipynb`): Her deney için yalnızca deney numarası değişiyor. Sonuçlar Drive'a yazılıyor (`<deney>.jsonl` ve `deneyler_ozet.csv`).
+- Lokal doğrulama: Qwen3.5-0.8B ile 3 soruda hat uçtan uca çalıştı (girdi yaklaşık 2500–3000 token, 2,5 GB VRAM).
+
+### 6.2 Model seçimi
+
+| Aile | Küçük (≈4B) | Büyük | Neden |
+|---|---|---|---|
+| Qwen | Qwen3.5-4B | Qwen3.5-9B | Ailenin en güncel sürümü (Şubat 2026), Apache-2.0, 200'den fazla dil |
+| Gemma | Gemma 4 E4B-it | Gemma 4 12B-it | En güncel Gemma (Mart/Mayıs 2026), Apache-2.0 |
+| Mistral | Ministral 3 3B | Ministral 3 8B | Aralık 2025 sürümü, Apache-2.0, erişim onayı gerektirmiyor; 3B/8B/14B boyutlarında aynı aile. Resmî dil listesinde Türkçe yok, deneyle ölçülecek |
+
+Değerlendirilip seçilmeyenler:
+- **Aya (Cohere):** Tiny Aya ve Aya Expanse Türkçeyi destekliyor, ancak CC BY-NC lisanslı ve Hugging Face'te erişim onayı (lisans kabulü ve token) gerektiriyor. Kurulum kolaylığı için Ministral 3 tercih edildi.
+- **Phi-4 (Microsoft):** Phi-4-mini (3,8B) resmî olarak Türkçeyi destekliyor, ancak Şubat 2025 sürümü; büyük modeli Phi-4 (14B) ise ağırlıklı olarak İngilizce. Ministral 3 Türkçede zayıf kalırsa yedek aile.
+- **GLM (Zhipu):** En küçük metin modeli GLM-4.7-Flash, 31B parametreli MoE (bf16'da 62 GB). GLM-4.6V-Flash (10B) ise görsel model.
+- **DeepSeek:** Güncel modeller (V4) yüzlerce milyar parametreli. Tek küçük model DeepSeek-R1-0528-Qwen3-8B; Qwen3-8B'den damıtılmış ve sürekli düşünme modunda çalışan bir akıl yürütme modeli, aslında Qwen ailesinden.
+- **Kimi (Moonshot):** En küçükleri 16B MoE (Moonlight-16B-A3B, Kimi-VL-A3B; 2025). Küçük boyutlu bir modelleri yok, Türkçe desteği belirtilmemiş ve model deposundaki kodun çalıştırılmasını (`trust_remote_code`) gerektiriyor.
+- Bu üç ailenin hiçbiri hedef dağıtım ortamına (6 GB VRAM) sığmıyor.
+- **COSMOS Turkish-Gemma-4b-T1-Scout:** Türkçe ama web arama ajanı olarak (araç çağrısı) eğitilmiş; RAG soru-cevap için uygun değil.
+
+### 6.3 Deney planı
+
+1. aşamada embedding bge-m3 sabit tutularak:
+- 4B modeller full ve 4bit (6 deney),
+- büyük modeller full ve 4bit (6 deney, Colab Pro A100),
+- isteğe bağlı olarak 4B modellerin 8bit hâli (2 deney).
+
+2. aşamada en iyi model, EmbeddingGemma 2 ve COSMOS bağlamlarıyla tekrar çalıştırılacak. Embedding'lerin reranker sonrası farkı 1 soru civarında olduğundan, dil modeli seçimi önce sabit bağlamla yapılıyor.
