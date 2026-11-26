@@ -28,16 +28,24 @@ Ara_Proje/
 ├── dokumanlar/
 │   ├── literatur/             # 26 makalelik doğrulanmış literatür taraması (Excel, CSV, README)
 │   ├── mimari/                # 3 katmanlı RAG sistem mimarisi ve geri dönüş diyagramları
-│   └── modeller/              # Gemma 3/4 ve Qwen 3 (1B–9B) dil modeli araştırma tablosu
+│   ├── modeller/              # Gemma 3/4 ve Qwen 3 (1B–9B) dil modeli araştırma tablosu
+│   └── calisma_notlari.md     # Parçalama, embedding, reranker ve dil modeli teknik çalışma notları
+├── notebooks/                 # Deney ve karşılaştırma defterleri (chunking, retrieval, Colab LLM)
 ├── rapor/                     # Overleaf uyumlu LaTeX ara rapor kaynak dosyaları (RDTemplate.tex, kaynaklar.bib)
-├── veriseti/                  # Ham belgeler, işlenmiş veri seti, değerlendirme seti ve link ağacı
+├── veriseti/                  # Ham belgeler, işlenmiş veri seti, değerlendirme seti, SFT seti ve link ağacı
 │   ├── islenmis/
-│   │   └── belgeler.jsonl     # 279 resmi belgeden oluşan ana bilgi tabanı
+│   │   ├── belgeler.jsonl     # 279 resmi belgeden oluşan ana bilgi tabanı
+│   │   ├── chunks.jsonl       # Belge türüne duyarlı parçalanmış 2.678 bilgi parçası (chunk)
+│   │   └── embeddings/        # 5 embedding modeli için önceden hesaplanmış vektör matrisleri (.npy)
 │   ├── degerlendirme/
-│   │   └── test_seti_1_parti.jsonl # 105 soruluk etiketli 1. parti test soru seti (80 kaynaklı + 10 karşılaştırma + 15 kapsam dışı)
+│   │   ├── test_seti_1_parti.jsonl # 105 soruluk 1. parti test soru seti (TS-001..TS-105)
+│   │   ├── test_seti_2_parti.jsonl # 62 soruluk 2. parti test soru seti (TS-106..TS-167)
+│   │   └── test_seti.jsonl         # 167 soruluk birleştirilmiş tam altın standart değerlendirme seti
+│   ├── sft/
+│   │   └── sft_taslak.jsonl   # Sıfır veri sızıntılı 70 SSS sorusundan üretilmiş 187 örneklik SFT veri seti
 │   ├── linkler.json           # 2000+ düğümlü web bağlantı ağacı
 │   └── kaynaklar.json         # Belge URL ve meta verileri
-├── scripts/                   # Veri kazıma, dönüştürme ve link ağacı betikleri
+├── scripts/                   # Veri kazıma, dönüştürme, parçalama, embedding, retrieval ve yanıt üretim betikleri
 ├── requirements.txt           # Python kütüphane bağımlılıkları
 └── README.md
 ```
@@ -46,12 +54,14 @@ Ara_Proje/
 
 - [x] Veri toplama ve dönüştürme (`veriseti/` - 279 resmi belge, 126 SSS)
 - [x] Akademik literatür taraması ve kurumsal fizibilite analizi (26 makale, Ara Rapor Bölüm 1 & 2)
-- [ ] Chunking ve embedding modeli karşılaştırması (BGE-M3, TR-MTEB / TurkColBERT, Türkçe MiniLM)
-- [x] Test soru seti oluşturma — 1. Parti (`veriseti/degerlendirme/test_seti_1_parti.jsonl` - 80 standart soru + 10 lisans/lisansüstü farklı soru + 15 kapsam dışı soru = 105 soru)
-- [ ] Test soru seti — 2. Parti (Staj, Erasmus ve FBE odaklı +50 soru ile ~155 soruya tamamlama)
-- [ ] Retrieval + reranker (bge-reranker-v2-m3)
+- [x] Chunking ve embedding modeli karşılaştırması (`veriseti/islenmis/chunks.jsonl` - 2.678 chunk; `bge-m3`, `e5-instruct`, `gemma2`, `qwen3-0.6b`, `cosmos-tr`)
+- [x] Test soru seti oluşturma — 1. Parti (`veriseti/degerlendirme/test_seti_1_parti.jsonl` - 80 standart soru + 10 lisans/lisansüstü farklı soru + 15 kapsam dışı/link soru = 105 soru)
+- [x] Test soru seti — 2. Parti (`veriseti/degerlendirme/test_seti_2_parti.jsonl` - 62 yeni soru; toplam **167 soruluk** `test_seti.jsonl`: 118 kaynaklı, 15 lisans/lisansüstü ayrımlı, 23 bulunamadı, 11 link yönlendirme)
+- [x] Retrieval + reranker (`bge-m3 + BM25 (RRF)` + `bge-reranker-v2-m3`, karar eşiği $\tau = 0.83$)
 - [x] Dil modeli araştırma tablosu (`dokumanlar/modeller/dil_modeli_arastirma_tablosu.md` - Gemma 3/4 ve Qwen 3 1B–9B ailesi)
-- [ ] Dil modeli seçimi ve QLoRA adaptasyonu (Gemma 4, Qwen 3)
+- [x] İnce ayar (SFT) veri seti taslağı (`veriseti/sft/sft_taslak.jsonl` - test setinde kullanılmayan 70 SSS sorusundan çoğaltılmış 187 `(bağlam, soru, cevap)` ve `messages` örneği)
+- [x] Ara Rapor-2 Sistem Tasarımı yazımı (`rapor/RDTemplate.tex` - Bölüm 3.1 Sistemin Genel Görünümü ve Önerilen Metot, Bölüm 3.2 Materyal ve Veri Kümesi)
+- [ ] Dil modeli seçimi ve QLoRA adaptasyonu (Gemma 3/4, Qwen 3)
 - [ ] Backend servisi ve sohbet arayüzü
 - [ ] Uçtan uca değerlendirme (RAGAS metrikleri ve insan değerlendirmesi)
 
@@ -86,8 +96,10 @@ Toplam **279 belge**. Ham dosyalar (pdf, docx, html, xlsx) site klasörlerinde, 
 
 | Dosya | Açıklama |
 |---|---|
-| `veriseti/islenmis/belgeler.jsonl` | Bilgi tabanı; her satır bir belge. Embedding'e giden veri buradan üretilir. |
-| `veriseti/degerlendirme/test_seti_1_parti.jsonl` | Etiketli değerlendirme test soru seti (1. parti, 105 soru): 80 belge/SSS kaynaklı soru, 10 lisans/lisansüstü cevabı farklı karşılaştırma sorusu ve 15 bilgi tabanında olmayan kapsam dışı soru; her soru için doğru cevap, kaynak belge ve madde numarası içerir (`test_seti.jsonl` ile eşleniktir). |
+| `veriseti/islenmis/belgeler.jsonl` | Bilgi tabanı; her satır bir belge (279 belge). Parçalama hattına giden veri buradan üretilir. |
+| `veriseti/islenmis/chunks.jsonl` | Belge türüne duyarlı parçalanmış 2.678 bilgi parçası (`bolum`: 1.073, `madde`: 947, `tablo_satiri`: 475, `tam_belge`: 126, `soru_cevap`: 44, `kucuk_tablo`: 13). |
+| `veriseti/degerlendirme/test_seti.jsonl` | Altın standart değerlendirme test soru seti (**167 soru**: 1. parti `test_seti_1_parti.jsonl` 105 soru + 2. parti `test_seti_2_parti.jsonl` 62 soru; 118 kaynaklı yanıt, 15 lisans/lisansüstü ayrımlı yanıt, 23 bulunamadı, 11 link yönlendirme). Her soru için birebir `kanit` metni, `madde`, `soru_bicimi` ve `beklenen_link` alanlarını içerir. |
+| `veriseti/sft/sft_taslak.jsonl` | İnce ayar (SFT) veri seti taslağı (**187 örnek**): test setine alınmayan 70 SSS sorusundan çoğaltılmış 141 kaynaklı yanıt, 34 çekimser kalma (`bulunamadi`) ve 12 link yönlendirme örneği; üst-5 hibrit arama bağlamı ve `scripts/prompt.py` uyumlu `messages` içerir. |
 | `veriseti/linkler.json` | Sitelerin link ağacı (~2000 düğüm): site > menü > sayfa > dosya/dış bağlantı/e-posta. Chatbot cevabı bilgi tabanında bulamadığında ya da bir belgenin nereden alınacağı sorulduğunda bağlantı önermek için. |
 | `veriseti/kaynaklar.json` | Her ham dosyanın kaynak URL'si, bulunduğu sayfa ve başlığı. |
 | `veriseti/*/sikca sorulan sorular/sss.jsonl` | Sıkça sorulan sorular (ogi 73, elk 12, ce 41). Bilgi tabanına **dahil edilmez**; SFT ve test seti için ayrı tutulur. |

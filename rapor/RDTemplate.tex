@@ -524,7 +524,126 @@ Proje, 7 Ekim 2026 ile 25 Aralık 2026 tarihleri arasında, Pazartesi başlangı
 İki kişilik ekipte birbirine bağımlı olmayan işler paralel yürütülecektir: test soru setinin hazırlanması retrieval çalışmalarıyla, backend ve arayüz geliştirme ise fine-tune çalışmalarıyla eş zamanlı planlanmıştır. Projedeki en riskli adım, gerekli görülmesi halinde yapılacak fine-tune işlemidir; bu adım aksarsa sistem, fine-tune edilmemiş model ve RAG ile çalışmaya devam edebilecek şekilde tasarlanmıştır. Uçtan uca test ve değerlendirme iş paketinin son haftaya kadar uzatılması da olası gecikmeler için zaman payı bırakmaktadır.
 
 % =====================================================================
-%   KAYNAKÇA (Ara Rapor-1'de atıf yapılan çalışmalar)
+%   BÖLÜM 3: SİSTEM TASARIMI (ARA RAPOR-2 KAPSAMI)
+% =====================================================================
+\newpage
+\section{Sistem Tasarımı}
+\label{sec:tasarim}
+
+\subsection{Sistemin Genel Görünümü ve Önerilen Metot}
+\label{subsec:onerilen_metot}
+Bu çalışmada, Yıldız Teknik Üniversitesi (YTÜ) öğrencilerinin yönetmelik, yönerge, senato esasları, staj/proje kılavuzları, akademik takvimler ve Erasmus+ süreçlerine ilişkin sorularını resmi belgelere dayanarak yanıtlayan geri-getirim destekli üretim (Retrieval-Augmented Generation -- RAG) tabanlı bir soru-cevap sistemi tasarlanmıştır. Önerilen sistem; (i) resmi belgelerin toplanması, yapısal olarak temizlenmesi, belge türüne duyarlı parçalama (chunking) kurallarıyla bilgi parçalarına ayrılması ve yoğun vektör indekslerinin oluşturulmasını kapsayan \textbf{Çevrimdışı Bilgi Tabanı Hazırlama Hattı} ile (ii) öğrenci sorusunun hibrit arama, çapraz kodlayıcı (cross-encoder) yeniden sıralama, güven eşiği kontrolü ve büyük dil modeli (LLM) tabanlı yanıt üretiminden geçtiği \textbf{Çevrimiçi Sorgu ve Yanıt Üretim Hattı} olmak üzere iki ana fazdan oluşmaktadır. Sistemin uçtan uca akış mimarisi Şekil~\ref{fig:algoritma_semasi} ile gösterilmiştir.
+
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{\includegraphics{assets/algoritma_semasi.png}}
+\caption{Önerilen RAG tabanlı YTÜ mevzuat ve öğrenci işleri soru-cevap sisteminin uçtan uca algoritma ve veri akış şeması.}
+\label{fig:algoritma_semasi}
+\end{figure}
+
+Çevrimdışı hazırlık fazında dört resmi YTÜ web kaynağından toplanan PDF, Word (\texttt{.docx}/\texttt{.doc}), Excel (\texttt{.xlsx}) ve HTML belgeleri tablo ve başlık yapıları korunarak Markdown tabanlı ortak bir JSONL şemasına (\texttt{belgeler.jsonl}) dönüştürülmektedir. Ardından her belge, yapısal özelliklerine göre madde tabanlı (\texttt{madde}), tablo satırı/küçük tablo tabanlı (\texttt{tablo\_satiri}, \texttt{kucuk\_tablo}), soru-cevap çifti tabanlı (\texttt{soru\_cevap}), başlık bölümü tabanlı (\texttt{bolum}) veya kısa tam belge (\texttt{tam\_belge}) stratejileriyle parçalanmaktadır. Her parçanın başına birim, kategori, belge kodu, belge başlığı ve varsa madde numarasından oluşan yapısal bir üst-bilgi (\texttt{embed\_metin}) eklenmekte; böylece yoğun (dense) vektör temsillerinin ve kelime tabanlı indekslerin belge bağlamını (ör.\ lisans ve lisansüstü ayrımını) koruması sağlanmaktadır.
+
+Çevrimiçi sorgu fazında kullanıcının doğal dilde yönelttiği soru $q$, iki paralel geri-getirme kanalından geçirilir:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Yoğun (Dense) Anlamsal Arama:} Soru metni çok dilli embedding modeli (\texttt{BAAI/bge-m3}) ile birim uzunluklu $\mathbf{e}_q \in \mathbb{R}^{d}$ vektörüne dönüştürülür ve tüm bilgi parçalarının önceden hesaplanmış vektör matrisi $\mathbf{E}$ ile kosinüs benzerliği ($\mathbf{E}\mathbf{e}_q$) üzerinden en yüksek skorlu ilk $k=20$ aday parça seçilir.
+  \item \textbf{Seyrek (Sparse) Anahtar Kelime Araması (BM25):} Türkçe eklemeli yapıyı normalize etmek amacıyla kelimelerin ilk 5 karakterini kök olarak alan (F5 stemming) Okapi BM25 ($k_1=1{,}5$, $b=0{,}75$) indeksi çalıştırılarak belge kodu (\texttt{YÖ-075}, \texttt{DD-125}, \texttt{FR-0294}), ders kodu (\texttt{BLM3010}) ve madde numarası gibi tam eşleşmeleri yakalayan ilk $k=20$ aday parça getirilir.
+\end{enumerate}
+
+Her iki kanaldan gelen sıralı aday listeleri, skor ölçeklerinden bağımsız bir birleştirme sağlayan \textbf{Reciprocal Rank Fusion (RRF, $k_{\text{rrf}}=60$)} algoritmasıyla tek bir aday havuzunda birleştirilir. Birleştirilen aday havuzundaki parçalar, soru ile parça metnini birlikte (joint attention ile) değerlendiren çapraz kodlayıcı yeniden sıralayıcı (\textbf{Cross-Encoder Reranker} -- \texttt{BAAI/bge-reranker-v2-m3}) tarafından yeniden puanlanır ve en yüksek skorlu üst-$N=5$ parça seçilir.
+
+Yeniden sıralama sonrasında en yüksek skorlu birinci parçanın ($\text{top-1}$) reranker olasılık skoru $s_1$, deneysel ROC/AUC analizi ile belirlenen karar eşiği $\tau = 0{,}83$ ile karşılaştırılır:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Bilgi Tabanı Dışı / Yönlendirme Dalı ($s_1 < \tau$):} Sorunun bilgi tabanındaki belgelerle yeterli örtüşmeye sahip olmadığına karar verilerek dil modelinin halüsinasyon üretmesi engellenir. Kullanıcıya bilginin mevcut belgelerde yer almadığı bildirilir ve \texttt{linkler.json} indeksinden soruyla en ilişkili resmi YTÜ web sayfası veya form bağlantısı önerilir.
+  \item \textbf{Kaynaklı Yanıt Üretim Dalı ($s_1 \ge \tau$):} Seçilen üst-$5$ bilgi parçası, numaralandırılmış kaynak başlıklarıyla (\texttt{[1]}..\texttt{[5]}) sistem istemi (\texttt{prompt.py}) şablonuna yerleştirilir ve dil modeline iletilir. Sistem istemi; yalnızca verilen kaynaklardaki bilgilerin kullanılmasını, kullanılan her kuralın sonuna köşeli parantezle kaynak numarasının (\texttt{[1]}, \texttt{[2]}) eklenmesini, lisans ve lisansüstü kuralları farklıysa yanıtın \emph{``Lisans:''} ve \emph{``Lisansüstü:''} başlıklarıyla ayrıştırılmasını ve kaynaklar yetersiz kaldığında tahmin yürütülmemesini zorunlu kılar.
+\end{itemize}
+
+\subsection{Materyal ve Veri Kümesi}
+\label{subsec:materyal_veri}
+Proje kapsamında oluşturulan veri kümesi; (i) geri-getirme bilgi tabanını oluşturan resmi mevzuat ve süreç belgeleri (\texttt{belgeler.jsonl} ve \texttt{chunks.jsonl}), (ii) kapsam dışı sorularda yönlendirme amacıyla kullanılan bağlantı indeksi (\texttt{linkler.json}), (iii) geri-getirme ve yanıt üretim başarımını ölçmek üzere hazırlanan 167 soruluk altın standart değerlendirme test seti (\texttt{test\_seti.jsonl}) ve (iv) dil modelinin kaynak gösterme ve kapsam dışı sorularda çekimser kalma davranışını pekiştirmek için hazırlanan 187 örneklik ince ayar veri seti (\texttt{sft\_taslak.jsonl}) olmak üzere dört bileşenden oluşmaktadır.
+
+\subsubsection{Resmi Belge Koleksiyonu ve Ön İşleme}
+Bilgi tabanı, YTÜ öğrencilerinin akademik süreçlerde en sık başvurduğu dört resmi web kaynağından (\texttt{ogi.yildiz.edu.tr}, \texttt{fbe.yildiz.edu.tr}, \texttt{ce.yildiz.edu.tr} ve \texttt{erasmus.yildiz.edu.tr}) derlenmiştir. Ham veri toplama aşamasında toplam 329 dosya ve web sayfası incelenmiş; 166 boş matbu form/şablon, kişisel veri içeren 4 öğrenci listesi, yalnızca görselden oluşan ve metin değeri taşımayan 9 taranmış dosya ile yürürlükten kalkmış eski mevzuat kopyaları elenmiştir. Taranmış PDF formatında bulunan 2026--2027 eğitim-öğretim yılı Bilgisayar Mühendisliği haftalık ders programları (\texttt{LisansV6}, \texttt{LisansustuV4}, \texttt{BT\_V5}, \texttt{SiberGuvenlikV3}) ve ÇDTP görev tanımı belgeleri yüksek doğruluklu yapısal metne dönüştürülerek bilgi tabanına dahil edilmiştir. Ön işleme sonucunda \texttt{belgeler.jsonl} içerisinde toplam \textbf{279 belge} (1,92 MB metin), birebir aynı içeriği tekrar eden bir FBE web sayfasının (\emph{Tezlerin Elektronik Ortam İşlemleri}) çıkarılmasıyla da aktif parçalama hattında \textbf{278 tekil belge} elde edilmiştir. Belgelerin birimlere ve dosya türlerine göre dağılımı Tablo~\ref{tab:belge_dagilimi} ile verilmiştir.
+
+\begin{table}[H]
+\centering
+\caption{Bilgi tabanındaki resmi belgelerin ve oluşturulan bilgi parçalarının (chunk) birimlere göre dağılımı.}
+\label{tab:belge_dagilimi}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.3cm} X >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{2.2cm}}
+\toprule
+\textbf{Birim Kodu} & \textbf{Kapsanan Resmi Kaynak ve Belge Türleri} & \textbf{Belge Sayısı} & \textbf{Chunk Sayısı} & \textbf{Ortalama Chunk/Belge} \\
+\midrule
+\texttt{ogi} & Öğrenci İşleri Daire Başkanlığı (1 yönetmelik, 21 yönerge, 15 senato esas ve ilkesi, 3 öğrenci affı esası, 49 iş akışı, 17 form, 22 bilgilendirme, 1 akademik takvim, 2 YÖK not dönüşüm tablosu, 1 sayfa) & 132 & 1.073 & 8,1 \\
+\texttt{erasmus} & Erasmus+ Koordinatörlüğü (32 süreç sayfası, KA131/KA171 el kitapları, çağrı metinleri, hibe tabloları ve otomasyon kılavuzlarından oluşan 34 ek belge) & 66 & 725 & 11,0 \\
+\texttt{fbe} & Fen Bilimleri Enstitüsü (6 lisansüstü mevzuat/esas, 11 sistem kılavuzu, 3 akademik takvim, 11 bilgilendirme sayfası, tez yazım kılavuzu ve kontenjan/dönüşüm tablolarından oluşan 14 ek belge) & 45 & 627 & 13,9 \\
+\texttt{ce} & Bilgisayar Mühendisliği Bölümü (21 staj yönerge/takvim/dilekçe belgesi, 4 haftalık ders programı, 4 ara/bitirme projesi esası, 4 ÇDTP duyuru ve proje belgesi, 2 komisyon/koordinatörlük belgesi) & 35 & 226 & 6,5 \\
+\texttt{elk} & Elektrik-Elektronik Fakültesi (39 sayfalık kapsamlı YTÜ Öğrenci Rehberi) & 1 & 27 & 27,0 \\
+\midrule
+\textbf{Toplam} & \textbf{5 Birim / 24 Alt Kategori (\texttt{linkler.json}: 279 yönlendirme bağlantısı)} & \textbf{279 (278 aktif)} & \textbf{2.678} & \textbf{9,6} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Belge Türüne Duyarlı Parçalama (Chunking) Yapısı}
+Mevzuat belgelerinde sabit karakter uzunluklu parçalama yapılması madde sınırlarını ve tablo satırlarını bozduğundan, \texttt{scripts/chunk.py} betiği ile belge yapısını tanıyan kural tabanlı bir parçalama hattı geliştirilmiştir. Token sayımı çok dilli \texttt{BAAI/bge-m3} tokenizer'ı ile yapılmış; çok uzun maddeler ve bölümler en fazla 500 token (100 token örtüşme), çok satırlı tablolar ise sütun başlıkları her satırda \texttt{``Başlık: Değer; Başlık: Değer''} biçiminde tekrarlanarak en fazla 450 token olacak şekilde bölünmüştür. Oluşturulan \textbf{2.678 bilgi parçasının} (\texttt{chunks.jsonl}) parçalama stratejilerine göre dağılımı Tablo~\ref{tab:chunk_tipleri} ile özetlenmiştir.
+
+\begin{table}[H]
+\centering
+\caption{Bilgi tabanındaki 2.678 parçanın (chunk) yapısal parçalama tiplerine göre dağılımı.}
+\label{tab:chunk_tipleri}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.4cm} >{\centering\arraybackslash}p{1.6cm} >{\centering\arraybackslash}p{1.5cm} >{\centering\arraybackslash}p{2.3cm} X}
+\toprule
+\textbf{Chunk Tipi} & \textbf{Adet} & \textbf{Oran (\%)} & \textbf{Token (Medyan / Maks.)} & \textbf{Uygulama Kuralı} \\
+\midrule
+\texttt{bolum} & 1.073 & 40,1 & 254 / 521 & Başlık (\texttt{\#\#}) veya paragraf sınırlarına göre bölünen kılavuz, el kitabı ve bilgilendirme sayfaları \\
+\texttt{madde} & 947 & 35,4 & 166 / 546 & Yönetmelik, yönerge ve senato esaslarında \texttt{MADDE N} veya \texttt{Geçici Madde N} sınırlarına göre ayrılan maddeler \\
+\texttt{tablo\_satiri} & 475 & 17,7 & 322 / 499 & Akademik takvim, not dönüşüm (DD-039, YÖK), ders programı ve kontenjan tablolarının sütun başlıklı satır grupları \\
+\texttt{tam\_belge} & 126 & 4,7 & 188 / 445 & Tek parçada bütünlüğü korunan kısa iş akışları (\texttt{İA-*}), formlar (\texttt{FR-*}) ve kısa duyurular ($\le 400$ token) \\
+\texttt{soru\_cevap} & 44 & 1,6 & 138 / 503 & Erasmus+ SSS belgelerindeki numaralı soru-cevap çiftleri \\
+\texttt{kucuk\_tablo} & 13 & 0,5 & 155 / 408 & Bütün olarak tek parçaya sığan küçük özet ve hibe tabloları \\
+\midrule
+\textbf{Toplam} & \textbf{2.678} & \textbf{100,0} & \textbf{219 / 546} & \textbf{Tüm parçalara yapısal üst-bilgi (\texttt{embed\_metin}) eklenmiştir} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Altın Standart Değerlendirme Test Soru Seti ve SFT Veri Kümesi}
+Geri-getirme modellerinin (\texttt{Hit@k}, \texttt{MRR@20}, \texttt{Recall@k}), yeniden sıralayıcıların, karar eşiğinin ($\tau$) ve dil modellerinin uçtan uca başarımını ölçmek amacıyla iki parti halinde toplam \textbf{167 soruluk} altın standart değerlendirme test veri kümesi (\texttt{veriseti/degerlendirme/test\_seti.jsonl}) oluşturulmuştur. Birinci parti (\texttt{test\_seti\_1\_parti.jsonl}, 105 soru; \texttt{TS-001}..\texttt{TS-105}) ağırlıklı olarak yönetmelik ve yönerge maddelerini, lisans/lisansüstü karşılaştırmalarını ve temel kapsam dışı senaryoları; ikinci parti (\texttt{test\_seti\_2\_parti.jsonl}, 62 soru; \texttt{TS-106}..\texttt{TS-167}) ise birinci partide az temsil edilen tablo, kılavuz bölümü, kısa iş akışı/form, staj ve FBE mevzuatı, yakın çeldirici kapsam dışı sorular ile \texttt{linkler.json} yönlendirme senaryolarını kapsamaktadır.
+
+Değerlendirme ile ince ayar (SFT) aşamaları arasında veri sızıntısını (data leakage) kesin olarak önlemek amacıyla, ÖİDB (\texttt{ogi}: 73), Bilgisayar Mühendisliği (\texttt{ce}: 41) ve Elektrik-Elektronik Fakültesi (\texttt{elk}: 12) SSS sayfalarından toplanan toplam \textbf{126 SSS sorusu} tek tek denetlenerek ayrıştırılmıştır:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Değerlendirme Test Seti (\texttt{test\_seti.jsonl} -- 167 Soru):} 56 adet SSS sorusu (1.\ partide 45, 2.\ partide 11) ile doğrudan mevzuat belgelerinden, tablolardan ve kılavuzlardan uzman incelemesiyle yazılan 111 soru birleştirilerek toplam 167 test sorusu oluşturulmuştur. Kapsam içi her sorunun \texttt{hedef\_etiketler} alanında hedef \texttt{belge\_id}, resmi \texttt{madde} etiketi (\texttt{Madde N} / \texttt{Geçici Madde N} veya \texttt{null}) ve ilgili belgenin \texttt{belgeler.jsonl} metninde birebir geçen 20--150 karakterlik \texttt{kanit} (verbatim kanıt metni) yer almaktadır. Ayrıca gerçek öğrenci sorgularındaki çeşitliliği ölçmek üzere sorular beş farklı ifade biçimiyle (\texttt{normal}: 122, \texttt{gunluk}: 19, \texttt{birlesik}: 11, \texttt{kisa}: 8, \texttt{yazim\_hatali}: 7) etiketlenmiştir.
+  \item \textbf{İnce Ayar (SFT) Veri Seti Taslağı (\texttt{veriseti/sft/sft\_taslak.jsonl} -- 187 Örnek):} Test setinde hiçbir şekilde kullanılmayan \textbf{70 adet SSS sorusu} yalnızca SFT eğitim seti için ayrılmıştır. Bu 70 SSS sorusunun bilgi tabanında karşılığı bulunan 47 tanesi üçer farklı öğrenci ifadesiyle (\texttt{normal}, \texttt{gunluk}, \texttt{kisa}/\texttt{yazim\_hatali}) yeniden yazılarak 141 kaynaklı örnek (\texttt{kaynakli\_yanit}); bilgi tabanı kapsamı dışında kalan 17 tanıtım/kariyer SSS sorusu ile 6 dış portal SSS sorusu ise ikişer farklı öğrenci ifadesiyle çoğaltılarak 34 çekimser kalma (\texttt{bulunamadi}) ve 12 bağlantı yönlendirme (\texttt{link\_yonlendirme}) negatif örneği üretilmiştir. Her SFT örneği için hibrit geri-getirme hattı (\texttt{bge-m3} + \texttt{BM25}, RRF) çalıştırılarak üst-5 belge parçası çekilmiş ve \texttt{scripts/prompt.py} şablonuyla tam uyumlu \texttt{(baglam, soru, cevap)} üçlüleri ile \texttt{messages} dizileri oluşturulmuştur.
+\end{itemize}
+
+Değerlendirme test setinin ve SFT veri setinin davranış türlerine göre dağılımı Tablo~\ref{tab:test_sft_dagilimi} ile sunulmuştur.
+
+\begin{table}[H]
+\centering
+\caption{Değerlendirme test veri kümesi (167 soru) ve SFT ince ayar veri kümesinin (187 örnek) beklenen davranış türlerine göre dağılımı.}
+\label{tab:test_sft_dagilimi}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.6cm} >{\centering\arraybackslash}p{1.5cm} >{\centering\arraybackslash}p{1.5cm} >{\centering\arraybackslash}p{1.6cm} >{\centering\arraybackslash}p{1.6cm} X}
+\toprule
+\textbf{Beklenen Davranış} & \textbf{Test 1.\ Parti} & \textbf{Test 2.\ Parti} & \textbf{Test Toplam} & \textbf{SFT Örnek} & \textbf{Hedeflenen Sistem Davranışı} \\
+\midrule
+\texttt{kaynakli\_yanit} & 80 & 38 & 118 & 141 & Tek veya çoklu mevzuat parçasından köşeli parantezli kaynak atfıyla (\texttt{[1]}) doğru yanıt üretimi \\
+\texttt{birim\_ayrimli\_yanit} & 10 & 5 & 15 & -- & Lisans (\texttt{ogi}) ve lisansüstü (\texttt{fbe}) kurallarını ayrı ayrı getirerek \emph{``Lisans:''} / \emph{``Lisansüstü:''} ayrımıyla yanıtlama \\
+\texttt{bulunamadi} & 10 & 13 & 23 & 34 & Bilgi tabanında yer almayan konularda halüsinasyon üretmeden bilgi bulunamadığını belirtme \\
+\texttt{link\_yonlendirme} & 5 & 6 & 11 & 12 & Bilgi tabanında olmayan form/katalog/duyuru sorularında \texttt{linkler.json} üzerinden resmi YTÜ adresine yönlendirme \\
+\midrule
+\textbf{Toplam} & \textbf{105} & \textbf{62} & \textbf{167} & \textbf{187} & \textbf{Test ve SFT kümeleri arasında \%0 SSS örtüşmesi (sıfır veri sızıntısı)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% \subsection{Kullanılan Yöntemler}
+% \label{subsec:kullanilan_yontemler}
+% (Bölüm 3.3 Sezai Araplarlı tarafından eklenecektir.)
+
+% =====================================================================
+%   KAYNAKÇA
 % =====================================================================
 \newpage
 \renewcommand{\refname}{Kaynakça}
@@ -534,30 +653,8 @@ Proje, 7 Ekim 2026 ile 25 Aralık 2026 tarihleri arasında, Pazartesi başlangı
 \bibliography{kaynaklar}
 
 % =====================================================================
-%   GELECEK AŞAMALAR (ARA RAPOR-2 VE FİNAL İÇİN AYRILMIŞ BÖLÜMLER)
-%   Bölüm kılavuzuna (AR-GE) göre Ara Rapor-1 yalnızca Bölüm-1 ve
-%   Bölüm-2'yi kapsamaktadır. Aşağıdaki bölümler Ara Rapor-2 ve Final
-%   teslim aşamalarında doldurulup aktif hale getirilecektir.
+%   GELECEK AŞAMALAR (FİNAL RAPORU İÇİN AYRILMIŞ BÖLÜMLER)
 % =====================================================================
-
-% ---------------------------------------------------------------------
-% --- ARA RAPOR-2 KAPSAMI: BÖLÜM-3 SİSTEM TASARIMI ---
-% ---------------------------------------------------------------------
-% \newpage
-% \section{Sistem Tasarımı / System Design}
-% \label{sec:tasarim}
-% 
-% \subsection{Sistemin Genel Görünümü ve Önerilen Metot / Overview of the System and Proposed Method}
-% \label{subsec:onerilen_metot}
-% Sistemin önerilen metodolojisi ve verinin sistem içindeki akışını gösteren blok diyagramlar bu bölümde açıklanır.
-% 
-% \subsection{Materyal ve Veri Kümesi / Material and Dataset}
-% \label{subsec:materyal_veri}
-% Kullanılan veri kümesinin kaynağı, boyutu, öznitelikleri ve ön işleme adımları burada açıklanır.
-% 
-% \subsection{Kullanılan Yöntemler / Methods Used}
-% \label{subsec:kullanilan_yontemler}
-% Projede kullanılan yapay zekâ modelleri, algoritmalar ve matematiksel modeller detaylı olarak anlatılır.
 
 % ---------------------------------------------------------------------
 % ---------------------------------------------------------------------
