@@ -39,11 +39,11 @@ Her satır hem doğrudan `(baglam, soru, cevap)` alanlarını hem de HuggingFace
   "hedef_chunk_id": "akademik-takvim-ytu-2026-2027-egitim-ogretim-yili-lisans-akademik-takvimi#000",
   "kaynak_chunk_idler": ["...", "...", "...", "...", "..."],
   "soru": "Öğrencinin sorduğu soru",
-  "baglam": "Kaynaklar:\n\n[1] ...\n\n---\n\n[2] ...",
+  "baglam": "Belgeler:\n\n[1] ...\n\n[2] ...",
   "cevap": "Kaynak referanslı ([1]) veya kapsam dışı ('Bu konuda elimdeki belgelerde bilgi bulunamadı.') hedef yanıt",
   "messages": [
     {"role": "system", "content": "..."},
-    {"role": "user", "content": "Kaynaklar:\n\n[1] ...\n\nSoru: ..."},
+    {"role": "user", "content": "Belgeler:\n\n[1] ...\n\nSoru: ..."},
     {"role": "assistant", "content": "..."}
   ]
 }

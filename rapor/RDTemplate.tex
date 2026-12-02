@@ -31,6 +31,7 @@
 \usepackage{tabularx}
 \usepackage{multirow}
 \usepackage{float}
+\IfFileExists{needspace.sty}{\usepackage{needspace}}{\newcommand{\needspace}[1]{}}
 \usepackage[numbers,sort&compress]{natbib}
 
 \usepackage[turkish,english]{babel}
@@ -169,19 +170,19 @@
 
 \newcommand{\txtOgrenciNo}{\iftoggle{TURKCE}{Öğrenci No}{Student ID}}
 \newcommand{\txtDanismanEt}{\iftoggle{TURKCE}{Danışman}{Advisor}}
-\newcommand{\txtAyYil}{\iftoggle{TURKCE}{Kasım 2026}{November 2026}}
+\newcommand{\txtAyYil}{\iftoggle{TURKCE}{Aralık 2026}{December 2026}}
 
 % =====================================================================
 %   BAŞLIK / YAZAR BİLGİLERİ
 % =====================================================================
-\newcommand{\projebasligikisa}{\iftoggle{TURKCE}{BLM3010 -- Ara Rapor 1}{BLM3010 -- Midterm Report 1}}
+\newcommand{\projebasligikisa}{\iftoggle{TURKCE}{BLM3010 -- Ara Rapor 2}{BLM3010 -- Midterm Report 2}}
 
 \title{\vspace{-1.2cm}
   {\color{anacolor}\rule{\linewidth}{1.3pt}}\\[10pt]
   {\Huge\bfseries\color{anacolor} RAG ve Dil Modeli Destekli \\[4pt] Öğrenci İşleri Chatbot Uygulaması}\\[6pt]
   {\large\color{vurgucolor} RAG and LLM Supported Student Affairs Chatbot Application}\\[10pt]
   {\color{anacolor}\rule{\linewidth}{1.3pt}}\\[4pt]
-  {\normalsize \txtBolum\ -- \txtRaporTuru\ -- Ara Rapor 1}
+  {\normalsize \txtBolum\ -- \txtRaporTuru\ -- Ara Rapor 2}
 }
 
 \author{
@@ -219,7 +220,7 @@
 {\color{anacolor}\rule{0.85\linewidth}{1.3pt}}\\[1.1cm]
 
 {\large \txtRaporTuru}\\[4pt]
-{\Large\bfseries Ara Rapor -- 1}\\[2.5cm]
+{\Large\bfseries Ara Rapor -- 2}\\[2.5cm]
 
 \begin{tabular}{c}
 \large \textbf{Berat Yavuz} \\
@@ -282,13 +283,15 @@ Dr. Ahmet ELBİR
 % =====================================================================
 \section{Giriş}
 \label{sec:giris}
+Bu bölümde çalışmanın ortaya çıkış gerekçesi, hedefleri, araştırma soruları ve konuyla ilgili literatürdeki çalışmalar ele alınmıştır.
 
 \subsection{Amaç ve Kapsam}
 \label{subsec:amac_kapsam}
-Bu projenin temel amacı, üniversite öğrencilerinin eğitim-öğretim süreçleri, ders kayıtları, sınavlar, staj, proje ve mezuniyet koşulları ile ilgili akademik ve idari yönetmelikler hakkında yönelttikleri sorulara hızlı, güvenilir, gerekçeli ve kaynak gösterilebilir yanıtlar verebilen yapay zekâ destekli bir chatbot uygulaması geliştirmektir. Öğrenciler bu bilgilere çoğunlukla birbirinden bağımsız yayımlanan uzun yönetmelik ve yönerge dokümanlarını tarayarak ulaşmakta, fakültelerinin öğrenci işleri birimleri ile sorularının cevaplarını almak üzere iletişim kurmakta ve bu birimleri meşgul etmektedir. Bu durum hem zaman kaybına hem de yanlış veya eksik bilgiye ulaşma riskine yol açmaktadır. Önerilen sistem, öğrencilerin sorularını doğal dilde sormasına ve yanıtı ilgili kaynakla birlikte almasına olanak tanıyarak bu sorunu gidermeyi hedeflemektedir.
+Bu projenin temel amacı, üniversite öğrencilerinin eğitim-öğretim süreçleri, ders kayıtları, sınavlar, staj, proje ve mezuniyet koşulları ile ilgili akademik ve idari yönetmelikler hakkında yönelttikleri sorulara hızlı, güvenilir, gerekçeli ve kaynak gösterilebilir yanıtlar verebilen yapay zekâ destekli bir chatbot uygulaması geliştirmektir. Öğrenciler bu bilgilere çoğunlukla birbirinden bağımsız yayımlanan uzun yönetmelik ve yönerge dokümanlarını tarayarak ulaşmakta veya öğrenci işleri ve bölüm sekreterliklerine başvurmakta; bu durum özellikle ders kayıt, yatay geçiş ve sınav dönemlerinde birimlerde ciddi bir operasyonel iş yükü yoğunluğuna ve iletişim kuyruklarına yol açmaktadır. Bu durum hem zaman kaybına hem de yanlış veya eksik bilgiye ulaşma riskine yol açmaktadır. Önerilen sistem, öğrencilerin sorularını doğal dilde sormasına ve yanıtı ilgili kaynakla birlikte almasına olanak tanıyarak bu sorunu gidermeyi hedeflemektedir.
 
-Projenin hedefleri şu şekilde özetlenebilir:
-
+\needspace{5\baselineskip}
+Projenin hedefleri şu şekilde özetlenebilir:%
+\nopagebreak
 \begin{itemize}
     \item Üniversitenin eğitim-öğretim, staj, proje, ders kayıt, sınav ve mezuniyet süreçlerine ilişkin resmi dokümanlarından oluşan aranabilir bir bilgi tabanı oluşturmak,
     \item Bu bilgi tabanı üzerinde, kullanıcı sorusuyla ilgili doküman parçalarını getirebilen RAG (Retrieval-Augmented Generation) tabanlı bir bilgi erişim sistemi geliştirmek,
@@ -296,9 +299,11 @@ Projenin hedefleri şu şekilde özetlenebilir:
     \item Yanıtların mümkün olduğunca ilgili yönetmelik, yönerge veya dokümanlara dayandırılmasını ve kullanılan kaynakların kullanıcıya gösterilmesini sağlamak,
     \item Sistemin doğruluk, yanıt kalitesi, kaynaklara uygunluk ve yanıt süresi gibi ölçütlerle değerlendirilmesini sağlamak.
 \end{itemize}
-Projenin kapsamı; yönetmelik, yönerge, staj kuralları, proje kuralları, ders kayıt ve mezuniyet koşulları gibi dokümanlardan bir veri seti hazırlanmasını, bu dokümanların ön işlemeden geçirilip parçalara ayrılmasını ve embedding vektörlerine dönüştürülerek anlamsal aramaya hazır hale getirilmesini içermektedir. Dil modeli tarafında Hugging Face üzerinden erişilebilen açık kaynaklı modellerden (Gemma, Qwen veya benzerleri) yararlanılmaktadır. Bu modeller performans, kaynak tüketimi ve Türkçe dil desteği açısından karşılaştırılacaktır. Sistem backend tabanlı bir servis olarak geliştirilecek ve basit bir chatbot arayüzü üzerinden kullanıcılara sunulacaktır. Çalışma, uçtan uca bir prototipin geliştirilmesi ve hazırlanmış test soru seti üzerinde değerlendirilecektir.
+Projenin kapsamı; yönetmelik, yönerge, staj kuralları, proje kuralları, ders kayıt ve mezuniyet koşulları gibi dokümanlardan bir veri seti hazırlanmasını, bu dokümanların ön işlemeden geçirilip parçalara ayrılmasını ve embedding vektörlerine dönüştürülerek anlamsal aramaya hazır hale getirilmesini içermektedir. Dil modeli tarafında Hugging Face üzerinden açık kaynaklı modellerden (Gemma, Qwen vb.) yararlanılması; bu modellerin doğruluk, VRAM tüketimi ve Türkçe yeterlilik kıstaslarıyla deneysel olarak karşılaştırılması planlanmaktadır. Sistem backend tabanlı bir servis olarak geliştirilecek ve hafif istemci sohbet arayüzü üzerinden kullanıcılara sunulacaktır. Çalışma, uçtan uca bir prototipin geliştirilmesi ve hazırlanmış test soru seti üzerinde değerlendirilecektir.
 
-Proje kapsamında yanıtlanması hedeflenen temel araştırma soruları (AS) şunlardır:
+\needspace{5\baselineskip}
+Proje kapsamında yanıtlanması hedeflenen temel araştırma soruları (AS) şunlardır:%
+\nopagebreak
 \begin{itemize}
     \item \textbf{AS1 (Erişim Başarımı):} Türkçe yükseköğretim mevzuatı gibi hiyerarşik ve teknik dokümanlarda yoğun anlamsal vektör araması (dense retrieval), seyrek arama (BM25) ve yeniden sıralama (reranking) katmanlarının bilgi getirme doğruluğuna etkisi nedir?
     \item \textbf{AS2 (Halüsinasyon Engelleme):} Küçük ve orta ölçekli açık kaynaklı üretken dil modellerinde (Gemma 4, Qwen 3 vb.), halüsinasyonu önlemek ve idari kurallara \%100 sadakati sağlamak için en etkili bağlam kısıtlaması ve ret eşiği mekanizması nasıl yapılandırılmalıdır?
@@ -312,6 +317,7 @@ Proje kapsamında yanıtlanması hedeflenen temel araştırma soruları (AS) şu
 \label{subsec:literatur_analizi}
 Üniversitelerdeki ilk diyalog sistemleri niyet sınıflandırmasına dayanmakta olup (Topallı \cite{topalli2025ekobot}) mevzuat değiştikçe yeniden etiketleme gerektirmesi nedeniyle sınırlı kalmaktadır. Halüsinasyon sorununu aşmak için geliştirilen Erişim Destekli Üretim (RAG) yaklaşımı \cite{lewis2020retrieval}; geleneksel, ileri ve modüler mimarilerle sınıflandırılmış \cite{gao2023retrieval,arslan2024survey}, FLARE ile üretim anında dinamik getirim olanakları araştırılmıştır \cite{jiang2023active}. Kampüs odaklı çalışmalarda hibrit arama \cite{neupane2024questions} ve bulut tabanlı sistemler \cite{budak2024unirobo} denenmiş; ancak dış API bağımlılığı ve yerel reranker eksikliği temel kısıtlar olarak öne çıkmıştır. Özer vd. \cite{ozer2025dijital}, Türkiye'deki üniversite chatbotlarının büyük bölümünün kaynak atfından yoksun olduğunu belirlerken; Swacha \cite{swacha2025retrieval} ile Németh vd. \cite{nemeth2025exploring}, öğrenci güveninde en kritik unsurun doğrulanabilir resmi mevzuat bağlantısı olduğunu vurgulamıştır.
 
+\needspace{33\baselineskip}
 Bilgi getirmede yoğun vektör araması (DPR) \cite{karpukhin2020dense} temel alınırken; Türkçe için TR-MTEB kıyası \cite{baysan2025trmteb}, geç etkileşimli TurkColBERT \cite{ezerceli2025turkcolbert} ve çok dilli BGE-M3 \cite{chen2024bgem3} öne çıkmıştır. İlk getirimdeki sıralama hatalarını gidermede Cross-Encoder reranker katmanının kritik rolü kanıtlanmıştır \cite{alammar2026knowledge,wang2024searching,atagun2025retrieval}. Üretim tarafında açık kaynaklı modellerin Türkçe yetkinliği incelenmiş \cite{cetin2025yuksekogretimde}; yerel dağıtımda Gemma 4 \cite{gemmateam2026gemma4} ve Qwen 3 \cite{qwen2025qwen3} ağırlıkları öne çıkmıştır. Kısıtlı donanımlarda LoRA \cite{hu2022lora} ve QLoRA \cite{dettmers2023qlora} ile PEFT optimizasyonu ve Türkçe talimat uyarlaması başarımı artırmaktadır \cite{bilgin2026comparative}. Değerlendirmede RAGAS \cite{es2024ragas} ve standart test çerçeveleri \cite{yu2024evaluation} geliştirilirken, Liu vd. \cite{liu2024lost} modellerin uzun bağlamların ortasındaki bilgiyi kaçırdığını göstererek reranker ile odaklı bağlam seçimini zorunlu kılmıştır. Bu çalışma; hiyerarşik Türkçe mevzuat bilgi tabanı, hibrit arama (BM25 + BGE-M3), yerel reranker ve açık ağırlıklı modelleri birleştirerek doğrudan yönetmelik maddesine dayalı, hafif ve güvenilir bir sistem geliştirmeyi amaçlamaktadır. Yöntemlerin kıyası Tablo~\ref{tab:literatur_karsilastirma} ile verilmiştir.
 
 \begin{table}[H]
@@ -319,19 +325,19 @@ Bilgi getirmede yoğun vektör araması (DPR) \cite{karpukhin2020dense} temel al
 \caption{Seçilmiş yöntemlerin karşılaştırması ve araştırma boşluğu.}
 \label{tab:literatur_karsilastirma}
 \small
-\renewcommand{\arraystretch}{1.25}
+\renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{4.8cm} X}
 \toprule
 \textbf{Yöntem / Yaklaşım} & \textbf{Temel fikir} & \textbf{Sınırlılık / boşluk} \\
 \midrule
 Niyet tabanlı kampüs botları (Topallı \cite{topalli2025ekobot}) & BERTurk tabanlı niyet sınıflandırması ile sabit yanıtlama & Üretken model ve RAG yoktur; mevzuat değiştikçe tüm verinin yeniden etiketlenmesi gerekir. \\
-\addlinespace
+\addlinespace[3pt]
 Ticari API / Bulut RAG sistemleri (Budak ve Aslan \cite{budak2024unirobo}, Neupane vd. \cite{neupane2024questions}) & Azure AI Search veya Llama tabanlı genel RAG boru hattı & Dışa bağımlılık ve API maliyeti; Türkçe mevzuata özgü hiyerarşik segmentasyon ve yerel reranker eksikliği. \\
-\addlinespace
+\addlinespace[3pt]
 Genel Türkçe LLM ve İnce Ayar (Bilgin ve Bozdemir \cite{bilgin2026comparative}, Çetin \cite{cetin2025yuksekogretimde}) & Açık kaynaklı modellerde LoRA / QLoRA ile Türkçe talimat uyarlaması & Harici mevzuat bağlamı olmadan parametrik halüsinasyon riski; güncel idari kuralları garantileyemez. \\
-\addlinespace
+\addlinespace[3pt]
 Tekil Yoğun Vektör Getirimi (Karpukhin vd. \cite{karpukhin2020dense}, Baysan vd. \cite{baysan2025trmteb}) & Bi-encoder (DPR) ile yoğun anlamsal benzerlik araması & Hiyerarşik mevzuatta sözcüksel uyumsuzluk (lexical gap); nadir madde terimlerini kaçırma ve sıralama kaybı. \\
-\addlinespace
+\addlinespace[3pt]
 Standart RAG Değerlendirmesi (Es vd. \cite{es2024ragas}, Liu vd. \cite{liu2024lost}) & RAGAS metrikleri ve uzun bağlam pencereleri & Kurumsal Türkçe mevzuat ve doğrulanabilir resmi madde atfı odaklı değerlendirme kıstası eksikliği. \\
 \midrule
 \textbf{Bu çalışma} & \textbf{Hiyerarşik hibrit arama (BM25 + BGE-M3) + Cross-Encoder reranker + Gemma 4 / Qwen 3 (QLoRA) + RAGAS} & \textbf{Hafif, yerel barındırılabilir, dış API bağımlılığı olmayan ve doğrudan yönetmelik maddesi referanslı güvenilir yanıtlar.} \\
@@ -345,6 +351,7 @@ Standart RAG Değerlendirmesi (Es vd. \cite{es2024ragas}, Liu vd. \cite{liu2024l
 \newpage
 \section{Sistem Analizi ve Fizibilite}
 \label{sec:analiz_fizibilite}
+Bu bölümde önerilen sistemin gereksinimleri ve tasarım kısıtları tanımlanmış; ardından projenin yazılım, donanım ve zaman açısından uygulanabilirliği incelenmiştir.
 
 \subsection{Sistem Analizi}
 \label{subsec:sistem_analizi}
@@ -367,7 +374,7 @@ FG-2 & İlgili içeriğin getirilmesi & Soruyla anlamsal olarak en ilişkili dok
 FG-3 & Kaynağa dayalı yanıt üretme & Yanıt, dil modelinin önceden öğrendiği bilgiye değil, getirilen doküman chunk'larına dayanarak üretilmelidir. \\
 FG-4 & Kaynak gösterme & Her yanıtla birlikte kullanılan dokümanın adı, ilgili madde veya bölüm ve dokümanın bağlantısı gösterilmelidir. \\
 FG-5 & Cevap bulunamadığını belirtme & Bilgi tabanında sorunun cevabı bulunmuyorsa sistem tahmin yürütmek yerine bunu belirtmeli ve kullanıcıyı ilgili birimin iletişim bilgilerine yönlendirmelidir. \\
-FG-6 & Bilgi tabanının güncellenmesi & Yeni doküman eklendiğinde veya bir doküman güncellendiğinde bilgi tabanı, veri hazırlama script'leri ile yeniden oluşturulabilmelidir. \\
+FG-6 & Bilgi tabanının güncellenmesi & Yeni doküman eklendiğinde veya bir doküman güncellendiğinde bilgi tabanı, veri hazırlama betikleri ile yeniden oluşturulabilmelidir. \\
 \midrule
 \multicolumn{3}{l}{\textit{Fonksiyonel olmayan gereksinimler}} \\
 FOG-1 & Doğruluk ve kaynağa uygunluk & Yanıtlar, dayandırıldığı doküman içeriğiyle çelişmemelidir. \\
@@ -379,7 +386,9 @@ FOG-5 & Gizlilik & Sistem öğrencilere ait kişisel verileri işlememeli ve sak
 \end{tabularx}
 \end{table}
 
-Sistemin tasarımı aşağıdaki kısıtlar altında yapılacaktır:
+\needspace{6\baselineskip}
+Sistemin tasarımı aşağıdaki kısıtlar altında yapılacaktır:%
+\nopagebreak
 \begin{itemize}
     \item Bilgi tabanı yalnızca üniversitenin kamuya açık olarak yayımladığı resmi dokümanlardan oluşturulacaktır.
     \item Sistemin verdiği yanıtlar, bilgi tabanının oluşturulduğu tarihteki doküman sürümleriyle sınırlıdır. Akademik takvim gibi yıla bağlı bilgiler için yalnızca güncel eğitim-öğretim yılına ait dokümanlar kullanılacaktır.
@@ -387,6 +396,7 @@ Sistemin tasarımı aşağıdaki kısıtlar altında yapılacaktır:
     \item Kullanılacak modeller açık kaynaklı olmalı ve proje donanımı (Bölüm~\ref{subsubsec:donanim_fizibilitesi}) üzerinde çalıştırılabilmelidir.
 \end{itemize}
 
+\needspace{15\baselineskip}
 Sistemin girdi ve çıktıları Tablo~\ref{tab:girdi_cikti} ile özetlenmiştir.
 
 \begin{table}[H]
@@ -413,8 +423,7 @@ Projenin gerçekleştirilebilirliği yazılım, donanım ve zaman açısından a
 
 \subsubsection{Yazılım Fizibilitesi}
 \label{subsubsec:yazilim_fizibilitesi}
-Sistemin tüm bileşenleri, makine öğrenmesi ve doğal dil işleme alanında yaygın olarak kullanılan Python ekosistemi üzerinde geliştirilecektir. Veri toplama ve ön işleme aşaması için gerekli araçlar proje kapsamında denenmiş; üniversite web sitelerinden yönetmelik, yönerge, iş akışı ve bilgilendirme dokümanları toplanarak Word, PDF, Excel ve HTML formatlarındaki resmi mevzuat dokümanları ve sıkça sorulan sorular tek bir JSON tabanlı bilgi tabanına dönüştürülmüştür. % TODO: veri toplama bitince doküman sayısı girilecek
-Dokümanlardaki tablolar ve madde numaralandırmaları bu dönüşümde korunmuştur. Embedding, reranker ve dil modelleri Hugging Face Model Hub üzerinden açık olarak erişilebilir durumdadır; dil modelinin fine-tune edilmesi için LoRA \cite{hu2022lora} ve QLoRA \cite{dettmers2023qlora} gibi parameter-efficient fine-tuning (PEFT) yöntemleri hazır kütüphanelerle desteklenmektedir.
+Sistemin tüm bileşenleri, makine öğrenmesi ve doğal dil işleme alanında yaygın olarak kullanılan Python ekosistemi üzerinde geliştirilecektir. Veri toplama ve ön işleme aşaması için gerekli araçlar proje kapsamında denenmiş; üniversite web sitelerinden yönetmelik, yönerge, iş akışı ve bilgilendirme dokümanları toplanarak Word, PDF, Excel ve HTML formatlarındaki resmi mevzuat dokümanları ve sıkça sorulan sorular tek bir JSON tabanlı bilgi tabanına dönüştürülmüştür. Dokümanlardaki tablolar ve madde numaralandırmaları bu dönüşümde korunmuştur. Embedding, reranker ve dil modelleri Hugging Face üzerinden açık kaynaklı olarak temin edilebilmektedir; dil modelinin ince ayarı (fine-tuning) için LoRA \cite{hu2022lora} ve QLoRA \cite{dettmers2023qlora} gibi parametre-verimli yöntemler (PEFT) hazır kütüphanelerle desteklenmektedir.
 
 Bilgi tabanının boyutu birkaç bin chunk ile sınırlı kalacağından ayrı bir vektör veritabanı kullanılmayacaktır. Chunk'ların embedding vektörleri tek bir matris olarak dosyada saklanacak, chunk metinleri ve kaynak bilgileri ayrı bir JSON dosyasında tutulacaktır. Arama, sorudaki anahtar kelimelerin TF-IDF tabanlı BM25 arama algoritması ve soru vektörünün bu matristeki tüm vektörlerle kosinüs benzerliğinin hesaplanmasıyla yapılacaktır. Bu yöntem yaklaşık değil tam arama yaptığından en ilişkili chunk'ların gözden kaçmasına yol açmaz ve bu ölçekte milisaniye mertebesinde tamamlanmaktadır. Kullanılması planlanan yazılım bileşenleri Tablo~\ref{tab:yazilim} ile özetlenmiştir.
 
@@ -433,16 +442,18 @@ Doküman dönüştürme & python-docx, pdfplumber, openpyxl, Microsoft Office (C
 Model altyapısı & PyTorch, Hugging Face Transformers & Açık kaynaklı dil modellerine (Gemma, Qwen vb.) tek arayüzden erişim \\
 Embedding ve reranker & Sentence-Transformers & Çok dilli embedding ve cross-encoder reranker modellerinin kullanımı \\
 Vektör arama & NumPy & Embedding matrisinin saklanması ve kosinüs benzerliği ile tam arama \\
-Fine-tune (SFT) & PEFT, TRL, bitsandbytes & LoRA/QLoRA ile düşük bellekte fine-tune \\
+Quantization & bitsandbytes & Modellerin 4-bit quantize edilerek sınırlı GPU belleğine sığdırılması \\
+Fine-tune (SFT) & PEFT, TRL & LoRA/QLoRA ile düşük bellekte fine-tune \\
 Lokal model çalıştırma & Ollama / llama.cpp & Kişisel bilgisayarda quantize modellerin çalıştırılması \\
 Backend servisi & FastAPI, Uvicorn & Chatbot'un REST API olarak sunulması \\
 Sohbet arayüzü & Gradio veya Streamlit & Yanıtların kaynaklarıyla birlikte gösterildiği web tabanlı etkileşim arayüzü \\
-Sürüm kontrolü & Git, GitHub & Kod ve veri hazırlama script'lerinin izlenebilirliği \\
+Sürüm kontrolü & Git, GitHub & Kod ve veri hazırlama betiklerinin izlenebilirliği \\
 Raporlama & \LaTeX & Raporun hazırlanması \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
+\needspace{18\baselineskip}
 \subsubsection{Donanım Fizibilitesi}
 \label{subsubsec:donanim_fizibilitesi}
 Projenin donanım ihtiyacı, geliştirme ve deney aşaması ile sistemin çalıştırıldığı sorgu aşaması için ayrı ayrı değerlendirilmiştir. Geliştirme, veri hazırlama, embedding ve reranker denemeleri ile küçük ölçekli (1--4 milyar parametreli, 4-bit quantize) dil modellerinin çalıştırılması kişisel bilgisayarda yapılacaktır. Daha büyük modellerin karşılaştırılması ve fine-tune gibi yüksek GPU belleği gerektiren işler ise ücretsiz bulut platformları olan Kaggle veya Google Colab üzerinde yürütülecektir. Kullanılacak donanım kaynakları Tablo~\ref{tab:donanim} ile verilmiştir.
@@ -463,6 +474,7 @@ Google Colab & NVIDIA Tesla T4 (16 GB); ücretsiz sürümde kullanım süresi s�
 \end{tabularx}
 \end{table}
 
+\needspace{16\baselineskip}
 Bellek ihtiyacı yaklaşık olarak parametre sayısı ile parametre başına bayt miktarının çarpımıyla tahmin edilmiştir (16-bit için 2 bayt, 4-bit için yaklaşık 0,5 bayt). Buna göre işlerin hangi ortamda yapılacağı Tablo~\ref{tab:bellek} ile gösterilmiştir.
 
 \begin{table}[H]
@@ -486,6 +498,7 @@ Sorgu aşamasında bir soru sırasıyla şu adımlardan geçer: sorunun embeddin
 
 Bulut platformlarının ücretsiz sürümlerinde oturum süresi ve haftalık kullanım kotası bulunmaktadır. Bu kısıtın etkisini azaltmak için model ağırlıkları ve fine-tune checkpoint'leri oturumlar arasında saklanacak, uzun eğitimler son checkpoint'ten devam ettirilebilecek şekilde planlanacaktır.
 
+\needspace{24\baselineskip}
 \subsubsection{Zaman Fizibilitesi (Gantt)}
 \label{subsubsec:zaman_fizibilitesi}
 Proje, 7 Ekim 2026 ile 25 Aralık 2026 tarihleri arasında, Pazartesi başlangıçlı 12 haftalık bir takvimde yürütülecektir (H1: 7--11 Ekim, H12: 21--25 Aralık). Takvim, ara rapor teslim tarihlerine (6 Kasım ve 4 Aralık 2026) göre düzenlenmiştir: birinci ara rapora kadar problem tanımı, literatür taraması ve fizibilite çalışması; ikinci ara rapora kadar veri kümesi, chunking, embedding ve retrieval yöntemlerinin belirlenmesi tamamlanacak, deneysel sonuçlar ise son üç haftada elde edilecektir. İş paketleri ve süreleri Tablo~\ref{tab:is_paketleri} ile, iş planı ise Şekil~\ref{fig:gantt} ile verilmiştir.
@@ -516,7 +529,7 @@ Proje, 7 Ekim 2026 ile 25 Aralık 2026 tarihleri arasında, Pazartesi başlangı
 \begin{figure}[H]
 \centering
 % babel-turkish "=" işaretini kısayol yaptığından [width=...] yerine \resizebox kullanılmıştır
-\resizebox{\linewidth}{!}{\includegraphics{assets/ara_proje_gantt.png}}
+\resizebox{0.95\linewidth}{!}{\includegraphics{assets/ara_proje_gantt.png}}
 \caption{Proje iş planı (Gantt diyagramı). Üst eksende haftaların başlangıç günleri gösterilmiştir; gri sütunlar hafta sonlarını belirtmektedir.}
 \label{fig:gantt}
 \end{figure}
@@ -529,111 +542,105 @@ Proje, 7 Ekim 2026 ile 25 Aralık 2026 tarihleri arasında, Pazartesi başlangı
 \newpage
 \section{Sistem Tasarımı}
 \label{sec:tasarim}
+Bu bölümde önerilen RAG sisteminin genel çalışma akışı, resmi dokümanlardan bilgi tabanı ile değerlendirme ve ince ayar veri kümelerinin oluşturulması ve erişim katmanında kullanılan yöntemler açıklanmıştır.
 
 \subsection{Sistemin Genel Görünümü ve Önerilen Metot}
 \label{subsec:onerilen_metot}
-Bu çalışmada, Yıldız Teknik Üniversitesi (YTÜ) öğrencilerinin yönetmelik, yönerge, senato esasları, staj/proje kılavuzları, akademik takvimler ve Erasmus+ süreçlerine ilişkin sorularını resmi belgelere dayanarak yanıtlayan geri-getirim destekli üretim (Retrieval-Augmented Generation -- RAG) tabanlı bir soru-cevap sistemi tasarlanmıştır. Önerilen sistem; (i) resmi belgelerin toplanması, yapısal olarak temizlenmesi, belge türüne duyarlı parçalama (chunking) kurallarıyla bilgi parçalarına ayrılması ve yoğun vektör indekslerinin oluşturulmasını kapsayan \textbf{Çevrimdışı Bilgi Tabanı Hazırlama Hattı} ile (ii) öğrenci sorusunun hibrit arama, çapraz kodlayıcı (cross-encoder) yeniden sıralama, güven eşiği kontrolü ve büyük dil modeli (LLM) tabanlı yanıt üretiminden geçtiği \textbf{Çevrimiçi Sorgu ve Yanıt Üretim Hattı} olmak üzere iki ana fazdan oluşmaktadır. Sistemin uçtan uca akış mimarisi Şekil~\ref{fig:algoritma_semasi} ile gösterilmiştir.
+Geliştirilen sistem, Yıldız Teknik Üniversitesi öğrencilerinin yönetmelik, yönerge, senato esasları, staj ve proje kılavuzları, akademik takvimler ile Erasmus+ süreçleri hakkındaki sorularını resmi dokümanlara dayanarak yanıtlayan RAG tabanlı bir soru-cevap mimarisidir. Sistem temel olarak iki aşamalı çalışmaktadır: dokümanların toplanıp temizlendiği, yapılarına göre chunk'lara ayrıldığı ve embedding matrisinin üretildiği çevrimdışı hazırlık aşaması ile kullanıcı sorusunun aranıp yanıtlandığı çevrimiçi sorgu aşaması. Genel çalışma akışı Şekil~\ref{fig:algoritma_semasi} ile gösterilmiştir.
 
 \begin{figure}[H]
 \centering
 \resizebox{\linewidth}{!}{\includegraphics{assets/algoritma_semasi.png}}
-\caption{Önerilen RAG tabanlı YTÜ mevzuat ve öğrenci işleri soru-cevap sisteminin uçtan uca algoritma ve veri akış şeması.}
+\caption{Önerilen RAG tabanlı öğrenci işleri soru-cevap sisteminin genel akış şeması.}
 \label{fig:algoritma_semasi}
 \end{figure}
 
-Çevrimdışı hazırlık fazında dört resmi YTÜ web kaynağından toplanan PDF, Word (\texttt{.docx}/\texttt{.doc}), Excel (\texttt{.xlsx}) ve HTML belgeleri tablo ve başlık yapıları korunarak Markdown tabanlı ortak bir JSONL şemasına (\texttt{belgeler.jsonl}) dönüştürülmektedir. Ardından her belge, yapısal özelliklerine göre madde tabanlı (\texttt{madde}), tablo satırı/küçük tablo tabanlı (\texttt{tablo\_satiri}, \texttt{kucuk\_tablo}), soru-cevap çifti tabanlı (\texttt{soru\_cevap}), başlık bölümü tabanlı (\texttt{bolum}) veya kısa tam belge (\texttt{tam\_belge}) stratejileriyle parçalanmaktadır. Her parçanın başına birim, kategori, belge kodu, belge başlığı ve varsa madde numarasından oluşan yapısal bir üst-bilgi (\texttt{embed\_metin}) eklenmekte; böylece yoğun (dense) vektör temsillerinin ve kelime tabanlı indekslerin belge bağlamını (ör.\ lisans ve lisansüstü ayrımını) koruması sağlanmaktadır.
+Şekil~\ref{fig:algoritma_semasi}'nin sol tarafındaki çevrimdışı aşamada (A) üniversitenin beş resmi birim sitesinden indirilen PDF, Word, Excel ve HTML dokümanları tablo yapıları, madde numaraları ve sayfa içi bağlantıları korunarak ortak bir Markdown yapısına dönüştürülür; aynı adımda site menülerinden yönlendirme ağacı ve birimlerin sıkça sorulan soruları ayrı çıktılar olarak üretilir. Bilgi tabanı dokümanları tek tip sabit uzunlukla bölünmek yerine yapılarına göre madde, numaralı kural, tablo satırı, başlık bölümü, tam belge veya önsöz birimlerinden parçalanır ve çok dilli bir embedding modeliyle vektörleştirilerek matris olarak saklanır. Ayrıca gerek duyulması halinde bilgi tabanı dışında tutulan SSS verisiyle dil modeline LoRA/QLoRA tabanlı ince ayar (SFT) uygulanabilmektedir.
 
-Çevrimiçi sorgu fazında kullanıcının doğal dilde yönelttiği soru $q$, iki paralel geri-getirme kanalından geçirilir:
-\begin{enumerate}
-  \item \textbf{Yoğun (Dense) Anlamsal Arama:} Soru metni çok dilli embedding modeli (\texttt{BAAI/bge-m3}) ile birim uzunluklu $\mathbf{e}_q \in \mathbb{R}^{d}$ vektörüne dönüştürülür ve tüm bilgi parçalarının önceden hesaplanmış vektör matrisi $\mathbf{E}$ ile kosinüs benzerliği ($\mathbf{E}\mathbf{e}_q$) üzerinden en yüksek skorlu ilk $k=20$ aday parça seçilir.
-  \item \textbf{Seyrek (Sparse) Anahtar Kelime Araması (BM25):} Türkçe eklemeli yapıyı normalize etmek amacıyla kelimelerin ilk 5 karakterini kök olarak alan (F5 stemming) Okapi BM25 ($k_1=1{,}5$, $b=0{,}75$) indeksi çalıştırılarak belge kodu (\texttt{YÖ-075}, \texttt{DD-125}, \texttt{FR-0294}), ders kodu (\texttt{BLM3010}) ve madde numarası gibi tam eşleşmeleri yakalayan ilk $k=20$ aday parça getirilir.
-\end{enumerate}
+Sağ taraftaki çevrimiçi sorgu aşamasında (B) öğrencinin doğal dilde yazdığı soru aynı anda iki arama kanalından geçirilir. Anlamsal arama tarafında soru embedding modeliyle vektöre çevrilir ve önceden L2 normalize edilerek saklanmış chunk matrisiyle kosinüs benzerliği hesaplanarak en yakın ilk $k$ aday parça alınır. Anahtar kelime tarafında ise Türkçe eklemeli yapının etkisini azaltmak için kelime kökleri üzerinden BM25 araması çalıştırılır ve yine ilk $k$ aday seçilir. BM25 katmanı özellikle belge kodu (\texttt{YÖ-075}, \texttt{DD-125}), form numarası (\texttt{FR-0294}), ders kodu (\texttt{BLM3010}) veya doğrudan madde numarası içeren sorgularda tek başına vektör aramasının kaçırabildiği tam eşleşmeleri yakalamak üzere tasarlanmıştır.
 
-Her iki kanaldan gelen sıralı aday listeleri, skor ölçeklerinden bağımsız bir birleştirme sağlayan \textbf{Reciprocal Rank Fusion (RRF, $k_{\text{rrf}}=60$)} algoritmasıyla tek bir aday havuzunda birleştirilir. Birleştirilen aday havuzundaki parçalar, soru ile parça metnini birlikte (joint attention ile) değerlendiren çapraz kodlayıcı yeniden sıralayıcı (\textbf{Cross-Encoder Reranker} -- \texttt{BAAI/bge-reranker-v2-m3}) tarafından yeniden puanlanır ve en yüksek skorlu üst-$N=5$ parça seçilir.
-
-Yeniden sıralama sonrasında en yüksek skorlu birinci parçanın ($\text{top-1}$) reranker olasılık skoru $s_1$, deneysel ROC/AUC analizi ile belirlenen karar eşiği $\tau = 0{,}83$ ile karşılaştırılır:
-\begin{itemize}
-  \item \textbf{Bilgi Tabanı Dışı / Yönlendirme Dalı ($s_1 < \tau$):} Sorunun bilgi tabanındaki belgelerle yeterli örtüşmeye sahip olmadığına karar verilerek dil modelinin halüsinasyon üretmesi engellenir. Kullanıcıya bilginin mevcut belgelerde yer almadığı bildirilir ve \texttt{linkler.json} indeksinden soruyla en ilişkili resmi YTÜ web sayfası veya form bağlantısı önerilir.
-  \item \textbf{Kaynaklı Yanıt Üretim Dalı ($s_1 \ge \tau$):} Seçilen üst-$5$ bilgi parçası, numaralandırılmış kaynak başlıklarıyla (\texttt{[1]}..\texttt{[5]}) sistem istemi (\texttt{prompt.py}) şablonuna yerleştirilir ve dil modeline iletilir. Sistem istemi; yalnızca verilen kaynaklardaki bilgilerin kullanılmasını, kullanılan her kuralın sonuna köşeli parantezle kaynak numarasının (\texttt{[1]}, \texttt{[2]}) eklenmesini, lisans ve lisansüstü kuralları farklıysa yanıtın \emph{``Lisans:''} ve \emph{``Lisansüstü:''} başlıklarıyla ayrıştırılmasını ve kaynaklar yetersiz kaldığında tahmin yürütülmemesini zorunlu kılar.
-\end{itemize}
+İki arama kanalından dönen sıralamalar, farklı skor ölçeklerinden etkilenmemek için Reciprocal Rank Fusion (RRF) yöntemiyle tek bir aday listesinde birleştirilir ve soruyu chunk metniyle birlikte değerlendiren bir cross-encoder reranker modeliyle yeniden puanlanır. Yeniden sıralama sonrasında en yüksek puanlı ilk parçanın skoru belirlenen güven eşiği ($\tau$) ile karşılaştırılır. Skor bu eşiğin altında kalırsa sorunun bilgi tabanındaki dokümanlarla yeterli ilgisi olmadığı kabul edilir; dil modeli çalıştırılmadan kullanıcıya bilginin mevcut dokümanlarda bulunmadığı belirtilir ve yönlendirme ağacından ilgili resmi sayfa veya form adresi önerilir. Skor eşiği geçtiğinde ise en yüksek puanlı ilk $n$ chunk numaralandırılarak (\texttt{[1]}--\texttt{[$n$]}) prompt şablonuna yerleştirilir ve açık kaynaklı dil modeline gönderilir. Prompt kuralları gereği model yalnızca verilen parçalardaki bilgileri kullanır, her bilginin sonuna ilgili kaynak numarasını ekler ve soruda lisans/lisansüstü ayrımı belirsizse iki birimin kuralını ayrı ayrı açıklar. Arama ve yeniden sıralama katmanlarında kullanılan yöntemlerin ve aday modellerin ayrıntıları Bölüm~3.3'te verilmiştir.
 
 \subsection{Materyal ve Veri Kümesi}
 \label{subsec:materyal_veri}
-Proje kapsamında oluşturulan veri kümesi; (i) geri-getirme bilgi tabanını oluşturan resmi mevzuat ve süreç belgeleri (\texttt{belgeler.jsonl} ve \texttt{chunks.jsonl}), (ii) kapsam dışı sorularda yönlendirme amacıyla kullanılan bağlantı indeksi (\texttt{linkler.json}), (iii) geri-getirme ve yanıt üretim başarımını ölçmek üzere hazırlanan 167 soruluk altın standart değerlendirme test seti (\texttt{test\_seti.jsonl}) ve (iv) dil modelinin kaynak gösterme ve kapsam dışı sorularda çekimser kalma davranışını pekiştirmek için hazırlanan 187 örneklik ince ayar veri seti (\texttt{sft\_taslak.jsonl}) olmak üzere dört bileşenden oluşmaktadır.
+Çalışmada kullanılan veri kümesi dört parçadan oluşmaktadır: arama dizinini oluşturan resmi dokümanlar ve bunlardan üretilen chunk'lar, kapsam dışı sorularda yönlendirme için kullanılan site bağlantı ağacı, sistemi ölçmek için hazırlanan 167 soruluk değerlendirme veri seti ve dil modelinin ince ayarında kullanılacak 187 örneklik SFT taslak veri seti.
 
 \subsubsection{Resmi Belge Koleksiyonu ve Ön İşleme}
-Bilgi tabanı, YTÜ öğrencilerinin akademik süreçlerde en sık başvurduğu dört resmi web kaynağından (\texttt{ogi.yildiz.edu.tr}, \texttt{fbe.yildiz.edu.tr}, \texttt{ce.yildiz.edu.tr} ve \texttt{erasmus.yildiz.edu.tr}) derlenmiştir. Ham veri toplama aşamasında toplam 329 dosya ve web sayfası incelenmiş; 166 boş matbu form/şablon, kişisel veri içeren 4 öğrenci listesi, yalnızca görselden oluşan ve metin değeri taşımayan 9 taranmış dosya ile yürürlükten kalkmış eski mevzuat kopyaları elenmiştir. Taranmış PDF formatında bulunan 2026--2027 eğitim-öğretim yılı Bilgisayar Mühendisliği haftalık ders programları (\texttt{LisansV6}, \texttt{LisansustuV4}, \texttt{BT\_V5}, \texttt{SiberGuvenlikV3}) ve ÇDTP görev tanımı belgeleri yüksek doğruluklu yapısal metne dönüştürülerek bilgi tabanına dahil edilmiştir. Ön işleme sonucunda \texttt{belgeler.jsonl} içerisinde toplam \textbf{279 belge} (1,92 MB metin), birebir aynı içeriği tekrar eden bir FBE web sayfasının (\emph{Tezlerin Elektronik Ortam İşlemleri}) çıkarılmasıyla da aktif parçalama hattında \textbf{278 tekil belge} elde edilmiştir. Belgelerin birimlere ve dosya türlerine göre dağılımı Tablo~\ref{tab:belge_dagilimi} ile verilmiştir.
+Bilgi tabanı, öğrencilerin eğitim süreçlerinde en sık başvurduğu beş resmi YTÜ web sitesinden (\texttt{ogi.yildiz.edu.tr}, \texttt{fbe.yildiz.edu.tr}, \texttt{elk.yildiz.edu.tr}, \texttt{ce.yildiz.edu.tr} ve \texttt{erasmus.yildiz.edu.tr}) toplanmıştır. Ham dokümanların önemli bir kısmı eski Word (\texttt{.doc}) ve Excel (\texttt{.xls}) formatında olduğundan önce güncel Office formatlarına dönüştürülmüş; bu sırada Word'ün otomatik numaralandırma özelliğiyle yazılmış madde ve fıkra numaraları düz metne gömülmüştür. Bu adım uygulanmadığında mevzuat metinlerindeki fıkra numaralarının (\texttt{(1)}, \texttt{(2)}) dönüşüm sırasında kaybolduğu gözlenmiştir. Veri temizliği aşamasında doldurulmamış boş form şablonları, kişisel veri içeren öğrenci listeleri ve yürürlükten kalkmış eski mevzuat kopyaları dışarıda bırakılmış; Bilgisayar Mühendisliği Bölümünün 2026--2027 güz dönemi haftalık ders programları ile Çok Disiplinli Tasarım Projesi (ÇDTP) dokümanları metin katmanlarıyla veri setine eklenmiştir.
+
+\needspace{26\baselineskip}
+Birim sitelerindeki sıkça sorulan sorular sayfalarından toplanan 126 soru-cevap çifti (\texttt{ogi}: 73, \texttt{ce}: 41, \texttt{elk}: 12), hem test hem de ince ayar aşamalarında bağımsız kaynak olarak kullanılabilmesi için bilgi tabanına dahil edilmemiştir. Ön işleme sonunda toplam \textbf{279 resmi doküman} ($\sim$2,20 milyon karakter metin ve 196 tablo) elde edilmiştir. Fen Bilimleri Enstitüsü altındaki taranmış \emph{Tezlerin Elektronik Ortam İşlemleri} PDF dosyasının metin katmanı bozuk çıktığından bu dosya parçalama aşamasında elenmiş ve aktif bilgi tabanı \textbf{278 doküman} üzerinden kurulmuştur. Ayrıca içeriği bilgi tabanına alınmayan dış sayfalar, sistem kılavuzları ve dilekçe/form bağlantıları için beş birim sitesinin menü yapıları taranarak \textbf{1.988 düğümlü} bir yönlendirme ağacı oluşturulmuştur. Resmi dokümanların ve bir sonraki alt başlıkta açıklanan kurallarla üretilen chunk'ların birimlere göre dağılımı Tablo~\ref{tab:belge_dagilimi} ile verilmiştir.
 
 \begin{table}[H]
 \centering
-\caption{Bilgi tabanındaki resmi belgelerin ve oluşturulan bilgi parçalarının (chunk) birimlere göre dağılımı.}
+\caption{Bilgi tabanındaki resmi dokümanların ve üretilen chunk'ların birimlere göre dağılımı.}
 \label{tab:belge_dagilimi}
 \small
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.3cm} X >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{2.2cm}}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.1cm} X >{\centering\arraybackslash}p{1.9cm} >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{2.1cm}}
 \toprule
-\textbf{Birim Kodu} & \textbf{Kapsanan Resmi Kaynak ve Belge Türleri} & \textbf{Belge Sayısı} & \textbf{Chunk Sayısı} & \textbf{Ortalama Chunk/Belge} \\
+\textbf{Birim} & \textbf{Kapsanan Resmi Kaynak ve Doküman Türleri} & \textbf{Doküman Sayısı} & \textbf{Chunk Sayısı} & \textbf{Ortalama Chunk} \\
 \midrule
-\texttt{ogi} & Öğrenci İşleri Daire Başkanlığı (1 yönetmelik, 21 yönerge, 15 senato esas ve ilkesi, 3 öğrenci affı esası, 49 iş akışı, 17 form, 22 bilgilendirme, 1 akademik takvim, 2 YÖK not dönüşüm tablosu, 1 sayfa) & 132 & 1.073 & 8,1 \\
-\texttt{erasmus} & Erasmus+ Koordinatörlüğü (32 süreç sayfası, KA131/KA171 el kitapları, çağrı metinleri, hibe tabloları ve otomasyon kılavuzlarından oluşan 34 ek belge) & 66 & 725 & 11,0 \\
-\texttt{fbe} & Fen Bilimleri Enstitüsü (6 lisansüstü mevzuat/esas, 11 sistem kılavuzu, 3 akademik takvim, 11 bilgilendirme sayfası, tez yazım kılavuzu ve kontenjan/dönüşüm tablolarından oluşan 14 ek belge) & 45 & 627 & 13,9 \\
-\texttt{ce} & Bilgisayar Mühendisliği Bölümü (21 staj yönerge/takvim/dilekçe belgesi, 4 haftalık ders programı, 4 ara/bitirme projesi esası, 4 ÇDTP duyuru ve proje belgesi, 2 komisyon/koordinatörlük belgesi) & 35 & 226 & 6,5 \\
-\texttt{elk} & Elektrik-Elektronik Fakültesi (39 sayfalık kapsamlı YTÜ Öğrenci Rehberi) & 1 & 27 & 27,0 \\
+Erasmus+ (\texttt{erasmus}) & Erasmus+ Koordinatörlüğü: 96 süreç ve bilgilendirme sayfası; KA131/KA171 el kitapları, çağrı metinleri, hibe/kontenjan tabloları ve otomasyon kılavuzlarından oluşan 26 ek doküman & 122 & 861 & 7,1 \\
+ÖİDB (\texttt{ogi}) & Öğrenci İşleri Daire Başkanlığı: 1 yönetmelik, 14 yönerge, 11 senato esas ve ilkesi, 4 öğrenci affı esası, 15 iş akışı, 12 bilgilendirme ve 3 eki, 4 sayfa, 3 form, 2 not dönüşüm tablosu, 1 akademik takvim & 70 & 1.024 & 14,6 \\
+FBE (\texttt{fbe}) & Fen Bilimleri Enstitüsü: 7 lisansüstü mevzuat/esas, 13 sistem kılavuzu, 6 akademik takvim, 20 bilgilendirme sayfası; tez yazım kılavuzu ve kontenjan/dönüşüm tablolarından oluşan 15 ek doküman & 61 (60 aktif) & 606 & 9,9 \\
+BLM (\texttt{ce}) & Bilgisayar Mühendisliği Bölümü: 13 staj yönerge/takvim/form dokümanı, 4 haftalık ders programı, 4 ara/bitirme projesi esası, 3 ÇDTP duyuru ve proje dokümanı & 24 & 168 & 7,0 \\
+EEF (\texttt{elk}) & Elektrik-Elektronik Fakültesi: 39 sayfalık YTÜ Öğrenci Rehberi ve 1 fakülte iletişim sayfası & 2 & 19 & 9,5 \\
 \midrule
-\textbf{Toplam} & \textbf{5 Birim / 24 Alt Kategori (\texttt{linkler.json}: 279 yönlendirme bağlantısı)} & \textbf{279 (278 aktif)} & \textbf{2.678} & \textbf{9,6} \\
+\textbf{Toplam} & \textbf{5 Birim / 23 Alt Kategori (yönlendirme ağacı: 1.988 düğüm)} & \textbf{279 (278 aktif)} & \textbf{2.678} & \textbf{9,6} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsubsection{Belge Türüne Duyarlı Parçalama (Chunking) Yapısı}
-Mevzuat belgelerinde sabit karakter uzunluklu parçalama yapılması madde sınırlarını ve tablo satırlarını bozduğundan, \texttt{scripts/chunk.py} betiği ile belge yapısını tanıyan kural tabanlı bir parçalama hattı geliştirilmiştir. Token sayımı çok dilli \texttt{BAAI/bge-m3} tokenizer'ı ile yapılmış; çok uzun maddeler ve bölümler en fazla 500 token (100 token örtüşme), çok satırlı tablolar ise sütun başlıkları her satırda \texttt{``Başlık: Değer; Başlık: Değer''} biçiminde tekrarlanarak en fazla 450 token olacak şekilde bölünmüştür. Oluşturulan \textbf{2.678 bilgi parçasının} (\texttt{chunks.jsonl}) parçalama stratejilerine göre dağılımı Tablo~\ref{tab:chunk_tipleri} ile özetlenmiştir.
+\subsubsection{Doküman Yapısına Göre Parçalama (Chunking)}
+Mevzuat metinlerini sabit karakter veya kelime sayısıyla bölmek bir maddenin koşulunu ve istisnasını ayrı parçalara düşürebildiği gibi tablo satırlarını da başlıklarından koparmaktadır. Bunu önlemek için dokümanın yapısına göre kural seçen bir parçalama akışı uygulanmıştır. Çok dilli embedding modellerinde yaygın olan 512 token giriş sınırını aşmamak amacıyla parça uzunlukları alt-kelime (subword) düzeyinde ölçülmüş ve sorgu/doküman önekleri için pay bırakılarak üst sınır \textbf{500 token} olarak belirlenmiştir.
+
+\needspace{26\baselineskip}
+Üç veya daha fazla madde içeren yönetmelik ve yönergelerde her madde tek bir chunk yapılır; 500 token sınırını aşan uzun maddeler fıkra veya bent sınırlarından bölünür ve yürürlükten kaldırılmış (\emph{mülga}) fıkralar temizlenir. Madde başlığı taşımayan numaralı senato esaslarında kurallar bölünmeden gruplanır. Akademik takvim, not dönüşüm ve ders programı gibi tablo ağırlıklı dokümanlarda her satır \emph{``Sütun: Değer''} biçiminde cümleye çevrilerek yaklaşık 200 token'lık gruplar halinde paketlenir. Kılavuzlar ve web sayfaları önce alt başlıklardan, sığmazsa en fazla 60 token örtüşmeyle paragraf sınırlarından bölünür; kısa iş akışları ve formlar ise adım bütünlüğünü bozmamak için tek parça tutulur. Üretilen \textbf{2.678 chunk}'ın tiplere göre dağılımı Tablo~\ref{tab:chunk_tipleri} ile verilmiştir.
 
 \begin{table}[H]
 \centering
-\caption{Bilgi tabanındaki 2.678 parçanın (chunk) yapısal parçalama tiplerine göre dağılımı.}
+\caption{Üretilen 2.678 chunk'ın parçalama tiplerine göre dağılımı.}
 \label{tab:chunk_tipleri}
 \small
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.4cm} >{\centering\arraybackslash}p{1.6cm} >{\centering\arraybackslash}p{1.5cm} >{\centering\arraybackslash}p{2.3cm} X}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm} >{\centering\arraybackslash}p{1.5cm} >{\centering\arraybackslash}p{1.5cm} >{\centering\arraybackslash}p{2.3cm} X}
 \toprule
-\textbf{Chunk Tipi} & \textbf{Adet} & \textbf{Oran (\%)} & \textbf{Token (Medyan / Maks.)} & \textbf{Uygulama Kuralı} \\
+\textbf{Chunk Tipi} & \textbf{Adet} & \textbf{Oran (\%)} & \textbf{Token (Medyan / Maks.)} & \textbf{Uygulanan Parçalama Kuralı} \\
 \midrule
-\texttt{bolum} & 1.073 & 40,1 & 254 / 521 & Başlık (\texttt{\#\#}) veya paragraf sınırlarına göre bölünen kılavuz, el kitabı ve bilgilendirme sayfaları \\
-\texttt{madde} & 947 & 35,4 & 166 / 546 & Yönetmelik, yönerge ve senato esaslarında \texttt{MADDE N} veya \texttt{Geçici Madde N} sınırlarına göre ayrılan maddeler \\
-\texttt{tablo\_satiri} & 475 & 17,7 & 322 / 499 & Akademik takvim, not dönüşüm (DD-039, YÖK), ders programı ve kontenjan tablolarının sütun başlıklı satır grupları \\
-\texttt{tam\_belge} & 126 & 4,7 & 188 / 445 & Tek parçada bütünlüğü korunan kısa iş akışları (\texttt{İA-*}), formlar (\texttt{FR-*}) ve kısa duyurular ($\le 400$ token) \\
-\texttt{soru\_cevap} & 44 & 1,6 & 138 / 503 & Erasmus+ SSS belgelerindeki numaralı soru-cevap çiftleri \\
-\texttt{kucuk\_tablo} & 13 & 0,5 & 155 / 408 & Bütün olarak tek parçaya sığan küçük özet ve hibe tabloları \\
+Tablo satırı & 980 & 36,6 & 174 / 494 & Akademik takvim, not dönüşüm, ders programı ve kontenjan tablolarının sütun başlıklı cümlelere çevrilmiş satır grupları \\
+Madde & 836 & 31,2 & 197 / 497 & Yönetmelik, yönerge ve esaslarda madde sınırlarına göre ayrılan (500 token'ı aşarsa fıkra/bentten bölünen) maddeler \\
+Bölüm / paragraf & 721 & 26,9 & 448 / 494 & Alt başlık ve paragraf sınırlarına göre en fazla 60 token örtüşmeyle bölünen kılavuz, el kitabı ve bilgilendirme sayfaları \\
+Tam belge & 101 & 3,8 & 279 / 496 & Sınıra tek parça halinde sığan kısa dokümanlar, iş akışları ve formlar \\
+Önsöz & 24 & 0,9 & 101 / 377 & Mevzuat dokümanlarında birinci maddeden önce yer alan amaç, kapsam ve senato karar bilgileri \\
+Numaralı kural & 16 & 0,6 & 401 / 479 & Madde ibaresi bulunmayan esaslardaki numaralı kuralların bölünmeden gruplanan parçaları \\
 \midrule
-\textbf{Toplam} & \textbf{2.678} & \textbf{100,0} & \textbf{219 / 546} & \textbf{Tüm parçalara yapısal üst-bilgi (\texttt{embed\_metin}) eklenmiştir} \\
+\textbf{Toplam} & \textbf{2.678} & \textbf{100,0} & \textbf{193 / 497} & \textbf{Ortalama uzunluk: 258 token (512 token sınırını aşan parça yok)} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsubsection{Altın Standart Değerlendirme Test Soru Seti ve SFT Veri Kümesi}
-Geri-getirme modellerinin (\texttt{Hit@k}, \texttt{MRR@20}, \texttt{Recall@k}), yeniden sıralayıcıların, karar eşiğinin ($\tau$) ve dil modellerinin uçtan uca başarımını ölçmek amacıyla iki parti halinde toplam \textbf{167 soruluk} altın standart değerlendirme test veri kümesi (\texttt{veriseti/degerlendirme/test\_seti.jsonl}) oluşturulmuştur. Birinci parti (\texttt{test\_seti\_1\_parti.jsonl}, 105 soru; \texttt{TS-001}..\texttt{TS-105}) ağırlıklı olarak yönetmelik ve yönerge maddelerini, lisans/lisansüstü karşılaştırmalarını ve temel kapsam dışı senaryoları; ikinci parti (\texttt{test\_seti\_2\_parti.jsonl}, 62 soru; \texttt{TS-106}..\texttt{TS-167}) ise birinci partide az temsil edilen tablo, kılavuz bölümü, kısa iş akışı/form, staj ve FBE mevzuatı, yakın çeldirici kapsam dışı sorular ile \texttt{linkler.json} yönlendirme senaryolarını kapsamaktadır.
+\subsubsection{Değerlendirme Soru Seti ve SFT Taslak Veri Seti}
+İlerleyen aşamada arama katmanını, karar eşiğini ve dil modellerinin yanıt kalitesini ölçmek üzere iki aşamada toplam \textbf{167 soruluk} bir değerlendirme soru seti hazırlanmıştır. İlk aşamada hazırlanan 105 soru ağırlıklı olarak yönetmelik/yönerge maddelerini, lisans ve lisansüstü kurallarının farklılaştığı konuları ve temel kapsam dışı soruları içermektedir. İlk partideki soruların doküman türlerine göre dağılımı incelendiğinde tablo, kılavuz bölümü ve staj dokümanlarının az temsil edildiği görüldüğünden, ikinci aşamada bu doküman tiplerine, mevzuata yakın çeldirici kapsam dışı sorulara ve bağlantı yönlendirme senaryolarına odaklanan 62 soru daha eklenmiştir.
 
-Değerlendirme ile ince ayar (SFT) aşamaları arasında veri sızıntısını (data leakage) kesin olarak önlemek amacıyla, ÖİDB (\texttt{ogi}: 73), Bilgisayar Mühendisliği (\texttt{ce}: 41) ve Elektrik-Elektronik Fakültesi (\texttt{elk}: 12) SSS sayfalarından toplanan toplam \textbf{126 SSS sorusu} tek tek denetlenerek ayrıştırılmıştır:
-\begin{itemize}
-  \item \textbf{Değerlendirme Test Seti (\texttt{test\_seti.jsonl} -- 167 Soru):} 56 adet SSS sorusu (1.\ partide 45, 2.\ partide 11) ile doğrudan mevzuat belgelerinden, tablolardan ve kılavuzlardan uzman incelemesiyle yazılan 111 soru birleştirilerek toplam 167 test sorusu oluşturulmuştur. Kapsam içi her sorunun \texttt{hedef\_etiketler} alanında hedef \texttt{belge\_id}, resmi \texttt{madde} etiketi (\texttt{Madde N} / \texttt{Geçici Madde N} veya \texttt{null}) ve ilgili belgenin \texttt{belgeler.jsonl} metninde birebir geçen 20--150 karakterlik \texttt{kanit} (verbatim kanıt metni) yer almaktadır. Ayrıca gerçek öğrenci sorgularındaki çeşitliliği ölçmek üzere sorular beş farklı ifade biçimiyle (\texttt{normal}: 122, \texttt{gunluk}: 19, \texttt{birlesik}: 11, \texttt{kisa}: 8, \texttt{yazim\_hatali}: 7) etiketlenmiştir.
-  \item \textbf{İnce Ayar (SFT) Veri Seti Taslağı (\texttt{veriseti/sft/sft\_taslak.jsonl} -- 187 Örnek):} Test setinde hiçbir şekilde kullanılmayan \textbf{70 adet SSS sorusu} yalnızca SFT eğitim seti için ayrılmıştır. Bu 70 SSS sorusunun bilgi tabanında karşılığı bulunan 47 tanesi üçer farklı öğrenci ifadesiyle (\texttt{normal}, \texttt{gunluk}, \texttt{kisa}/\texttt{yazim\_hatali}) yeniden yazılarak 141 kaynaklı örnek (\texttt{kaynakli\_yanit}); bilgi tabanı kapsamı dışında kalan 17 tanıtım/kariyer SSS sorusu ile 6 dış portal SSS sorusu ise ikişer farklı öğrenci ifadesiyle çoğaltılarak 34 çekimser kalma (\texttt{bulunamadi}) ve 12 bağlantı yönlendirme (\texttt{link\_yonlendirme}) negatif örneği üretilmiştir. Her SFT örneği için hibrit geri-getirme hattı (\texttt{bge-m3} + \texttt{BM25}, RRF) çalıştırılarak üst-5 belge parçası çekilmiş ve \texttt{scripts/prompt.py} şablonuyla tam uyumlu \texttt{(baglam, soru, cevap)} üçlüleri ile \texttt{messages} dizileri oluşturulmuştur.
-\end{itemize}
+Birim sitelerinden alınan toplam 126 SSS sorusu, test seti ile SFT eğitim seti arasında veri sızıntısı oluşmaması için baştan iki ayrık kümeye bölünmüştür. Bu soruların 56 tanesi (ilk partide 45, ikinci partide 11) doğrudan dokümanlardan yazılan 111 soruyla birlikte değerlendirme setinde kullanılmış ve SFT veri setinin dışında bırakılmıştır. Kapsam içi her test sorusunda beklenen doğru yanıtın yanı sıra hedef doküman kimliği, varsa madde numarası ve doküman metninden birebir alınmış kısa bir kanıt dizgesi etiketlenmiştir; böylece madde yapısı olmayan tablo ve kılavuz dokümanlarında da doğru parçanın getirilip getirilmediği otomatik olarak kontrol edilebilecektir. Öğrencilerin soru sorma biçimlerini yansıtmak amacıyla sorular normal yazım (122), günlük konuşma dili (19), iki konuyu birleştiren sorular (11), kısa anahtar kelime aramaları (8) ve yazım hatalı/Türkçe karaktersiz ifadeler (7) olacak şekilde çeşitlendirilmiştir.
 
-Değerlendirme test setinin ve SFT veri setinin davranış türlerine göre dağılımı Tablo~\ref{tab:test_sft_dagilimi} ile sunulmuştur.
+\needspace{23\baselineskip}
+Test setinde hiç kullanılmayan geriye kalan \textbf{70 SSS sorusu} ise yalnızca SFT taslak veri seti için ayrılmıştır. Bu soruların bilgi tabanında karşılığı bulunan 47 tanesi farklı öğrenci ifadeleriyle üçer kez yeniden yazılarak 141 kaynak atıflı eğitim örneği üretilmiştir. Bilgi tabanı kapsamı dışında kalan 17 genel tanıtım sorusu ile 6 dış sistem/portal sorusu da ikişer farklı ifadeyle çoğaltılarak modelin belge dışı konularda tahmin yürütmeyip bilgi bulunamadığını belirtmesini öğretecek 34 ret ve 12 bağlantı yönlendirme örneği oluşturulmuştur. İnce ayar aşamasında kullanılmak üzere her SFT sorusu, erişim hattından getirilen ilgili ilk 5 chunk ile eşleştirilerek \emph{(bağlam, soru, cevap)} yapısında taslak veri seti olarak hazırlanmıştır. Değerlendirme ve SFT kümelerinin dağılımı Tablo~\ref{tab:test_sft_dagilimi} ile özetlenmiştir.
 
 \begin{table}[H]
 \centering
-\caption{Değerlendirme test veri kümesi (167 soru) ve SFT ince ayar veri kümesinin (187 örnek) beklenen davranış türlerine göre dağılımı.}
+\caption{Değerlendirme soru seti (167 soru) ve SFT taslak veri setinin (187 örnek) beklenen davranışlara göre dağılımı.}
 \label{tab:test_sft_dagilimi}
 \small
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.6cm} >{\centering\arraybackslash}p{1.5cm} >{\centering\arraybackslash}p{1.5cm} >{\centering\arraybackslash}p{1.6cm} >{\centering\arraybackslash}p{1.6cm} X}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.4cm} >{\centering\arraybackslash}p{1.5cm} >{\centering\arraybackslash}p{1.5cm} >{\centering\arraybackslash}p{1.6cm} >{\centering\arraybackslash}p{1.6cm} X}
 \toprule
-\textbf{Beklenen Davranış} & \textbf{Test 1.\ Parti} & \textbf{Test 2.\ Parti} & \textbf{Test Toplam} & \textbf{SFT Örnek} & \textbf{Hedeflenen Sistem Davranışı} \\
+\textbf{Beklenen Davranış} & \textbf{Test 1.\ Parti} & \textbf{Test 2.\ Parti} & \textbf{Test Toplam} & \textbf{SFT Örnek} & \textbf{Açıklama} \\
 \midrule
-\texttt{kaynakli\_yanit} & 80 & 38 & 118 & 141 & Tek veya çoklu mevzuat parçasından köşeli parantezli kaynak atfıyla (\texttt{[1]}) doğru yanıt üretimi \\
-\texttt{birim\_ayrimli\_yanit} & 10 & 5 & 15 & -- & Lisans (\texttt{ogi}) ve lisansüstü (\texttt{fbe}) kurallarını ayrı ayrı getirerek \emph{``Lisans:''} / \emph{``Lisansüstü:''} ayrımıyla yanıtlama \\
-\texttt{bulunamadi} & 10 & 13 & 23 & 34 & Bilgi tabanında yer almayan konularda halüsinasyon üretmeden bilgi bulunamadığını belirtme \\
-\texttt{link\_yonlendirme} & 5 & 6 & 11 & 12 & Bilgi tabanında olmayan form/katalog/duyuru sorularında \texttt{linkler.json} üzerinden resmi YTÜ adresine yönlendirme \\
+Kaynaklı yanıt & 80 & 38 & 118 & 141 & Getirilen doküman parçalarına dayanarak kaynak numaralı (\texttt{[1]}, \texttt{[2]}) yanıt üretme \\
+Birim ayrımlı yanıt & 10 & 5 & 15 & -- & Lisans (\texttt{ogi}) ve lisansüstü (\texttt{fbe}) kurallarını ilgili birim dokümanlarından ayrı ayrı açıklama \\
+Bilgi bulunamadı & 10 & 13 & 23 & 34 & Cevabı bilgi tabanında ve bağlantı ağacında olmayan sorularda tahmin yürütmeden çekimser kalma \\
+Bağlantı yönlendirme & 5 & 6 & 11 & 12 & Cevabı bilgi tabanında olmayan form, katalog ve duyuru sorularında ilgili resmi YTÜ sayfasını önerme \\
 \midrule
-\textbf{Toplam} & \textbf{105} & \textbf{62} & \textbf{167} & \textbf{187} & \textbf{Test ve SFT kümeleri arasında \%0 SSS örtüşmesi (sıfır veri sızıntısı)} \\
+\textbf{Toplam} & \textbf{105} & \textbf{62} & \textbf{167} & \textbf{187} & Test (56 SSS + 111 doküman sorusu) ve SFT (70 SSS) kümeleri ayrık tutulmuştur \\
 \bottomrule
 \end{tabularx}
 \end{table}
