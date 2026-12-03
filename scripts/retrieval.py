@@ -181,7 +181,7 @@ def evaluate(questions, rankings, chunks, k_max=20):
 
 def summarize(rows):
     """Belge/madde düzeyinde Hit@k ve MRR; kapsam dışı sorular hariç."""
-    inscope = [r for r in rows if r["davranis"] != "bulunamadi_ve_link_yonlendirme"]
+    inscope = [r for r in rows if r["davranis"] not in ("bulunamadi_ve_link_yonlendirme", "bulunamadi", "link_yonlendirme")]
     madde_q = [r for r in inscope if r["madde_var"]]
     multi = [r for r in rows if r["davranis"] == "birim_ayrimli_yanit"]
     out = {}
