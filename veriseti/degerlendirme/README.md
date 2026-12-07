@@ -57,18 +57,18 @@
   "dogru_cevap": "Resmi mevzuat belgesine dayanan referans doğru yanıt",
   "kaynak_belge_id": "akademik-takvim-ytu-2026-2027-egitim-ogretim-yili-lisans-akademik-takvimi",
   "belge_kodu": null,
-  "kaynak_dosya": "ogi.yildiz.edu.tr/akademik_takvim/YTÜ 2026-2027 Eğitim-Öğretim Yılı Lisans Akademik Takvimi.pdf",
+  "kaynak_dosya": "ogi.yildiz.edu.tr/akademik takvim/ytu-2026-2027-ytu-egitim-ogretim-yili-akademik-takvimi.xlsx",
   "madde_no": null,
   "hedef_etiketler": [
     {
       "belge_id": "akademik-takvim-ytu-2026-2027-egitim-ogretim-yili-lisans-akademik-takvimi",
       "belge_kodu": null,
-      "baslik": "YTÜ 2026-2027 Eğitim-Öğretim Yılı Önlisans-Lisans Akademik Takvimi",
+      "baslik": "YTÜ 2026-2027 Eğitim-Öğretim Yılı Lisans Akademik Takvimi",
       "birim": "ogi",
-      "dosya": "ogi.yildiz.edu.tr/akademik_takvim/YTÜ 2026-2027 Eğitim-Öğretim Yılı Lisans Akademik Takvimi.pdf",
+      "dosya": "ogi.yildiz.edu.tr/akademik takvim/ytu-2026-2027-ytu-egitim-ogretim-yili-akademik-takvimi.xlsx",
       "madde": null,
       "kanit": "YKS ile lisans programlarına yerleştirilen öğrencilerin e-Devlet Kapısı üzerinden ilk kayıtları",
-      "url": "https://ogi.yildiz.edu.tr/sites/ogi.yildiz.edu.tr/files/2026-07/2026-2027%20Önlisans-Lisans%20Akademik%20Takvimi.pdf"
+      "url": "https://ogi.yildiz.edu.tr/sites/ogi.yildiz.edu.tr/files/ytu-2026-2027-ytu-egitim-ogretim-yili-akademik-takvimi.xlsx"
     }
   ]
 }
