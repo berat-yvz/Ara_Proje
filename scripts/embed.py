@@ -46,9 +46,10 @@ def load_chunks():
     return [json.loads(l) for l in open(CHUNKS, encoding="utf-8")]
 
 
-def load_model(key):
+def load_model(key, device=None):
+    """device: None = varsa GPU; "cpu" ile GPU'yu dil modeline bırakmak için CPU'da yüklenir."""
     cfg = MODELS[key]
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     model = SentenceTransformer(cfg["hf"], device=device,
                                 model_kwargs={"torch_dtype": cfg["dtype"]} if device == "cuda" else {})
     if cfg.get("max_len"):

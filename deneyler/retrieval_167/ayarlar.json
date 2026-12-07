@@ -1,0 +1,21 @@
+{
+  "test_seti": "veriseti/degerlendirme/test_seti.jsonl",
+  "soru": 167,
+  "kapsam_ici": 133,
+  "kapsam_disi": 34,
+  "chunk": 2678,
+  "aday_k": 20,
+  "embedding": [
+    "bge-m3",
+    "e5-instruct",
+    "gemma2",
+    "qwen3-0.6b",
+    "cosmos-tr"
+  ],
+  "reranker": {
+    "bge-v2-m3": "BAAI/bge-reranker-v2-m3",
+    "qwen3-0.6b": "Qwen/Qwen3-Reranker-0.6B",
+    "cosmos-tr": "ytu-ce-cosmos/modernbert-tr-reranker"
+  },
+  "tarih": "2026-12-07T19:06:00"
+}

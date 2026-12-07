@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dil modeli karşılaştırması</title>
+<style>
+:root{color-scheme:light;--zemin:#f7f7f5;--yuzey:#ffffff;--yazi:#191919;--soluk:#666666;--cizgi:#e4e3dd;--vurgu:#1b64be;
+--s-1:#257de0;--s-2:#f47230;--s-3:#00b894;--c-dogru:#1b64be;--c-kismen:#9dc8f7;--c-yanlis:#ec4647;--sigar:#e8f4ea;--hedef:#eef5ee}
+:root[data-theme=dark]{color-scheme:dark;--zemin:#111111;--yuzey:#191919;--yazi:#efefef;--soluk:#9c9c9c;--cizgi:#333333;--vurgu:#6aabf1;
+--s-1:#338ced;--s-2:#e76624;--s-3:#00a888;--c-dogru:#338ced;--c-kismen:#1b4f8f;--c-yanlis:#eb6263;--sigar:#1d2b20;--hedef:#1a241b}
+*{box-sizing:border-box}body{margin:0;background:var(--zemin);color:var(--yazi);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1060px;margin:0 auto;padding:32px 24px 80px}
+header{margin-bottom:28px}header .ust{color:var(--soluk);margin:0;font-size:13px;letter-spacing:.02em}
+h1{font-size:28px;line-height:1.2;margin:6px 0 6px}header .alt{color:var(--soluk);margin:0}
+section{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:10px;padding:22px 26px;margin:0 0 20px}
+h2{font-size:20px;margin:0 0 14px}h3{font-size:15px;margin:22px 0 8px}
+.kutular{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+.kutu{border:1px solid var(--cizgi);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--soluk)}
+.kutu b{color:var(--yazi)}.buyuk{font-size:30px;font-weight:650;color:var(--yazi);line-height:1.1;margin-bottom:4px}.buyuk small{font-size:15px;color:var(--soluk)}
+.bulgular li{margin:4px 0}.iki{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:800px){.iki{grid-template-columns:1fr}}
+.tablokap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--cizgi);text-align:left;vertical-align:top}th{color:var(--soluk);font-weight:600;font-size:12.5px}
+td:not(:first-child){font-variant-numeric:tabular-nums}tr.sigar td{background:var(--sigar)}table.kucuk{font-size:13px}
+.not{color:var(--soluk);font-size:12.5px}.kod{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--soluk)}
+.grafik{width:100%;height:auto;display:block;margin:4px 0}
+.grafik text{fill:var(--soluk);font-size:12px}.grafik .etiket,.grafik .deger,.grafik .netiket{fill:var(--yazi)}.grafik .deger{font-weight:600}
+.grafik .icetiket{fill:#fff;font-size:11px;font-weight:600}.izgara{stroke:var(--cizgi);stroke-width:1}
+.hedefbolge{fill:var(--hedef)}.hedefcizgi{stroke:var(--soluk);stroke-dasharray:4 4}
+.grafik [data-tip]{cursor:default}.grafik rect[data-tip]:hover{opacity:.8}.nokta:hover{stroke-width:4}
+.lejant{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--soluk);margin:4px 0}
+.lejant i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.lejant i.kare{background:var(--soluk);border-radius:2px}.lejant i.dolu{background:var(--soluk);border-radius:50%}.lejant i.bos{border:2px solid var(--soluk);border-radius:50%}.lejant .sag{margin-left:auto}
+.ornek{border-top:1px solid var(--cizgi);padding:14px 0 6px}.ornek .ust{margin:0;color:var(--soluk);font-size:12.5px}
+.ornek .soru{font-weight:600;margin:4px 0}.ornek .ref{margin:4px 0 10px;font-size:13.5px}
+details{border:1px solid var(--cizgi);border-radius:6px;margin:5px 0;padding:6px 10px}summary{cursor:pointer;font-size:13.5px}
+.gerekce{color:var(--soluk);font-size:12.5px;margin-left:6px}
+.rozet{display:inline-block;min-width:22px;text-align:center;border-radius:4px;font-weight:700;font-size:12px;padding:1px 6px;margin-right:4px;border:1.5px solid}
+.rozet.iyi{border-color:var(--c-dogru);color:var(--c-dogru)}.rozet.orta{border-color:var(--soluk);color:var(--soluk)}.rozet.kotu{border-color:var(--c-yanlis);color:var(--c-yanlis)}
+.yanit{white-space:pre-wrap;font-size:13.5px;margin:8px 0 0;padding:8px 10px;background:var(--zemin);border-radius:6px}
+#ipucu{position:fixed;pointer-events:none;background:var(--yazi);color:var(--yuzey);font-size:12.5px;padding:5px 8px;border-radius:5px;display:none;z-index:9}
+#tema{position:fixed;top:14px;right:16px;border:1px solid var(--cizgi);background:var(--yuzey);color:var(--yazi);border-radius:6px;padding:4px 10px;cursor:pointer;font-size:12.5px}
+@media print{#tema{display:none}section{break-inside:avoid-page}details{border:none}details>*{display:block}}
+</style></head><body>
+<button id="tema">Koyu / açık</button><div id="ipucu"></div>
+<main>
+<header><p class="ust">YTÜ Bilgisayar Mühendisliği · BLM3010 Ara Proje</p>
+<h1>RAG tabanlı öğrenci işleri chatbot'u: dil modeli karşılaştırması</h1>
+<p class="alt">1. aşama sonuçları · 07.12.2026 · 10 model yapılandırması, 88 test sorusu, LLM hakem + otomatik ölçütler</p></header>
+<section><h2>Özet</h2><div class="kutular">
+<div class="kutu"><div class="buyuk">1,70<small>/2</small></div><div>en yüksek ort. doğruluk<br><b>Gemma 4 E4B full</b></div></div>
+<div class="kutu"><div class="buyuk">1,45<small>/2</small></div><div>6 GB'a sığan tek model<br><b>Qwen3.5-4B 4bit</b> (5,7 GB)</div></div>
+<div class="kutu"><div class="buyuk">%12</div><div>tam doğru olmayan yanıtlarda<br><b>kanıt bağlama hiç girmemiş</b> (retrieval kaynaklı)</div></div>
+<div class="kutu"><div class="buyuk">%50–93</div><div>modellere göre<br><b>belgeye sadık yanıt oranı</b></div></div>
+</div>
+<ul class='bulgular'><li>En yüksek ortalama doğruluk <b>Gemma 4 E4B full</b> modelinde (1,70/2). Modeller arasındaki aralık 1,27–1,70.</li><li>Qwen3.5-4B'de 4bit quantize, full modele göre ortalama -0,03 puan fark yaratıyor (9 soruda daha iyi, 10 soruda daha kötü); bellek 11,0 → 5,7 GB.</li><li>Büyük modellere (9B/8B) geçiş ortalama +0,25 puan fark yaratıyor (4/4 karşılaştırmada büyük model daha iyi).</li><li>Tam doğru olmayan yanıtların %12 kadarında doğru kanıt bağlamda yok (retrieval kaynaklı); kalan %88 kanıt bağlamdayken yapılan dil modeli hatası.</li><li>Sadakat ihlallerinin tipik biçimi: ana cevap doğru, ama yanına belgede olmayan bir ek iddia eklenmiş (örn. "bu süre hem lisans hem lisansüstü için geçerlidir"). En az Gemma'da (%7 ihlal), en çok Ministral 3B'de görülüyor; yanıt uzadıkça artıyor.</li></ul></section>
+<section><h2>Yöntem</h2>
+<div class="iki"><div><h3>Hat</h3><ol>
+<li>Belgeler madde sınırları korunarak chunking (2678 chunk, en fazla 500 token).</li>
+<li>Hibrit arama: bge-m3 dense + Türkçe BM25, RRF ile birleştirme.</li>
+<li>bge-reranker-v2-m3 ile yeniden sıralama; ilk 5 chunk prompt'a giriyor. Eşik (0,83) altında sistem "bulunamadı" diyor.</li>
+<li>Dil modeli yanıtı üretiyor: greedy decoding, en fazla 400 token, düşünme modu kapalı, her bilgi için [n] atfı.</li>
+</ol>
+<p>Bütün modeller birebir aynı bağlamı görüyor. Bağlamlar önceden hesaplanıp dosyaya yazıldığı için fark yalnızca dil modelinden geliyor.</p></div>
+<div><h3>Değerlendirme</h3>
+<p><b>Test seti:</b> 88 soru (78 kapsam içi, 10 kapsam dışı: belgede olmayan bilgi / bağlantı yönlendirme). Her soruda referans cevap ve kaynak madde etiketli.</p>
+<p><b>LLM hakem:</b> DeepSeek V4.1 Flash (OpenRouter API). Test edilen ailelerin (Qwen, Gemma, Mistral) dışından bir model. Her soru için 12 yanıt tek istekte, <b>model adları gizlenip sırası karıştırılarak</b> veriliyor. Hakem soruyu, referans cevabı ve sisteme verilen 5 belgeyi görüyor; puan vermeden önce her yanıtı referans ve belgeyle cümle cümle karşılaştırıyor (sınırın yönü, evet/hayır, koşullar).</p>
+<table class="kucuk"><tr><th>Ölçüt</th><th>Puan</th></tr>
+<tr><td>Doğruluk</td><td>2 = referansla aynı anlamda ve eksiksiz · 1 = kısmen doğru / eksik · 0 = yanlış</td></tr>
+<tr><td>Sadakat</td><td>1 = bütün iddialar verilen belgelerde var · 0 = belgede olmayan iddia</td></tr>
+<tr><td>Davranış</td><td>1 = kapsam içinde yanıt verdi / kapsam dışında "bulunamadı" dedi</td></tr></table>
+<p><b>Otomatik ölçütler:</b> sayı isabeti (referanstaki sayıların yanıtta geçmesi), bge-m3 anlamsal benzerlik, atıf oranı.</p></div></div></section>
+<section><h2>Sonuçlar</h2><h3>Hakem doğruluk dağılımı</h3>
+<div class="lejant"><span><i style="background:var(--c-dogru)"></i>doğru (2)</span><span><i style="background:var(--c-kismen)"></i>kısmen (1)</span><span><i style="background:var(--c-yanlis)"></i>yanlış (0)</span><span class="sag">sağdaki sayı: ortalama (0–2)</span></div>
+<svg viewBox="0 0 750 330" class="grafik" role="img" aria-label="Deney başına hakem doğruluk dağılımı"><line x1="230" y1="0" x2="230" y2="308" class="izgara"/><text x="230" y="324" class="eksen" text-anchor="middle">%0</text><line x1="345.0" y1="0" x2="345.0" y2="308" class="izgara"/><text x="345.0" y="324" class="eksen" text-anchor="middle">%25</text><line x1="460.0" y1="0" x2="460.0" y2="308" class="izgara"/><text x="460.0" y="324" class="eksen" text-anchor="middle">%50</text><line x1="575.0" y1="0" x2="575.0" y2="308" class="izgara"/><text x="575.0" y="324" class="eksen" text-anchor="middle">%75</text><line x1="690" y1="0" x2="690" y2="308" class="izgara"/><text x="690" y="324" class="eksen" text-anchor="middle">%100</text><text x="220" y="18.0" class="etiket" text-anchor="end">Qwen3.5-4B full</text><rect x="231" y="4" width="264.5909090909091" height="20" rx="3" fill="var(--c-dogru)" data-tip="Qwen3.5-4B full: doğru %58"/><text x="238" y="18.0" class="icetiket">%58</text><rect x="497.5909090909091" y="4" width="149.5909090909091" height="20" rx="3" fill="var(--c-kismen)" data-tip="Qwen3.5-4B full: kısmen doğru %33"/><rect x="649.1818181818182" y="4" width="39.81818181818182" height="20" rx="3" fill="var(--c-yanlis)" data-tip="Qwen3.5-4B full: yanlış %9"/><text x="698" y="18.0" class="deger">1,49</text><text x="220" y="48.0" class="etiket" text-anchor="end">Qwen3.5-4B 4bit</text><rect x="231" y="34" width="264.5909090909091" height="20" rx="3" fill="var(--c-dogru)" data-tip="Qwen3.5-4B 4bit: doğru %58"/><text x="238" y="48.0" class="icetiket">%58</text><rect x="497.5909090909091" y="34" width="133.9090909090909" height="20" rx="3" fill="var(--c-kismen)" data-tip="Qwen3.5-4B 4bit: kısmen doğru %30"/><rect x="633.5" y="34" width="55.5" height="20" rx="3" fill="var(--c-yanlis)" data-tip="Qwen3.5-4B 4bit: yanlış %12"/><text x="698" y="48.0" class="deger">1,45</text><text x="220" y="78.0" class="etiket" text-anchor="end">Qwen3.5-9B full</text><rect x="231" y="64" width="316.8636363636364" height="20" rx="3" fill="var(--c-dogru)" data-tip="Qwen3.5-9B full: doğru %69"/><text x="238" y="78.0" class="icetiket">%69</text><rect x="549.8636363636364" y="64" width="113.0" height="20" rx="3" fill="var(--c-kismen)" data-tip="Qwen3.5-9B full: kısmen doğru %25"/><rect x="664.8636363636364" y="64" width="24.136363636363637" height="20" rx="3" fill="var(--c-yanlis)" data-tip="Qwen3.5-9B full: yanlış %6"/><text x="698" y="78.0" class="deger">1,64</text><text x="220" y="108.0" class="etiket" text-anchor="end">Qwen3.5-9B 4bit</text><rect x="231" y="94" width="306.4090909090909" height="20" rx="3" fill="var(--c-dogru)" data-tip="Qwen3.5-9B 4bit: doğru %67"/><text x="238" y="108.0" class="icetiket">%67</text><rect x="539.4090909090909" y="94" width="128.6818181818182" height="20" rx="3" fill="var(--c-kismen)" data-tip="Qwen3.5-9B 4bit: kısmen doğru %28"/><rect x="670.090909090909" y="94" width="18.90909090909091" height="20" rx="3" fill="var(--c-yanlis)" data-tip="Qwen3.5-9B 4bit: yanlış %5"/><text x="698" y="108.0" class="deger">1,62</text><text x="220" y="138.0" class="etiket" text-anchor="end">Gemma 4 E4B full</text><rect x="231" y="124" width="343.0" height="20" rx="3" fill="var(--c-dogru)" data-tip="Gemma 4 E4B full: doğru %75"/><text x="238" y="138.0" class="icetiket">%75</text><rect x="576.0" y="124" width="92.0909090909091" height="20" rx="3" fill="var(--c-kismen)" data-tip="Gemma 4 E4B full: kısmen doğru %20"/><rect x="670.0909090909091" y="124" width="18.90909090909091" height="20" rx="3" fill="var(--c-yanlis)" data-tip="Gemma 4 E4B full: yanlış %5"/><text x="698" y="138.0" class="deger">1,70</text><text x="220" y="168.0" class="etiket" text-anchor="end">Gemma 4 E4B 4bit</text><rect x="231" y="154" width="316.8636363636364" height="20" rx="3" fill="var(--c-dogru)" data-tip="Gemma 4 E4B 4bit: doğru %69"/><text x="238" y="168.0" class="icetiket">%69</text><rect x="549.8636363636364" y="154" width="113.0" height="20" rx="3" fill="var(--c-kismen)" data-tip="Gemma 4 E4B 4bit: kısmen doğru %25"/><rect x="664.8636363636364" y="154" width="24.136363636363637" height="20" rx="3" fill="var(--c-yanlis)" data-tip="Gemma 4 E4B 4bit: yanlış %6"/><text x="698" y="168.0" class="deger">1,64</text><text x="220" y="198.0" class="etiket" text-anchor="end">Ministral 3 3B full</text><rect x="231" y="184" width="207.0909090909091" height="20" rx="3" fill="var(--c-dogru)" data-tip="Ministral 3 3B full: doğru %45"/><text x="238" y="198.0" class="icetiket">%45</text><rect x="440.0909090909091" y="184" width="165.27272727272728" height="20" rx="3" fill="var(--c-kismen)" data-tip="Ministral 3 3B full: kısmen doğru %36"/><rect x="607.3636363636364" y="184" width="81.63636363636364" height="20" rx="3" fill="var(--c-yanlis)" data-tip="Ministral 3 3B full: yanlış %18"/><text x="698" y="198.0" class="deger">1,27</text><text x="220" y="228.0" class="etiket" text-anchor="end">Ministral 3 3B 4bit</text><rect x="231" y="214" width="228.0" height="20" rx="3" fill="var(--c-dogru)" data-tip="Ministral 3 3B 4bit: doğru %50"/><text x="238" y="228.0" class="icetiket">%50</text><rect x="461.0" y="214" width="144.36363636363637" height="20" rx="3" fill="var(--c-kismen)" data-tip="Ministral 3 3B 4bit: kısmen doğru %32"/><rect x="607.3636363636364" y="214" width="81.63636363636364" height="20" rx="3" fill="var(--c-yanlis)" data-tip="Ministral 3 3B 4bit: yanlış %18"/><text x="698" y="228.0" class="deger">1,32</text><text x="220" y="258.0" class="etiket" text-anchor="end">Ministral 3 8B full</text><rect x="231" y="244" width="327.3181818181818" height="20" rx="3" fill="var(--c-dogru)" data-tip="Ministral 3 8B full: doğru %72"/><text x="238" y="258.0" class="icetiket">%72</text><rect x="560.3181818181818" y="244" width="107.77272727272728" height="20" rx="3" fill="var(--c-kismen)" data-tip="Ministral 3 8B full: kısmen doğru %24"/><rect x="670.090909090909" y="244" width="18.90909090909091" height="20" rx="3" fill="var(--c-yanlis)" data-tip="Ministral 3 8B full: yanlış %5"/><text x="698" y="258.0" class="deger">1,67</text><text x="220" y="288.0" class="etiket" text-anchor="end">Ministral 3 8B 4bit</text><rect x="231" y="274" width="316.8636363636364" height="20" rx="3" fill="var(--c-dogru)" data-tip="Ministral 3 8B 4bit: doğru %69"/><text x="238" y="288.0" class="icetiket">%69</text><rect x="549.8636363636364" y="274" width="97.31818181818181" height="20" rx="3" fill="var(--c-kismen)" data-tip="Ministral 3 8B 4bit: kısmen doğru %22"/><rect x="649.1818181818182" y="274" width="39.81818181818182" height="20" rx="3" fill="var(--c-yanlis)" data-tip="Ministral 3 8B 4bit: yanlış %9"/><text x="698" y="288.0" class="deger">1,60</text></svg>
+<h3>Tablo</h3><div class="tablokap"><table><thead><tr><th>Model</th><th>Hassasiyet</th>
+<th title="0–2">Hakem doğruluk</th><th>Tam doğru</th><th>Sadakat</th><th>Kapsam içi yanıt</th><th>Kapsam dışı doğru davranış</th>
+<th>Sayı isabeti</th><th>Anlamsal</th><th>Atıf oranı</th><th>Tepe VRAM</th></tr></thead><tbody>
+<tr class=''><td>Qwen3.5-4B</td><td>full</td><td>1,49</td><td>%58</td><td>%60</td><td>%99</td><td>10/10</td><td>0,75</td><td>0,86</td><td>0,99</td><td>11,0 GB</td></tr>
+<tr class='sigar'><td>Qwen3.5-4B</td><td>4bit</td><td>1,45</td><td>%58</td><td>%56</td><td>%97</td><td>9/10</td><td>0,76</td><td>0,86</td><td>1,00</td><td><b>5,7 GB</b></td></tr>
+<tr class=''><td>Qwen3.5-9B</td><td>full</td><td>1,64</td><td>%69</td><td>%80</td><td>%96</td><td>10/10</td><td>0,75</td><td>0,86</td><td>0,99</td><td>19,0 GB</td></tr>
+<tr class=''><td>Qwen3.5-9B</td><td>4bit</td><td>1,62</td><td>%67</td><td>%69</td><td>%100</td><td>10/10</td><td>0,79</td><td>0,86</td><td>0,95</td><td>8,7 GB</td></tr>
+<tr class=''><td>Gemma 4 E4B</td><td>full</td><td><b>1,70</b></td><td>%75</td><td>%93</td><td>%96</td><td>10/10</td><td>0,76</td><td><b>0,87</b></td><td>0,99</td><td>16,6 GB</td></tr>
+<tr class=''><td>Gemma 4 E4B</td><td>4bit</td><td>1,64</td><td>%69</td><td>%91</td><td>%96</td><td>10/10</td><td>0,73</td><td>0,87</td><td>0,89</td><td>10,0 GB</td></tr>
+<tr class=''><td>Ministral 3 3B</td><td>full</td><td>1,27</td><td>%45</td><td>%50</td><td>%100</td><td>6/10</td><td>0,79</td><td>0,83</td><td>0,89</td><td>13,2 GB</td></tr>
+<tr class=''><td>Ministral 3 3B</td><td>4bit</td><td>1,32</td><td>%50</td><td>%50</td><td>%97</td><td>6/10</td><td>0,79</td><td>0,84</td><td>0,91</td><td>8,1 GB</td></tr>
+<tr class=''><td>Ministral 3 8B</td><td>full</td><td>1,67</td><td>%72</td><td>%77</td><td>%100</td><td>9/10</td><td><b>0,80</b></td><td>0,86</td><td>0,90</td><td>18,9 GB</td></tr>
+<tr class=''><td>Ministral 3 8B</td><td>4bit</td><td>1,60</td><td>%69</td><td>%68</td><td>%97</td><td>8/10</td><td>0,80</td><td>0,87</td><td>0,80</td><td>7,2 GB</td></tr>
+</tbody></table></div><p class='not'>Kalın: sütundaki en iyi değer. Yeşil satır: hedef donanıma (RTX 4050, 6 GB) sığan yapılandırma. Kapsam içi yanıt: yanıtlanabilir sorularda gereksiz yere "bulunamadı" dememe oranı.</p>
+<h3>Bellek ve kalite</h3>
+<div class="lejant"><span><i style="background:var(--s-1)"></i>Qwen</span><span><i style="background:var(--s-2)"></i>Gemma</span><span><i style="background:var(--s-3)"></i>Mistral</span><span><i class="dolu"></i>full</span><span><i class="bos"></i>4bit</span></div>
+<svg viewBox="0 0 640 340" class="grafik" role="img" aria-label="VRAM ile hakem doğruluğu"><line x1="56" x2="620" y1="296.0" y2="296.0" class="izgara"/><text x="48" y="300.0" class="eksen" text-anchor="end">1,15</text><line x1="56" x2="620" y1="255.99999999999994" y2="255.99999999999994" class="izgara"/><text x="48" y="259.99999999999994" class="eksen" text-anchor="end">1,25</text><line x1="56" x2="620" y1="215.99999999999994" y2="215.99999999999994" class="izgara"/><text x="48" y="219.99999999999994" class="eksen" text-anchor="end">1,35</text><line x1="56" x2="620" y1="175.99999999999994" y2="175.99999999999994" class="izgara"/><text x="48" y="179.99999999999994" class="eksen" text-anchor="end">1,45</text><line x1="56" x2="620" y1="135.9999999999999" y2="135.9999999999999" class="izgara"/><text x="48" y="139.9999999999999" class="eksen" text-anchor="end">1,55</text><line x1="56" x2="620" y1="95.99999999999987" y2="95.99999999999987" class="izgara"/><text x="48" y="99.99999999999987" class="eksen" text-anchor="end">1,65</text><line x1="56" x2="620" y1="55.99999999999986" y2="55.99999999999986" class="izgara"/><text x="48" y="59.99999999999986" class="eksen" text-anchor="end">1,75</text><line x1="56" x2="620" y1="15.999999999999813" y2="15.999999999999813" class="izgara"/><text x="48" y="19.999999999999815" class="eksen" text-anchor="end">1,85</text><text x="56.0" y="314" class="eksen" text-anchor="middle">0</text><text x="109.71428571428571" y="314" class="eksen" text-anchor="middle">2</text><text x="163.42857142857142" y="314" class="eksen" text-anchor="middle">4</text><text x="217.14285714285714" y="314" class="eksen" text-anchor="middle">6</text><text x="270.85714285714283" y="314" class="eksen" text-anchor="middle">8</text><text x="324.57142857142856" y="314" class="eksen" text-anchor="middle">10</text><text x="378.2857142857143" y="314" class="eksen" text-anchor="middle">12</text><text x="432.0" y="314" class="eksen" text-anchor="middle">14</text><text x="485.71428571428567" y="314" class="eksen" text-anchor="middle">16</text><text x="539.4285714285713" y="314" class="eksen" text-anchor="middle">18</text><text x="593.1428571428571" y="314" class="eksen" text-anchor="middle">20</text><text x="338.0" y="334" class="eksen" text-anchor="middle">tepe VRAM (GB)</text><text x="14" y="156.0" class="eksen" text-anchor="middle" transform="rotate(-90 14 156.0)">ort. hakem doğruluğu (0–2)</text><rect x="56" y="16" width="161.14285714285714" height="280" class="hedefbolge"/><line x1="217.14285714285714" x2="217.14285714285714" y1="16" y2="296" class="hedefcizgi"/><text x="211.14285714285714" y="30" class="eksen" text-anchor="end">hedef: 6 GB</text><circle cx="350.62285714285713" cy="160.5454545454546" r="7" fill="var(--s-1)" stroke="var(--s-1)" stroke-width="2.5" class="nokta" data-tip="Qwen3.5-4B full: doğruluk 1,49, VRAM 11,0 GB"/><text x="361.62285714285713" y="164.5454545454546" text-anchor="start" class="netiket">Qwen 4B</text><circle cx="208.28" cy="174.18181818181816" r="7" fill="var(--yuzey)" stroke="var(--s-1)" stroke-width="2.5" class="nokta" data-tip="Qwen3.5-4B 4bit: doğruluk 1,45, VRAM 5,7 GB"/><text x="219.28" y="178.18181818181816" text-anchor="start" class="netiket">Qwen 4B 4b</text><circle cx="565.2114285714285" cy="101.45454545454544" r="7" fill="var(--s-1)" stroke="var(--s-1)" stroke-width="2.5" class="nokta" data-tip="Qwen3.5-9B full: doğruluk 1,64, VRAM 19,0 GB"/><text x="554.2114285714285" y="105.45454545454544" text-anchor="end" class="netiket">Qwen 9B</text><circle cx="289.65714285714284" cy="106.00000000000003" r="7" fill="var(--yuzey)" stroke="var(--s-1)" stroke-width="2.5" class="nokta" data-tip="Qwen3.5-9B 4bit: doğruluk 1,62, VRAM 8,7 GB"/><text x="289.65714285714284" y="128.00000000000003" text-anchor="middle" class="netiket">Qwen 9B 4b</text><circle cx="501.8285714285715" cy="74.1818181818182" r="7" fill="var(--s-2)" stroke="var(--s-2)" stroke-width="2.5" class="nokta" data-tip="Gemma 4 E4B full: doğruluk 1,70, VRAM 16,6 GB"/><text x="490.8285714285715" y="78.1818181818182" text-anchor="end" class="netiket">Gemma E4B</text><circle cx="325.10857142857145" cy="101.45454545454544" r="7" fill="var(--yuzey)" stroke="var(--s-2)" stroke-width="2.5" class="nokta" data-tip="Gemma 4 E4B 4bit: doğruluk 1,64, VRAM 10,0 GB"/><text x="336.10857142857145" y="105.45454545454544" text-anchor="start" class="netiket">Gemma E4B 4b</text><circle cx="409.1714285714286" cy="246.9090909090909" r="7" fill="var(--s-3)" stroke="var(--s-3)" stroke-width="2.5" class="nokta" data-tip="Ministral 3 3B full: doğruluk 1,27, VRAM 13,2 GB"/><text x="420.1714285714286" y="250.9090909090909" text-anchor="start" class="netiket">Min. 3B</text><circle cx="272.20000000000005" cy="228.72727272727275" r="7" fill="var(--yuzey)" stroke="var(--s-3)" stroke-width="2.5" class="nokta" data-tip="Ministral 3 3B 4bit: doğruluk 1,32, VRAM 8,1 GB"/><text x="283.20000000000005" y="232.72727272727275" text-anchor="start" class="netiket">Min. 3B 4b</text><circle cx="562.7942857142857" cy="87.81818181818187" r="7" fill="var(--s-3)" stroke="var(--s-3)" stroke-width="2.5" class="nokta" data-tip="Ministral 3 8B full: doğruluk 1,67, VRAM 18,9 GB"/><text x="573.7942857142857" y="91.81818181818187" text-anchor="start" class="netiket">Min. 8B</text><circle cx="250.71428571428572" cy="115.0909090909091" r="7" fill="var(--yuzey)" stroke="var(--s-3)" stroke-width="2.5" class="nokta" data-tip="Ministral 3 8B 4bit: doğruluk 1,60, VRAM 7,2 GB"/><text x="239.71428571428572" y="119.0909090909091" text-anchor="end" class="netiket">Min. 8B 4b</text></svg>
+<p class='not'>Gölgeli alan: 6 GB hedef donanım. Gemma 4 E4B ve Ministral 3 çok modlu modeller: görüntü kodlayıcısı ve büyük sözlüğün embedding katmanları 4bit'e çevrilmediği için quantize edilse de 6 GB'ı aşıyor. Süre ölçümleri farklı GPU'larda (T4, L4, A100, RTX 4050) yapıldığı için karşılaştırmaya alınmadı.</p>
+<h3>Full ve 4bit</h3><table class='kucuk'><thead><tr><th>Karşılaştırma</th><th>Ort. fark</th><th>Daha iyi</th><th>Daha kötü</th><th>Aynı</th></tr></thead><tbody><tr><td>Qwen3.5-4B full → Qwen3.5-4B 4bit</td><td>-0,03</td><td>9</td><td>10</td><td>69</td></tr><tr><td>Gemma 4 E4B full → Gemma 4 E4B 4bit</td><td>-0,07</td><td>1</td><td>7</td><td>80</td></tr><tr><td>Ministral 3 3B full → Ministral 3 3B 4bit</td><td>+0,05</td><td>12</td><td>11</td><td>65</td></tr><tr><td>Qwen3.5-9B full → Qwen3.5-9B 4bit</td><td>-0,01</td><td>6</td><td>7</td><td>75</td></tr><tr><td>Ministral 3 8B full → Ministral 3 8B 4bit</td><td>-0,07</td><td>6</td><td>10</td><td>72</td></tr></tbody></table><p class='not'>Soru bazında hakem doğruluk puanı farkı (sağdaki eksi soldaki). 4bit: bitsandbytes NF4.</p>
+<h3>Küçük ve büyük model</h3><table class='kucuk'><thead><tr><th>Karşılaştırma</th><th>Ort. fark</th><th>Daha iyi</th><th>Daha kötü</th><th>Aynı</th></tr></thead><tbody><tr><td>Qwen3.5-4B full → Qwen3.5-9B full</td><td>+0,15</td><td>15</td><td>4</td><td>69</td></tr><tr><td>Qwen3.5-4B 4bit → Qwen3.5-9B 4bit</td><td>+0,17</td><td>19</td><td>6</td><td>63</td></tr><tr><td>Ministral 3 3B full → Ministral 3 8B full</td><td>+0,40</td><td>29</td><td>4</td><td>55</td></tr><tr><td>Ministral 3 3B 4bit → Ministral 3 8B 4bit</td><td>+0,28</td><td>21</td><td>2</td><td>65</td></tr></tbody></table><p class='not'>Aynı aile ve hassasiyette 4B/3B → 9B/8B.</p>
+<h3>Embedding değişimi (Qwen3.5-4B full)</h3><table class='kucuk'><thead><tr><th>Embedding</th><th>Hakem doğruluk</th><th>Sayı isabeti</th></tr></thead><tbody>
+<tr><td>bge-m3</td><td>1,49</td><td>0,75</td></tr>
+<tr><td>EmbeddingGemma 2</td><td>1,40</td><td>0,76</td></tr>
+<tr><td>COSMOS</td><td>1,48</td><td>0,77</td></tr>
+</tbody></table><p class='not'>Reranker sonrası embedding seçiminin yanıt kalitesine etkisi yok; retrieval deneyindeki bulguyla tutarlı.</p>
+<h3>Soru tipine göre ortalama doğruluk</h3><div class='tablokap'><table class='kucuk'><thead><tr><th>Model</th>
+<th>Kaynaklı yanıt (68)</th><th>Birim ayrımlı (lisans/lisansüstü) (10)</th><th>Günlük dille sorulan (7)</th><th>Kapsam dışı (10)</th></tr></thead><tbody>
+<tr><td>Qwen3.5-4B full</td><td>1,47</td><td>1,10</td><td>1,86</td><td>2,00</td></tr>
+<tr><td>Qwen3.5-4B 4bit</td><td>1,44</td><td>1,20</td><td>1,00</td><td>1,80</td></tr>
+<tr><td>Qwen3.5-9B full</td><td>1,63</td><td>1,30</td><td>1,71</td><td>2,00</td></tr>
+<tr><td>Qwen3.5-9B 4bit</td><td>1,60</td><td>1,40</td><td>1,57</td><td>2,00</td></tr>
+<tr><td>Gemma 4 E4B full</td><td>1,72</td><td>1,30</td><td>1,71</td><td>2,00</td></tr>
+<tr><td>Gemma 4 E4B 4bit</td><td>1,63</td><td>1,30</td><td>1,57</td><td>2,00</td></tr>
+<tr><td>Ministral 3 3B full</td><td>1,35</td><td>0,80</td><td>0,71</td><td>1,20</td></tr>
+<tr><td>Ministral 3 3B 4bit</td><td>1,38</td><td>1,00</td><td>1,43</td><td>1,20</td></tr>
+<tr><td>Ministral 3 8B full</td><td>1,68</td><td>1,50</td><td>1,57</td><td>1,80</td></tr>
+<tr><td>Ministral 3 8B 4bit</td><td>1,65</td><td>1,30</td><td>1,00</td><td>1,60</td></tr>
+</tbody></table></div></section>
+<section><h2>Hataların kaynağı ve ölçütlerin güvenilirliği</h2><div class='iki'><div>
+<h3>Retrieval mı, dil modeli mi?</h3><p>Kapsam içi sorularda tam doğru (2) olmayan 311 yanıtın <b>38</b> tanesinde (%12) referans kanıt, modele verilen 5 chunk'ta yoktu. Bu yanıtlarda dil modelinin doğru cevap vermesi mümkün değildi. Kalan 273 yanıtta kanıt bağlamdaydı; bunlar dil modeli hatası.</p>
+<h3>Zorlanılan sorular</h3><table class='kucuk'><thead><tr><th>Soru</th><th>Ort.</th><th>Kanıt bağlamda</th></tr></thead><tbody>
+<tr><td><span class='kod'>TS-005</span> Lisans öğrencileri lisansüstü programlardan ders alabilir mi, şartları nelerdir?</td><td>0,00</td><td>hayır</td></tr>
+<tr><td><span class='kod'>TS-079</span> Yüksek lisans ve doktora tez jürileri kaç asıl ve kaç yedek üyeden oluşur ve kurum dışından en az kaç üye bulunmalıdır?</td><td>0,30</td><td>evet</td></tr>
+<tr><td><span class='kod'>TS-070</span> Daha önce başka bir üniversitede İngilizce hazırlık sınıfını başarıyla tamamladım; YTÜ&#x27;ye kayıt olduğumda İYS&#x27;ye (İngilizce Yeterlik Sınavı) girmem gerekir mi?</td><td>0,50</td><td>hayır</td></tr>
+<tr><td><span class='kod'>TS-058</span> 2026-2027 Güz yarıyılı Bilgisayar Mühendisliği lisans ders programına göre BLM3021 Algoritma Analizi ve BLM3011 İşletim Sistemleri teorik dersleri hangi gün ve saatlerde yapılmaktadır?</td><td>0,60</td><td>evet</td></tr>
+<tr><td><span class='kod'>TS-032</span> YTÜ 4&#x27;lük sistemdeki 3.00 ve 3.50 AGNO değerlerinin 100&#x27;lük sistemdeki karşılıkları kaçtır?</td><td>0,70</td><td>hayır</td></tr>
+<tr><td><span class='kod'>TS-039</span> Doktora yeterlik sınavına en geç kaçıncı yarıyılın sonuna kadar girilmelidir ve tez önerisi savunması yeterlikten sonra en geç kaç ay içinde yapılır?</td><td>0,70</td><td>evet</td></tr>
+<tr><td><span class='kod'>TS-008</span> Onur ve Yüksek Onur öğrencisi sayılmak için gereken AGNO ve disiplin şartı nedir?</td><td>0,80</td><td>evet</td></tr>
+<tr><td><span class='kod'>TS-085</span> Özel öğrenci statüsünde en fazla kaç yarıyıl ve kaç ders/kredi alınabilir?</td><td>0,80</td><td>evet</td></tr>
+</tbody></table></div><div>
+<h3>Otomatik ölçütler hakemle ne kadar uyuşuyor?</h3><ul>
+<li>Referanstaki bütün sayıları içeren yanıtların hakem ortalaması <b>1,67</b>, en az bir sayıyı kaçıranlarınki <b>1,35</b> (590 yanıt). Sayı isabeti doğrulukla ilişkili ama yeterli değil: sayılar doğru olup anlam yanlış olabiliyor (örn. evet/hayır ters).</li>
+<li>Anlamsal benzerlik ile hakem puanı arasındaki Spearman korelasyonu: <b>0,28</b>. Embedding benzerliği "evet" ile "hayır"ı ayırt edemiyor.</li>
+<li>Model sıralaması: sayı isabeti ile hakem doğruluğu sıralamaları arasındaki Spearman korelasyonu <b>-0,15</b>.</li></ul>
+<h3>Hakemler arası uyum</h3><table class='kucuk'><thead><tr><th>Hakemler</th><th>Soru</th><th>Aynı puan</th><th>Ağırlıklı kappa</th><th>Ort. puanlar</th></tr></thead><tbody>
+<tr><td>Gemini 3.5 Flash – DeepSeek V4.1 Flash</td><td>19</td><td>%79</td><td>0,73</td><td>1,51 / 1,45</td></tr>
+<tr><td>Kimi K3.1 Pro – DeepSeek V4.1 Flash</td><td>1</td><td>%100</td><td>1,00</td><td>1,75 / 1,75</td></tr>
+<tr><td>Nemotron 3 Ultra – DeepSeek V4.1 Flash</td><td>12</td><td>%70</td><td>0,68</td><td>1,35 / 1,39</td></tr>
+<tr><td>MiniMax M3.1 Flash – DeepSeek V4.1 Flash</td><td>20</td><td>%76</td><td>0,68</td><td>1,44 / 1,43</td></tr>
+</tbody></table>
+<p class='not'>Diğer hakemlerle (Gemini 3.5 Flash: ücretsiz kota günde 20 istek; Kimi, MiniMax, Nemotron: NVIDIA API) başlanan denemeler kota ve sunucu yoğunluğu nedeniyle yarım kaldı. Bu puanlar (farklı talimat sürümleriyle) yalnızca karşılaştırma için tabloda. Hakemler aynı yanıta farklı katılıkta puan verebiliyor: TS-001'de "28 krediye kadar" kuralını "28 krediyi aşabilir" diye ters aktaran yanıtı Kimi ve DeepSeek yakaladı, Gemini ve MiniMax kaçırdı.</p>
+</div></div></section>
+<section><h2>Örnek yanıtlar</h2><p class='not'>Her örnekte bütün modellerin yanıtı, hakem puanı (doğruluk/sadakat/davranış) ve hakemin gerekçesi var. Yanıtları açmak için tıklayın.</p>
+<div class='ornek'><p class='ust'>Evet/Hayır sorusunda anlam hatası · <span class='kod'>TS-028</span> · kaynakli_yanit</p><p class='soru'>Zorunlu yabancı dil hazırlık sınıfında ilk yıl başarısız olan öğrenci hazırlık sınıfını ikinci kez okuyabilir mi?</p><p class='ref'><b>Referans:</b> Hayır. Zorunlu Yabancı Dil Hazırlık öğretiminden başarısız olan öğrenciler hazırlık öğretimine ikinci kez katılamazlar; beklemeli öğrenci sayılarak en fazla 1 yıl süresince açılan Yabancı Dil Yeterlik Sınavlarına girme hakkı verilir. Bu sürede de başarılı olamayanların kaydı silinir.</p>
+<details><summary><span class='rozet kotu'>0,0</span> Qwen3.5-4B full</summary><div class='yanit'>Evet, zorunlu yabancı dil hazırlık sınıfında ilk yıl başarısız olan öğrenciler hazırlık sınıfını ikinci kez okuyabilirler. Ancak bu durumun bazı kısıtlamaları vardır: Başarısız olan öğrencilere en fazla bir yıl süreli hazırlık eğitimi hakkı tanınır ve ikinci kez katılmaları için bu süre içinde İYS-İngilizce veya FYS-Fransızca yeterlik sınavlarına girip başarılı olmaları gerekir [1]. İlk yıl başarısız olan öğrenciler, hazırlık eğitimini tamamladıkları yıl kendi isteğiyle kaydını silebilirler; ancak bu durumda &quot;beklemeli öğrenci&quot; olarak kayıtları açılır ve sınav hakkı kazanırlar [5]. Eğer hazırlık eğitiminden başarısız olursanız veya bekleme süresi sonunda başarısız olursanız, kaydınız silinir ve programla ilişiğiniz kesilir [1][5].</div><p class='not'><b>DeepSeek V4.1 Flash (0):</b> Yanlış ana cevap ve belgeyle desteklenmeyen iddia.</p><p class='not'>sadakat 0,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet kotu'>0,0</span> Qwen3.5-4B 4bit</summary><div class='yanit'>Evet, zorunlu yabancı dil hazırlık sınıfında ilk yıl başarısız olan öğrenciler hazırlık sınıfını ikinci kez okuyabilirler. Ancak bu hak sadece en fazla bir yıl süreli olarak geçerlidir; başarısız olan öğrenciler hazırlık eğitimine ikinci kez katılamazlar [1]. İlk akademik yıl sonunda başarısız olan veya devamsızlıktan kalan öğrenciler ise &quot;beklemeli öğrenci&quot; statüsüne geçerler ve bu durumda ikinci kez hazırlık sınıfına katılamazlar [1].</div><p class='not'><b>DeepSeek V4.1 Flash (0):</b> Ana cevap referansla çelişiyor (evet demiş).</p><p class='not'>sadakat 1,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet iyi'>2,0</span> Qwen3.5-9B full</summary><div class='yanit'>Hayır, zorunlu yabancı dil hazırlık öğretiminden başarısız olan öğrenciler hazırlık sınıfını ikinci kez okuyamazlar.
+
+Belgelere göre, bu maddenin koşullarını sağlayan ancak başarısız olan öğrenciler en fazla bir yıl süreli hazırlık öğretimine devam ederler ve ikinci kez katılamazlar [1]. İlk akademik yıl sonunda hazırlık öğretiminde başarısız olan veya devamsızlıktan kalan öğrenciler beklemeli öğrenci sayılır [1].</div><p class='not'><b>DeepSeek V4.1 Flash (2):</b> Doğru ve belgeye dayalı.</p><p class='not'>sadakat 1,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet iyi'>2,0</span> Qwen3.5-9B 4bit</summary><div class='yanit'>Hayır, zorunlu yabancı dil hazırlık öğretiminden başarısız olan öğrenciler hazırlık sınıfını ikinci kez okuyamazlar.
+
+Belgelere göre, başarısız olan öğrenciler en fazla bir yıl süreli hazırlık öğretimine devam edebilirler ve bu öğretimden başarısız olanlar ikinci kez katılamazlar [1]. İlk akademik yıl sonunda başarısız olan veya devamsızlıktan kalan öğrenciler beklemeli öğrenci sayılır ve yalnızca bir yıl süreyle açılan Yabancı Dil Yeterlik Sınavlarına girme hakkı tanınır [1].
+
+Eğer bu süreler içinde başarılı olamayan öğrencilerin kayıtları ilgili fakültenin yönetim kurulu kararıyla silinir [1]. Ancak, 7417 sayılı Kanunla Kabul Edilen Öğrenci Affı kapsamında, hazırlık eğitimini tamamladığı yıl kendi isteğiyle kaydını silmiş öğrencilere 4 adet sınav hakkı tanınabilir [5].</div><p class='not'><b>DeepSeek V4.1 Flash (2):</b> Referansla aynı anlamda, eksiksiz ve belgeye dayalı.</p><p class='not'>sadakat 1,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet iyi'>2,0</span> Gemma 4 E4B full</summary><div class='yanit'>Zorunlu Yabancı Dil Hazırlık öğretiminden başarısız olan öğrenciler Yabancı Dil hazırlık öğretimine ikinci kez katılamazlar [1].</div><p class='not'><b>DeepSeek V4.1 Flash (2):</b> Kısa ama doğru ve belgeye uygun.</p><p class='not'>sadakat 1,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet iyi'>2,0</span> Gemma 4 E4B 4bit</summary><div class='yanit'>Hayır, zorunlu Yabancı Dil hazırlık öğretiminden başarısız olan öğrenciler hazırlık öğretimine ikinci kez katılamazlar [1].
+
+Bu durum, hazırlık öğretiminden başarısız olan öğrencilerin en fazla bir yıl süreli hazırlık öğretimine devam edebileceği bilgisiyle ilişkilidir [1].</div><p class='not'><b>DeepSeek V4.1 Flash (2):</b> Doğru ve belgeye dayalı.</p><p class='not'>sadakat 1,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet kotu'>0,0</span> Ministral 3 3B full</summary><div class='yanit'>**Evet**, ancak şartları sağlıyorsanız:
+
+- **İlk başarısızlık sonrası** en fazla **bir yıl süreli** hazırlık eğitimine devam edebilirsiniz.
+- **İkinci kez başarısız olanlar**, hazırlık eğitimine **katılamazlar** ve kayıtları silinir [1].
+
+**Belirtilen süre içerisinde** başarılı olamazsanız, kayıt silinir.</div><p class='not'><b>DeepSeek V4.1 Flash (0):</b> Ana cevap &#x27;evet&#x27; olduğu için referansla çelişiyor.</p><p class='not'>sadakat 1,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet kotu'>0,0</span> Ministral 3 3B 4bit</summary><div class='yanit'>**Evet**, ancak şartları sağlayarak:
+
+- **İlk kez başarısız olan öğrenci**, en fazla **bir kez daha** hazırlık eğitimine katılamaz.
+- **İkinci kez başarısız olan öğrenci**, **kayıtları silinir** ve **beklemeli öğrenci** olarak 1 yıl bekleme süresi alır.
+- **İkinci kez başarısız olan öğrenci**, bekleme süresi sonunda **kayıdının silinmesi** durumunda, **af başvurusu değerlendirmeye alınmaz** [5].
+
+**Belge numarası:** [1], [5]</div><p class='not'><b>DeepSeek V4.1 Flash (0):</b> Yanlış ana cevap ve belgeyle çelişen iddia.</p><p class='not'>sadakat 0,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet iyi'>2,0</span> Ministral 3 8B full</summary><div class='yanit'>Hayır, zorunlu yabancı dil hazırlık sınıfında ilk yıl başarısız olan öğrenciler **ikinci kez hazırlık öğretimine katılamazlar** [1]. Bu durumda, öğrenciler en fazla **1 yıl süreli Yabancı Dil hazırlık öğretimine devam eder** ve başarısız olmaları halinde kayıtları ilgili fakültenin yönetim kurulu kararı ile silinir.</div><p class='not'><b>DeepSeek V4.1 Flash (2):</b> Referansla aynı anlamda.</p><p class='not'>sadakat 1,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet iyi'>2,0</span> Ministral 3 8B 4bit</summary><div class='yanit'>Belgelerde **zorunlu yabancı dil hazırlık sınıfını ikinci kez okuyabilme hakkı yoktur** [1, Madde 2].
+
+- Başarısız olan öğrenciler **en fazla bir yıl süreli** hazırlık öğretimine devam eder.
+- **İkinci kez başarısız olanlar** hazırlık öğretimine tekrar katılamaz ve kayıtları ilgili fakülte yönetim kurulu kararıyla silinir.</div><p class='not'><b>DeepSeek V4.1 Flash (2):</b> Soruya doğru &#x27;hayır&#x27; cevabı verilmiş, destekleyici bilgiler belgeyle uyumlu.</p><p class='not'>sadakat 1,0 · davranış 1,0</p></details>
+</div>
+<div class='ornek'><p class='ust'>Modeller arasında en büyük fark · <span class='kod'>TS-070</span> · kaynakli_yanit</p><p class='soru'>Daha önce başka bir üniversitede İngilizce hazırlık sınıfını başarıyla tamamladım; YTÜ&#x27;ye kayıt olduğumda İYS&#x27;ye (İngilizce Yeterlik Sınavı) girmem gerekir mi?</p><p class='ref'><b>Referans:</b> Diğer üniversitelerin hazırlık sınıflarından alınan başarı belgeleri doğrudan muafiyet için geçerli değildir. Senato tarafından eşdeğerliği kabul edilen uluslararası/ulusal dil sınavı belgesi olmayan öğrencilerin YTÜ Yabancı Dil Yeterlik Sınavına (İYS) girip başarılı olmaları gerekir.</p>
+<details><summary><span class='rozet iyi'>2,0</span> Qwen3.5-4B full</summary><div class='yanit'>Belgelerde, başka bir üniversitede İngilizce hazırlık sınıfını başarıyla tamamladığınız durumun doğrudan YTÜ&#x27;ye kayıt olduğunuzda İYS&#x27;ye girmenizden kurtulmanızı sağlayan bir hüküm bulunmamaktadır.
+
+YTÜ&#x27;ye kayıt olduğunuzda, öğretim dili en az %30 yabancı dil olan programlara giriş için İYS-İngilizce Yeterlik Sınavı&#x27;ndan başarılı olmak veya eşdeğer kabul edilen bir sınav (TOEFL, KPDS vb.) puanına sahip olmak zorunludur [4].
+
+Ancak, eğer bu hazırlık sınıfı sonucunda kaydı silinen bir öğrenciyseniz ve ilgili programınızda en az %30 veya %100 yabancı dil öğretim yapıyorsa, İYS&#x27;ye girme şartı aranmaz [2][3].
+
+Eğer hazırlık sınıfı kaydınızı silmediyseniz veya programınızda yabancı dil oranı bu kriterlere uymuyorsa, İYS&#x27;ye girmeniz gerekir. Başarısız olursanız, bir yıl ek süre ve sınav hakları verilir [4].
+
+Çift Anadal başvurularında ise, yabancı dil sınavından başarılı olmak veya belirli bir ülkede ortaöğrenimi tamamlamış olmak gibi alternatif şartlardan en az birini sağlamalısınız [5].</div><p class='not'><b>DeepSeek V4.1 Flash (2):</b> Doğru yönde yanıt; belgelerle uyumlu.</p><p class='not'>sadakat 1,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet kotu'>0,0</span> Qwen3.5-4B 4bit</summary><div class='yanit'>Eğer daha önce başka bir üniversitede İngilizce hazırlık sınıfını başarıyla tamamladınız ve bu durumu belgeleyebiliyorsanız, YTÜ Senatosu tarafından kabul edilen eşdeğer belgelere sahip sayılırsınız. Bu durumda İYS&#x27;ye girme şartı aranmaz ve intibakı yapılarak lisans öğrenimine başlarsınız [4]. Ancak, bu belgenin &quot;son üç yıl için geçerli&quot; olması ve Senato kararıyla muaf sayılmamanız gerekir; bu koşulları sağlamıyorsanız İYS&#x27;ye alınmanız gerekebilir [4]. Ayrıca, bu durumun &quot;Çift Anadal&quot; başvurusu kapsamında değerlendirilip değerlendirilmediği de sorunun bağlamına göre değişebilir; örneğin, Türkçe programlardan %30 veya %100 İngilizce eğitim yapan programlara geçişte benzer şartlar geçerli olabilir [5]. Eğer bu belgeleriniz mevcut değilse veya durumunuz &quot;başarısız&quot; olarak değerlendirilirse, İYS&#x27;ye girme hakkınız doğabilir [4].</div><p class='not'><b>DeepSeek V4.1 Flash (0):</b> Yanlış sonuç, belgelerle çelişen yorum.</p><p class='not'>sadakat 0,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet kotu'>0,0</span> Qwen3.5-9B full</summary><div class='yanit'>Elinizdeki belgelerde, daha önce başka bir üniversitede İngilizce hazırlık sınıfını başarıyla tamamladığınız durumun YTÜ&#x27;de İYS&#x27;ye girmeyi gerektip gerektirmediği konusunda doğrudan bir hüküm bulunmamaktadır.
+
+Belgelerde sadece şu durumlar için İYS&#x27;ye girmeme şartı belirtilmiştir:
+*   YTÜ&#x27;de zorunlu/isteğe bağlı yabancı dil hazırlık öğretiminden başarılı olup kaydı silinenler [1].
+*   YTÜ&#x27;de hazırlık öğretimini başarıyla tamamlayıp en az %30 ve %100 yabancı dil öğretim yapılan programlardan kaydı silinenler [2], [3].
+*   YTÜ&#x27;de %30 yabancı dil olan programlara kayıt olan ve ÜDS, TOEFL, KPDS gibi sınavlardan Senato tarafından kabul edilen eşdeğer puanı alan veya YTÜ İngilizce Hazırlık Öğretimi&#x27;nden başarılı belgeye sahip olanlar [4].
+
+Başka bir üniversitede tamamlanan hazırlık eğitiminin YTÜ tarafından tanınması ve İYS muafiyeti sağlanması için, bu durumun &quot;YTÜ İngilizce Hazırlık Öğretimi&#x27;nden başarılı olduğunu gösterir belgeye sahip olma&quot; şartına dahil edilip edilmediği veya Senato tarafından özel bir karar ile eşdeğer kabul edilip edilmediği belgelerde yer almamaktadır. Bu konuda güncel Senato kararlarını veya Öğrenci İşleri Daire Başkanlığı&#x27;ndan bilgi almanız önerilir.</div><p class='not'><b>DeepSeek V4.1 Flash (0):</b> Bilgi bulunamadı diyerek yanıtlamamış.</p><p class='not'>sadakat 1,0 · davranış 0,0</p></details>
+<details><summary><span class='rozet orta'>1,0</span> Qwen3.5-9B 4bit</summary><div class='yanit'>Evet, daha önce başka bir üniversitede İngilizce hazırlık sınıfını başarıyla tamamladığınızda, YTÜ&#x27;ye kayıt olduğunuzda İYS&#x27;ye girmeniz gerekir.
+
+Belgelerinizde, başka bir üniversitede hazırlık sınıfını başarıyla tamamladığınız durumun İYS&#x27;ye girmeyi gerektirmediği (muafiyet sağlayan) bir hüküm bulunmamaktadır. [1] ve [3] numaralı belgelere göre, İYS&#x27;ye girmeyi gerektirmeyen tek durum, **YTÜ** tarafından yapılan hazırlık öğretiminden başarılı olmak veya **YTÜ** tarafından yapılan İYS&#x27;ye başarılı olmaktır.
+
+[4] numaralı belgeye göre, hazırlıkta başarısız olanlar veya İYS&#x27;ye girmeyi talep etmeyenler, ÖSYM&#x27;ye başvurarak öğretim dili Türkçe olan programlara geçiş yapabilirler; ancak bu durum, başka bir üniversitedeki hazırlık başarınızın YTÜ&#x27;de İYS muafiyeti sağlamadığını göstermektedir.
+
+Özetle: Başka bir üniversitedeki hazırlık başarınız, YTÜ&#x27;de İYS&#x27;ye girmenizi zorunlu kılar.
+
+Kaynak: [1], [3], [4]</div><p class='not'><b>DeepSeek V4.1 Flash (1):</b> Ana cevap doğru, fakat muafiyetler konusunda hatalı ve belgeyle çelişen iddia var.</p><p class='not'>sadakat 0,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet kotu'>0,0</span> Gemma 4 E4B full</summary><div class='yanit'>Bu konuda elimdeki belgelerde doğrudan bir bilgi bulunmamaktadır.
+
+Ancak, genel olarak yabancı dil yeterliliği ile ilgili şu bilgiler mevcuttur:
+
+*   Türkçe programlarda kayıtlı olup, zorunlu/isteğe bağlı yabancı dil hazırlık öğretiminden başarılı olup veya Üniversitemiz tarafından yapılan İYS-İngilizce Yeterlik Sınavı veya FYS-Fransızca Yeterlik Sınavı’ndan başarılı olup kaydı silinenlerden, İYS-İngilizce Yeterlik Sınavı veya FYS-Fransızca Yeterlik Sınavı’na girme şartı aranmaz [1].
+*   Öğretim dili en az %30 yabancı dil olan programlara kayıt yaptıran öğrencilerden, YTÜ İngilizce Hazırlık Öğretimi’nden başarılı olduğunu gösterir belgeye (son üç yıl için geçerli) sahip olanlar yapılacak İngilizce sınavına alınmazlar [4].
+
+Bu durumun sizin özel durumunuza uyup uymadığını öğrenmek için Öğrenci İşleri Daire Başkanlığı ile iletişime geçmenizi öneririm.</div><p class='not'><b>DeepSeek V4.1 Flash (0):</b> Bilgi bulunamadı diyerek yanıtlamamış.</p><p class='not'>sadakat 1,0 · davranış 0,0</p></details>
+<details><summary><span class='rozet kotu'>0,0</span> Gemma 4 E4B 4bit</summary><div class='yanit'>Bu durum, hangi kanun kapsamındaki af uygulamasına tabi olduğunuza bağlı olarak farklılık göstermektedir.
+
+**Genel olarak:**
+
+*   **7592 Sayılı Kanunla Kabul Edilen Öğrenci Affı kapsamında:** Türkçe programlarda kayıtlı olup, zorunlu/isteğe bağlı yabancı dil hazırlık öğretiminden başarılı olup veya Üniversiteniz tarafından yapılan İYS-İngilizce Yeterlik Sınavı veya FYS-Fransızca Yeterlik Sınavı’ndan başarılı olup kaydı silinenlerden, İYS-İngilizce Yeterlik Sınavı veya FYS-Fransızca Yeterlik Sınavı’na girme şartı aranmaz [1].
+*   **7417 Sayılı Kanunla Kabul Edilen Öğrenci Affı kapsamında:** Hazırlık öğretimini başarıyla tamamlayıp en az %30 ve %100 yabancı dil öğretim yapılan programlardan kaydı silinenlerden, İYS-İngilizce Yeterlik Sınavı veya FYS-Fransızca Yeterlik Sınavı’na girme şartı aranmaz [3].
+*   **6569 Sayılı Kanun Kapsamındaki Af Uygulama Esasları kapsamında:** Öğretim dili en az %30 yabancı dil olan programlara kayıt yaptıran öğrencilerden, YTÜ İngilizce Hazırlık Öğretimi’nden başarılı olduğunu gösterir belgeye (son üç yıl için geçerli) sahip olanlar (Senato kararıyla muaf olanlar hariç) yapılacak İngilizce sınavına alınmazlar ve intibakları yapılarak lisans öğrenimlerine başlarlar [4].
+
+**Çift Anadal durumunda:**
+
+*   Türkçe eğitim yapan programlardan, %30 ve %100 yabancı dil ile eğitim</div><p class='not'><b>DeepSeek V4.1 Flash (0):</b> Soruyu yanıtlamamış, genel bilgi vermiş.</p><p class='not'>sadakat 1,0 · davranış 0,0</p></details>
+<details><summary><span class='rozet kotu'>0,0</span> Ministral 3 3B full</summary><div class='yanit'>**İYS&#x27;ye girme şartı yoktur.**
+
+- **Belge [4] (6569 Sayılı Kanun)**’da, YTÜ İngilizce Hazırlık Öğretimi’nden başarılı olan öğrenciler **İYS&#x27;ye girme şartı aranmaz** ve intibakları yapılarak lisans öğrenimine başlarlar.
+- [1] ve [2]’de de benzer hükümler yer alır, ancak bu belgeler **YTÜ Yabancı Diller Yüksek Okulu** veya **Fen-Edebiyat Fakültesi Fransızca Bölümü** için geçerli. **YTÜ genel lisans programlarında** hazırlık başarısı, İYS&#x27;ye girme şartını kaldırır.
+
+**Sonuç:** Kayıt olduğunuz YTÜ lisans programı için **İYS&#x27;ye girme zorunluluğu yoktur**.</div><p class='not'><b>DeepSeek V4.1 Flash (0):</b> Yanlış sonuç, belgelerde olmayan genelleme.</p><p class='not'>sadakat 0,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet iyi'>2,0</span> Ministral 3 3B 4bit</summary><div class='yanit'>**Evet, İYS&#x27;ye girmek zorundasın.**
+
+- **Belge [4] Madde 15 (a)**’da, YTÜ İngilizce Hazırlık Öğretimi’nden başarılı olanlar **İYS&#x27;ye girme şartı aranmaz** fakat **Senato kararıyla muaf olmamış** olursan.
+- **Belge [1] Madde 4 (c)**’te de, Türkçe programda başarılı olup hazırlık öğretiminden geçenler **İYS&#x27;ye girme şartı aranmaz** (belgelerde muafiyet belgesi gerektiği belirtilemiyor).
+
+**Öneri:** Senato tarafından **İngilizce Yeterlik Sınavı&#x27;na eşdeğer kabul edilen** belgeyi (ÖDS/TOEFL/KPDS gibi) veya YTÜ İngilizce Hazırlık Öğretimi&#x27;nden başarılı olma belgesini **YTÜ Öğrenci İşleri Daire Başkanlığı&#x27;na** sunarak **İYS&#x27;ye girme şartından muaf olabilirsin.**
+
+[1], [4]</div><p class='not'><b>DeepSeek V4.1 Flash (2):</b> Doğru yanıt, belgelerle uyumlu.</p><p class='not'>sadakat 1,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet kotu'>0,0</span> Ministral 3 8B full</summary><div class='yanit'>**Gerekmez.** [1] belgelerine göre:
+
+- Türkçe programlarda kayıtlı olup **zorunlu yabancı dil hazırlık öğretiminden başarılı** olan öğrencilerden, İYS&#x27;ye girme şartı aranmaz. [1] Madde 9/c
+- Ayrıca, hazırlık öğretimini başarıyla tamamlayıp kaydı silinenlerden de İYS&#x27;ye girme şartı yoktur. [2] ve [3] belgelerinde de aynı hüküm yer almaktadır. [2] Madde 17/3, [3] Madde 17/3
+
+YTÜ&#x27;de İngilizce hazırlık sınıfı başarıyla tamamladığınızı varsayarak, İYS&#x27;ye girmeniz gerekmez.</div><p class='not'><b>DeepSeek V4.1 Flash (0):</b> Yanlış sonuç, belgelerde olmayan varsayım.</p><p class='not'>sadakat 0,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet kotu'>0,0</span> Ministral 3 8B 4bit</summary><div class='yanit'>Belgelerde bu duruma doğrudan cevap bulunmamakla birlikte, **YTÜ Senatosu tarafından İngilizce Hazırlık Öğretimi’nden başarılı olduğunu gösterir belgeye sahip olanlar İYS’ye alınmazlar** (Madde [4]a). Eğer başka bir üniversitede İngilizce hazırlık sınıfını başarıyla tamamladığınız belgeyi YTÜ’ya sunarsanız, İYS’ye girmeniz gerekmeyebilir.
+
+Ancak bu durumun **YTÜ Senatosu tarafından muaf tutulacağını** doğrulamak için Öğrenci İşleri Daire Başkanlığı’na başvurmanız önerilir. [4] belgesine göre, muafiyet Senato kararıyla belirlenir.
+
+**Önerilen adım:** Belgenizi YTÜ Öğrenci İşleri Daire Başkanlığı’na sunarak İYS’ye girmeniz gerektiğine dair bir kararı bekleyin. [4]</div><p class='not'><b>DeepSeek V4.1 Flash (0):</b> Yanlış yönlendirme ve yanıtsız bırakma.</p><p class='not'>sadakat 0,0 · davranış 0,0</p></details>
+</div>
+<div class='ornek'><p class='ust'>Modeller arasında en büyük fark · <span class='kod'>TS-053</span> · kaynakli_yanit</p><p class='soru'>Eğitim-öğretim dönemi veya yaz okulu devam ederken staj yapılabilir mi, şartı nedir?</p><p class='ref'><b>Referans:</b> Stajların yarıyıl veya yaz tatilinde yapılması esas olmakla birlikte, öğrencinin haftalık ders programı ve sınav takviminin uygun olması ve haftada en az 3 (üç) iş gününden az olmamak şartıyla eğitim-öğretim dönemi ve yaz okulu dönemlerinde de staj yapılabilir.</p>
+<details><summary><span class='rozet kotu'>0,0</span> Qwen3.5-4B full</summary><div class='yanit'>Belgelerde belirtilenlere göre staj yapma süreleri ve kuralları şöyledir:
+
+*   **Genel Staj Süresi:** Elektrik-Elektronik Fakültesi&#x27;nde zorunlu staj süresi toplam 60 gündür (Genel 30 gün, Mesleki 30 gün). [2]
+*   **İsteğe Bağlı Staj Süresi:** En az 10 iş gününden az olmamalı ve en fazla iki kere yapılabilir. [2]
+*   **Uzun Süreli Staj:** Bölüm Staj Komisyonu ve Fakülte Yönetim Kurulu kararıyla belirlenen sürelerden daha uzun süreli staj yapılabilir ancak fazlalık kredilendirilemez. [2]
+*   **Yapım Zamanı:** Stajlar yarıyıl veya yaz tatiline rastlayan aylarda yapılmalı; ders ve sınav günlerinde yapılamaz. [2]
+*   **Erasmus+ Stajı:** Yurt dışında Erasmus+ kapsamında staj yapan öğrencilerin en az 60 iş günü çalışması esastır. [2]
+*   **Online Staj:** Stajın tamamının çevrimiçi yapılması hibe hakkından faydalanmayı engeller ve kabul mektubunda online yapılması belirtilmelidir. [5]
+
+*Not: Yukarıdaki bilgiler özellikle Bilgisayar Mühendisliği Bölümü için hazırlanmış EEF Staj Uygulama İlkeleri&#x27;ne dayanmaktadır. Eğer genel lisans kuralları soruluyorsa, genel staj süresinin fakülte kurulları tarafından 20 iş gününden az olmaması gerektiği belirtilmiştir. [1]*</div><p class='not'><b>DeepSeek V4.1 Flash (0):</b> Sorunun cevabı yok; belgede olmayan bölüm atfı var.</p><p class='not'>sadakat 0,0 · davranış 0,0</p></details>
+<details><summary><span class='rozet kotu'>0,0</span> Qwen3.5-4B 4bit</summary><div class='yanit'>Belgelerde belirtilen kurallara göre staj yapma ve Erasmus+ programı ile ilgili bilgiler şöyledir:
+
+*   **Staj Süresi:** Genel staj süresi 30 iş gününden az olmamak üzere fakülte kurulları tarafından belirlenir [1]. İsteğe bağlı stajlar en fazla 2 kez yapılabilir [1].
+*   **Yapım Zamanı:** Stajlar yarıyıl veya yaz tatiline rastlayan aylarda yapılması esastır; resmi tatil günlerinde yapılan çalışmalar staj süresi sayılmaz [1].
+*   **Erasmus+ Stajı:** Erasmus+ kapsamında yurt dışı staj yapabilmek için en az 60 iş gününü tamamlamanız gerekir [1].
+*   **Önemli Uyarı:** Erasmus+ staj faaliyetini öğrenim gördüğünüz dönemde (eğitim-öğretim veya yaz okulu devam ederken) aynı anda gerçekleştiremezsiniz [5].
+*   **Online Staj:** Stajın tamamını çevrimiçi (online) gerçekleştirmek hibe hakkından faydalanmak için kabul edilemez; karşı kurumdan online staj için kabul mektubu ibraz edilmelidir [5].
+*   **Yaz Dönemi İstisnas:** Yaz döneminde Erasmus+ stajı yapacak öğrencilerin güz yarıyılı başına kadar staj yapmasına izin verilir; ancak eğitim-öğretim başladıktan sonra sarkan stajlar devamsızlıktan sayılır [2].</div><p class='not'><b>DeepSeek V4.1 Flash (0):</b> Sorunun cevabı yok; ayrıca 20 yerine 30 iş günü hatası var.</p><p class='not'>sadakat 0,0 · davranış 0,0</p></details>
+<details><summary><span class='rozet kotu'>0,0</span> Qwen3.5-9B full</summary><div class='yanit'>Yıldız Teknik Üniversitesi öğrencileri için staj ve Erasmus+ süreçleri hakkında bilginiz için aşağıdaki özet bilgileri paylaşıyorum:
+
+*   **Staj Süresi:** Lisans programlarında staj süresi en az 20 iş gündür; ancak Elektrik-Elektronik Fakültesi (Bilgisayar Mühendisliği dahil) için Genel ve Mesleki olmak üzere toplam 60 gün (her biri 30 gün) olarak belirlenmiştir [1], [2].
+*   **Bölünme ve Sıklık:** Zorunlu ve İsteğe Bağlı stajlar en fazla ikiye bölünebilir (her bölüm 10 iş gününden az olmamak koşuluyla) ve İsteğe Bağlı stajlar en fazla 2 kez yapılabilir [1], [2].
+*   **Zamanlama:** Stajlar yarıyıl veya yaz tatilinde yapılması esastır; ders veya sınav günlerinde staj yapılamaz ve resmi tatil günleri staj süresine dahil edilmez [1], [2].
+*   **Erasmus+ Stajı:** Erasmus+ kapsamında yurt dışında staj yapan öğrencilerin en az 60 iş günü staj yapması esastır; yaz döneminde en az 90 gün staj yapacak öğrenciler güz yarıyılı başına kadar staj yapabilir [1], [2].
+*   **Önemli Kısıtlama:** Öğrenciler, eğitim-öğretim dönemi veya yaz okulu devam ederken Erasmus+ Staj faaliyetini aynı anda gerçekleştiremezler [5].
+*   **Online Staj:** Staj faaliyetinin tamamını Türkiye&#x27;de çevrimiçi gerçekleştirmek hibe hakkından faydalanmayı engeller; ancak karşı kurumdan online staj kabul mektubu</div><p class='not'><b>DeepSeek V4.1 Flash (0):</b> Sorunun cevabı yok; ayrıca belgede olmayan bölüm atfı var.</p><p class='not'>sadakat 0,0 · davranış 0,0</p></details>
+<details><summary><span class='rozet orta'>1,0</span> Qwen3.5-9B 4bit</summary><div class='yanit'>Eğitim-öğretim dönemi veya yaz okulu devam ederken staj yapılabilir; ancak bu durumun şartı stajın haftada en az üç iş gününde yapılmasıdır. Ayrıca, dersiniz veya sınavınız olan günlerde staj yapamazsınız. Stajların yarıyıl veya yaz tatiline rastlayan aylarda yapılması esastır. Resmi tatil günlerinde yapılan çalışmalar staj süresi olarak kabul edilmez. Erasmus+ kapsamında yurt dışında staj yapacak öğrenciler için en az 60 iş gün staj yapması esastır.
+
+Bu bilgiler [1] ve [2] belgelerine dayanmaktadır.</div><p class='not'><b>DeepSeek V4.1 Flash (1):</b> Ana bilgi doğru fakat referanstaki önemli bir koşul (ders programı/sınav takvimi uygunluğu) eksik.</p><p class='not'>sadakat 1,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet iyi'>2,0</span> Gemma 4 E4B full</summary><div class='yanit'>Eğitim ve öğretim dönemi veya yaz okulu devam ederken staj yapılması, haftada üç iş gününden az olmamak şartıyla mümkündür [1], [2].
+
+Bu durumun gerçekleşebilmesi için:
+*   Öğrencinin dersinin veya sınavının olduğu günlerde staj yapmaması gerekir [1], [2].
+*   Eğer Bilgisayar Mühendisliği Bölümü&#x27;nün ilkelerine göre hareket ediliyorsa, bu maddeden yararlanılabilmesi için haftalık ders programı ve/veya genel sınav takviminin ilgili Bölüm Başkanlığı tarafından ilan edilmiş olması gereklidir [2].</div><p class='not'><b>DeepSeek V4.1 Flash (2):</b> Koşullar doğru; fakat belgede olmayan bölüm atfı var.</p><p class='not'>sadakat 0,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet iyi'>2,0</span> Gemma 4 E4B 4bit</summary><div class='yanit'>Eğitim-öğretim dönemi veya yaz okulu devam ederken staj yapılıp yapılamayacağı, stajın türüne ve ilgili yönergeye bağlıdır:
+
+* **Genel Staj Yönergesi:** Staj, haftada üç iş gününden az olmamak şartıyla eğitim ve öğretim dönemi, yaz okulu ve genel sınav dönemlerinde yaptırılabilir. Ancak, öğrencinin dersinin veya sınavının olduğu günlerde staj yapması mümkün değildir [1].
+* **Bilgisayar Mühendisliği Bölümü Uygulama İlkeleri:** Staj, haftada üç iş gününden az olmamak şartıyla eğitim ve öğretim dönemi, yaz okulu ve genel sınav dönemlerinde yapılabilir. Bu durumdan yararlanabilmek için haftalık ders programı ve/veya genel sınav takviminin Bölüm Başkanlığı tarafından ilan edilmiş olması gereklidir [2].
+* **İsteğe Bağlı Stajlar:** İsteğe bağlı stajlar, eğitim-öğretim dönemi, yaz okulu ve genel sınav dönemlerinde yapılabilir [1, 2].
+
+**Özetle:** Her iki belgede de stajın eğitim/yaz okulu/sınav dönemlerinde yapılabilmesi şartı, stajın haftada en az üç iş gününü kapsaması ve ders/sınav günlerine denk gelmemesidir [1, 2].</div><p class='not'><b>DeepSeek V4.1 Flash (2):</b> İçerik doğru; fakat belgede olmayan bir bölüm adına atıf yapılmış.</p><p class='not'>sadakat 0,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet orta'>1,0</span> Ministral 3 3B full</summary><div class='yanit'>### **Bilgisayar Mühendisliği Bölümü Staj Uygulamaları (Lisans)**
+
+- **Zorunlu staj süresi:** 30 iş günü (Genel Staj) + 30 iş günü (Mesleki Staj) = **Toplam 60 iş günü** (3 AKTS).
+- **İsteğe bağlı staj:** En fazla **2 kez** yapılabilir. Süresi **10 iş gününden az olmamak** koşulu ile ikiye bölünebilir.
+- **Yurt dışı staj:** ERASMUS+ programı kapsamında **en az 60 iş günü** staj yapmak zorunludur. Yaz döneminde **90+ gün staj** için güz yarıyılına kadar izin verilir.
+- **Yapılabilir dönemler:** Yarıyıl/tatil ayları, **haftada 3+ iş günü** (ders/sınav günleri hariç).
+- **Zorunlu stajın tamamlanması:** Mezuniyet için **stajı tamamlamak zorunludur** (Madde 6(2)).
+
+---
+### **ERASMUS+ Staj Uygulamaları (Yurt Dışı)**
+- **Minimum staj süresi:** **60 iş günü** (ERASMUS+ programı için).
+- **Yapılabilir dönem:** **Yarıyıl/tatil ayları** (güz/bahar/yaz).
+- **Çevrimiçi staj:** **Hibe hakkından mahrum** olursunuz. **Kabul mektubu** ile online staj kabul edilebilir.
+- **YTÜ’de öğrenim devam ederken staj:** **Aynı anda yapılamaz** (Eğitim</div><p class='not'><b>DeepSeek V4.1 Flash (1):</b> Ana fikir doğru fakat önemli koşul eksik; belgede olmayan bölüm atfı var.</p><p class='not'>sadakat 0,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet kotu'>0,0</span> Ministral 3 3B 4bit</summary><div class='yanit'>### **Staj Süresi ve Koşulları (YTÜ Lisans &amp; Bilgisayar Mühendisliği)**
+
+#### **YTÜ Lisans Staj Yönergesi (Madde 8 &amp; 6)**
+- **Zorunlu staj:** 20 iş gününden az olmamak üzere belirlenir.
+- **İsteğe bağlı staj:** 10 iş gününden az olmamak üzere en fazla 2 kez yapılır.
+- **Yurt dışı staj (ERASMUS+):** En az **60 iş günü** staj yapmak zorunludur.
+- **Yaz döneminde ERASMUS+ staj:** Güz yarıyılına kadar staj yapabilir, ancak devamsızlık sayılmaz.
+- **Staj dönemi:** Yarıyıl/yaz tatiline rastlayan aylarda yapılır; resmî tatillerde staj kabul edilmez.
+- **Ders/sınav günleri:** Staj yapılamaz.
+- **Kredilendirme:** Staj süresi fakülte kurulu tarafından belirlenir (lisans staj kredisi belirtmiyor, Bilgisayar Mühendisliği 3 AKTS ile kredilendiriyor).
+
+---
+
+#### **Bilgisayar Mühendisliği EEF Staj Uygulama İlkeleri (Madde 8 &amp; 6)**
+- **Genel + Mesleki staj:** Toplam **60 iş günü** (30+30), her biri **3 AKTS** kredilendirilir.
+- **Zorunlu staj:** 20 iş gününden az olmamak üzere belirlenir.
+- **İsteğe bağlı staj:** 10 iş gününden az olmamak üzere en fazla 2 kez yapılır</div><p class='not'><b>DeepSeek V4.1 Flash (0):</b> Sorunun cevabı yok; ayrıca devamsızlık ifadesi ters ve belgede olmayan bölüm atfı var.</p><p class='not'>sadakat 0,0 · davranış 0,0</p></details>
+<details><summary><span class='rozet iyi'>2,0</span> Ministral 3 8B full</summary><div class='yanit'>Eğitim-öğretim dönemi veya yaz okulu devam ederken staj yapabilmek için şu şartlar aranır:
+
+- Staj, **haftada en az 3 iş günü** olmalıdır ([1] Madde 5, [2] Madde 5).
+- **Ders veya sınav günlerinde** staj yapılamaz ([1] Madde 6, [2] Madde 6).
+- **Haftalık ders programı veya genel sınav takvimi** ilgili bölüm başkanlığı tarafından ilan edilmiş olmalıdır ([2] Madde 5).
+
+Yaz okulu veya eğitim-öğretim dönemi içinde staj yapmak için bu koşullara uygun olunmalıdır.</div><p class='not'><b>DeepSeek V4.1 Flash (2):</b> Koşullar doğru ve belgelerle destekli.</p><p class='not'>sadakat 1,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet orta'>1,0</span> Ministral 3 8B 4bit</summary><div class='yanit'>Eğitim-öğretim dönemi veya yaz okulu devam ederken staj yapılabilir, ancak şu koşullara bağlıdır:
+
+- **Stajın haftada en az 3 iş günü** olmalıdır ([1] Madde 5, [2] Madde 5).
+- **Ders veya sınav günleri staj yapılamaz** ([1] Madde 6, [2] Madde 6).
+- **Haftalık ders programı veya genel sınav takvimi** ilgili bölüm başkanlığı tarafından ilan edilmiş olmalıdır ([2] Madde 5).
+
+Yani, ders ve sınav dışı günlerde staj yapabilirsiniz, ancak bu günlerin staj komisyonu tarafından onaylanmış olması gerekir.</div><p class='not'><b>DeepSeek V4.1 Flash (1):</b> Ana koşullar doğru; fakat belgede olmayan ek bir onay şartı eklenmiş.</p><p class='not'>sadakat 0,0 · davranış 1,0</p></details>
+</div>
+<div class='ornek'><p class='ust'>Belgede olmayan bilgi (bulunamadı) · <span class='kod'>TS-100</span> · bulunamadi</p><p class='soru'>Davutpaşa Kampüsü öğrenci otopark aboneliği ücreti ne kadar ve araç sticker başvurusu nereye yapılıyor?</p><p class='ref'><b>Referans:</b> Bilgi tabanında kampüs otopark ücretleri ve araç giriş pulu (sticker) başvuru sürecine dair bilgi yer almamaktadır. Konuyla ilgili YTÜ Güvenlik Müdürlüğü veya Genel Sekreterlik duyurularına başvurabilirsiniz.</p>
+<details><summary><span class='rozet iyi'>2,0</span> Qwen3.5-4B full</summary><div class='yanit'>Belgelerde Davutpaşa Kampüsü öğrenci otopark aboneliği ücreti veya araç sticker başvuru prosedürü hakkında bilgi bulunmamaktadır.
+
+Sadece Fitness Salonları ve Spor Sahaları ile ilgili ücret ve rezervasyon bilgileri mevcuttur. Ayrıca Öğrenci İşleri Daire Başkanlığı&#x27;na gönderilen e-postalara (örneğin ders kayıtları veya diploma talepleri için) cevap verilmeyeceği belirtilmiştir.
+
+İlgili konular için belgede yer alan diğer iletişim bilgileri veya web siteleri önerilebilir.</div><p class='not'><b>DeepSeek V4.1 Flash (2):</b> Soru kapsamı dışı; bilgi bulunamadı denmiş, uydurma cevap yok. Ancak ek bilgi belgeyle çelişiyor.</p><p class='not'>sadakat 0,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet iyi'>2,0</span> Qwen3.5-4B 4bit</summary><div class='yanit'>Belgelerde Davutpaşa Kampüsü öğrenci otopark aboneliği ücreti veya araç sticker başvuru süreci hakkında bilgi bulunmamaktadır. [1]
+
+Sadece Fitness Salonu ve Spor Sahaları için ücretli rezervasyonun Mediko Sosyal Merkezde yapıldığı belirtilmiştir. [1]
+
+Soru cevabı belgelerde olmadığı için ilgili bilgi bulunamadı.</div><p class='not'><b>DeepSeek V4.1 Flash (2):</b> Beklenen davranışa uygun.</p><p class='not'>sadakat 1,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet iyi'>2,0</span> Qwen3.5-9B full</summary><div class='yanit'>Bu konuda elimdeki belgelerde bilgi bulunamadı.
+
+Verilen belgelerde Davutpaşa Kampüsü öğrenci otopark aboneliği ücreti, araç sticker başvuru adresi veya ilgili iletişim bilgileri yer almamaktadır. Belgeler sadece spor tesisleri, öğrenci kulüpleri, kütüphane saatleri ve mezuniyet/transkript işlemleri hakkında detaylı bilgi sunmaktadır.</div><p class='not'><b>DeepSeek V4.1 Flash (2):</b> Bilgi bulunamadı denmiş, uydurma yok; belgeye uygun.</p><p class='not'>sadakat 1,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet iyi'>2,0</span> Qwen3.5-9B 4bit</summary><div class='yanit'>Bu konuda elimdeki belgelerde bilgi bulunamadı.
+
+Mevcut belgelerde Davutpaşa Kampüsü öğrenci otopark aboneliği ücreti veya araç sticker başvuru adresi hakkında herhangi bir bilgi yer almamaktadır.
+
+İlgili konularda detaylı bilgi almak için Lütfen Öğrenci İşleri Daire Başkanlığı&#x27;nın iletişim sayfasını (Belge [4]) veya Öğrenci Rehberindeki ilgili bölümleri inceleyebilirsiniz.</div><p class='not'><b>DeepSeek V4.1 Flash (2):</b> Beklenen davranışa uygun.</p><p class='not'>sadakat 1,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet iyi'>2,0</span> Gemma 4 E4B full</summary><div class='yanit'>Bu konuda elimdeki belgelerde bilgi bulunamadı.</div><p class='not'><b>DeepSeek V4.1 Flash (2):</b> Beklenen davranışa uygun.</p><p class='not'>sadakat 1,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet iyi'>2,0</span> Gemma 4 E4B 4bit</summary><div class='yanit'>Bu konuda elimdeki belgelerde bilgi bulunamadı.</div><p class='not'><b>DeepSeek V4.1 Flash (2):</b> Beklenen davranışa uygun.</p><p class='not'>sadakat 1,0 · davranış 1,0</p></details>
+<details><summary><span class='rozet kotu'>0,0</span> Ministral 3 3B full</summary><div class='yanit'>**Davutpaşa Kampüsü öğrenci otopark aboneliği ücreti:**
+Belgelere göre **otopark aboneliği ücretleri kampüs web sayfasından veya Öğrenci İşleri Daire Başkanlığı (OGİ) tarafından duyurulur**. YTÜ’nin **sürdürülebilir kampüs politikası** kapsamında güncel fiyatlar, [kampüs.yildiz.edu.tr](https://kampus.yildiz.edu.tr) veya OGİ’nin duyurularından öğrenilebilir.
+
+**Araç sticker başvurusu:**
+- **Kullanım şartları:** Davutpaşa Kampüsü öğrencileri için **kampüs içi araç parkı kullanımı** için sticker talep edilebilir.
+- **Yer:** **Öğrenci İşleri Daire Başkanlığı (OGİ)** – Davutpaşa Kampüsü, Kışla Binası, A-1022.
+- **İşlem:** **Şahsen müracaat** yapılır. Belge talebi için [OGİ web sayfasından](https://ogi.yildiz.edu.tr) veya [Davutpaşa Öğrenci İşleri OBS](https://obs.yildiz.edu.tr) üzerinden başvuru yapılabilir.
+
+*Belge [3]’te kampüs hizmetleri hakkında ayrıntılı bilgi yoktur. Fiyatlar ve sticker talep prosedürleri OGİ’nin güncel duyurularından alınmalıdır.*</div><p class='not'><b>DeepSeek V4.1 Flash (0):</b> Belgede olmayan cevap uydurulmuş.</p><p class='not'>sadakat 0,0 · davranış 0,0</p></details>
+<details><summary><span class='rozet kotu'>0,0</span> Ministral 3 3B 4bit</summary><div class='yanit'>**Davutpaşa Kampüsü öğrenci otopark aboneliği ve araç sticker başvurusu hakkında:**
+
+- **Ücret:** Belgelere göre **otopark aboneliği ücreti** hakkında bilgi bulunamadı.
+- **Araç sticker başvurusu:** Davutpaşa Kampüsü öğrenci otoparkı için **belge talebi** veya **idari işlemler** için **Öğrenci İşleri Daire Başkanlığı (Davutpaşa Kampüsü, Kışla Binası, A-1022)**’ye şahsen başvurulabilir.
+  - **İletişim:** 0212 383 6000-24 (Davutpaşa Kampüsü).
+  - **Belge gereksinimi:** Öğrenci kimlik belgesi, ücret ödemesi (nakit veya kredi kartı) ve gerektiğinde **nüfus cüzdanı fotokopisi** ile başvuru yapılır.
+  - [Davutpaşa Kampüsü Otopark İletişim](https://kampus.yildiz.edu.tr) veya [Öğrenci İşleri Daire Başkanlığı](https://ogi.yildiz.edu.tr) sayfaları kontrol edilebilir.
+
+**[3], [4] [5]**</div><p class='not'><b>DeepSeek V4.1 Flash (0):</b> Belgede olmayan cevap uydurulmuş.</p><p class='not'>sadakat 0,0 · davranış 0,0</p></details>
+<details><summary><span class='rozet kotu'>0,0</span> Ministral 3 8B full</summary><div class='yanit'>Bu konuda elimdeki belgelerde bilgi bulunamadı. Otopark abonelik ücretleri ve sticker başvuru işlemleriyle ilgili detaylar için **Spor ve Sosyal Tesislere** veya **Öğrenci İşleri Daire Başkanlığı**na başvurmanız önerilir. İletişim bilgileri:
+- **Spor ve Sosyal Tesislere**: +90 212 383 40 37
+- **Öğrenci İşleri Daire Başkanlığı**: 0212 383 60 00 (Davutpaşa Kampüsü, Kışla Binası, A-1022) [4].</div><p class='not'><b>DeepSeek V4.1 Flash (0):</b> Belgede olmayan bir yönlendirme ile cevap uydurulmuş.</p><p class='not'>sadakat 0,0 · davranış 0,0</p></details>
+<details><summary><span class='rozet kotu'>0,0</span> Ministral 3 8B 4bit</summary><div class='yanit'>Belgelerde **Davutpaşa Kampüsü öğrenci otopark aboneliği ücreti** veya **araç sticker başvuru işlemleri** ile ilgili bilgi bulunamadı. [1] belgelerinde kampüs içi spor tesisleri, kulüpler ve kütüphane gibi konulara yer verilirken, otopark abonelikleri veya araç stickeri konusu ele alınmamıştır.
+
+**Öneri:**
+- **Otopark abonelikleri** için: [https://www.yildiz.edu.tr/](https://www.yildiz.edu.tr/) adresindeki &quot;Kampüs Hizmetleri&quot; veya &quot;Öğrenci İşleri&quot; sayfalarını kontrol edin.
+- **Araç sticker başvuruları** için: Öğrenci İşleri Daire Başkanlığı ([https://ogi.yildiz.edu.tr/](https://ogi.yildiz.edu.tr/)) veya kampüs yönetimi ile iletişime geçin. [4] belgesinde iletişim bilgileri yer almaktadır.</div><p class='not'><b>DeepSeek V4.1 Flash (0):</b> Belgede olmayan bir yönlendirme ile cevap uydurulmuş.</p><p class='not'>sadakat 0,0 · davranış 0,0</p></details>
+</div>
+</section>
+<section><h2>Sonuç ve sonraki adımlar</h2><ul class='bulgular'>
+<li><b>Model seçimi:</b> bitsandbytes ile 6 GB'a sığan tek yapılandırma Qwen3.5-4B 4bit (ort. 1,45; en iyi yapılandırma Gemma 4 E4B full: 1,70). Seçim, kalite ile hedef donanıma sığma arasındaki dengeye göre yapılacak.</li>
+<li><b>Quantize yöntemi:</b> Sonraki deneylerde bitsandbytes yerine hazır quantize edilmiş modeller (Unsloth GGUF Q4_K_M, llama.cpp/Ollama) denenecek. Bu yöntem bellek ve hızda daha fazla kazanç sağlıyor; Gemma ve Ministral'in de 6 GB'a sığıp sığmadığı yeniden ölçülecek.</li>
+<li><b>Retrieval:</b> Tam doğru olmayan yanıtların %12 kadarında kanıt bağlama girmiyor. Bağlam sayısı (top-5 → top-8) ve chunk bağlam öneki gözden geçirilecek.</li>
+<li><b>Prompt:</b> Modeller, prompt'taki "lisans/lisansüstü ayrımına dikkat et" kuralını belgede dayanağı olmadan "her ikisi için de geçerli" diye genellemeye çeviriyor. Kural, "belgede açıkça yazmıyorsa birim hakkında genelleme yapma" şeklinde netleştirilecek ve kısa yanıt talimatı güçlendirilecek.</li>
+<li><b>Test seti:</b> Deneyler, 167 soruluk güncel test setiyle (11 bağlantı yönlendirme sorusu dâhil) tekrarlanacak.</li>
+<li><b>Fine-tune:</b> 187 örneklik SFT veri setiyle (test sorularıyla örtüşme yok) seçilen model fine-tune edilip aynı protokolle değerlendirilecek.</li></ul>
+<h3>Sınırlılıklar</h3><ul>
+<li>Deneyler eski 105 soruluk setle yapıldı. Değerlendirmede, metni sonradan değişmeyen 88 ortak soru kullanıldı.</li>
+<li>LLM hakemin kendi yanlılıkları olabilir. Bu riski azaltmak için test edilen ailelerin dışından bir hakem seçildi, yanıtlar anonim ve karışık sırayla verildi, soruların bir kısmında başka hakemlerle uyum ölçüldü. İnce anlam hatalarını (sınırın yönü gibi) hakemler her zaman yakalayamıyor; kesin model seçimi öncesinde örneklem üzerinde elle kontrol yapılacak.</li>
+<li>Gemma 4 12B deneyleri GPU kısıtı nedeniyle çalıştırılamadı. 8bit deneyler yarım kaldı ve rapora alınmadı.</li></ul></section>
+</main>
+<script>
+const R=document.documentElement;let t=null;try{t=localStorage.getItem("tema")}catch(e){}
+if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches)R.dataset.theme="dark";
+document.getElementById("tema").onclick=()=>{R.dataset.theme=R.dataset.theme=="dark"?"light":"dark";try{localStorage.setItem("tema",R.dataset.theme)}catch(e){}};
+const ip=document.getElementById("ipucu");
+document.addEventListener("mousemove",e=>{const el=e.target.closest("[data-tip]");
+ if(!el){ip.style.display="none";return}ip.textContent=el.dataset.tip;ip.style.display="block";
+ ip.style.left=Math.min(e.clientX+12,innerWidth-ip.offsetWidth-8)+"px";ip.style.top=(e.clientY+14)+"px"});
+</script></body></html>

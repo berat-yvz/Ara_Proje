@@ -128,16 +128,23 @@ def best_threshold(pos, neg):
 ESIK = 0.83  # bge-reranker-v2-m3 top-1 skoru; altında kalan soru "bulunamadı" sayılır (bkz. calisma_notlari.md 5.4)
 
 
+# Cihaz yerleşimi (RTX 4050, 6 GB; dil modeli Ollama'da GPU'da):
+#   embedding CPU'da: soru başına yalnızca 0,1-0,3 sn; GPU'da kalırsa dil modeline yer kalmıyor
+#   (Gemma 40 -> 31 t/s, soru başına toplam 14 sn yerine 8 sn).
+#   reranker GPU'da: CPU'da 20 aday 13-15 sn sürüyor, GPU'da 0,3 sn.
+EMB_DEVICE = "cpu"
+
+
 class Retriever:
     """Soru -> hibrit arama (dense + BM25, RRF) -> reranker -> sıralı chunk'lar ve skorlar."""
 
-    def __init__(self, emb_key="bge-m3", reranker_key="bge-v2-m3", k=20, chunks=None):
+    def __init__(self, emb_key="bge-m3", reranker_key="bge-v2-m3", k=20, chunks=None, emb_device=EMB_DEVICE):
         import embed
         self.embed = embed
         self.chunks = chunks or embed.load_chunks()
         self.emb_key, self.k = emb_key, k
         self.E, _ = embed.load_embeddings(emb_key, self.chunks)
-        self.emb_model = embed.load_model(emb_key)
+        self.emb_model = embed.load_model(emb_key, emb_device)
         self.bm25 = BM25([c["embed_metin"] for c in self.chunks])
         self.reranker = load_reranker(reranker_key) if reranker_key else None
 

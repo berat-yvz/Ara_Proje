@@ -1,0 +1,2 @@
+﻿,tamamlandi,soru,sayi_isabeti,token_f1,anlamsal,sayi_isabeti|kanit_baglamda,kanit_baglamda_orani,uydurma_sayi,atif_orani,atif_dogrulugu,gecersiz_atif,gereksiz_ret (model),eksik_ayrinti_belirtti,bulunamadi_dogru_ret (model),link_beklenen_verildi (model),link_sorusunda_ret_ya_da_link,gereksiz_ret (hat),bulunamadi_dogru_ret (hat),ort_sure_sn,ort_token_sn,ort_cikti_token,max_token_dolan,tepe_vram_gb
+gemma_prompt_v2/gemma4-e4b_v2,True,167,0.689,0.535,0.867,0.696,0.94,0.009,0.985,0.764,1,8/133,8/133,21/23,0/11,7/11,10/133,22/23,6.8,42.5,141,10,4.24

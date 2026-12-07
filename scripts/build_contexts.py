@@ -7,6 +7,7 @@ yalnızca bu dosyaları okur; böylece tüm dil modelleri birebir aynı bağlaml
 Kullanım:
     python scripts/build_contexts.py                  # bge-m3, gemma2, cosmos-tr
     python scripts/build_contexts.py bge-m3
+    python scripts/build_contexts.py bge-m3 --etiket 167   # -> baglamlar/bge-m3_167.jsonl (eski dosyalar korunur)
 """
 import json
 import sys
@@ -23,13 +24,13 @@ FIELDS = ["chunk_id", "belge_id", "baslik", "birim", "kategori", "tip", "bolum",
           "metin", "kaynak_url", "sayfa_url"]
 
 
-def main(keys):
+def main(keys, etiket=None):
     chunks = embed.load_chunks()
     questions = retrieval.load_test_set()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for key in keys:
         r = retrieval.Retriever(key, RERANKER, chunks=chunks)
-        out = OUT_DIR / f"{key}.jsonl"
+        out = OUT_DIR / (f"{key}_{etiket}.jsonl" if etiket else f"{key}.jsonl")
         with open(out, "w", encoding="utf-8") as f:
             for q in questions:
                 hits = r.search(q["soru"], TOP_N)
@@ -44,4 +45,10 @@ def main(keys):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or EMBEDDINGS)
+    args = sys.argv[1:]
+    etiket = None
+    if "--etiket" in args:
+        i = args.index("--etiket")
+        etiket = args[i + 1]
+        del args[i:i + 2]
+    main(args or EMBEDDINGS, etiket)
