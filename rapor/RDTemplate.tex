@@ -299,26 +299,26 @@ Projenin hedefleri şu şekilde özetlenebilir:%
     \item Yanıtların mümkün olduğunca ilgili yönetmelik, yönerge veya dokümanlara dayandırılmasını ve kullanılan kaynakların kullanıcıya gösterilmesini sağlamak,
     \item Sistemin doğruluk, yanıt kalitesi, kaynaklara uygunluk ve yanıt süresi gibi ölçütlerle değerlendirilmesini sağlamak.
 \end{itemize}
-Projenin kapsamı; yönetmelik, yönerge, staj kuralları, proje kuralları, ders kayıt ve mezuniyet koşulları gibi dokümanlardan bir veri seti hazırlanmasını, bu dokümanların ön işlemeden geçirilip parçalara ayrılmasını ve embedding vektörlerine dönüştürülerek anlamsal aramaya hazır hale getirilmesini içermektedir. Dil modeli tarafında Hugging Face üzerinden açık kaynaklı modellerden (Gemma, Qwen vb.) yararlanılması; bu modellerin doğruluk, VRAM tüketimi ve Türkçe yeterlilik kıstaslarıyla deneysel olarak karşılaştırılması planlanmaktadır. Sistem backend tabanlı bir servis olarak geliştirilecek ve hafif istemci sohbet arayüzü üzerinden kullanıcılara sunulacaktır. Çalışma, uçtan uca bir prototipin geliştirilmesi ve hazırlanmış test soru seti üzerinde değerlendirilecektir.
+Projenin kapsamı; yönetmelik, yönerge, staj kuralları, proje kuralları, ders kayıt ve mezuniyet koşulları gibi dokümanlardan bir veri seti hazırlanmasını, bu dokümanların ön işlemeden geçirilip parçalara ayrılmasını ve embedding vektörlerine dönüştürülerek anlamsal aramaya hazır hale getirilmesini içermektedir. Dil modeli tarafında Hugging Face üzerinden erişilebilen Qwen 3.5, Gemma 4 ve Ministral 3 ailelerinin küçük ve orta ölçekli açık kaynaklı modellerinden yararlanılması; bu modellerin doğruluk, VRAM tüketimi ve Türkçe yeterlilik kıstaslarıyla deneysel olarak karşılaştırılması planlanmaktadır. Sistem backend tabanlı bir servis olarak geliştirilecek ve hafif istemci sohbet arayüzü üzerinden kullanıcılara sunulacaktır. Çalışma, uçtan uca bir prototipin geliştirilmesi ve hazırlanmış test soru seti üzerinde değerlendirilecektir.
 
 \needspace{5\baselineskip}
 Proje kapsamında yanıtlanması hedeflenen temel araştırma soruları (AS) şunlardır:%
 \nopagebreak
 \begin{itemize}
     \item \textbf{AS1 (Erişim Başarımı):} Türkçe yükseköğretim mevzuatı gibi hiyerarşik ve teknik dokümanlarda yoğun anlamsal vektör araması (dense retrieval), seyrek arama (BM25) ve yeniden sıralama (reranking) katmanlarının bilgi getirme doğruluğuna etkisi nedir?
-    \item \textbf{AS2 (Halüsinasyon Engelleme):} Küçük ve orta ölçekli açık kaynaklı üretken dil modellerinde (Gemma 4, Qwen 3 vb.), halüsinasyonu önlemek ve idari kurallara \%100 sadakati sağlamak için en etkili bağlam kısıtlaması ve ret eşiği mekanizması nasıl yapılandırılmalıdır?
+    \item \textbf{AS2 (Halüsinasyon Engelleme):} Gemma 4, Qwen 3.5 ve Ministral 3 gibi küçük ve orta ölçekli açık kaynaklı üretken dil modellerinde halüsinasyonu önlemek ve idari kurallara \%100 sadakati sağlamak için en etkili bağlam kısıtlaması ve ret eşiği mekanizması nasıl yapılandırılmalıdır?
     \item \textbf{AS3 (Kaynak Kanıtlanabilirliği):} Üretilen her yanıtın doğrulanabilir resmi bir yönetmelik maddesine dayandırılması ve kullanıcıya kesin kaynak atfı olarak sunulması kullanıcı güvenini ve sistemin idari uygulanabilirliğini nasıl etkilemektedir?
-    \item \textbf{AS4 (Hafif ve Sürdürülebilir Mimari):} Yüksek sunucu maliyetleri ve harici ticari API bağımlılıkları gerektirmeden, tüketici sınıfı donanımlarda yerel olarak barındırılabilecek hafif bir RAG boru hattı (PEFT/QLoRA ve kuantize modellerle) kabul edilebilir gecikme süresi ve doğruluk dengesini sağlayabilir mi?
+    \item \textbf{AS4 (Hafif ve Sürdürülebilir Mimari):} Yüksek sunucu maliyetleri ve harici ticari API bağımlılıkları gerektirmeden, tüketici sınıfı donanımlarda yerel olarak barındırılabilecek hafif bir RAG pipeline (PEFT/QLoRA ve kuantize modellerle) kabul edilebilir gecikme süresi ve doğruluk dengesini sağlayabilir mi?
 \end{itemize}
 
-\noindent\textbf{Katkılar.} (i) YTÜ Öğrenci İşleri Daire Başkanlığı, fakülteler ve ilgili birimlerin resmi yönetmelik, yönerge ve sıkça sorulan sorularından oluşan, hiyerarşik madde ve tablo yapısı korunmuş aranabilir bir mevzuat bilgi tabanı hazırlanmıştır; (ii) Türkçe idari metinler üzerinde yoğun vektör (BGE-M3), seyrek arama (BM25) ve Cross-Encoder reranker katmanlarını birleştiren hibrit bir erişim mimarisi kurgulanmıştır; (iii) açık kaynaklı modellerin (Gemma 4, Qwen 3) yerel çalıştırılması ve QLoRA ile hafif ince ayarı yapılarak harici API bağımlılığı olmayan, düşük kaynak tüketimli bir altyapı oluşturulmuştur; (iv) üretilen her yanıtın ilgili yönetmelik maddesine dayandırıldığı ve RAGAS çerçevesiyle nesnel olarak değerlendirildiği uçtan uca bir prototip sunulmuştur.
+\noindent\textbf{Katkılar.} (i) YTÜ Öğrenci İşleri Daire Başkanlığı, fakülteler ve ilgili birimlerin resmi yönetmelik, yönerge ve sıkça sorulan sorularından oluşan, hiyerarşik madde ve tablo yapısı korunmuş aranabilir bir mevzuat bilgi tabanı hazırlanmıştır; (ii) Türkçe idari metinler üzerinde embedding tabanlı yoğun vektör araması, BM25 araması ve cross-encoder reranker katmanlarını birleştiren hibrit bir erişim mimarisi kurgulanmış, bu mimari için beş embedding ve üç reranker modeli aday olarak belirlenmiştir; (iii) Gemma 4, Qwen 3.5 ve Ministral 3 açık kaynaklı modellerinin yerel çalıştırılması ve QLoRA ile hafif ince ayarı yapılarak harici API bağımlılığı olmayan, düşük kaynak tüketimli bir altyapı oluşturulmuştur; (iv) üretilen her yanıtın ilgili yönetmelik maddesine dayandırıldığı ve RAGAS çerçevesiyle nesnel olarak değerlendirildiği uçtan uca bir prototip sunulmuştur.
 
 \subsection{Literatür Analizi}
 \label{subsec:literatur_analizi}
 Üniversitelerdeki ilk diyalog sistemleri niyet sınıflandırmasına dayanmakta olup (Topallı \cite{topalli2025ekobot}) mevzuat değiştikçe yeniden etiketleme gerektirmesi nedeniyle sınırlı kalmaktadır. Halüsinasyon sorununu aşmak için geliştirilen Erişim Destekli Üretim (RAG) yaklaşımı \cite{lewis2020retrieval}; geleneksel, ileri ve modüler mimarilerle sınıflandırılmış \cite{gao2023retrieval,arslan2024survey}, FLARE ile üretim anında dinamik getirim olanakları araştırılmıştır \cite{jiang2023active}. Kampüs odaklı çalışmalarda hibrit arama \cite{neupane2024questions} ve bulut tabanlı sistemler \cite{budak2024unirobo} denenmiş; ancak dış API bağımlılığı ve yerel reranker eksikliği temel kısıtlar olarak öne çıkmıştır. Özer vd. \cite{ozer2025dijital}, Türkiye'deki üniversite chatbotlarının büyük bölümünün kaynak atfından yoksun olduğunu belirlerken; Swacha \cite{swacha2025retrieval} ile Németh vd. \cite{nemeth2025exploring}, öğrenci güveninde en kritik unsurun doğrulanabilir resmi mevzuat bağlantısı olduğunu vurgulamıştır.
 
 \needspace{33\baselineskip}
-Bilgi getirmede yoğun vektör araması (DPR) \cite{karpukhin2020dense} temel alınırken; Türkçe için TR-MTEB kıyası \cite{baysan2025trmteb}, geç etkileşimli TurkColBERT \cite{ezerceli2025turkcolbert} ve çok dilli BGE-M3 \cite{chen2024bgem3} öne çıkmıştır. İlk getirimdeki sıralama hatalarını gidermede Cross-Encoder reranker katmanının kritik rolü kanıtlanmıştır \cite{alammar2026knowledge,wang2024searching,atagun2025retrieval}. Üretim tarafında açık kaynaklı modellerin Türkçe yetkinliği incelenmiş \cite{cetin2025yuksekogretimde}; yerel dağıtımda Gemma 4 \cite{gemmateam2026gemma4} ve Qwen 3 \cite{qwen2025qwen3} ağırlıkları öne çıkmıştır. Kısıtlı donanımlarda LoRA \cite{hu2022lora} ve QLoRA \cite{dettmers2023qlora} ile PEFT optimizasyonu ve Türkçe talimat uyarlaması başarımı artırmaktadır \cite{bilgin2026comparative}. Değerlendirmede RAGAS \cite{es2024ragas} ve standart test çerçeveleri \cite{yu2024evaluation} geliştirilirken, Liu vd. \cite{liu2024lost} modellerin uzun bağlamların ortasındaki bilgiyi kaçırdığını göstererek reranker ile odaklı bağlam seçimini zorunlu kılmıştır. Bu çalışma; hiyerarşik Türkçe mevzuat bilgi tabanı, hibrit arama (BM25 + BGE-M3), yerel reranker ve açık ağırlıklı modelleri birleştirerek doğrudan yönetmelik maddesine dayalı, hafif ve güvenilir bir sistem geliştirmeyi amaçlamaktadır. Yöntemlerin kıyası Tablo~\ref{tab:literatur_karsilastirma} ile verilmiştir.
+Bilgi getirmede yoğun vektör araması (DPR) \cite{karpukhin2020dense} temel alınırken; Türkçe için TR-MTEB kıyası \cite{baysan2025trmteb}, geç etkileşimli TurkColBERT \cite{ezerceli2025turkcolbert} ve çok dilli BGE-M3 \cite{chen2024bgem3} öne çıkmıştır. İlk getirimdeki sıralama hatalarını gidermede Cross-Encoder reranker katmanının kritik rolü kanıtlanmıştır \cite{alammar2026knowledge,wang2024searching,atagun2025retrieval}. Üretim tarafında açık kaynaklı modellerin Türkçe yetkinliği incelenmiş \cite{cetin2025yuksekogretimde}; yerel dağıtımda Gemma 4 \cite{gemmateam2026gemma4}, Qwen 3 ailesi \cite{qwen2025qwen3} ve Ministral 3 ağırlıkları öne çıkmıştır. Kısıtlı donanımlarda LoRA \cite{hu2022lora} ve QLoRA \cite{dettmers2023qlora} ile PEFT optimizasyonu ve Türkçe talimat uyarlaması başarımı artırmaktadır \cite{bilgin2026comparative}. Değerlendirmede RAGAS \cite{es2024ragas} ve standart test çerçeveleri \cite{yu2024evaluation} geliştirilirken, Liu vd. \cite{liu2024lost} modellerin uzun bağlamların ortasındaki bilgiyi kaçırdığını göstererek reranker ile odaklı bağlam seçimini zorunlu kılmıştır. Bu çalışma; hiyerarşik Türkçe mevzuat bilgi tabanı, BM25 ile embedding tabanlı aramayı birleştiren hibrit arama, yerel reranker ve açık ağırlıklı modelleri birleştirerek doğrudan yönetmelik maddesine dayalı, hafif ve güvenilir bir sistem geliştirmeyi amaçlamaktadır. Yöntemlerin kıyası Tablo~\ref{tab:literatur_karsilastirma} ile verilmiştir.
 
 \begin{table}[H]
 \centering
@@ -332,7 +332,7 @@ Bilgi getirmede yoğun vektör araması (DPR) \cite{karpukhin2020dense} temel al
 \midrule
 Niyet tabanlı kampüs botları (Topallı \cite{topalli2025ekobot}) & BERTurk tabanlı niyet sınıflandırması ile sabit yanıtlama & Üretken model ve RAG yoktur; mevzuat değiştikçe tüm verinin yeniden etiketlenmesi gerekir. \\
 \addlinespace[3pt]
-Ticari API / Bulut RAG sistemleri (Budak ve Aslan \cite{budak2024unirobo}, Neupane vd. \cite{neupane2024questions}) & Azure AI Search veya Llama tabanlı genel RAG boru hattı & Dışa bağımlılık ve API maliyeti; Türkçe mevzuata özgü hiyerarşik segmentasyon ve yerel reranker eksikliği. \\
+Ticari API / Bulut RAG sistemleri (Budak ve Aslan \cite{budak2024unirobo}, Neupane vd. \cite{neupane2024questions}) & Azure AI Search veya Llama tabanlı genel RAG pipeline & Dışa bağımlılık ve API maliyeti; Türkçe mevzuata özgü hiyerarşik segmentasyon ve yerel reranker eksikliği. \\
 \addlinespace[3pt]
 Genel Türkçe LLM ve İnce Ayar (Bilgin ve Bozdemir \cite{bilgin2026comparative}, Çetin \cite{cetin2025yuksekogretimde}) & Açık kaynaklı modellerde LoRA / QLoRA ile Türkçe talimat uyarlaması & Harici mevzuat bağlamı olmadan parametrik halüsinasyon riski; güncel idari kuralları garantileyemez. \\
 \addlinespace[3pt]
@@ -340,7 +340,7 @@ Tekil Yoğun Vektör Getirimi (Karpukhin vd. \cite{karpukhin2020dense}, Baysan v
 \addlinespace[3pt]
 Standart RAG Değerlendirmesi (Es vd. \cite{es2024ragas}, Liu vd. \cite{liu2024lost}) & RAGAS metrikleri ve uzun bağlam pencereleri & Kurumsal Türkçe mevzuat ve doğrulanabilir resmi madde atfı odaklı değerlendirme kıstası eksikliği. \\
 \midrule
-\textbf{Bu çalışma} & \textbf{Hiyerarşik hibrit arama (BM25 + BGE-M3) + Cross-Encoder reranker + Gemma 4 / Qwen 3 (QLoRA) + RAGAS} & \textbf{Hafif, yerel barındırılabilir, dış API bağımlılığı olmayan ve doğrudan yönetmelik maddesi referanslı güvenilir yanıtlar.} \\
+\textbf{Bu çalışma} & \textbf{Hiyerarşik hibrit arama: BM25 + embedding, cross-encoder reranker, Gemma 4 / Qwen 3.5 / Ministral 3 ve QLoRA, RAGAS} & \textbf{Hafif, yerel barındırılabilir, dış API bağımlılığı olmayan ve doğrudan yönetmelik maddesi referanslı güvenilir yanıtlar.} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -370,7 +370,7 @@ Yıldız Teknik Üniversitesi'nde öğrencileri ilgilendiren eğitim-öğretim k
 \midrule
 \multicolumn{3}{l}{\textit{Fonksiyonel gereksinimler}} \\
 FG-1 & Doğal dilde soru alma & Kullanıcı, sorusunu Türkçe ve serbest metin olarak sohbet arayüzüne yazabilmelidir. \\
-FG-2 & İlgili içeriğin getirilmesi & Soruyla anlamsal olarak en ilişkili doküman chunk'ları embedding tabanlı arama ile bulunmalı ve reranker ile yeniden sıralanmalıdır. \\
+FG-2 & İlgili içeriğin getirilmesi & Soruyla anlamsal olarak en ilişkili doküman chunk'ları BM25 + embedding hibrit araması ile bulunmalı ve reranker ile yeniden sıralanmalıdır. \\
 FG-3 & Kaynağa dayalı yanıt üretme & Yanıt, dil modelinin önceden öğrendiği bilgiye değil, getirilen doküman chunk'larına dayanarak üretilmelidir. \\
 FG-4 & Kaynak gösterme & Her yanıtla birlikte kullanılan dokümanın adı, ilgili madde veya bölüm ve dokümanın bağlantısı gösterilmelidir. \\
 FG-5 & Cevap bulunamadığını belirtme & Bilgi tabanında sorunun cevabı bulunmuyorsa sistem tahmin yürütmek yerine bunu belirtmeli ve kullanıcıyı ilgili birimin iletişim bilgilerine yönlendirmelidir. \\
@@ -542,7 +542,7 @@ Proje, 7 Ekim 2026 ile 25 Aralık 2026 tarihleri arasında, Pazartesi başlangı
 \newpage
 \section{Sistem Tasarımı}
 \label{sec:tasarim}
-Bu bölümde önerilen RAG sisteminin genel çalışma akışı, resmi dokümanlardan bilgi tabanı ile değerlendirme ve ince ayar veri kümelerinin oluşturulması ve erişim katmanında kullanılan yöntemler açıklanmıştır.
+Bu bölümde önerilen RAG sisteminin genel çalışma akışı, resmi dokümanlardan oluşturulan bilgi tabanı ile değerlendirme ve fine-tune veri kümeleri, ardından retrieval, reranking, yanıt üretimi ve değerlendirme katmanlarında kullanılan yöntemler ile deneysel aşamada karşılaştırılacak aday modeller açıklanmıştır.
 
 \subsection{Sistemin Genel Görünümü ve Önerilen Metot}
 \label{subsec:onerilen_metot}
@@ -555,21 +555,19 @@ Geliştirilen sistem, Yıldız Teknik Üniversitesi öğrencilerinin yönetmelik
 \label{fig:algoritma_semasi}
 \end{figure}
 
-Şekil~\ref{fig:algoritma_semasi}'nin sol tarafındaki çevrimdışı aşamada (A) üniversitenin beş resmi birim sitesinden indirilen PDF, Word, Excel ve HTML dokümanları tablo yapıları, madde numaraları ve sayfa içi bağlantıları korunarak ortak bir Markdown yapısına dönüştürülür; aynı adımda site menülerinden yönlendirme ağacı ve birimlerin sıkça sorulan soruları ayrı çıktılar olarak üretilir. Bilgi tabanı dokümanları tek tip sabit uzunlukla bölünmek yerine yapılarına göre madde, numaralı kural, tablo satırı, başlık bölümü, tam belge veya önsöz birimlerinden parçalanır ve çok dilli bir embedding modeliyle vektörleştirilerek matris olarak saklanır. Ayrıca gerek duyulması halinde bilgi tabanı dışında tutulan SSS verisiyle dil modeline LoRA/QLoRA tabanlı ince ayar (SFT) uygulanabilmektedir.
+Şekil~\ref{fig:algoritma_semasi}'nin sol tarafında gösterilen çevrimdışı aşamada, beş resmi birim sitesinden toplanan PDF, Word, Excel ve HTML dokümanları tablo yapıları, madde numaraları ve sayfa içi bağlantıları korunarak ortak bir Markdown yapısına dönüştürülür; aynı adımda site menülerinden yönlendirme ağacı ve birimlerin sıkça sorulan soruları ayrı çıktılar olarak üretilir. Dokümanlar yapılarına göre chunk'lara ayrılır, embedding modeliyle vektörleştirilir ve tek bir matris olarak saklanır. Gerek duyulması halinde bilgi tabanı dışında tutulan SSS verisiyle dil modeline LoRA/QLoRA tabanlı fine-tune uygulanabilir. Veri kümesinin ve chunking kurallarının ayrıntıları Bölüm~\ref{subsec:materyal_veri}'de verilmiştir.
 
-Sağ taraftaki çevrimiçi sorgu aşamasında (B) öğrencinin doğal dilde yazdığı soru aynı anda iki arama kanalından geçirilir. Anlamsal arama tarafında soru embedding modeliyle vektöre çevrilir ve önceden L2 normalize edilerek saklanmış chunk matrisiyle kosinüs benzerliği hesaplanarak en yakın ilk $k$ aday parça alınır. Anahtar kelime tarafında ise Türkçe eklemeli yapının etkisini azaltmak için kelime kökleri üzerinden BM25 araması çalıştırılır ve yine ilk $k$ aday seçilir. BM25 katmanı özellikle belge kodu (\texttt{YÖ-075}, \texttt{DD-125}), form numarası (\texttt{FR-0294}), ders kodu (\texttt{BLM3010}) veya doğrudan madde numarası içeren sorgularda tek başına vektör aramasının kaçırabildiği tam eşleşmeleri yakalamak üzere tasarlanmıştır.
-
-İki arama kanalından dönen sıralamalar, farklı skor ölçeklerinden etkilenmemek için Reciprocal Rank Fusion (RRF) yöntemiyle tek bir aday listesinde birleştirilir ve soruyu chunk metniyle birlikte değerlendiren bir cross-encoder reranker modeliyle yeniden puanlanır. Yeniden sıralama sonrasında en yüksek puanlı ilk parçanın skoru belirlenen güven eşiği ($\tau$) ile karşılaştırılır. Skor bu eşiğin altında kalırsa sorunun bilgi tabanındaki dokümanlarla yeterli ilgisi olmadığı kabul edilir; dil modeli çalıştırılmadan kullanıcıya bilginin mevcut dokümanlarda bulunmadığı belirtilir ve yönlendirme ağacından ilgili resmi sayfa veya form adresi önerilir. Skor eşiği geçtiğinde ise en yüksek puanlı ilk $n$ chunk numaralandırılarak (\texttt{[1]}--\texttt{[$n$]}) prompt şablonuna yerleştirilir ve açık kaynaklı dil modeline gönderilir. Prompt kuralları gereği model yalnızca verilen parçalardaki bilgileri kullanır, her bilginin sonuna ilgili kaynak numarasını ekler ve soruda lisans/lisansüstü ayrımı belirsizse iki birimin kuralını ayrı ayrı açıklar. Arama ve yeniden sıralama katmanlarında kullanılan yöntemlerin ve aday modellerin ayrıntıları Bölüm~3.3'te verilmiştir.
+Sağ tarafta gösterilen çevrimiçi sorgu aşamasında öğrencinin sorusu, embedding tabanlı anlamsal arama ve kelime kökleri üzerinden çalışan BM25 araması olmak üzere iki kanalda eş zamanlı olarak aranır. İki kanalın aday listeleri Reciprocal Rank Fusion ile birleştirilir ve cross-encoder reranker ile yeniden puanlanır. En yüksek reranker skoru $\tau$ güven eşiğinin altında kalırsa dil modeli çalıştırılmadan bilginin bulunamadığı belirtilir ve yönlendirme ağacından ilgili resmi sayfa önerilir; eşik geçildiğinde ise en ilgili chunk'lar numaralandırılarak dil modeline bağlam olarak verilir ve yanıt kaynak numaralarıyla birlikte üretilir. Her katmanda kullanılan yöntemler ve aday modeller Bölüm~\ref{subsec:kullanilan_yontemler}'te açıklanmıştır.
 
 \subsection{Materyal ve Veri Kümesi}
 \label{subsec:materyal_veri}
-Çalışmada kullanılan veri kümesi dört parçadan oluşmaktadır: arama dizinini oluşturan resmi dokümanlar ve bunlardan üretilen chunk'lar, kapsam dışı sorularda yönlendirme için kullanılan site bağlantı ağacı, sistemi ölçmek için hazırlanan 167 soruluk değerlendirme veri seti ve dil modelinin ince ayarında kullanılacak 187 örneklik SFT taslak veri seti.
+Çalışmada kullanılan veri kümesi dört parçadan oluşmaktadır: arama dizinini oluşturan resmi dokümanlar ve bunlardan üretilen chunk'lar, kapsam dışı sorularda yönlendirme için kullanılan site bağlantı ağacı, sistemi ölçmek için hazırlanan değerlendirme soru seti ve dil modelinin fine-tune işleminde kullanılacak SFT taslak veri seti.
 
 \subsubsection{Resmi Belge Koleksiyonu ve Ön İşleme}
 Bilgi tabanı, öğrencilerin eğitim süreçlerinde en sık başvurduğu beş resmi YTÜ web sitesinden (\texttt{ogi.yildiz.edu.tr}, \texttt{fbe.yildiz.edu.tr}, \texttt{elk.yildiz.edu.tr}, \texttt{ce.yildiz.edu.tr} ve \texttt{erasmus.yildiz.edu.tr}) toplanmıştır. Ham dokümanların önemli bir kısmı eski Word (\texttt{.doc}) ve Excel (\texttt{.xls}) formatında olduğundan önce güncel Office formatlarına dönüştürülmüş; bu sırada Word'ün otomatik numaralandırma özelliğiyle yazılmış madde ve fıkra numaraları düz metne gömülmüştür. Bu adım uygulanmadığında mevzuat metinlerindeki fıkra numaralarının (\texttt{(1)}, \texttt{(2)}) dönüşüm sırasında kaybolduğu gözlenmiştir. Veri temizliği aşamasında doldurulmamış boş form şablonları, kişisel veri içeren öğrenci listeleri ve yürürlükten kalkmış eski mevzuat kopyaları dışarıda bırakılmış; Bilgisayar Mühendisliği Bölümünün 2026--2027 güz dönemi haftalık ders programları ile Çok Disiplinli Tasarım Projesi (ÇDTP) dokümanları metin katmanlarıyla veri setine eklenmiştir.
 
 \needspace{26\baselineskip}
-Birim sitelerindeki sıkça sorulan sorular sayfalarından toplanan 126 soru-cevap çifti (\texttt{ogi}: 73, \texttt{ce}: 41, \texttt{elk}: 12), hem test hem de ince ayar aşamalarında bağımsız kaynak olarak kullanılabilmesi için bilgi tabanına dahil edilmemiştir. Ön işleme sonunda toplam \textbf{278 resmi doküman} ($\sim$2,20 milyon karakter metin ve 196 tablo) elde edilmiştir.  Ayrıca içeriği bilgi tabanına alınmayan dış sayfalar, sistem kılavuzları ve dilekçe/form bağlantıları için beş birim sitesinin menü yapıları taranarak \textbf{1.988 düğümlü} bir yönlendirme ağacı oluşturulmuştur. Resmi dokümanların ve bir sonraki alt başlıkta açıklanan kurallarla üretilen chunk'ların birimlere göre dağılımı Tablo~\ref{tab:belge_dagilimi} ile verilmiştir.
+Birim sitelerindeki sıkça sorulan sorular sayfalarından toplanan 126 soru-cevap çifti (\texttt{ogi}: 73, \texttt{ce}: 41, \texttt{elk}: 12), hem test hem de ince ayar aşamalarında bağımsız kaynak olarak kullanılabilmesi için bilgi tabanına dahil edilmemiştir. Ön işleme sonunda toplam \textbf{279 resmi doküman} ($\sim$2,20 milyon karakter metin ve 196 tablo) elde edilmiştir. Fen Bilimleri Enstitüsü altındaki taranmış \emph{Tezlerin Elektronik Ortam İşlemleri} PDF dosyasının metin katmanı bozuk çıktığından bu dosya parçalama aşamasında elenmiş ve aktif bilgi tabanı \textbf{278 doküman} üzerinden kurulmuştur. Ayrıca içeriği bilgi tabanına alınmayan dış sayfalar, sistem kılavuzları ve dilekçe/form bağlantıları için beş birim sitesinin menü yapıları taranarak \textbf{1.988 düğümlü} bir yönlendirme ağacı oluşturulmuştur. Resmi dokümanların ve bir sonraki alt başlıkta açıklanan kurallarla üretilen chunk'ların birimlere göre dağılımı Tablo~\ref{tab:belge_dagilimi} ile verilmiştir.
 
 \begin{table}[H]
 \centering
@@ -582,11 +580,11 @@ Birim sitelerindeki sıkça sorulan sorular sayfalarından toplanan 126 soru-cev
 \midrule
 Erasmus+ (\texttt{erasmus}) & Erasmus+ Koordinatörlüğü: 96 süreç ve bilgilendirme sayfası; KA131/KA171 el kitapları, çağrı metinleri, hibe/kontenjan tabloları ve otomasyon kılavuzlarından oluşan 26 ek doküman & 122 & 861 & 7,1 \\
 ÖİDB (\texttt{ogi}) & Öğrenci İşleri Daire Başkanlığı: 1 yönetmelik, 14 yönerge, 11 senato esas ve ilkesi, 4 öğrenci affı esası, 15 iş akışı, 12 bilgilendirme ve 3 eki, 4 sayfa, 3 form, 2 not dönüşüm tablosu, 1 akademik takvim & 70 & 1.024 & 14,6 \\
-FBE (\texttt{fbe}) & Fen Bilimleri Enstitüsü: 6 lisansüstü mevzuat/esas, 13 sistem kılavuzu, 6 akademik takvim, 20 bilgilendirme sayfası; tez yazım kılavuzu ve kontenjan/dönüşüm tablolarından oluşan 15 ek doküman & 60 & 606 & 9,9 \\
+FBE (\texttt{fbe}) & Fen Bilimleri Enstitüsü: 7 lisansüstü mevzuat/esas, 13 sistem kılavuzu, 6 akademik takvim, 20 bilgilendirme sayfası; tez yazım kılavuzu ve kontenjan/dönüşüm tablolarından oluşan 15 ek doküman & 61 (60 aktif) & 606 & 9,9 \\
 BLM (\texttt{ce}) & Bilgisayar Mühendisliği Bölümü: 13 staj yönerge/takvim/form dokümanı, 4 haftalık ders programı, 4 ara/bitirme projesi esası, 3 ÇDTP duyuru ve proje dokümanı & 24 & 168 & 7,0 \\
 EEF (\texttt{elk}) & Elektrik-Elektronik Fakültesi: 39 sayfalık YTÜ Öğrenci Rehberi ve 1 fakülte iletişim sayfası & 2 & 19 & 9,5 \\
 \midrule
-\textbf{Toplam} & \textbf{5 Birim / 23 Alt Kategori (yönlendirme ağacı: 1.988 düğüm)} & \textbf{278} & \textbf{2.678} & \textbf{9,6} \\
+\textbf{Toplam} & \textbf{5 Birim / 23 Alt Kategori (yönlendirme ağacı: 1.988 düğüm)} & \textbf{279 (278 aktif)} & \textbf{2.678} & \textbf{9,6} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -621,9 +619,8 @@ Numaralı kural & 16 & 0,6 & 401 / 479 & Madde ibaresi bulunmayan esaslardaki nu
 \subsubsection{Değerlendirme Soru Seti ve SFT Taslak Veri Seti}
 İlerleyen aşamada arama katmanını, karar eşiğini ve dil modellerinin yanıt kalitesini ölçmek üzere iki aşamada toplam \textbf{167 soruluk} bir değerlendirme soru seti hazırlanmıştır. İlk aşamada hazırlanan 105 soru ağırlıklı olarak yönetmelik/yönerge maddelerini, lisans ve lisansüstü kurallarının farklılaştığı konuları ve temel kapsam dışı soruları içermektedir. İlk partideki soruların doküman türlerine göre dağılımı incelendiğinde tablo, kılavuz bölümü ve staj dokümanlarının az temsil edildiği görüldüğünden, ikinci aşamada bu doküman tiplerine, mevzuata yakın çeldirici kapsam dışı sorulara ve bağlantı yönlendirme senaryolarına odaklanan 62 soru daha eklenmiştir.
 
-Birim sitelerinden alınan toplam 126 SSS sorusu, test seti ile SFT eğitim seti arasında veri sızıntısı oluşmaması için baştan iki ayrık kümeye bölünmüştür. Bu soruların 56 tanesi (ilk partide 45, ikinci partide 11) doğrudan dokümanlardan yazılan 111 soruyla birlikte değerlendirme setinde kullanılmış ve SFT veri setinin dışında bırakılmıştır. Kapsam içi her test sorusunda beklenen doğru yanıtın yanı sıra hedef doküman kimliği, varsa madde numarası ve doküman metninden birebir alınmış kısa bir kanıt dizgesi etiketlenmiştir; böylece madde yapısı olmayan tablo ve kılavuz dokümanlarında da doğru parçanın getirilip getirilmediği otomatik olarak kontrol edilebilecektir. Öğrencilerin soru sorma biçimlerini yansıtmak amacıyla sorular normal yazım (122), günlük konuşma dili (19), iki konuyu birleştiren sorular (11), kısa anahtar kelime aramaları (8) ve yazım hatalı/Türkçe karaktersiz ifadeler (7) olacak şekilde çeşitlendirilmiştir.
+Bilgi tabanına alınmayan 126 SSS sorusu, test seti ile SFT eğitim seti arasında veri sızıntısı oluşmaması için baştan iki ayrık kümeye bölünmüştür. Bu soruların 56 tanesi (ilk partide 45, ikinci partide 11) doğrudan dokümanlardan yazılan 111 soruyla birlikte değerlendirme setinde kullanılmış ve SFT veri setinin dışında bırakılmıştır. Kapsam içi her test sorusunda beklenen doğru yanıtın yanı sıra hedef doküman kimliği, varsa madde numarası ve doküman metninden birebir alınmış kısa bir kanıt dizgesi etiketlenmiştir; böylece madde yapısı olmayan tablo ve kılavuz dokümanlarında da doğru parçanın getirilip getirilmediği otomatik olarak kontrol edilebilecektir. Öğrencilerin soru sorma biçimlerini yansıtmak amacıyla sorular normal yazım (122), günlük konuşma dili (19), iki konuyu birleştiren sorular (11), kısa anahtar kelime aramaları (8) ve yazım hatalı/Türkçe karaktersiz ifadeler (7) olacak şekilde çeşitlendirilmiştir.
 
-\needspace{23\baselineskip}
 Test setinde hiç kullanılmayan geriye kalan \textbf{70 SSS sorusu} ise yalnızca SFT taslak veri seti için ayrılmıştır. Bu soruların bilgi tabanında karşılığı bulunan 47 tanesi farklı öğrenci ifadeleriyle üçer kez yeniden yazılarak 141 kaynak atıflı eğitim örneği üretilmiştir. Bilgi tabanı kapsamı dışında kalan 17 genel tanıtım sorusu ile 6 dış sistem/portal sorusu da ikişer farklı ifadeyle çoğaltılarak modelin belge dışı konularda tahmin yürütmeyip bilgi bulunamadığını belirtmesini öğretecek 34 ret ve 12 bağlantı yönlendirme örneği oluşturulmuştur. İnce ayar aşamasında kullanılmak üzere her SFT sorusu, erişim hattından getirilen ilgili ilk 5 chunk ile eşleştirilerek \emph{(bağlam, soru, cevap)} yapısında taslak veri seti olarak hazırlanmıştır. Değerlendirme ve SFT kümelerinin dağılımı Tablo~\ref{tab:test_sft_dagilimi} ile özetlenmiştir.
 
 \begin{table}[H]
@@ -645,9 +642,117 @@ Bağlantı yönlendirme & 5 & 6 & 11 & 12 & Cevabı bilgi tabanında olmayan for
 \end{tabularx}
 \end{table}
 
-% \subsection{Kullanılan Yöntemler}
-% \label{subsec:kullanilan_yontemler}
-% (Bölüm 3.3 Muhammet Sezai İnce tarafından eklenecektir.)
+\needspace{5\baselineskip}
+
+\subsection{Kullanılan Yöntemler}
+\label{subsec:kullanilan_yontemler}
+Bu alt bölümde sistemin erişim, yeniden sıralama, yanıt üretimi ve değerlendirme katmanlarında kullanılan yöntemler ile deneysel aşamada karşılaştırılacak aday modeller açıklanmıştır.
+
+\subsubsection{Yoğun Vektör Araması ve Aday Embedding Modelleri}
+\label{subsubsec:yogun_vektor}
+Anlamsal erişim katmanı, kullanıcı sorusu $q$ ile bilgi tabanındaki her doküman parçasını $d$ ortak bir yoğun vektör uzayına eşleyen bi-encoder embedding modellerine dayanmaktadır \cite{karpukhin2020dense}. Lisans ve lisansüstü kurallarının aynı kavramlar etrafında karışmaması için her chunk, vektörleştirilmeden önce \emph{``[Birim] Belge Adı $>$ Bölüm $>$ Madde''} biçiminde bir bağlam önekiyle zenginleştirilir. Sorgu vektörü $\mathbf{v}_q$ ile parça vektörü $\mathbf{v}_d$ arasındaki anlamsal yakınlık kosinüs benzerliğiyle hesaplanır:
+\begin{equation}
+s_{\mathrm{dense}}(q, d) = \frac{\mathbf{v}_q \cdot \mathbf{v}_d}{\|\mathbf{v}_q\|_2 \, \|\mathbf{v}_d\|_2}
+\label{eq:cosine}
+\end{equation}
+Bilgi tabanındaki 2.678 parçanın L2 normalize edilmiş vektörleri çevrimdışı aşamada \texttt{float16} tipinde tek bir matriste saklandığından, çevrimiçi sorguda tam arama tek bir matris-vektör çarpımıyla gerçekleştirilir ve en yüksek skorlu ilk $k = 20$ parça seçilir.
+
+Kişisel bilgisayar donanımındaki 6~GB VRAM sınırına sığabilmesi amacıyla 1 milyar parametrenin altındaki beş açık kaynaklı embedding modeli aday olarak belirlenmiştir (Tablo~\ref{tab:embedding_adaylari}). Modellerin beklediği sorgu ve doküman önekleri doğrudan \texttt{sentence-transformers} arayüzü üzerinden uygulanmaktadır.
+
+\begin{table}[H]
+\centering
+\caption{Erişim katmanında karşılaştırılacak aday embedding modelleri.}
+\label{tab:embedding_adaylari}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.3cm} >{\centering\arraybackslash}p{1.6cm} >{\centering\arraybackslash}p{1.8cm} X}
+\toprule
+\textbf{Model (Hugging Face)} & \textbf{Hassasiyet} & \textbf{Önek Yapısı} & \textbf{Seçilme Gerekçesi} \\
+\midrule
+\texttt{BAAI/bge-m3} \cite{chen2024bgem3} & \texttt{float16} & Öneksiz & 8.192 token bağlam desteği ve güçlü çok dilli başarım \\
+\texttt{intfloat/\allowbreak multilingual-e5-\allowbreak large-instruct} \cite{wang2024multilinguale5} & \texttt{float16} & Sorgu talimatlı & 512 token sınırı içinde talimat yönlendirmeli çok dilli erişim \\
+\texttt{google/\allowbreak embeddinggemma-2} & \texttt{bfloat16} & Sorgu/belge & Gemma tabanlı güncel ve kompakt çok dilli temsil modeli \\
+\texttt{Qwen/\allowbreak Qwen3-Embedding-0.6B} \cite{qwen2025qwen3} & \texttt{bfloat16} & Sorgu önekli & 0,6B parametreli, yüksek çok dilli erişim kapasiteli yeni nesil model \\
+\texttt{ytu-ce-cosmos/\allowbreak modernbert-tr-embed} & \texttt{float16} & Sorgu/belge & YTÜ Bilgisayar Mühendisliği COSMOS grubunca geliştirilen Türkçeye özel ModernBERT-TR modeli \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Türkçe Kök Bulmalı BM25 Skorlaması ve RRF Birleştirme}
+\label{subsubsec:bm25_rrf}
+Yoğun vektör araması anlamsal yakınlığı yakalamada etkili olsa da mevzuat metinlerinde \texttt{YÖ-075} ve \texttt{DD-125} gibi belge kodlarında, \texttt{FR-0294} gibi form numaralarında, \texttt{BLM3010} gibi ders kodlarında, kısaltmalarda ve madde numaralarında birebir terim eşleşmesini kaçırabilmektedir. Bu nedenle ikinci arama kanalı olarak Okapi BM25 algoritması kullanılmaktadır \cite{robertson2009bm25}.
+
+Türkçenin sondan eklemeli yapısından kaynaklanan çekim farklarını düşük maliyetle azaltmak için metinler önce Türkçe harf kurallarına göre küçük harfe çevrilir, tek karakterli simgeler elenir ve her kelimenin ilk 5 karakteri alınarak F5 stemming uygulanır \cite{can2008turkish}. Sorgu $q$ ile parça $d$ arasındaki BM25 skoru Denklem~\eqref{eq:bm25} ile hesaplanır:
+\begin{equation}
+\mathrm{BM25}(q, d) = \sum_{t \in q} \mathrm{IDF}(t) \cdot \frac{f(t, d) \cdot (k_1 + 1)}{f(t, d) + k_1 \cdot \left(1 - b + b \cdot \dfrac{|d|}{\mathrm{avgdl}}\right)}
+\label{eq:bm25}
+\end{equation}
+Burada $f(t, d)$ terimin parçadaki geçiş sayısını, $|d|$ parça uzunluğunu, $\mathrm{avgdl}$ ise ortalama parça uzunluğunu göstermektedir; standart parametreler $k_1 = 1{,}5$ ve $b = 0{,}75$ olarak alınmıştır. Ters belge frekansı $\mathrm{IDF}(t) = \ln\!\left(1 + \frac{N - n(t) + 0{,}5}{n(t) + 0{,}5}\right)$ biçiminde yumuşatılmış olarak hesaplanır; burada $N$ toplam parça sayısını, $n(t)$ ise terimi içeren parça sayısını ifade eder. BM25 kanalından da en yüksek skorlu ilk $k = 20$ aday getirilir.
+
+Yoğun arama ile BM25 farklı skor ölçeklerine sahip olduğundan, iki kanalın sıralamaları skor normalizasyonu gerektirmeyen Reciprocal Rank Fusion yöntemiyle birleştirilir \cite{cormack2009rrf}:
+\begin{equation}
+\mathrm{RRF}(d) = \sum_{i \in \{\mathrm{dense},\, \mathrm{BM25}\}} \frac{1}{c + r_i(d)}
+\label{eq:rrf}
+\end{equation}
+Burada $r_i(d)$ parçanın $i$-inci arama listesindeki sırasını, $c = 60$ ise üst sıralardaki aykırı değerlerin etkisini dengeleyen yumuşatma sabitini belirtir. RRF skoruna göre en yüksek ilk $k = 20$ aday yeniden sıralama katmanına aktarılır.
+
+\subsubsection{Cross-Encoder Reranker Puanlaması ve Güven Eşiği Karar Kuralı}
+\label{subsubsec:reranker_esik}
+Bi-encoder modeller sorgu ve belgeyi bağımsız olarak kodladığından, şart kipleri veya lisans ile lisansüstü ayrımı gibi ince etkileşimleri gözden kaçırabilmektedir. Bu nedenle hibrit aramadan gelen ilk 20 aday, sorgu ve chunk metnini birlikte işleyerek tüm token'lar arasında cross-attention uygulayan bir cross-encoder reranker modeliyle yeniden puanlanır \cite{wang2024searching,alammar2026knowledge}. 6~GB VRAM sınırı, Apache-2.0 lisansı ve harici kod çalıştırma gerektirmeme ölçütleriyle üç aday reranker belirlenmiştir (Tablo~\ref{tab:reranker_adaylari}); 1 milyar parametre üzerindeki modeller gereksiz büyük görüldüğü için kapsam dışı bırakılmıştır.
+
+\needspace{16\baselineskip}
+\begin{table}[H]
+\centering
+\caption{Yeniden sıralama katmanında karşılaştırılacak aday cross-encoder reranker modelleri.}
+\label{tab:reranker_adaylari}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.7cm} >{\centering\arraybackslash}p{1.6cm} X}
+\toprule
+\textbf{Model (Hugging Face)} & \textbf{Parametre} & \textbf{Mimari ve Özellikler} \\
+\midrule
+\texttt{BAAI/\allowbreak bge-reranker-v2-m3} \cite{chen2024bgem3} & 568M & XLM-RoBERTa tabanlı çok dilli cross-encoder \\
+\texttt{Qwen/\allowbreak Qwen3-Reranker-0.6B} \cite{qwen2025qwen3} & 0,6B & Dil modeli tabanlı çok dilli reranker \\
+\texttt{ytu-ce-cosmos/\allowbreak modernbert-tr-reranker} & 150M & Qwen3-Reranker-8B'den damıtılmış, Türkçeye özel hafif ModernBERT-TR modeli \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Bilgi tabanında karşılığı bulunmayan sorularda halüsinasyonu önlemek amacıyla, yeniden sıralama sonrası en yüksek puanlı ilk parçanın skoru $s_{\max}(q)$ belirlenen bir güven eşiği $\tau$ ile karşılaştırılır. Skor $s_{\max}(q) \ge \tau$ ise en yüksek puanlı ilk $n = 5$ parça yanıt üretimi için dil modeline gönderilir; $s_{\max}(q) < \tau$ ise dil modeli çalıştırılmadan bilginin mevcut belgelerde bulunmadığı bildirilir ve yönlendirme ağacından ilgili resmi sayfa önerilir. Eşik değeri $\tau$, deney aşamasında kapsam içi ve kapsam dışı test sorularının en yüksek skor dağılımları üzerinde dengeli doğruluğu enbüyükleyecek biçimde belirlenecektir.
+
+\needspace{5\baselineskip}
+
+\subsubsection{Prompt Yapısı, Aday Dil Modelleri, Kuantizasyon ve Değerlendirme Ölçütleri}
+\label{subsubsec:llm_metrik}
+Güven eşiğini geçen sorgularda ilk $n = 5$ parça, uzun bağlamların ortasındaki bilgilerin kaçırılmasını önlemek amacıyla \cite{liu2024lost} odaklanmış bir bağlam oluşturacak biçimde \texttt{[1]}--\texttt{[5]} olarak numaralandırılıp prompt şablonuna yerleştirilir. Her parçanın başında birim adı, belge başlığı, bölüm/madde bilgisi ve kaynak bağlantısı yer alır. System prompt dil modelinden yalnızca verilen belgelere dayanmasını, bilgi yoksa bunu açıkça belirtip varsa ilgili bağlantıyı önermesini, her bilginin sonuna kaynak numarasını eklemesini, lisans ve lisansüstü kurallarını ayrı ayrı belirtmesini, sayısal değerlerle tarihleri birebir aktarmasını ve en fazla 5--6 cümlelik kısa Türkçe yanıt üretmesini ister. Çıkarımda tekrarlanabilirlik için greedy decoding, azami 400 yeni token sınırı ve düşük gecikme için kapalı düşünme modu kullanılır.
+
+\needspace{18\baselineskip}
+Hem 6~GB VRAM hedefindeki yerel ortam için küçük ölçekli hem de bulut ortamında üst sınır referansı oluşturacak orta ölçekli açık ağırlıklı modeller üç aileden seçilmiştir (Tablo~\ref{tab:llm_adaylari}). Adil karşılaştırma amacıyla tüm dil modellerine erişim katmanından önceden hazırlanmış birebir aynı bağlam parçaları verilecektir.
+
+\begin{table}[H]
+\centering
+\caption{Yanıt üretim katmanında karşılaştırılacak aday açık kaynaklı dil modelleri.}
+\label{tab:llm_adaylari}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{4.1cm} X}
+\toprule
+\textbf{Model Ailesi} & \textbf{Küçük Ölçek} & \textbf{Orta Ölçek} & \textbf{Lisans ve Özellikler} \\
+\midrule
+Qwen \cite{qwen2025qwen3} & \texttt{Qwen/Qwen3.5-4B} & \texttt{Qwen/Qwen3.5-9B} & Apache-2.0, 200+ dil desteği, kapatılabilir düşünme modu \\
+Gemma \cite{gemmateam2026gemma4} & \texttt{google/\allowbreak gemma-4-E4B-it} & \texttt{google/\allowbreak gemma-4-12B-it} & Apache-2.0, PLE mimarisi ile 4,5B etkin parametre, bağlam içi atıf desteği \\
+Mistral & \texttt{mistralai/\allowbreak Ministral-3-3B-\allowbreak Instruct-2512-BF16} & \texttt{mistralai/\allowbreak Ministral-3-8B-\allowbreak Instruct-2512-BF16} & Apache-2.0, erişim onayı gerektirmeyen 3B/8B karşılaştırma ailesi \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Bellek kullanımı ile yanıt kalitesi arasındaki dengeyi incelemek için aday modellerin tam yarı-duyarlık \texttt{BF16}/\texttt{FP16}, 8-bit \texttt{LLM.int8} ve double quantization destekli 4-bit NF4 sürümleri karşılaştırılacaktır.
+
+Sistemin erişim, eşikleme ve yanıt üretim başarımlarını nesnel olarak ölçmek için şu metrikler kullanılacaktır:
+\begin{itemize}
+    \item \textbf{Hit@$k$:} Kapsam içi test sorularında doğru hedef belge veya maddenin getirilen ilk $k$ parça arasında yer alma oranıdır.
+    \item \textbf{MRR@$k$:} Doğru belge veya maddenin sıralamadaki konumunun tersinin ($1/\mathrm{rank}$) tüm kapsam içi sorular üzerindeki ortalamasıdır ve doğru sonucun üst sıralarda gelmesini ödüllendirir.
+    \item \textbf{Recall@$k$:} Hem lisans hem lisansüstü mevzuatını gerektiren birim ayrımlı sorularda hedef belgelerin ilk $k$ sonuç içinde kapsanma oranıdır.
+    \item \textbf{ROC-AUC:} Kapsam içi soruların en yüksek reranker skorlarının kapsam dışı soruların skorlarından büyük olma olasılığını ölçerek eşik seçiminden bağımsız ayrım gücünü verir.
+    \item \textbf{RAGAS ve Operasyonel Ölçütler:} Uçtan uca yanıt kalitesi RAGAS çerçevesinin \cite{es2024ragas} dört temel ölçütüyle değerlendirilecektir: Faithfulness yanıttaki bilgilerin getirilen bağlamca desteklenme oranını, Answer Relevancy yanıtın soruyu doğrudan karşılama düzeyini, Context Precision ilgili parçaların sıralamada üstte yer alma başarısını ve Context Recall referans yanıttaki bilgilerin getirilen bağlam tarafından kapsanma oranını ölçer. Bunlara ek olarak kaynak atfı geçerliliği, ortalama yanıt süresi ve tepe VRAM tüketimi izlenecektir.
+\end{itemize}
 
 % =====================================================================
 %   KAYNAKÇA
