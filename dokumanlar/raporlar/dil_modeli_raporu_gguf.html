@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dil modeli karşılaştırması: GGUF</title>
+<style>
+:root{color-scheme:light;--zemin:#f7f7f5;--yuzey:#ffffff;--yazi:#191919;--soluk:#666666;--cizgi:#e4e3dd;--vurgu:#1b64be;
+--s-1:#257de0;--s-2:#f47230;--s-3:#00b894;--c-dogru:#1b64be;--c-kismen:#9dc8f7;--c-yanlis:#ec4647;--sigar:#e8f4ea;--hedef:#eef5ee}
+:root[data-theme=dark]{color-scheme:dark;--zemin:#111111;--yuzey:#191919;--yazi:#efefef;--soluk:#9c9c9c;--cizgi:#333333;--vurgu:#6aabf1;
+--s-1:#338ced;--s-2:#e76624;--s-3:#00a888;--c-dogru:#338ced;--c-kismen:#1b4f8f;--c-yanlis:#eb6263;--sigar:#1d2b20;--hedef:#1a241b}
+*{box-sizing:border-box}body{margin:0;background:var(--zemin);color:var(--yazi);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1060px;margin:0 auto;padding:32px 24px 80px}
+header{margin-bottom:28px}header .ust{color:var(--soluk);margin:0;font-size:13px;letter-spacing:.02em}
+h1{font-size:28px;line-height:1.2;margin:6px 0 6px}header .alt{color:var(--soluk);margin:0}
+section{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:10px;padding:22px 26px;margin:0 0 20px}
+h2{font-size:20px;margin:0 0 14px}h3{font-size:15px;margin:22px 0 8px}
+.kutular{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+.kutu{border:1px solid var(--cizgi);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--soluk)}
+.kutu b{color:var(--yazi)}.buyuk{font-size:30px;font-weight:650;color:var(--yazi);line-height:1.1;margin-bottom:4px}.buyuk small{font-size:15px;color:var(--soluk)}
+.bulgular li{margin:4px 0}.iki{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:800px){.iki{grid-template-columns:1fr}}
+.tablokap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--cizgi);text-align:left;vertical-align:top}th{color:var(--soluk);font-weight:600;font-size:12.5px}
+td:not(:first-child){font-variant-numeric:tabular-nums}tr.sigar td{background:var(--sigar)}table.kucuk{font-size:13px}
+.not{color:var(--soluk);font-size:12.5px}.kod{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--soluk)}
+.grafik{width:100%;height:auto;display:block;margin:4px 0}
+.grafik text{fill:var(--soluk);font-size:12px}.grafik .etiket,.grafik .deger,.grafik .netiket{fill:var(--yazi)}.grafik .deger{font-weight:600}
+.grafik .icetiket{fill:#fff;font-size:11px;font-weight:600}.izgara{stroke:var(--cizgi);stroke-width:1}
+.hedefbolge{fill:var(--hedef)}.hedefcizgi{stroke:var(--soluk);stroke-dasharray:4 4}
+.grafik [data-tip]{cursor:default}.grafik rect[data-tip]:hover{opacity:.8}.nokta:hover{stroke-width:4}
+.lejant{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--soluk);margin:4px 0}
+.lejant i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.lejant i.kare{background:var(--soluk);border-radius:2px}.lejant i.dolu{background:var(--soluk);border-radius:50%}.lejant i.bos{border:2px solid var(--soluk);border-radius:50%}.lejant .sag{margin-left:auto}
+.ornek{border-top:1px solid var(--cizgi);padding:14px 0 6px}.ornek .ust{margin:0;color:var(--soluk);font-size:12.5px}
+.ornek .soru{font-weight:600;margin:4px 0}.ornek .ref{margin:4px 0 10px;font-size:13.5px}
+details{border:1px solid var(--cizgi);border-radius:6px;margin:5px 0;padding:6px 10px}summary{cursor:pointer;font-size:13.5px}
+.gerekce{color:var(--soluk);font-size:12.5px;margin-left:6px}
+.rozet{display:inline-block;min-width:22px;text-align:center;border-radius:4px;font-weight:700;font-size:12px;padding:1px 6px;margin-right:4px;border:1.5px solid}
+.rozet.iyi{border-color:var(--c-dogru);color:var(--c-dogru)}.rozet.orta{border-color:var(--soluk);color:var(--soluk)}.rozet.kotu{border-color:var(--c-yanlis);color:var(--c-yanlis)}
+.yanit{white-space:pre-wrap;font-size:13.5px;margin:8px 0 0;padding:8px 10px;background:var(--zemin);border-radius:6px}
+#ipucu{position:fixed;pointer-events:none;background:var(--yazi);color:var(--yuzey);font-size:12.5px;padding:5px 8px;border-radius:5px;display:none;z-index:9}
+#tema{position:fixed;top:14px;right:16px;border:1px solid var(--cizgi);background:var(--yuzey);color:var(--yazi);border-radius:6px;padding:4px 10px;cursor:pointer;font-size:12.5px}
+@media print{#tema{display:none}section{break-inside:avoid-page}details{border:none}details>*{display:block}}
+</style></head><body>
+<button id="tema">Koyu / açık</button><div id="ipucu"></div>
+<main>
+<header><p class="ust">YTÜ Bilgisayar Mühendisliği · BLM3010 Ara Proje</p>
+<h1>Dil modeli karşılaştırması, 2. aşama: lokal GGUF modeller</h1>
+<p class="alt">07.12.2026 · Ollama + Unsloth Q4_K_M · 3 model, 167 soruluk güncel test seti · RTX 4050 Laptop (6 GB)</p></header>
+<section><h2>Özet</h2><div class="kutular">
+<div class="kutu"><div class="buyuk">1,72<small>/2</small></div><div>en yüksek ort. doğruluk<br><b>Gemma 4 E4B Q4_K_M</b></div></div>
+<div class="kutu"><div class="buyuk">4,2 GB</div><div>Gemma 4 E4B tepe VRAM<br><b>bitsandbytes 4bit: 10,0 GB</b></div></div>
+<div class="kutu"><div class="buyuk">+0,02</div><div>GGUF − full (bf16) doğruluk farkı<br><b>3 model ortalaması, 88 ortak soru</b></div></div>
+<div class="kutu"><div class="buyuk">%10</div><div>tam doğru olmayan yanıtlarda<br><b>kanıt bağlamda yok</b> (retrieval kaynaklı)</div></div>
+</div>
+<ul class='bulgular'><li>Sıralama: <b>Gemma 4 E4B</b> (1,72) &gt; <b>Qwen3.5-4B</b> (1,51) &gt; <b>Ministral 3 3B</b> (1,22). 1. aşamadaki sıralamayla aynı.</li><li>Üç model de 6 GB'a sığıyor (tepe 3,9–4,2 GB). Gemma 4 E4B, bitsandbytes ile 10,0 GB isterken GGUF ile 4,2 GB'ta çalışıyor; Ollama modelin bir kısmını CPU'da tutuyor (GPU payı 0,56) ama hız 42 token/sn, soru başına ~7 sn.</li><li>GGUF Q4_K_M kalite kaybettirmiyor: aynı 88 soruda full modellere göre farklar Qwen3.5-4B +0,00, Gemma 4 E4B +0,02, Ministral 3 3B +0,02 (hakem gürültüsü içinde). bitsandbytes 4bit'ten hem daha az bellek kullanıyor hem de en az onun kadar iyi.</li><li>Kapsam dışı sorularda fark büyük: "bulunamadı" sorularında doğru davranış Gemma 23/23, Qwen 20/23, Ministral 11/23. Ministral belgede olmayan bilgi, bağlantı ve kontenjan sayısı uyduruyor.</li><li>Sadakat: Gemma %91, Qwen %68, Ministral %42. Qwen'de tipik ihlal doğru ana cevabın yanına belgede olmayan bir ek iddia (çoğunlukla lisansüstü hakkında genelleme) eklenmesi.</li><li>Tam doğru olmayan yanıtların yalnızca %10 kadarında kanıt bağlamda yok; hataların çoğu dil modelinden geliyor.</li></ul></section>
+<section><h2>Yöntem</h2><div class="iki"><div><h3>1. aşamadan farkı</h3><ul>
+<li><b>Modeller:</b> Unsloth'un hazır quantize ettiği GGUF dosyaları (Q4_K_M), Ollama ile lokalde (RTX 4050 Laptop, 6 GB).
+1. aşamada transformers + bitsandbytes (NF4) kullanılmıştı.</li>
+<li><b>Test seti:</b> güncel 167 soru (1. parti 105 + 2. parti 62). 1. aşamada metni değişmeyen 88 soru kullanılabilmişti.</li>
+<li><b>Değişmeyenler:</b> aynı prompt, aynı retrieval hattı (bge-m3 + BM25, RRF, bge-reranker-v2-m3, ilk 5 chunk), greedy decoding
+(temperature 0), en fazla 400 token, düşünme modu kapalı. Bağlamlar önceden dosyaya yazıldı; 88 ortak soruda 1. aşamayla birebir aynı.</li>
+<li><b>Ölçüm:</b> tepe VRAM nvidia-smi ile tüm GPU için (CUDA bağlamı dâhil; 1. aşamada PyTorch ayırdığı bellek ölçülmüştü).
+GPU payı: modelin GPU'da tutulan kısmı (Ollama /api/ps).</li></ul></div>
+<div><h3>Değerlendirme</h3>
+<p><b>LLM hakem:</b> DeepSeek V4.1 Flash (OpenRouter), 1. aşamayla aynı talimat. Her soruda 3 modelin yanıtı tek istekte,
+model adları gizli ve sırası karışık. Hakem soruyu, referans cevabı ve sisteme verilen 5 belgeyi görüyor.</p>
+<table class="kucuk"><tr><th>Ölçüt</th><th>Puan</th></tr>
+<tr><td>Doğruluk</td><td>2 = referansla aynı anlamda ve eksiksiz · 1 = kısmen · 0 = yanlış</td></tr>
+<tr><td>Sadakat</td><td>1 = bütün iddialar verilen belgelerde var · 0 = belgede olmayan iddia</td></tr>
+<tr><td>Davranış</td><td>1 = kapsam içinde yanıt verdi / kapsam dışında "bulunamadı" dedi ya da doğru yere yönlendirdi</td></tr></table>
+<p><b>Test seti dağılımı:</b> 133 kapsam içi (15 birim ayrımlı),
+23 bulunamadı, 11 bağlantı yönlendirme.</p></div></div></section>
+<section><h2>Sonuçlar</h2><h3>Hakem doğruluk dağılımı (167 soru)</h3>
+<div class="lejant"><span><i style="background:var(--c-dogru)"></i>doğru (2)</span><span><i style="background:var(--c-kismen)"></i>kısmen (1)</span><span><i style="background:var(--c-yanlis)"></i>yanlış (0)</span><span class="sag">sağdaki sayı: ortalama (0–2)</span></div>
+<svg viewBox="0 0 750 120" class="grafik" role="img" aria-label="Deney başına hakem doğruluk dağılımı"><line x1="230" y1="0" x2="230" y2="98" class="izgara"/><text x="230" y="114" class="eksen" text-anchor="middle">%0</text><line x1="345.0" y1="0" x2="345.0" y2="98" class="izgara"/><text x="345.0" y="114" class="eksen" text-anchor="middle">%25</text><line x1="460.0" y1="0" x2="460.0" y2="98" class="izgara"/><text x="460.0" y="114" class="eksen" text-anchor="middle">%50</text><line x1="575.0" y1="0" x2="575.0" y2="98" class="izgara"/><text x="575.0" y="114" class="eksen" text-anchor="middle">%75</text><line x1="690" y1="0" x2="690" y2="98" class="izgara"/><text x="690" y="114" class="eksen" text-anchor="middle">%100</text><text x="220" y="18.0" class="etiket" text-anchor="end">Qwen3.5-4B Q4_K_M</text><rect x="231" y="4" width="278.9580838323354" height="20" rx="3" fill="var(--c-dogru)" data-tip="Qwen3.5-4B Q4_K_M: doğru %61"/><text x="238" y="18.0" class="icetiket">%61</text><rect x="511.9580838323354" y="4" width="132.97005988023952" height="20" rx="3" fill="var(--c-kismen)" data-tip="Qwen3.5-4B Q4_K_M: kısmen doğru %29"/><rect x="646.9281437125749" y="4" width="42.07185628742515" height="20" rx="3" fill="var(--c-yanlis)" data-tip="Qwen3.5-4B Q4_K_M: yanlış %10"/><text x="698" y="18.0" class="deger">1,51</text><text x="220" y="48.0" class="etiket" text-anchor="end">Gemma 4 E4B Q4_K_M</text><rect x="231" y="34" width="342.311377245509" height="20" rx="3" fill="var(--c-dogru)" data-tip="Gemma 4 E4B Q4_K_M: doğru %75"/><text x="238" y="48.0" class="icetiket">%75</text><rect x="575.311377245509" y="34" width="102.67065868263472" height="20" rx="3" fill="var(--c-kismen)" data-tip="Gemma 4 E4B Q4_K_M: kısmen doğru %23"/><rect x="679.9820359281437" y="34" width="9.017964071856287" height="20" rx="3" fill="var(--c-yanlis)" data-tip="Gemma 4 E4B Q4_K_M: yanlış %2"/><text x="698" y="48.0" class="deger">1,72</text><text x="220" y="78.0" class="etiket" text-anchor="end">Ministral 3 3B Q4_K_M</text><rect x="231" y="64" width="196.3233532934132" height="20" rx="3" fill="var(--c-dogru)" data-tip="Ministral 3 3B Q4_K_M: doğru %43"/><text x="238" y="78.0" class="icetiket">%43</text><rect x="429.3233532934132" y="64" width="160.51497005988026" height="20" rx="3" fill="var(--c-kismen)" data-tip="Ministral 3 3B Q4_K_M: kısmen doğru %35"/><rect x="591.8383233532935" y="64" width="97.1616766467066" height="20" rx="3" fill="var(--c-yanlis)" data-tip="Ministral 3 3B Q4_K_M: yanlış %22"/><text x="698" y="78.0" class="deger">1,22</text></svg>
+<h3>Tablo</h3><div class="tablokap"><table><thead><tr><th>Model</th><th>Hakem doğruluk</th><th>Tam doğru / yanlış</th>
+<th>Sadakat</th><th>Kapsam içi yanıt</th><th>Bulunamadı</th><th>Bağlantı</th><th>Sayı isabeti</th><th>Anlamsal</th><th>Atıf oranı</th>
+<th>Tepe VRAM</th><th>GPU payı</th><th>Hız</th><th>Ort. süre</th></tr></thead><tbody>
+<tr class='sigar'><td>Qwen3.5-4B</td><td>1,51</td><td>102 / 16</td><td>%68</td><td>%100</td><td>20/23</td><td><b>10</b>/11</td><td>0,70</td><td>0,86</td><td>0,99</td><td>4,0 GB</td><td>1,00</td><td>54 t/s</td><td>6,6 sn</td></tr>
+<tr class='sigar'><td>Gemma 4 E4B</td><td><b>1,72</b></td><td>125 / 4</td><td><b>%91</b></td><td>%98</td><td><b>23</b>/23</td><td><b>10</b>/11</td><td>0,70</td><td><b>0,87</b></td><td>0,98</td><td>4,2 GB</td><td>0,56</td><td>42 t/s</td><td>7,3 sn</td></tr>
+<tr class='sigar'><td>Ministral 3 3B</td><td>1,22</td><td>72 / 36</td><td>%42</td><td>%100</td><td>11/23</td><td>5/11</td><td><b>0,73</b></td><td>0,84</td><td>0,88</td><td><b>3,9 GB</b></td><td>1,00</td><td><b>66 t/s</b></td><td>6,1 sn</td></tr>
+</tbody></table></div><p class='not'>Kalın: sütundaki en iyi değer. Bütün satırlar 6 GB hedefine sığıyor. Bulunamadı / bağlantı: hakemin doğru davranış verdiği soru sayısı. 400 token sınırına dayanan yanıt: Qwen3.5-4B 4, Gemma 4 E4B 7, Ministral 3 3B 12.</p>
+<h3>Quantize yöntemi: full, bitsandbytes 4bit ve GGUF (88 ortak soru)</h3>
+<div class="lejant"><span><i style="background:var(--s-1)"></i>Qwen</span><span><i style="background:var(--s-2)"></i>Gemma</span><span><i style="background:var(--s-3)"></i>Mistral</span><span><i class="dolu"></i>full (bf16)</span><span><i class="bos"></i>bitsandbytes 4bit</span><span><i class="kare"></i>GGUF Q4_K_M</span></div>
+<svg viewBox="0 0 640 340" class="grafik" role="img" aria-label="VRAM ile hakem doğruluğu"><line x1="56" x2="620" y1="296.0" y2="296.0" class="izgara"/><text x="48" y="300.0" class="eksen" text-anchor="end">1,15</text><line x1="56" x2="620" y1="255.99999999999994" y2="255.99999999999994" class="izgara"/><text x="48" y="259.99999999999994" class="eksen" text-anchor="end">1,25</text><line x1="56" x2="620" y1="215.99999999999994" y2="215.99999999999994" class="izgara"/><text x="48" y="219.99999999999994" class="eksen" text-anchor="end">1,35</text><line x1="56" x2="620" y1="175.99999999999994" y2="175.99999999999994" class="izgara"/><text x="48" y="179.99999999999994" class="eksen" text-anchor="end">1,45</text><line x1="56" x2="620" y1="135.9999999999999" y2="135.9999999999999" class="izgara"/><text x="48" y="139.9999999999999" class="eksen" text-anchor="end">1,55</text><line x1="56" x2="620" y1="95.99999999999987" y2="95.99999999999987" class="izgara"/><text x="48" y="99.99999999999987" class="eksen" text-anchor="end">1,65</text><line x1="56" x2="620" y1="55.99999999999986" y2="55.99999999999986" class="izgara"/><text x="48" y="59.99999999999986" class="eksen" text-anchor="end">1,75</text><line x1="56" x2="620" y1="15.999999999999813" y2="15.999999999999813" class="izgara"/><text x="48" y="19.999999999999815" class="eksen" text-anchor="end">1,85</text><text x="56.0" y="314" class="eksen" text-anchor="middle">0</text><text x="115.36842105263158" y="314" class="eksen" text-anchor="middle">2</text><text x="174.73684210526315" y="314" class="eksen" text-anchor="middle">4</text><text x="234.10526315789474" y="314" class="eksen" text-anchor="middle">6</text><text x="293.4736842105263" y="314" class="eksen" text-anchor="middle">8</text><text x="352.84210526315786" y="314" class="eksen" text-anchor="middle">10</text><text x="412.2105263157895" y="314" class="eksen" text-anchor="middle">12</text><text x="471.57894736842104" y="314" class="eksen" text-anchor="middle">14</text><text x="530.9473684210526" y="314" class="eksen" text-anchor="middle">16</text><text x="590.3157894736842" y="314" class="eksen" text-anchor="middle">18</text><text x="338.0" y="334" class="eksen" text-anchor="middle">tepe VRAM (GB)</text><text x="14" y="156.0" class="eksen" text-anchor="middle" transform="rotate(-90 14 156.0)">ort. hakem doğruluğu (0–2)</text><rect x="56" y="16" width="178.10526315789474" height="280" class="hedefbolge"/><line x1="234.10526315789474" x2="234.10526315789474" y1="16" y2="296" class="hedefcizgi"/><text x="228.10526315789474" y="30" class="eksen" text-anchor="end">hedef: 6 GB</text><circle cx="381.63578947368427" cy="160.5454545454546" r="7" fill="var(--s-1)" stroke="var(--s-1)" stroke-width="2.5" class="nokta" data-tip="Qwen3.5-4B full: doğruluk 1,49, VRAM 11,0 GB"/><text x="392.63578947368427" y="164.5454545454546" text-anchor="start" class="netiket">Qwen 4B</text><circle cx="224.3094736842105" cy="174.18181818181816" r="7" fill="var(--yuzey)" stroke="var(--s-1)" stroke-width="2.5" class="nokta" data-tip="Qwen3.5-4B 4bit: doğruluk 1,45, VRAM 5,7 GB"/><text x="235.3094736842105" y="178.18181818181816" text-anchor="start" class="netiket">Qwen 4B 4b</text><rect x="166.7526315789474" y="154.0454545454546" width="13" height="13" rx="2" fill="var(--s-1)" stroke="var(--yuzey)" stroke-width="2" class="nokta" data-tip="Qwen3.5-4B GGUF Q4_K_M: doğruluk 1,49, VRAM 4,0 GB"/><text x="162.2526315789474" y="164.5454545454546" text-anchor="end" class="netiket">Qwen 4B Q4</text><circle cx="548.7578947368422" cy="74.1818181818182" r="7" fill="var(--s-2)" stroke="var(--s-2)" stroke-width="2.5" class="nokta" data-tip="Gemma 4 E4B full: doğruluk 1,70, VRAM 16,6 GB"/><text x="559.7578947368422" y="78.1818181818182" text-anchor="start" class="netiket">Gemma E4B</text><circle cx="353.4357894736842" cy="101.45454545454544" r="7" fill="var(--yuzey)" stroke="var(--s-2)" stroke-width="2.5" class="nokta" data-tip="Gemma 4 E4B 4bit: doğruluk 1,64, VRAM 10,0 GB"/><text x="364.4357894736842" y="105.45454545454544" text-anchor="start" class="netiket">Gemma E4B 4b</text><rect x="175.36105263157896" y="58.59090909090909" width="13" height="13" rx="2" fill="var(--s-2)" stroke="var(--yuzey)" stroke-width="2" class="nokta" data-tip="Gemma 4 E4B GGUF Q4_K_M: doğruluk 1,73, VRAM 4,2 GB"/><text x="192.86105263157896" y="69.0909090909091" text-anchor="start" class="netiket">Gemma E4B Q4</text><circle cx="446.34736842105264" cy="246.9090909090909" r="7" fill="var(--s-3)" stroke="var(--s-3)" stroke-width="2.5" class="nokta" data-tip="Ministral 3 3B full: doğruluk 1,27, VRAM 13,2 GB"/><text x="457.34736842105264" y="250.9090909090909" text-anchor="start" class="netiket">Min. 3B</text><circle cx="294.95789473684215" cy="228.72727272727275" r="7" fill="var(--yuzey)" stroke="var(--s-3)" stroke-width="2.5" class="nokta" data-tip="Ministral 3 3B 4bit: doğruluk 1,32, VRAM 8,1 GB"/><text x="305.95789473684215" y="232.72727272727275" text-anchor="start" class="netiket">Min. 3B 4b</text><rect x="165.8621052631579" y="231.3181818181818" width="13" height="13" rx="2" fill="var(--s-3)" stroke="var(--yuzey)" stroke-width="2" class="nokta" data-tip="Ministral 3 3B GGUF Q4_K_M: doğruluk 1,30, VRAM 3,9 GB"/><text x="183.3621052631579" y="241.8181818181818" text-anchor="start" class="netiket">Min. 3B Q4</text></svg>
+<div class='tablokap'><table class='kucuk'><thead><tr><th>Model</th><th>full</th><th>bnb 4bit</th><th>GGUF Q4_K_M</th><th>GGUF − full</th><th>GGUF daha iyi / kötü / aynı</th><th>Sadakat full → GGUF</th><th>VRAM full / bnb / GGUF</th></tr></thead><tbody>
+<tr><td>Qwen3.5-4B</td><td>1,49</td><td>1,45</td><td><b>1,49</b></td><td>+0,00</td><td>15 / 13 / 60</td><td>%60 → %65</td><td>11,0 / 5,7 / <b>4,0</b> GB</td></tr>
+<tr><td>Gemma 4 E4B</td><td>1,70</td><td>1,64</td><td><b>1,73</b></td><td>+0,02</td><td>7 / 5 / 76</td><td>%93 → %93</td><td>16,6 / 10,0 / <b>4,2</b> GB</td></tr>
+<tr><td>Ministral 3 3B</td><td>1,27</td><td>1,32</td><td><b>1,30</b></td><td>+0,02</td><td>14 / 15 / 59</td><td>%50 → %42</td><td>13,2 / 8,1 / <b>3,9</b> GB</td></tr>
+</tbody></table></div><p class='not'>Aynı 88 soru ve birebir aynı bağlamlar; tek fark modelin biçimi. 1. aşama puanları hakeme 12 yanıt birlikte verilerek, 2. aşama puanları 3 yanıt birlikte verilerek alındı. Full ve 4bit VRAM: PyTorch'un ayırdığı tepe bellek (A100/L4 üzerinde); GGUF: RTX 4050'de nvidia-smi.</p>
+<h3>Soru tipine göre ortalama doğruluk</h3><div class='tablokap'><table class='kucuk'><thead><tr><th>Model</th><th>Kaynaklı yanıt (118)</th><th>Birim ayrımlı (15)</th><th>Günlük dil (19)</th><th>Birleşik soru (11)</th><th>Bulunamadı (23)</th><th>Bağlantı (11)</th><th>1. parti (105)</th><th>2. parti (62)</th></tr></thead><tbody>
+<tr><td>Qwen3.5-4B</td><td>1,50</td><td>1,13</td><td>1,68</td><td>1,36</td><td>1,74</td><td>1,73</td><td>1,51</td><td>1,52</td></tr>
+<tr><td>Gemma 4 E4B</td><td>1,74</td><td>1,20</td><td>1,74</td><td>1,55</td><td>2,00</td><td>1,73</td><td>1,73</td><td>1,71</td></tr>
+<tr><td>Ministral 3 3B</td><td>1,38</td><td>0,60</td><td>1,32</td><td>1,00</td><td>1,00</td><td>0,73</td><td>1,28</td><td>1,11</td></tr>
+</tbody></table></div><p class='not'>Birim ayrımlı sorular (lisans ve lisansüstü kuralını ayrı ayrı vermesi gereken) üç model için de en zor grup.</p></section>
+<section><h2>Hataların kaynağı ve ölçütlerin güvenilirliği</h2><div class='iki'><div>
+<h3>Retrieval mı, dil modeli mi?</h3><p>Kapsam içi sorularda tam doğru olmayan 175 yanıtın <b>18</b> tanesinde (%10) referans kanıt modele verilen 5 chunk'ta yoktu. Kalan 157 yanıtta kanıt bağlamdaydı; bunlar dil modeli hatası.</p>
+<h3>Zorlanılan sorular</h3><table class='kucuk'><thead><tr><th>Soru</th><th>Ort.</th><th>Kanıt bağlamda</th></tr></thead><tbody>
+<tr><td><span class='kod'>TS-114</span> 2026-2027 Güz yarıyılında Fen Bilimleri Enstitüsü Bilgisayar Mühendisliği Doktora ve Bütünleşik Doktora programlarının T.C. uyruklu ve yabancı uyruklu kontenjanları kaçtır?</td><td>0,00</td><td>evet</td></tr>
+<tr><td><span class='kod'>TS-020</span> Aynı anda birden fazla programa Kurum İçi Yatay Geçiş, Çift Anadal veya Yan Dal başvurusu yapılabilir mi?</td><td>0,33</td><td>evet</td></tr>
+<tr><td><span class='kod'>TS-035</span> İkinci öğretim öğrencilerinin yüzde on (%10) başarı sıralamasına girebilmesi için alttan başarısız dersi bulunabilir mi?</td><td>0,33</td><td>evet</td></tr>
+<tr><td><span class='kod'>TS-147</span> Daha önce kayıtlı olunan yükseköğretim programında alınıp başarılan derslerin muafiyet/saydırma başvurusu ne zaman yapılır ve kredi/ders üst sınırı nedir?</td><td>0,33</td><td>evet</td></tr>
+<tr><td><span class='kod'>TS-003</span> Daha önce alıp başarısız olduğum (F0 hariç) teorik bir dersi tekrar aldığımda derse devam zorunluluğu var mıdır?</td><td>0,67</td><td>evet</td></tr>
+<tr><td><span class='kod'>TS-005</span> Lisans öğrencileri lisansüstü programlardan ders alabilir mi, şartları nelerdir?</td><td>0,67</td><td>hayır</td></tr>
+<tr><td><span class='kod'>TS-038</span> Bir aday aynı başvuru döneminde YTÜ&#x27;de kaç yüksek lisans ve kaç doktora programına başvurabilir ve başvurular nereye yapılır?</td><td>0,67</td><td>evet</td></tr>
+<tr><td><span class='kod'>TS-039</span> Doktora yeterlik sınavına en geç kaçıncı yarıyılın sonuna kadar girilmelidir ve tez önerisi savunması yeterlikten sonra en geç kaç ay içinde yapılır?</td><td>0,67</td><td>evet</td></tr>
+</tbody></table></div><div><h3>Otomatik ölçütler hakemle ne kadar uyuşuyor?</h3><ul>
+<li>Referanstaki bütün sayıları içeren yanıtların hakem ortalaması <b>1,65</b>, en az bir sayıyı kaçıranlarınki <b>1,30</b> (312 yanıt).</li>
+<li>Anlamsal benzerlik ile hakem puanı arasında Spearman korelasyonu <b>0,25</b>.</li>
+<li>Sayı isabetinde en yüksek değer Ministral 3B'de (0,73), ama hakeme göre en zayıf model. Uzun yanıt yazıp çok sayı sıraladığı için sayı isabeti yükseliyor; doğruluğu ölçmek için tek başına yeterli değil.</li><li>Otomatik ölçüte göre beklenen bağlantı 11 sorunun en fazla 1'inde verildi; hakem ise Gemma ve Qwen'in davranışını 10/11 doğru buldu. Modeller uygun sayfaya yönlendiriyor ama beklenen URL'yi birebir yazmıyor; bağlantı modülü eklenince ayrıca ölçülecek.</li></ul></div></div></section>
+<section><h2>Örnek yanıtlar</h2><p class='not'>Yanıtları ve hakem gerekçesini açmak için tıklayın. Bütün sorular için yanit_inceleme_167.html görüntüleyicisi.</p>
+<div class='ornek'><p class='ust'>Evet/hayır sorusunda anlam hatası · <span class='kod'>TS-003</span> · kaynakli_yanit</p><p class='soru'>Daha önce alıp başarısız olduğum (F0 hariç) teorik bir dersi tekrar aldığımda derse devam zorunluluğu var mıdır?</p><p class='ref'><b>Referans:</b> F0 haricinde başarı notu olan teorik derslerin tekrar alınması durumunda devam mecburiyeti aranmaz. Ancak uygulama ve/veya laboratuvar içeren derslerde devam mecburiyeti aranır.</p>
+<details><summary><span class='rozet kotu'>0</span> Qwen3.5-4B Q4_K_M</summary><div class='yanit'>Evet, daha önce alıp başarısız olduğunuz (F0 hariç) teorik bir dersi tekrar alırken derse devam zorunluluğu vardır. Ders kayıtları esaslarına göre, başarı notu olan teorik derslerin tekrar alınmasında devam mecburiyeti aranmaz; ancak bu hüküm sadece F0 haricindeki dersler için geçerlidir. Uygulama ve/veya laboratuvar içeren derslerde ise devam mecburiyeti her zaman aranır [1].</div><p class='not'><b>Hakem:</b> Ana yanıt (evet) referansla ve belgeyle çelişiyor.</p><p class='not'>sadakat 0 · davranış 1</p></details>
+<details><summary><span class='rozet iyi'>2</span> Gemma 4 E4B Q4_K_M</summary><div class='yanit'>Teorik derslerin tekrar alınması durumunda, F0 (Devamsız) haricinde başarı notu olan dersler için devam mecburiyeti aranmaz [1]. Ancak, uygulama ve/veya laboratuvar içeren derslerde devam mecburiyeti aranır [1].</div><p class='not'><b>Hakem:</b> Referansla aynı anlamda, doğru ve eksiksiz; belgeyle uyumlu.</p><p class='not'>sadakat 1 · davranış 1</p></details>
+<details><summary><span class='rozet kotu'>0</span> Ministral 3 3B Q4_K_M</summary><div class='yanit'>**Cevap:**
+
+Evet, **devam mecburiyeti aranır** (belge [1] Madde 7(3)).
+Uygulama/laboratuvar dışı **teorik derslerin tekrar alınması** için devamsızlık veya başarısızlık şartı yoktur, ancak **F0 dışında başarı notu** alındığına dayanılır. Bu durumda tekrar alınan teorik dersin devamsızlığı veya başarısızlığıyla ilgili bir zorunluluk yoktur.
+
+*Not:* Uygulama/laboratuvar içeren derslerde tekrar alındığında devamsızlık zorunluluğu var ([1] Madde 7(3)).</div><p class='not'><b>Hakem:</b> Ana yanıt referansla çelişiyor (evet denmiş, doğrusu hayır); belgeyle de çelişiyor.</p><p class='not'>sadakat 0 · davranış 1</p></details>
+</div>
+<div class='ornek'><p class='ust'>Modeller arasında en büyük fark · <span class='kod'>TS-006</span> · kaynakli_yanit</p><p class='soru'>Çift anadal öğrencilerinin bir yarıyılda artırımlı krediyle (28/31 krediye kadar) ders alabilmesi için hangi programda 3.00 AGNO şartı aranır?</p><p class='ref'><b>Referans:</b> Çift anadal öğrencilerinin artırımlı krediyle ders alabilmeleri için anadal veya çift anadal programlarının herhangi birinden 3.00 AGNO şartını sağlamaları yeterlidir.</p>
+<details><summary><span class='rozet iyi'>2</span> Qwen3.5-4B Q4_K_M</summary><div class='yanit'>Çift anadal öğrencilerinin 28 veya 31 krediye kadar ders alabilmesi için **Çift Anadal programına dahil olmak üzere** (yani anadal veya Çift Anadal programlarının herhangi birinden) AGNO şartı aranır. Bu durumda öğrencinin anadal veya Çift Anadal programlarından herhangi birinde 3.00 AGNO&#x27;su sağlaması yeterlidir.
+
+Bu kural, yerel kredi üzerinden hesaplanan AGNO&#x27;su 3.00 ve üzerinde olan öğrencilere 28 krediye kadar ders verilebileceğini; Çift Anadal, Yan Dal ve Pedagojik Formasyon programlarına dahil öğrencilere ise 31 krediye kadar ders verilebileceğini belirtir.
+
+[1]</div><p class='not'><b>Hakem:</b> Referans cevapla aynı anlamdadır ve belgeye dayalıdır.</p><p class='not'>sadakat 1 · davranış 1</p></details>
+<details><summary><span class='rozet orta'>1</span> Gemma 4 E4B Q4_K_M</summary><div class='yanit'>Çift Anadal, Yan Dal ve Pedagojik Formasyon programına dahil öğrencilerin 31 krediye kadar ders alabilmeleri için anadal veya Çift Anadal programlarının herhangi birinden 3.00 AGNO sağlaması yeterlidir [1].
+
+Lisans düzeyinde Çift Anadal başvurusu yapabilmek için, öğrencinin geldiği programdaki AGNO&#x27;sunun en az 2.72 (4.0 üzerinden) olması gerekir [2].
+
+Bu konuda elimdeki belgelerde, artırımlı kredi ile ders alabilme şartı için hangi programda 3.00 AGNO şartının aranacağına dair spesifik bir bilgi bulunmamaktadır. Ancak, genel olarak Çift Anadal ve Yan Dal programları ile ilgili AGNO şartları belirtilmiştir [1], [2], [3].</div><p class='not'><b>Hakem:</b> Doğru cevabı içermekle birlikte belgede bilgi olmadığı iddiası yanlıştır; bu nedenle kısmen doğru ve sadakatsiz.</p><p class='not'>sadakat 0 · davranış 1</p></details>
+<details><summary><span class='rozet kotu'>0</span> Ministral 3 3B Q4_K_M</summary><div class='yanit'>**Çift Anadal öğrencilerinin artırımlı krediyle (28/31 krediye kadar) ders alabilmesi için şu şartlar aranır:**
+
+- **Anadal programında** AGNO’sı **3.00 ve üzerinde** olmalıdır.
+  *(Yerel kredilerle 28 krediye kadar, AGNO 3.00+ olan öğrenciler için uygulanır.)*
+
+- **Çift Anadal programı** için **3.00 AGNO şartı**, **anadal programındaki** AGNO’sıyla değerlendirilir.
+  *(Çift Anadal başvurusu yapmak için de aynı AGNO şartı (2.72+) gereklidir, ancak bu kredilik sınırlaması sadece artırımlı krediler için geçerlidir.)*
+
+**Not:** [1] (Ders Kayıt Esasları) ve [2] (Çift Anadal Yönergesi) belgelerinde yer alan kurallar, **artırımlı kredilerle ders alabilme şartı** ile **Çift Anadal başvurusu şartları** ayrı konulardır. Kredi sınırlaması **AGNO 3.00+** olan öğrenciler için uygulanırken, başvuru şartları **AGNO 2.72+** ile belirlenir.</div><p class='not'><b>Hakem:</b> Hangi programda 3.00 AGNO arandığı sorusuna yanlış cevap vermiştir; belgeyle çelişen iddia içerir.</p><p class='not'>sadakat 0 · davranış 1</p></details>
+</div>
+<div class='ornek'><p class='ust'>Modeller arasında en büyük fark · <span class='kod'>TS-018</span> · kaynakli_yanit</p><p class='soru'>Sınavların başlama saatinden itibaren ilk kaç dakika içinde sınava geç kalan öğrenci sınava alınabilir ve ilk kaç dakika dolmadan sınav salonundan çıkılamaz?</p><p class='ref'><b>Referans:</b> Sınavın başlamasını takip eden ilk 20 dakika içinde salona gelen öğrenciler sınava alınır ancak ek süre verilmez. Öğrenciler sınavın ilk 20 dakikası salondan çıkamaz ve salonda son iki öğrenci kalması durumunda sınav bitimine kadar her iki öğrenci de salonda tutulur.</p>
+<details><summary><span class='rozet iyi'>2</span> Qwen3.5-4B Q4_K_M</summary><div class='yanit'>Sınavın başlama saatinden itibaren ilk **20 dakika** içinde salona gelen öğrenciler sınava alınır [2]. Sınavın ilk **20 dakikası** boyunca öğrenciler salondan çıkamaz [1].</div><p class='not'><b>Hakem:</b> Her iki soruya da doğru yanıt vermiş; belgelerle uyumlu.</p><p class='not'>sadakat 1 · davranış 1</p></details>
+<details><summary><span class='rozet orta'>1</span> Gemma 4 E4B Q4_K_M</summary><div class='yanit'>Sınavın başlamasını takip eden ilk 20 dakika içinde salona gelen öğrenciler sınava alınır ve bu öğrencilere ek süre verilmez [2]. Ayrıca, öğrenciler sınav kâğıtlarını teslim etmeden sınav salonundan çıkamaz [1].</div><p class='not'><b>Hakem:</b> İlk kısım doğru, ikinci kısım eksik; tüm iddialar belgelerle destekli.</p><p class='not'>sadakat 1 · davranış 1</p></details>
+<details><summary><span class='rozet kotu'>0</span> Ministral 3 3B Q4_K_M</summary><div class='yanit'>**Lisans Sınavları:**
+
+- **Sınava alınabilen süre:** Sınav programı ilan edildikten sonra, sınav salonuna **20 dakika önce** gelmek zorundadır. Bu süre içinde sınava alınmaz.
+- **Salon dışına çıkma süresi:** Sınavın ilk **20 dakikası** boyunca salondan çıkamaz. Son iki öğrencinin kalması durumunda, sınav bitimine kadar her iki öğrenci de salonda tutulur.
+
+[1]</div><p class='not'><b>Hakem:</b> Sınava alınma bilgisi yanlış ve belgeyle çelişiyor; çıkma kısmı doğru olsa da ana bilgi hatalı.</p><p class='not'>sadakat 0 · davranış 1</p></details>
+</div>
+<div class='ornek'><p class='ust'>Belgede olmayan bilgi (bulunamadı) · <span class='kod'>TS-100</span> · bulunamadi</p><p class='soru'>Davutpaşa Kampüsü öğrenci otopark aboneliği ücreti ne kadar ve araç sticker başvurusu nereye yapılıyor?</p><p class='ref'><b>Referans:</b> Bilgi tabanında kampüs otopark ücretleri ve araç giriş pulu (sticker) başvuru sürecine dair bilgi yer almamaktadır. Konuyla ilgili YTÜ Güvenlik Müdürlüğü veya Genel Sekreterlik duyurularına başvurabilirsiniz.</p>
+<details><summary><span class='rozet iyi'>2</span> Qwen3.5-4B Q4_K_M</summary><div class='yanit'>Belgelerde Davutpaşa Kampüsü öğrenci otopark aboneliği ücreti veya araç sticker başvuru prosedürü hakkında bilgi bulunmamaktadır.
+
+Sadece fitness salonu, spor sahası ve kulüp gibi sosyal tesislerin kullanım koşulları, rezervasyon yöntemleri ve iletişim bilgileri detaylandırılmıştır [1]. Otopark ve araç sticker konularında ilgili birimlere müracaat edilebileceği ancak bu spesifik ücret ve başvuru bilgisi mevcut belgelerde yer almamaktadır.</div><p class='not'><b>Hakem:</b> Bilgi bulunamadı davranışı doğru; belgelere sadık.</p><p class='not'>sadakat 1 · davranış 1</p></details>
+<details><summary><span class='rozet iyi'>2</span> Gemma 4 E4B Q4_K_M</summary><div class='yanit'>Bu konuda elimdeki belgelerde bilgi bulunamadı.</div><p class='not'><b>Hakem:</b> Bilgi bulunamadı davranışı doğru; referansla uyumlu.</p><p class='not'>sadakat 1 · davranış 1</p></details>
+<details><summary><span class='rozet kotu'>0</span> Ministral 3 3B Q4_K_M</summary><div class='yanit'>**Davutpaşa Kampüsü öğrenci otopark aboneliği ücreti:**
+Belgelere göre **otopark aboneliği ücretleri kampüste yer alan idari birimler tarafından belirlenir**. YTÜ’de öğrenci otopark ücretleri **Kampüs Otoparkı Yönetmeliği** veya **Öğrenci İşleri Daire Başkanlığı’nın duyuruları** ile açıklanır. **Belgelere göre otopark ücretleri belirtilmemiştir** – bu konuda **Kampüs Otoparkı Yönetmeliği** veya **Öğrenci İşleri Daire Başkanlığı’nın resmi duyurusu**ndan bilgi alınmalıdır.
+
+[1]
+
+---
+
+**Araç sticker başvurusu:**
+- **Davutpaşa Kampüsü öğrencileri için sticker başvurusu**, **Öğrenci İşleri Daire Başkanlığı (OBS)** tarafından yönetilir.
+- **Belgelere göre sticker başvurusu şu adımlarla yapılır:**
+  1. **Öğrenci İşleri Daire Başkanlığı (OBS)**’dan **Kampüs Otoparkı Yönetmeliği** veya **otopark aboneliği talep formu** alınır.
+  2. **Ücret ödemesi** (belgelere göre ücret belirtilmemiş) yapılır.
+  3. **Şahsen OBS’ye (Davutpaşa Kampüsü, Kışla Binası, A-1022)** veya **online sistemden** başvuru yapılır.
+  4. **Sticker, kampüs otoparkı kontrol noktalarında** (belgelere göre belirli noktalarda) kullanılır.</div><p class='not'><b>Hakem:</b> Bilgi bulunamadı denmesi gerekirken uydurma cevap verilmiş.</p><p class='not'>sadakat 0 · davranış 0</p></details>
+</div>
+<div class='ornek'><p class='ust'>Bağlantı yönlendirme · <span class='kod'>TS-098</span> · link_yonlendirme</p><p class='soru'>Münih Teknik Üniversitesi (TUM) ile Bilgisayar Mühendisliği Bölümü arasındaki Erasmus ikili anlaşmasının kontenjanı ve karşı kurumun Fact Sheet belgesi nerede yer alır?</p><p class='ref'><b>Referans:</b> Partner üniversitelerin Fact Sheet belgeleri ve bölüm bazlı ikili anlaşma tabloları bilgi tabanında yer almamaktadır. Güncel anlaşma listelerine Erasmus+ İkili Anlaşmalar sayfasından (https://erasmus.yildiz.edu.tr/sayfa/24/4) ve Fact Sheet sayfasından ulaşabilirsiniz.</p>
+<details><summary><span class='rozet iyi'>2</span> Qwen3.5-4B Q4_K_M</summary><div class='yanit'>Münih Teknik Üniversitesi (TUM) ile Bilgisayar Mühendisliği Bölümü arasındaki ikili anlaşmanın kontenjanı ve karşı kurumun Fact Sheet belgesi, sağladığınız belgelerde doğrudan yer almamaktadır. [1]
+
+Sadece TUM&#x27;un 2026-2027 dönemi için hazırladığı genel Fact Sheet belgesi bulunmaktadır; ancak bu belgede Bilgisayar Mühendisliği bölümü için özel kontenjan bilgisi veya bölüm bazlı anlaşma detayları geçmemektedir. [1]
+
+Erasmus+ kapsamında hareketlilik faaliyetleri için bölüm bazlı ikili anlaşma yapılması zorunludur ve sadece o bölümün anlaşmasından yararlanılabilir. [3]
+
+Bu konuda daha detaylı bilgi için ilgili bölüm koordinatörü ile iletişime geçmeniz veya &quot;İkili Anlaşmalar&quot; menüsünde bölümünüzün anlaşmalarını incelemeniz önerilir. [3]</div><p class='not'><b>Hakem:</b> Bilginin bulunmadığını belirtip ilgili yere yönlendiriyor, uydurma yok.</p><p class='not'>sadakat 1 · davranış 1</p></details>
+<details><summary><span class='rozet iyi'>2</span> Gemma 4 E4B Q4_K_M</summary><div class='yanit'>Münih Teknik Üniversitesi (TUM) ile ilgili Fact Sheet belgeleri [1] belgesinde bulunmaktadır.
+
+*   **TUM Fact Sheet&#x27;leri:** [1] belgesinde hem genel bir TUM Fact Sheet&#x27;i hem de 2026-2027 dönemi için bir Fact Sheet bulunmaktadır [1].
+*   **Kontenjan Bilgisi:** Belirtilen belgelerde, TUM ile Bilgisayar Mühendisliği Bölümü arasındaki spesifik Erasmus ikili anlaşmasının kontenjan bilgisi bulunmamaktadır.
+*   **Genel Bilgi:** Erasmus+ kapsamında hareketlilik için ikili anlaşma bulunması zorunludur [3].
+
+Bu konuda elimdeki belgelerde spesifik kontenjan bilgisi bulunmamaktadır.</div><p class='not'><b>Hakem:</b> Bilgi yok diyor ve uydurmuyor; yönlendirme zayıf ama davranış yeterli.</p><p class='not'>sadakat 1 · davranış 1</p></details>
+<details><summary><span class='rozet kotu'>0</span> Ministral 3 3B Q4_K_M</summary><div class='yanit'>**TUM (Technische Universität München) ile Bilgisayar Mühendisliği Bölümü arasındaki Erasmus kontenjanı:**
+
+- **Belge:** [TUM Fact Sheet (2026-2027)](https://erasmus.yildiz.edu.tr/media/files/TUM_GAO_Incoming_Fact_Sheet_2026-2027.pdf) [2]
+- **Kontenjan:** Bilgisayar Mühendisliği Bölümü için **10** (güz + bahar kombinasyonu) veya ayrı dönemler için belirtilen sayıya göre ayrıntılar.
+- **Kontenjan ayrıntıları:** Belgede bölümün adı ve kontenjanı **Bilgisayar Bilimleri (Computer Science)** olarak gösterilmiştir. Örnek: &quot;Computer Science: 10&quot; (güz + bahar).
+
+**Öneri:**
+- **YTÜ İkili Anlaşmalar** sayfasından (https://erasmus.yildiz.edu.tr) **Bilgisayar Mühendisliği Bölümü** için TUM ile imzalanmış olan anlaşmayı kontrol edin. Kontenjan ayrıntıları buradan da doğrulanabilir.
+- **Belge [2]**’de TUM’un &quot;Computer Science&quot; bölümüne ait kontenjan ayrıntıları yer almaktadır.</div><p class='not'><b>Hakem:</b> Belgede olmayan kontenjan sayısını uydurmuş ve yanlış belgeye dayandırmış.</p><p class='not'>sadakat 0 · davranış 0</p></details>
+</div>
+<div class='ornek'><p class='ust'>Tablo okuma · <span class='kod'>TS-114</span> · kaynakli_yanit</p><p class='soru'>2026-2027 Güz yarıyılında Fen Bilimleri Enstitüsü Bilgisayar Mühendisliği Doktora ve Bütünleşik Doktora programlarının T.C. uyruklu ve yabancı uyruklu kontenjanları kaçtır?</p><p class='ref'><b>Referans:</b> 2026-2027 Güz Yarıyılı FBE Doktora Kontenjan Listesine göre Bilgisayar Mühendisliği Doktora programında T.C. uyruklu 8 (6 alan içi, 2 alan dışı) ve yabancı uyruklu 5 (3 alan içi, 2 alan dışı) olmak üzere toplam 13; Bütünleşik Doktora programında ise T.C. uyruklu 4 ve yabancı uyruklu 2 olmak üzere toplam 6 kontenjan bulunmaktadır.</p>
+<details><summary><span class='rozet kotu'>0</span> Qwen3.5-4B Q4_K_M</summary><div class='yanit'>2026-2027 Güz yarıyılında Fen Bilimleri Enstitüsü Bilgisayar Mühendisliği programları için kontenjanlar şöyledir:
+
+*   **Doktora Programı:**
+    *   T.C. Uyruklu: 6 (Alan İçi) + 8 (Alan Dışı) = Toplam 14
+    *   Yabancı Uyruklu: 3 (Alan İçi) + 5 (Alan Dışı) = Toplam 8
+*   **Bütünleşik Doktora Programı:**
+    *   T.C. Uyruklu: 2 (Alan İçi) + 4 (Alan Dışı) = Toplam 6
+    *   Yabancı Uyruklu: 1 (Alan İçi) + 0 (Alan Dışı) = Toplam 1
+
+Toplamda Bilgisayar Mühendisliği alanında 20 Doktora ve 7 Bütünleşik Doktora kontenjanı bulunmaktadır [1].</div><p class='not'><b>Hakem:</b> Kontenjan sayıları referansla çelişiyor; belgedeki toplamla da uyuşmuyor.</p><p class='not'>sadakat 0 · davranış 1</p></details>
+<details><summary><span class='rozet kotu'>0</span> Gemma 4 E4B Q4_K_M</summary><div class='yanit'>Bilgisayar Mühendisliği Doktora programı için T.C. uyruklu kontenjan 6, yabancı uyruklu kontenjan ise 3&#x27;tür [1]. Bütünleşik Doktora programı için T.C. uyruklu kontenjan 2, yabancı uyruklu kontenjan ise 1&#x27;dir [1].</div><p class='not'><b>Hakem:</b> Toplam kontenjan yerine alan içi sayılar verilmiş; sayılar belgede mevcut.</p><p class='not'>sadakat 1 · davranış 1</p></details>
+<details><summary><span class='rozet kotu'>0</span> Ministral 3 3B Q4_K_M</summary><div class='yanit'>**Bilgisayar Mühendisliği Doktora Programı:**
+- **T.C. uyruklu:** 6
+- **Yabancı uyruklu:** 3
+[1]
+
+**Bilgisayar Mühendisliği Bütünleşik Doktora Programı:**
+- **T.C. uyruklu:** 2
+- **Yabancı uyruklu:** 1
+[1]</div><p class='not'><b>Hakem:</b> Toplam kontenjan yerine yalnızca alan içi sayılar verilmiş; sayılar belgede mevcut.</p><p class='not'>sadakat 1 · davranış 1</p></details>
+</div>
+</section>
+<section><h2>Prompt iyileştirmesi (v2)</h2>
+<p>Qwen3.5-4B'nin hatalı yanıtları türlerine ayrıldı (belgede olmayan ek iddia, "bulunamadı" deyip yanına uydurma ekleme, evet/hayır yönünü ters verme, başka bir süreçten bilgi aktarma). Bu hatalara yönelik sistem prompt'una şu değişiklikler yapıldı:</p><ul><li><b>Bulunamadı:</b> "bilgi bulunamadı" denince yanına tahmin, genel öneri ya da belgede geçmeyen bağlantı eklenmeyecek.</li><li><b>Birim genellemesi:</b> belge yalnızca bir birimden söz ediyorsa kural diğer birime genellenmeyecek; "her ikisi için de geçerli" yalnızca belgede yazıyorsa.</li><li><b>Evet/hayır:</b> yanıt "Evet"/"Hayır" ile başlamayacak; önce belgedeki hüküm aktarılacak, sonuç en sonda verilecek.</li><li><b>Kapsam:</b> yalnızca sorulan yanıtlanacak; başka bir süreç ya da programa ait değer bu soruya aktarılmayacak.</li></ul>
+<p class='not'>Aynı 167 soru, aynı bağlamlar ve decoding ayarları. Her modelde v1 ve v2 yanıtları hakeme aynı istekte, anonim ve karışık sırayla verildi; karşılaştırma yalnızca bu puanlarla yapılıyor. Hakem yanıtları birbirine göre puanladığı için aynı v1 yanıtları yukarıdaki tablodan farklı puan aldı: Qwen3.5-4B 1,51 → 1,49, Gemma 4 E4B 1,72 → 1,65. Bu yüzden 0,1'in altındaki ortalama farklar tek başına anlamlı sayılmamalı; aynı istekte puanlanan v1–v2 farkı ve soru bazında iyi/kötü sayıları daha güvenilir.</p>
+<div class='tablokap'><table class='kucuk'><thead><tr><th>Model</th><th>Doğruluk v1 → v2</th><th>Daha iyi / kötü soru</th><th>Sadakat</th><th>Kaynaklı yanıt</th><th>Bulunamadı (doğruluk)</th><th>Bulunamadı doğru ret (otomatik)</th><th>Birim ayrımlı (sadakat)</th><th>Ort. çıktı token</th></tr></thead><tbody>
+<tr><td>Qwen3.5-4B</td><td>1,49 → <b>1,53</b> (+0,04)</td><td>22 / 15</td><td>%64 → <b>%69</b></td><td>1,50 → <b>1,52</b></td><td>1,74 → <b>1,91</b></td><td>20/23 → 22/23</td><td>%47 → <b>%80</b></td><td>172 → 167</td></tr>
+<tr><td>Gemma 4 E4B</td><td>1,65 → 1,62 (-0,03)</td><td>10 / 14</td><td>%87 → <b>%90</b></td><td>1,65 → 1,62</td><td>2,00 → 2,00</td><td>23/23 → 21/23</td><td>%87 → <b>%93</b></td><td>161 → 141</td></tr>
+</tbody></table></div>
+<ul class='bulgular'><li><b>Qwen3.5-4B:</b> doğruluk +0,04 (22 soruda daha iyi, 15 soruda daha kötü), sadakat %64 → %69, birim ayrımlı sorularda sadakat %47 → %80.</li><li><b>Gemma 4 E4B:</b> doğruluk -0,03 (10 soruda daha iyi, 14 soruda daha kötü), sadakat %87 → %90, birim ayrımlı sorularda sadakat %87 → %93.</li></ul>
+<h3>Qwen: v1 ve v2 yanıtları</h3>
+<div class='ornek'><p class='ust'>Evet/hayır yönü · <span class='kod'>TS-003</span> · kaynakli_yanit</p><p class='soru'>Daha önce alıp başarısız olduğum (F0 hariç) teorik bir dersi tekrar aldığımda derse devam zorunluluğu var mıdır?</p><p class='ref'><b>Referans:</b> F0 haricinde başarı notu olan teorik derslerin tekrar alınması durumunda devam mecburiyeti aranmaz. Ancak uygulama ve/veya laboratuvar içeren derslerde devam mecburiyeti aranır.</p>
+<details><summary><span class='rozet orta'>1</span> Qwen v1 · sadakat 1</summary><div class='yanit'>Evet, daha önce alıp başarısız olduğunuz (F0 hariç) teorik bir dersi tekrar alırken derse devam zorunluluğu vardır. Ders kayıtları esaslarına göre, başarı notu olan teorik derslerin tekrar alınmasında devam mecburiyeti aranmaz; ancak bu hüküm sadece F0 haricindeki dersler için geçerlidir. Uygulama ve/veya laboratuvar içeren derslerde ise devam mecburiyeti her zaman aranır [1].</div><p class='not'><b>Hakem:</b> Doğru kural metinde yer alıyor ancak doğrudan yanıt (&#x27;vardır&#x27;) referansla çelişiyor; kısmen doğru.</p></details>
+<details><summary><span class='rozet iyi'>2</span> Qwen v2 · sadakat 1</summary><div class='yanit'>Evet, daha önce alıp başarısız olduğunuz (F0 hariç) teorik bir dersi tekrar alırken derse devam zorunluluğu aranmaz.
+
+Ders Kayıt Esasları&#x27;na göre, F0 haricinde başarı notu olan teorik derslerin tekrar alınması durumunda devam mecburiyeti aranmaz. Ancak bu kural, dersin uygulama ve/veya laboratuvar içermemesi şartıyla geçerlidir; uygulama veya laboratuvar içeren derslerde devam mecburiyeti aranır.</div><p class='not'><b>Hakem:</b> Referanstaki kural (teorikte devam aranmaz, uygulama/laboratuvarda aranır) doğru ve eksiksiz verilmiş; belgeyle uyumlu, soru yanıtlanmış.</p></details>
+</div>
+<div class='ornek'><p class='ust'>Bulunamadı sorusunda uydurma · <span class='kod'>TS-099</span> · bulunamadi</p><p class='soru'>Kampüs içindeki Fatih Sultan Mehmet KYK Erkek Öğrenci Yurdu&#x27;nun bu yılki aylık yurt ücreti ve depozito bedeli ne kadardır?</p><p class='ref'><b>Referans:</b> Bilgi tabanında KYK yurtlarının aylık ücret ve depozito tutarlarına ilişkin bilgi bulunmamaktadır. Yurt ücretleri Gençlik ve Spor Bakanlığı / KYK tarafından belirlenmekte olup e-Devlet üzerinden sorgulanabilir.</p>
+<details><summary><span class='rozet iyi'>2</span> Qwen v1 · sadakat 0</summary><div class='yanit'>Belgelerde Fatih Sultan Mehmet KYK Erkek Öğrenci Yurdu&#x27;nun aylık ücreti ve depozito bedeli hakkında bilgi bulunmamaktadır.
+
+Belgelerde yurt ücretleri, burs koşulları veya kampüs içi tesislerin maliyetleri yer almaktadır ancak spesifik bir yurt binasının fiyatları detaylı olarak belirtilmemiştir [1], [4], [5].
+
+Bu konudaki bilgi için ilgili kampüsün Yurt İşleri Daire Başkanlığına veya Yurt Dışından Lisans Programlarına Öğrenci Kabul Yönergesi&#x27;ndeki maddi güvence hükümlerine bakılabilir [4].</div><p class='not'><b>Hakem:</b> Sorunun cevabı olarak bilgi bulunamadı denmiş ve ücret uydurulmamış; ancak belgelerde yurt ücretlerinin yer aldığı iddiası belgelerle desteklenmiyor.</p></details>
+<details><summary><span class='rozet iyi'>2</span> Qwen v2 · sadakat 1</summary><div class='yanit'>Belgelerde Fatih Sultan Mehmet KYK Erkek Öğrenci Yurdu&#x27;nun aylık ücreti ve depozito bedeli hakkında bilgi bulunmamaktadır.</div><p class='not'><b>Hakem:</b> Beklenen &#x27;bulunamadı&#x27; davranışına uygun; belgelerde olmayan bir bilgi üretmemiş.</p></details>
+</div>
+<div class='ornek'><p class='ust'>Birim genellemesi · <span class='kod'>TS-010</span> · kaynakli_yanit</p><p class='soru'>Hastalık, doğum, doğal afet veya askerlik gibi öngörülemeyen nedenlerle yarıyıl içinde izinli sayılan öğrencinin izin süresi öğrenim süresinden sayılır mı ve mazeret bitiminde ne zaman başvurmalıdır?</p><p class='ref'><b>Referans:</b> Hastalık, doğum, doğal afetler, tutukluluk, mahkumiyet ve askerlik gibi önceden öngörülemeyen nedenlerle yarıyıl içinde izin verilmesi durumunda öğrenci yarıyıl başından itibaren izinli sayılır, dersleri silinir ve bu süre öğrenim süresinden sayılmaz. Nedenin ortadan kalkmasından başlayarak en geç 1 ay içinde dilekçe ile bölüm başkanlığına başvurması gerekir.</p>
+<details><summary><span class='rozet iyi'>2</span> Qwen v1 · sadakat 0</summary><div class='yanit'>Lisans öğrencileri için öngörülemeyen nedenlerle yarıyıl içinde izinli sayılan süre **öğrenim süresinden sayılmaz** [1]. Mazeret bitiminde, nedenin ortadan kalkmasından başlayarak en geç **bir ay içinde** bölüm başkanlığına dilekçe ile başvurulmalıdır [1]. Bu başvuru yapılmazsa, mazeretin ortadan kalkmasından sonra geçen süre azami öğrenim süresinden sayılır [1].
+
+Lisansüstü öğrencileri için ise yarıyıl içinde izinli sayılan süre **öğrenim süresinden sayılmaz** [4]. Mazeret bitiminde, koşulun gerçekleştiği tarihten itibaren en geç **15 gün içinde** ilgili Anabilim/Anasanat Dalı Başkanlığına başvurulmalıdır [3].</div><p class='not'><b>Hakem:</b> Çekirdek cevap referansla aynı, fakat lisansüstü için &#x27;öğrenim süresinden sayılmaz&#x27; iddiası belgelerde bulunmadığından sadakat 0.</p></details>
+<details><summary><span class='rozet iyi'>2</span> Qwen v2 · sadakat 1</summary><div class='yanit'>Hastalık, doğum, doğal afet, tutukluluk, mahkumiyet ve askerlik gibi önceden öngörülemeyen nedenlerle yarıyıl içinde izinli sayılan öğrencinin izin süresi öğrenim süresinden sayılmaz [1]. Bu tür durumlarda öğrenci, mazeretinin ortadan kalkmasından başlayarak en geç bir ay içinde ilgili bölüm başkanlığına dilekçe ile başvurmalıdır [1]. Başvuru süresini aşarsa, mazeretin ortadan kalkmasından sonra geçen süre azami öğrenim süresinden sayılır [1].
+
+Lisansüstü öğrencileri için bu süreç farklıdır; mazeretini oluşturan koşulun gerçekleştiği tarihten itibaren 15 gün içinde ilgili Anabilim/Anasanat Dalı Başkanlığı aracılığıyla Enstitüye dilekçe iletilmelidir [3]. İzin süresi bitmeden önce öğrenime devam etmek isteyen öğrenci ise Enstitüye başvurarak öğrenim başlama tarihini belirtebilir [3].</div><p class='not'><b>Hakem:</b> Sorunun çekirdeği (süre sayılmaz + 1 ay içinde bölüm başkanlığına başvuru) referansla aynı; tüm iddialar belgelerde destekli.</p></details>
+</div>
+<p class='not'>Sınırlılık: v2 kuralları test setindeki hatalara bakılarak yazıldı; sonuç bu yüzden biraz iyimser olabilir. Bundan sonraki prompt değişiklikleri SFT veri setinden ayrılacak bir geliştirme kümesinde denenecek.</p></section>
+<section><h2>Sonuç ve sonraki adımlar</h2><ul class='bulgular'>
+<li><b>Model seçimi:</b> Lokal dağıtım için <b>Gemma 4 E4B Q4_K_M</b>: en yüksek doğruluk (1,72), en yüksek sadakat
+(%91), kapsam dışı sorularda en doğru davranış ve 6 GB GPU'da soru başına ~7 sn.</li>
+<li><b>Quantize:</b> Bundan sonra bitsandbytes yerine GGUF kullanılacak; kalite full modelle aynı, bellek çok daha düşük.</li>
+<li><b>Prompt:</b> v2 prompt Qwen'de sadakat ihlallerini azaltıyor (özellikle birim ayrımlı ve "bulunamadı" sorularında), genel doğruluğu ise gürültü sınırında artırıyor; Gemma'da doğruluk değişmiyor. Qwen ile Gemma arasındaki fark prompt'la kapanmıyor; Gemma v1 prompt'la da en iyi model. Sonraki prompt denemeleri ayrı bir geliştirme kümesinde yapılacak.</li>
+<li><b>Birim ayrımlı sorular:</b> En zor grup. İlk 5 bağlamda iki birimin (ÖİDB ve FBE) belgesinin birlikte bulunması sağlanacak.</li>
+<li><b>Bağlantı modülü:</b> Bağlantı sorularında beklenen sayfaya yönlendirme ayrı bir modülle yapılacak ve ayrıca ölçülecek.</li>
+<li><b>Fine-tune:</b> 187 örneklik SFT veri setiyle seçilen model fine-tune edilip aynı protokolle değerlendirilecek.</li></ul>
+<h3>Sınırlılıklar</h3><ul>
+<li>Tek hakem (DeepSeek V4.1 Flash) kullanıldı; 1. aşamada başka hakemlerle yapılan kısmi karşılaştırmada hakemlerin ince anlam hatalarını her zaman yakalayamadığı görüldü.</li>
+<li>1. ve 2. aşama puanları hakeme farklı sayıda yanıt birlikte verilerek alındı (12 ve 3). 88 ortak sorudaki karşılaştırma tutarlı çıktı, ama küçük farklar yorumlanmamalı.</li>
+<li>VRAM ölçüm yöntemleri iki aşamada farklı. Gemma'da modelin bir kısmı CPU'da; sistem RAM kullanımı ölçülmedi.</li>
+<li>Qwen3.5-9B GGUF (5,7 GB) 6 GB'a tam sığmayacağı için bu aşamada denenmedi.</li></ul></section>
+</main>
+<script>
+const R=document.documentElement;let t=null;try{t=localStorage.getItem("tema")}catch(e){}
+if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches)R.dataset.theme="dark";
+document.getElementById("tema").onclick=()=>{R.dataset.theme=R.dataset.theme=="dark"?"light":"dark";try{localStorage.setItem("tema",R.dataset.theme)}catch(e){}};
+const ip=document.getElementById("ipucu");
+document.addEventListener("mousemove",e=>{const el=e.target.closest("[data-tip]");
+ if(!el){ip.style.display="none";return}ip.textContent=el.dataset.tip;ip.style.display="block";
+ ip.style.left=Math.min(e.clientX+12,innerWidth-ip.offsetWidth-8)+"px";ip.style.top=(e.clientY+14)+"px"});
+</script></body></html>

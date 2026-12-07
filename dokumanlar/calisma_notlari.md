@@ -311,6 +311,37 @@ Gözlemler:
 - Raporda öngörülen bileşenlerle örtüşüyor.
 - Alternatif: e5-instruct + BM25 (aday havuzunda doğru belge oranı 1,00). Test setinin 2. partisinde bge-m3'ün aday havuzunda belge kaçırması artarsa değerlendirilecek.
 
+### 5.7 Güncel test setiyle tekrar (167 soru, 7 Aralık 2026)
+
+`scripts/eval_retrieval.py` (notebook 02 ile aynı yöntem, yeni etiketler) → `deneyler/retrieval_167/`. 133 kapsam içi, 34 kapsam dışı soru.
+
+| Embedding | Reranker | Belge Hit@3 | Belge MRR | Madde Hit@5 | Lisans/Lisansüstü Recall@5 |
+|---|---|---|---|---|---|
+| bge-m3 | bge-v2-m3 | 0,970 | 0,882 | 0,959 | 0,794 |
+| diğer 4 embedding | bge-v2-m3 | 0,962–0,970 | 0,881–0,888 | 0,959 | 0,806–0,844 |
+| bge-m3 | qwen3-0.6b | 0,947 | 0,845 | 0,932 | 0,694 |
+| bge-m3 | cosmos-tr | 0,902 | 0,822 | 0,918 | 0,778 |
+| bge-m3 | (rerank yok) | 0,902 | 0,818 | 0,836 | 0,722 |
+
+- Seçim değişmiyor: bge-v2-m3 her embedding ile en iyi; rerank sonrası embedding farkı en fazla 1 soru. Dil modeli deneylerinin bağlamları geçerli.
+- 1. partideki artış (Madde Hit@5 0,906 → 0,952) etiket ve soru düzeltmelerinden. 2. partide madde etiketli yalnızca 11 soru var (Madde Hit@5 1,000).
+- bge-m3'ün aday havuzunda hedef belge yok: TS-060, TS-070 (e5-instruct'ta 0). İlk 5'e girmeyen: TS-005, TS-109.
+- Eşik (bge-v2-m3 top-1): bütün kapsam dışı için en iyi eşik yine 0,833 (AUC 0,917); 0,83'te kapsam içi 2/133 altında kalıyor (TS-008, TS-011), kapsam dışı 10/34 geçiyor (7'si bağlantı sorusu). Yalnızca "bulunamadı" sorularında AUC 0,981, 0,83'ü geçen 3/23 (TS-097, TS-153, TS-157).
+
+### 5.8 Cihaz yerleşimi (RTX 4050, 6 GB, Gemma 4 E4B Ollama'da)
+
+10 soru, retrieval + Gemma yanıtı:
+
+| Yerleşim | Retrieval | Dil modeli | Gemma hızı | Toplam | GPU |
+|---|---|---|---|---|---|
+| Hepsi GPU'da | 1,3 sn | 12,8 sn | 31 t/s | 14,1 sn | 5,8 GB |
+| Embedding + reranker CPU'da | 14,2 sn | 7,3 sn | 40 t/s | 21,5 sn | 4,3 GB |
+| **Embedding CPU, reranker GPU** | **0,9 sn** | **7,3 sn** | **40 t/s** | **8,1 sn** | 5,9 GB |
+
+- CPU'da süre neredeyse tamamen reranker'dan (20 aday 13–15 sn); soru embedding'i 0,1–0,3 sn.
+- Varsayılan yerleşim embedding CPU, reranker GPU (`retrieval.EMB_DEVICE`). Sonuçlar aynı (ilk 30 soruda top-5 bağlam kayıtlı bağlamla birebir).
+- Gemma her durumda kısmen CPU'da (GPU payı 0,56): Ollama per-layer embedding tablolarını CPU'da tutuyor; hızı etkilemiyor.
+
 ---
 
 ## 6. Dil modeli deneyleri (H8–H9)
@@ -353,3 +384,135 @@ Değerlendirilip seçilmeyenler:
 - isteğe bağlı olarak 4B modellerin 8bit hâli (2 deney).
 
 2. aşamada en iyi model, EmbeddingGemma 2 ve COSMOS bağlamlarıyla tekrar çalıştırılacak. Embedding'lerin reranker sonrası farkı 1 soru civarında olduğundan, dil modeli seçimi önce sabit bağlamla yapılıyor.
+
+### 6.4 Yanıt değerlendirmesi (`scripts/evaluate_answers.py`)
+
+LLM hakem gerektirmeyen otomatik ölçütler. Referans olarak test setindeki `dogru_cevap` kullanılıyor.
+
+| Grup | Ölçüt | Tanım |
+|---|---|---|
+| Doğruluk | sayi_isabeti | Referans cevaptaki sayıların (kredi, AGNO, gün, tarih) yanıtta geçme oranı. Mevzuat sorularında cevabın özü çoğunlukla bir sayı olduğu için ana ölçüt |
+| | token_f1 | Referans ile yanıt arasında Türkçe kök (ilk 5 harf) düzeyinde kelime örtüşmesi |
+| | anlamsal | bge-m3 ile referans–yanıt kosinüs benzerliği (isteğe bağlı) |
+| | sayi_isabeti\|hedef_baglamda | Yalnızca hedef belgenin bağlama girdiği sorularda sayı isabeti; dil modelinin payını retrieval hatasından ayırır |
+| Sadakat | uydurma_sayi | Yanıttaki sayılardan bağlamda ve soruda hiç geçmeyenlerin oranı |
+| Atıf | atif_orani | En az bir [n] atfı içeren yanıt oranı |
+| | atif_dogrulugu | Atıf yapılan chunk'lardan hedef belgeye ait olanların oranı |
+| | gecersiz_atif | Bağlamda olmayan numaraya atıf |
+| Bulunamadı | gereksiz_ret / dogru_ret_veya_link | Model tek başına ve "hat" olarak (eşik altı sorular da ret sayılarak) |
+| | eksik_ayrinti_belirtti | Model yanıt verip bir ayrıntının belgede olmadığını belirtmiş |
+| Performans | süre, token/sn, çıktı token, tepe VRAM, 400 token sınırına dayanan yanıt sayısı | |
+
+Ret tespiti: Prompt'taki kalıp cümle ("…belgelerde bilgi bulunamadı") ya da yanıtın ilk cümlesinde "bilgi yok" anlamında bir ifade. İlk sürümde yanıtın herhangi bir yerindeki "bulunmamaktadır" ret sayılıyordu. Bu, "devam zorunluluğu bulunmamaktadır" gibi geçerli yanıtları yanlışlıkla ret sayıyordu (62 yanıtta 8 yanlış tespit); ilk cümle kuralıyla düzeltildi.
+
+Sınırlılık: Bu ölçütler yanıtın anlamca doğruluğunu tam ölçmez. Sayı içermeyen sorularda yalnızca kelime örtüşmesine dayanılıyor. Model seçimi daraldığında LLM hakem (RAGAS faithfulness/answer correctness) ve örneklem üzerinde elle değerlendirme eklenecek.
+
+### 6.5 Lokal çalıştırma (RTX 4050, 6 GB)
+
+- **Qwen3.5-4B 4bit (deney 2):** Tepe 5,6 GB, 9–12 token/sn, soru başına ortalama yaklaşık 20 sn. 105 soru lokalde tamamlandı.
+- **Ministral 3 3B 4bit (deney 6):** Tepe 6,45 GB, kartın 6,14 GB belleğini aştı. Windows taşan kısmı paylaşımlı sistem belleğine aldığı için hız yaklaşık 1 token/sn'ye düştü (soru başına 80–330 sn); 9 sorudan sonra durduruldu. Sebepleri:
+  - Model çok modlu, görüntü kodlayıcısı da yükleniyor.
+  - 131 bin token'lık sözlüğün embedding ve çıkış katmanları 4-bit'e çevrilmiyor.
+- **Sonuç:** 6 GB'lık hedef donanımda yalnızca Qwen3.5-4B (4bit) rahat çalışıyor. Ministral 3 3B ve Gemma 4 E4B lokal dağıtım için uygun değil; bu modellerin deneyleri Colab'de yapılacak. Bu, model seçiminde doğruluk kadar önemli bir kısıt.
+
+### 6.6 1. aşama sonuçları (7 Aralık 2026)
+
+Deneyler eski 105 soruluk setle yapıldı. Değerlendirme güncel test setiyle (şema v2) yapıldı: metni sonradan değişen 17 soru dışarıda bırakıldı. Kalan **88 ortak soru** kullanıldı: 78 kapsam içi, 9 `bulunamadi`, 1 `link_yonlendirme`. Deney 9–10 (Gemma 4 12B) çalıştırılmadı; 13 ve 14 (8bit) yarım kaldı.
+
+| Model | Hassasiyet | Sayı isabeti | Token F1 | Anlamsal | Atıf oranı | Atıf doğruluğu | Gereksiz ret | Bulunamadı (model) | Tepe VRAM |
+|---|---|---|---|---|---|---|---|---|---|
+| Qwen3.5-4B | full | 0,751 | 0,460 | 0,861 | 0,99 | 0,65 | 3/78 | 7/9 | 11,0 GB |
+| Qwen3.5-4B | 4bit | 0,761 | 0,462 | 0,864 | 1,00 | 0,67 | 1/78 | 6/9 | **5,7 GB** |
+| Gemma 4 E4B | full | 0,761 | **0,526** | **0,873** | 0,99 | 0,69 | 2/78 | **9/9** | 16,6 GB |
+| Gemma 4 E4B | 4bit | 0,733 | 0,497 | 0,872 | 0,89 | 0,74 | 4/78 | **9/9** | 10,0 GB |
+| Ministral 3 3B | full | 0,793 | 0,470 | 0,832 | 0,89 | 0,69 | 1/78 | 5/9 | 13,2 GB |
+| Ministral 3 3B | 4bit | 0,794 | 0,466 | 0,836 | 0,91 | 0,64 | 1/78 | 6/9 | 8,1 GB |
+| Qwen3.5-9B | full | 0,754 | 0,482 | 0,864 | 0,99 | 0,66 | 1/78 | 8/9 | 19,0 GB |
+| Qwen3.5-9B | 4bit | 0,789 | 0,447 | 0,864 | 0,95 | 0,61 | 2/78 | **9/9** | 8,7 GB |
+| Ministral 3 8B | full | **0,797** | 0,517 | 0,864 | 0,90 | 0,73 | **0/78** | **9/9** | 18,9 GB |
+| Ministral 3 8B | 4bit | 0,795 | 0,505 | 0,868 | 0,80 | 0,66 | 3/78 | 8/9 | 7,3 GB |
+
+Embedding değişimi (Qwen3.5-4B full): sayı isabeti bge-m3 0,751, EmbeddingGemma 2 0,763, COSMOS 0,760. Fark yok; reranker sonrası embedding'in önemsiz olduğu bulgusunu doğruluyor.
+
+Değerlendirme düzeltmesi: İlk hesaplamada Qwen ve Gemma'nın sayı isabeti 0,62–0,70, Ministral'ınki 0,75–0,78 çıktı. İnceleyince farkın büyük kısmının ölçütten geldiği görüldü: Qwen sayıları sıklıkla yazıyla ("üç iş günü") yazıyor, Ministral rakamla. Yazıyla sayılar, bir birimle (gün, yıl, yarıyıl, kredi…) birlikte geçtiklerinde rakama çevrilecek şekilde düzeltildi. Ayrıca büyük harfli Türkçe "İ" için Türkçe küçük harf dönüşümü kullanıldı.
+
+Gözlemler:
+- **Otomatik ölçütlerde açık bir kazanan yok.** Modeller arasındaki farklar en fazla yaklaşık 5 puan; sayı içeren 56 soruda bu 2–3 soru ediyor.
+- **Büyük modeller belirgin kazanç sağlamıyor.** Qwen 9B ≈ Qwen 4B, Ministral 8B ≈ Ministral 3B. Bu görev (bağlamdan bilgi aktarma) için 4B sınıfı yeterli.
+- **4-bit quantize:** Qwen ve Ministral 3B'de kayıp yok. Gemma E4B'de ve Ministral 8B'de atıf oranı belirgin düşüyor (0,99 → 0,89 ve 0,90 → 0,80).
+- **"Bulunamadı" davranışı:** En iyisi Gemma (iki hassasiyette de 9/9). En zayıfı Ministral 3B (5–6/9). Eşik + model hattında bütün modeller 8–9/9; eşik işin büyük kısmını yapıyor, gereksiz ret ise 2–6/78.
+- **Atıf:** Qwen en tutarlı (yanıtların %95–100'ünde atıf var), Ministral %80–91.
+- **Uydurma sayı:** Bütün modellerde %3,5'in altında.
+- **Dağıtım:** 6 GB'lık hedef donanıma yalnızca Qwen3.5-4B 4bit sığıyor (5,7 GB). Kalite farkı olmadığına göre pratik seçim bu model.
+- **Sınırlılık:** Otomatik ölçütler anlam hatalarını kaçırıyor. Örneğin TS-028'de referans cevap "Hayır" olduğu hâlde hem Qwen hem Ministral "Evet" diye başlıyor. Kesin seçim için LLM hakem ve elle değerlendirme gerekiyor. Ayrıca link yönlendirme için yalnızca 1 soru vardı; yeni sette 11 soru var.
+
+### 6.7 LLM hakem değerlendirmesi (7 Aralık 2026)
+
+`scripts/llm_judge.py`: Her soru için 12 deneyin yanıtı tek istekte, model adları gizlenip sırası karıştırılarak hakeme veriliyor. Hakem soruyu, referans cevabı, beklenen davranışı ve modele verilen 5 chunk'ı görüyor. Puan vermeden önce her yanıtı referans ve belgeyle cümle cümle karşılaştırıyor (sınırın yönü, evet/hayır, koşullar). Puanlar:
+- doğruluk: 0/1/2,
+- sadakat: 0/1; yanıttaki bütün iddialar belgede var mı,
+- davranış: 0/1; kapsam içinde yanıt vermek, kapsam dışında "bulunamadı" demek.
+
+Sorunun sormadığı referans ayrıntılarının eksikliği puan düşürmüyor.
+
+**Hakem: DeepSeek V4.1 Flash (OpenRouter).** Test edilen ailelerin dışından seçildi. Soru başına girdi yaklaşık 5.200 token.
+
+Denenip bırakılan hakemler:
+- Gemini 3.5 Flash: ücretsiz kota günde 20 istek.
+- Kimi K3.1 Pro (NVIDIA API): sunucu aşırı yüklü (503).
+- MiniMax M3.1 Flash ve Nemotron 3 Ultra: ince anlam hatalarını kaçırdı. TS-001'de Qwen "28 krediye kadar" kuralını "28 krediyi aşabilir" diye ters aktarıyor; bunu yalnızca Kimi ve DeepSeek yakaladı.
+
+| Model | Hakem doğruluk (0–2) | Tam doğru | Yanlış | Sadakat | Sayı isabeti | Tepe VRAM |
+|---|---|---|---|---|---|---|
+| Qwen3.5-4B full | 1,49 | %58 | %9 | %60 | 0,75 | 11,0 GB |
+| Qwen3.5-4B 4bit | 1,45 | %58 | %12 | %56 | 0,76 | **5,7 GB** |
+| Gemma 4 E4B full | **1,70** | **%75** | %5 | **%93** | 0,76 | 16,6 GB |
+| Gemma 4 E4B 4bit | 1,64 | %69 | %6 | %91 | 0,73 | 10,0 GB |
+| Ministral 3 3B full | 1,27 | %45 | %18 | %50 | 0,79 | 13,2 GB |
+| Ministral 3 3B 4bit | 1,32 | %50 | %18 | %50 | 0,79 | 8,1 GB |
+| Qwen3.5-9B full | 1,64 | %69 | %6 | %80 | 0,75 | 19,0 GB |
+| Qwen3.5-9B 4bit | 1,62 | %67 | %5 | %69 | 0,79 | 8,7 GB |
+| Ministral 3 8B full | 1,67 | %72 | %5 | %77 | 0,80 | 18,9 GB |
+| Ministral 3 8B 4bit | 1,60 | %69 | %9 | %68 | 0,80 | 7,2 GB |
+| Qwen3.5-4B full · EmbeddingGemma 2 | 1,40 | %57 | %17 | %59 | 0,76 | 11,0 GB |
+| Qwen3.5-4B full · COSMOS | 1,48 | %58 | %10 | %64 | 0,77 | 11,0 GB |
+
+Bulgular:
+- **Hakem, otomatik ölçütlerin göremediği farkları ortaya çıkarıyor.** Sayı isabetinde en iyi görünen Ministral 3B, hakeme göre en zayıf model (1,27–1,32). Gemma 4 E4B ise en iyi model (1,70). Model düzeyinde sayı isabeti ile hakem sıralaması uyuşmuyor; anlamsal benzerlik de hakem puanıyla zayıf ilişkili, çünkü embedding benzerliği "evet" ile "hayır"ı ayırt edemiyor.
+- **Büyük modeller bu sefer fark yaratıyor.** 9B/8B'ye geçiş ortalama +0,25 puan getiriyor ve 4 karşılaştırmanın 4'ünde büyük model daha iyi. Otomatik ölçütlerde bu fark görünmüyordu.
+- **4bit quantize (bitsandbytes NF4) kaybı küçük:** −0,07 ile +0,05 arasında.
+- **Sadakat ihlalleri** çoğunlukla aynı biçimde: ana cevap doğru, ama yanına belgede olmayan bir ek iddia eklenmiş. Tipik örnek: "bu süre hem lisans hem lisansüstü için geçerlidir" (TS-054). Prompt'taki "lisans/lisansüstü ayrımına dikkat et" kuralı modelleri bu genellemeye itiyor. Kısa yanıt veren Gemma'da ihlal en az (%7–9).
+- **Hataların kaynağı:** Tam doğru olmayan yanıtların yalnızca %12'sinde kanıt bağlamda yok. Kalan hataların çoğu, kanıt bağlamda olduğu hâlde dil modelinden geliyor.
+- **Embedding değişimi** yine fark yaratmıyor (1,40–1,49).
+- **Dağıtım ikilemi:** 6 GB'a sığan tek yapılandırma Qwen3.5-4B 4bit (1,45). Gemma 4 E4B (1,64–1,70) daha iyi, ama bitsandbytes ile 10 GB'ın altına inmiyor. Sonraki adım, Unsloth GGUF (Q4_K_M) ile Gemma 4 E4B ve Qwen3.5-9B'nin 6 GB'a sığıp sığmadığını ölçmek.
+
+Çıktılar:
+- `deneyler/dil_modeli/hakem.jsonl`: bütün hakemlerin kayıtları.
+- `dokumanlar/raporlar/dil_modeli_raporu.html`: danışman raporu (`scripts/build_report.py`).
+- `dokumanlar/raporlar/yanit_inceleme.html`: soru soru inceleme (`scripts/build_viewer.py`).
+
+### 6.8 2. aşama: Ollama + Unsloth GGUF, 167 soru (7 Aralık 2026)
+
+Klasör düzeni: deney sonuçları proje kökündeki `deneyler/<deney>/` klasörlerinde (her biri kendi `ayarlar.json`, `ozet.csv`, `soru_bazli.csv`, `hakem.jsonl` dosyasıyla), raporlar `dokumanlar/raporlar/` altında. Test seti ve bağlamlar `veriseti/degerlendirme/` altında kalıyor. Yeni deneyler `scripts/generate_ollama.py --deney <ad>` ile her zaman yeni klasöre yazılıyor; aynı klasörde farklı ayarla çalıştırma reddediliyor.
+
+- Modeller: Unsloth GGUF Q4_K_M (Qwen3.5-4B, Gemma 4 E4B, Ministral 3 3B), Ollama 0.40.5, RTX 4050 Laptop. Aynı prompt (v1), greedy, 400 token, düşünme kapalı.
+- Bağlamlar: 167 soru için `baglamlar/bge-m3_167.jsonl` (`build_contexts.py bge-m3 --etiket 167`). Metni değişmeyen 88 soruda 1. aşamayla birebir aynı.
+- Hakem: DeepSeek V4.1 Flash, her soruda 3 yanıt tek istekte.
+
+| Model | Hakem doğruluk | Sadakat | Bulunamadı (davranış) | Tepe VRAM | Hız |
+|---|---|---|---|---|---|
+| Gemma 4 E4B | 1,72 | %91 | 23/23 | 4,2 GB (GPU payı 0,56) | 42 t/s, ~7 sn |
+| Qwen3.5-4B | 1,51 | %68 | 20/23 | 4,0 GB | 54 t/s, ~7 sn |
+| Ministral 3 3B | 1,22 | %42 | 11/23 | 3,9 GB | 66 t/s, ~6 sn |
+
+- 88 ortak soruda GGUF ≈ full: Qwen 1,49/1,49, Gemma 1,73/1,70, Ministral 1,30/1,27 (GGUF/full). bitsandbytes 4bit'ten hem iyi hem daha az bellek. Gemma 4 E4B artık 6 GB'a sığıyor.
+- Tam doğru olmayan yanıtların ~%10'unda kanıt bağlamda yok; hataların çoğu dil modelinden.
+
+Prompt v2 (`prompt.py` `SISTEM_V2`; deneyler `qwen_prompt_v2`, `gemma_prompt_v2`; v1 yanıtlarıyla aynı istekte puanlandı):
+- Qwen: doğruluk 1,49 → 1,53, sadakat %64 → %69, birim ayrımlı sorularda sadakat %47 → %80, bulunamadı doğruluğu 1,74 → 1,91.
+- Gemma: doğruluk 1,65 → 1,62, sadakat %87 → %90, bulunamadı doğru ret (otomatik) 23 → 21.
+- Hakem göreli puanlıyor: aynı Gemma v1 yanıtları 3 modelli istekte 1,72, v2 ile birlikte 1,65 aldı. 0,1'in altındaki ortalama farklar tek başına yorumlanmamalı.
+- Düşünme modu (Qwen): soru başına 4.700–6.400 token, ~95–130 sn; greedy decoding'de 4096 token'da bitmiyor (önerilen örnekleme: temperature 0.6, top_p 0.95, top_k 20). 167 soru ~5 saat; çalıştırılmadı.
+- Sınırlılık: v2 kuralları test setindeki hatalara bakılarak yazıldı.
+
+Çıktılar: `dokumanlar/raporlar/dil_modeli_raporu_gguf.html` (`scripts/build_report_gguf.py`), `dokumanlar/raporlar/yanit_inceleme_167.html` (`scripts/build_viewer.py --dizin dil_modeli_167`).

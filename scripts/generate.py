@@ -9,6 +9,7 @@ Hassasiyet seçenekleri:
     "4bit" : bitsandbytes NF4 (double quantization, hesaplama bf16/fp16)
 """
 import json
+import sys
 import time
 from pathlib import Path
 
@@ -17,6 +18,37 @@ import prompt as P
 ROOT = Path(__file__).resolve().parent.parent
 BAGLAM_DIR = ROOT / "veriseti" / "degerlendirme" / "baglamlar"
 TEST_SET = ROOT / "veriseti" / "degerlendirme" / "test_seti.jsonl"
+SONUC_DIR = ROOT / "deneyler" / "dil_modeli"
+
+# Deney listesi (Colab notebook'u ve lokal komut aynı listeyi kullanır)
+MODELLER = {
+    "qwen35-4b": "Qwen/Qwen3.5-4B",
+    "gemma4-e4b": "google/gemma-4-E4B-it",
+    "ministral3-3b": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+    "qwen35-9b": "Qwen/Qwen3.5-9B",
+    "gemma4-12b": "google/gemma-4-12B-it",
+    "ministral3-8b": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+}
+PLAN = [  # (model, hassasiyet, embedding)
+    ("qwen35-4b", "full", "bge-m3"),       # 1
+    ("qwen35-4b", "4bit", "bge-m3"),       # 2  lokalde çalışır (RTX 4050, tepe ~5 GB)
+    ("gemma4-e4b", "full", "bge-m3"),      # 3
+    ("gemma4-e4b", "4bit", "bge-m3"),      # 4
+    ("ministral3-3b", "full", "bge-m3"),   # 5
+    ("ministral3-3b", "4bit", "bge-m3"),   # 6  lokalde çalışır
+    ("qwen35-9b", "full", "bge-m3"),       # 7  A100
+    ("qwen35-9b", "4bit", "bge-m3"),       # 8
+    ("gemma4-12b", "full", "bge-m3"),      # 9  A100
+    ("gemma4-12b", "4bit", "bge-m3"),      # 10
+    ("ministral3-8b", "full", "bge-m3"),   # 11 A100
+    ("ministral3-8b", "4bit", "bge-m3"),   # 12
+    ("qwen35-4b", "8bit", "bge-m3"),       # 13 isteğe bağlı
+    ("gemma4-e4b", "8bit", "bge-m3"),      # 14 isteğe bağlı
+    ("qwen35-4b", "full", "gemma2"),       # 15 2. aşama: model 1. aşamadan sonra seçilecek
+    ("qwen35-4b", "full", "cosmos-tr"),    # 16
+]
+DENEYLER = {i: {"ad": f"{i:02d}_{m}_{h}_{e}", "model_id": MODELLER[m], "hassasiyet": h, "embedding": e}
+            for i, (m, h, e) in enumerate(PLAN, 1)}
 
 
 def load_llm(model_id, hassasiyet="full"):
@@ -43,9 +75,11 @@ def load_llm(model_id, hassasiyet="full"):
     if not has_accelerate and torch.cuda.is_available() and hassasiyet == "full":
         model = model.to("cuda")
     model.eval()
-    tok = AutoTokenizer.from_pretrained(model_id)
+    # Mistral tokenizer'larındaki hatalı bölme kuralı (regex) yüklenirken düzeltilmezse metin yanlış token'lara ayrılır
+    tok_kw = {"fix_mistral_regex": True} if "mistral" in model_id.lower() else {}
+    tok = AutoTokenizer.from_pretrained(model_id, **tok_kw)
     if getattr(tok, "chat_template", None) is None:
-        tok = AutoProcessor.from_pretrained(model_id)
+        tok = AutoProcessor.from_pretrained(model_id, **tok_kw)
     return model, tok
 
 
@@ -122,3 +156,21 @@ def run_experiment(deney, out_path, top_n=5, max_new_tokens=400, model=None, tok
             f.flush()
             print(f"[{i}/{len(contexts)}] {q['id']} {r['sure_sn']} sn, {r['cikti_token']} token | {r['yanit'][:90]!r}")
     return model, tok
+
+
+if __name__ == "__main__":
+    # Kullanım: python scripts/generate.py <deney no> [<deney no> ...]
+    #           python scripts/generate.py liste
+    if len(sys.argv) < 2 or sys.argv[1] == "liste":
+        for i, d in DENEYLER.items():
+            print(i, d["ad"], d["model_id"])
+        sys.exit()
+    SONUC_DIR.mkdir(parents=True, exist_ok=True)
+    for no in map(int, sys.argv[1:]):
+        d = DENEYLER[no]
+        print("=== deney", no, d)
+        model, tok = run_experiment(d, SONUC_DIR / f"{d['ad']}.jsonl")
+        del model, tok
+        import gc, torch
+        gc.collect()
+        torch.cuda.empty_cache()

@@ -1,7 +1,7 @@
 # Ara_Proje
 
 **Yıldız Teknik Üniversitesi Bilgisayar Mühendisliği Bölümü**  
-**BLM3010 Bilgisayar Projesi (2024–2025 Güz)**
+**BLM3010 Bilgisayar Projesi (2026–2027 Güz)**
 
 * **Proje Başlığı:** RAG ve Dil Modeli Destekli Öğrenci İşleri Chatbot Uygulaması
 * **Danışman:** Öğr. Gör. Dr. Ahmet ELBİR

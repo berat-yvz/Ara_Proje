@@ -1,0 +1,20 @@
+{
+  "baglam": "bge-m3_167",
+  "calismalar": {
+    "qwen35-4b_v2": {
+      "model": "hf.co/unsloth/Qwen3.5-4B-GGUF:Q4_K_M",
+      "prompt": "v2",
+      "dusunme": false,
+      "max_token": 400,
+      "top_n": 5,
+      "ornekleme": {
+        "temperature": 0,
+        "top_k": 1
+      },
+      "seed": 0,
+      "num_ctx": 8192,
+      "limit": null,
+      "baslangic": "2026-12-07T17:35:31"
+    }
+  }
+}
