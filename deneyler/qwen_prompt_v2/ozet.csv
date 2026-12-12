@@ -1,0 +1,2 @@
+﻿,tamamlandi,soru,sayi_isabeti,token_f1,anlamsal,sayi_isabeti|kanit_baglamda,kanit_baglamda_orani,uydurma_sayi,atif_orani,atif_dogrulugu,gecersiz_atif,gereksiz_ret (model),eksik_ayrinti_belirtti,bulunamadi_dogru_ret (model),link_beklenen_verildi (model),link_sorusunda_ret_ya_da_link,gereksiz_ret (hat),bulunamadi_dogru_ret (hat),ort_sure_sn,ort_token_sn,ort_cikti_token,max_token_dolan,tepe_vram_gb
+qwen_prompt_v2/qwen35-4b_v2,True,167,0.726,0.505,0.872,0.729,0.94,0.016,0.91,0.734,0,1/133,8/133,22/23,2/11,6/11,3/133,22/23,6.4,54.4,167,2,3.95
