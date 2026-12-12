@@ -341,6 +341,7 @@ Gözlemler:
 - CPU'da süre neredeyse tamamen reranker'dan (20 aday 13–15 sn); soru embedding'i 0,1–0,3 sn.
 - Varsayılan yerleşim embedding CPU, reranker GPU (`retrieval.EMB_DEVICE`). Sonuçlar aynı (ilk 30 soruda top-5 bağlam kayıtlı bağlamla birebir).
 - Gemma her durumda kısmen CPU'da (GPU payı 0,56): Ollama per-layer embedding tablolarını CPU'da tutuyor; hızı etkilemiyor.
+- Not (12 Aralık): bu tablodaki dil modeli süreleri Ollama'ya `localhost` ile bağlanırken ölçüldü; Windows'ta `localhost` önce IPv6 denediği için her istek ~2 sn fazladan bekliyor. `127.0.0.1` ile istek 2 ms (bkz. 6.9). `token_sn` etkilenmiyor (Ollama'nın kendi süresi).
 
 ---
 
@@ -516,3 +517,130 @@ Prompt v2 (`prompt.py` `SISTEM_V2`; deneyler `qwen_prompt_v2`, `gemma_prompt_v2`
 - Sınırlılık: v2 kuralları test setindeki hatalara bakılarak yazıldı.
 
 Çıktılar: `dokumanlar/raporlar/dil_modeli_raporu_gguf.html` (`scripts/build_report_gguf.py`), `dokumanlar/raporlar/yanit_inceleme_167.html` (`scripts/build_viewer.py --dizin dil_modeli_167`).
+
+### 6.9 Uçtan uca test (12 Aralık 2026, 167 soru)
+
+Ortak hat `scripts/pipeline.py` (retrieval → eşik kapısı → Ollama stream); test `scripts/run_e2e.py`, çıktılar `deneyler/uctan_uca_v1/`. Önceki deneylerden farkı: bağlam canlı hattan geliyor, eşiğin (0,83) altında dil modeli çağrılmıyor ("bulunamadı" dönüyor), ilk token süresi (TTFT) ölçülüyor.
+
+| | Doğruluk | Sadakat | Davranış | TTFT (medyan) | Toplam (medyan) | Hız | VRAM (reranker dahil) |
+|---|---|---|---|---|---|---|---|
+| **Gemma 4 E4B, sadece metin** | 1,67 | %90 | %96 | **1,6 sn** | **4,9 sn** | 49 t/s | 4,9 GB |
+| Gemma 4 E4B, orijinal (görsel modüllü) | 1,67 | %87 | %95 | 6,4 sn | 12,1 sn | 27–34 t/s | 5,7 GB |
+| GGUF Gemma, 6.8 (kayıtlı bağlam, kapı yok) | 1,68 | %90 | %96 | – | – | 42 t/s | 4,2 GB |
+
+- Üçü aynı istekte puanlandı. İki Gemma 7 soruda ayrışıyor (4'ü sadece metin, 3'ü orijinal lehine). Eşik kapısı ve canlı retrieval kaliteyi değiştirmiyor.
+- Eşik kapısı: 26 soruda dil modeli çağrılmadı (20 bulunamadı, 4 link, 2 kaynaklı: TS-008 0,52, TS-011 0,50); bu sorularda yanıt 0,4 sn. 23/23 bulunamadı sorusu doğru reddedildi.
+- Canlı bağlam 163/167 soruda kayıtlı bağlamla aynı; farklı 4 soruda (TS-032, 087, 110, 115) eşik kararı aynı, fark top-20 aday sınırında (embedding CPU'da, kayıtlı bağlam GPU fp16 ile üretilmişti).
+- Kural tabanlı metrikler de aynı: sayı isabeti 0,688/0,688, token F1 0,508/0,511, atıf doğruluğu 0,719/0,733 (sadece metin/orijinal).
+
+Yavaşlık ve çözümleri (16 GB RAM'li laptop):
+- **`localhost` → `127.0.0.1`**: istek başına ~2 sn kazanç (`pipeline.py`, `generate_ollama.py`).
+- **Orijinal Gemma RAM'e bağımlı**: Unsloth GGUF görsel/ses projektörüyle (mmproj, ~1 GB) geliyor, Ollama onu llama-server ile çalıştırıyor; model 5,7 GB, GPU'ya %56'sı sığıyor, kalanı CPU/RAM'de. Retriever (Python) ve tarayıcı belleği doldurunca Windows bu kısmı diske sayfalıyor: hız 44 → 24–34 t/s, prompt işleme 1,1 → 5–7 sn. Retriever kapalıyken Ollama sabit 44 t/s veriyor; torch thread ayarı ve `nvidia-smi` çağrıları etkisiz çıktı.
+- **Sadece metin Gemma** (`gemma4-e4b-metin`, `scripts/ollama_metin_modeli.py`): projektör çıkarılınca Ollama kendi gemma4 motoruna geçiyor; 3,2 GB, tamamen GPU'da, 49 t/s, sayfalama yok. Aynı ağırlıklar; motor farklı olduğu için greedy yanıtlar kelime kelime aynı değil (12 yanıtın 3'ü birebir), içerik ve hakem puanı aynı. `pipeline.VARSAYILAN_MODEL` bu model.
+- **Ollama prompt önbelleği**: llama-server her prompt'u RAM'de saklıyor (`--cache-ram`, varsayılan 8 GB); bizim sorularda işe yaramıyor, belleği 8 → 16 GB şişirdi. Ollama `LLAMA_ARG_CACHE_RAM=0` ortam değişkeniyle başlatılmalı (yalnızca llama-server ile çalışan modelleri etkiler).
+- **Retriever belleği**: embedding CPU'da bf16 (2,4 → 1,6 GB, sorgu 0,19 → 0,08 sn, fp32 ile kosinüs ≥ 0,998); reranker `device_map` ile doğrudan GPU'ya (CPU'daki kopya 2,7 → 1,4 GB). Python süreci ~7,3 → ~6,5 GB.
+- Ollama yeni açıldıktan hemen sonraki ilk model yüklemesi ara sıra `CUDA error` ile düşüyor; `model_yukle` bir kez yeniden deniyor.
+
+### 6.10 Model değiştirme (12 Aralık 2026)
+
+`scripts/model_degisim.py`, çıktılar `deneyler/model_degisim/`. Retriever yüklü (embedding CPU, reranker GPU), modeller sırayla seçildi, 3 tur:
+
+| Seçilen model | Boşaltma + yükleme | Toplam VRAM | Hız |
+|---|---|---|---|
+| Gemma 4 E4B, sadece metin | ~5,5 sn | 4,6 GB | 49 t/s |
+| Qwen3.5-4B | ~4,5 sn | 5,3 GB | 54 t/s |
+| Ministral 3 3B | ~3,5 sn | 5,3 GB | 66 t/s |
+| Gemma 4 E4B, orijinal | ~9,4 sn | 5,6 GB | 44 t/s |
+
+- Reranker her değişimde GPU'da kaldı, retrieval 0,40 sn sabit; yükleme hatası olmadı.
+- Değişimden sonraki ilk dil modeli çağrısı sonrakiler kadar hızlı (TTFT 1,3–1,8 sn); ısınma maliyeti yok. (Deneydeki ilk soru eşik altında kaldığı için ilk çağrı ikinci soru.)
+- Disk önbelleği soğukken (makine yeni açılmış) ilk yükleme daha uzun: Qwen'de ~84 sn ölçülmüştü.
+- UI için sonuç: model seçimi ayrı bir istek, 3,5–9,5 sn sürüyor; yükleme göstergesi yeterli, kuyruk ya da arka planda yükleme gerekmiyor. Aynı anda tek dil modeli (6 GB GPU); `pipeline.Pipeline.kilit` model değişimi ile soru-cevabı sıraya koyuyor.
+
+### 6.11 Link modülü (12 Aralık 2026)
+
+`scripts/linkler.py` (`LinkArama`), değerlendirme `scripts/eval_linkler.py`, çıktılar `deneyler/link_modulu/`. Bilgi tabanında metni olmayan sayfa, form ve dosyalar için `veriseti/linkler.json` ağacından bağlantı önerir.
+
+- Link belgesi: benzersiz URL başına bir kayıt (1.616). Metni: o URL'ye götüren menü yolları (site > menü > sayfa), bu URL'den gelen chunk'ların belge başlıkları ve URL'deki dosya adı. E-posta, `internal:`/`entity:` ve sayfa içi bağlantılar dışarıda.
+- Arama ana retrieval ile aynı: bge-m3 + BM25 (RRF, 20 aday) + bge-reranker-v2-m3. Modeller Retriever'dan paylaşılıyor, ek bellek yok; soru başına 0,19 sn. Link embedding'leri ilk çalıştırmada üretilip `veriseti/islenmis/embeddings/linkler_bge-m3.npy` olarak kaydediliyor (~65 sn).
+- 11 beklenen linkin hepsi ağaçta var; 6'sı aynı zamanda chunk kaynak URL'si.
+
+| Yöntem (11 link sorusu, URL birebir) | Hit@1 | Hit@3 | Hit@5 |
+|---|---|---|---|
+| Link modülü | 5 | 6 | 8 |
+| Getirilen ilk 5 chunk'ın kaynak URL'leri | 5 | 5 | 5 |
+
+- İki yöntem farklı soruları yakalıyor (modül: TS-101, 162, 165; chunk kaynakları: TS-096, 105). Elle bakınca modül TS-096'da (doğrudan FR-1153 ve FR-1445 dosyaları) ve TS-166'da (ÇAP/yan dal/yatay geçiş programları sayfası) da doğru; TS-105'te CİMER/bilgi edinme kanallarını veriyor. Gerçek kaçırılanlar TS-098 (TUM anlaşması) ve TS-164 (Bologna kataloğu: soruda "Bologna" geçmiyor).
+- Link skoru (reranker) medyanları: link soruları 0,71, kapsam içi 0,09, bulunamadı 0,001; link/bulunamadı AUC 0,98. Eşik `LINK_ESIK = 0,3`: doğru linkler ≥ 0,40; bulunamadı sorularından yalnızca TS-097 (0,55, bir önceki yılın Erasmus sınav sonuçları PDF'i) geçiyor.
+- Pipeline'a bağlandı: her soruda en çok 3 link (`linkler` alanı, UI'da "İlgili bağlantılar"). Eşik kapısı geçilemezse ve link varsa yanıt "bulunamadı" + bağlantılar (`kapi = esik_alti_link`).
+- Hat düzeyinde (yanıt metni, link önerileri ya da eşik geçtiyse kaynak URL'leri): beklenen link 11 sorunun 8'inde kullanıcıya ulaşıyor (elle TS-166 ile 9); 23 bulunamadı sorusunun 1'inde link öneriliyor. Önceki durumda (6.9) model 0/11 sorunda beklenen linki verebiliyordu ve ayrı link önerisi yoktu.
+- Sınırlılık: yalnızca 11 link sorusu var; eşik bu sorulara bakılarak seçildi.
+
+### 6.12 Sohbete PDF yükleme (13 Aralık 2026)
+
+`scripts/belge_yukle.py` (`OturumBelgesi`, `BelgeDeposu`), `pipeline.sor(..., belge=...)`, test `scripts/eval_belge_yukle.py`, çıktılar `deneyler/belge_yukleme_v2/` (ilk sürüm `deneyler/belge_yukleme/`).
+
+- Eklenen PDF bilgi tabanına girmez; yalnızca o sohbetin bağlamında kalır (bellekte; 30 dk kullanılmazsa silinir, en fazla 5 belge; diske yazılmaz). PDF ekliyken eşik kapısı yok, dil modeli her zaman çağrılır; bağlamda PDF + bilgi tabanından 2 chunk.
+- Metin sayfa sayfa çıkarılır (pdfplumber; tablolar markdown; iki sütunlu sayfalar sütun sütun okunur, aksi halde satırlar iki sütunu karıştırıyor). Metin katmanı olmayan (taranmış) PDF'te hata döner.
+- PDF ≤ 5.000 token (~5–6 sayfa): tamamı sayfa işaretleriyle prompt'a. Daha uzunsa sayfa/paragraf sınırından ≤ 400 token'lık parçalar (her biri sayfa numarasını taşır; kaynak kartında "Sayfa n"); her soruda BM25 ilk 20 → reranker → skor sırasıyla ~5.000 token dolana kadar. Embedding hesaplanmaz.
+- Bağlam prompt'a reranker skoruna göre sıralı girer (PDF parçaları ve bilgi tabanı chunk'ları birlikte); not: yüklenen belge YTÜ'ye ait olmayabilir.
+
+| Test belgesi | Boyut | Kip | Hazırlık (ilk sürüm → şimdi) | Doğru |
+|---|---|---|---|---|
+| A. Dönem projesi esasları 2024 (FBE) | 4 s., 1.878 token | tam metin | 4,9 → 0,3 sn | 6/6 |
+| B. EkoBot makalesi (iki sütun, içeriği bilgi tabanında yok) | 10 s., 10.932 token | parça | 13,6 → 1,6 sn | 8/8 |
+| C. Lisansüstü usul ve esaslar 2025 (FBE) | 24 s., 19.527 token | parça | 23,5 → 3,1 sn | 2/2 |
+| Kontrol: PDF ekli değilken makale sorusu | – | – | – | 1/1 ("bulunamadı") |
+
+- Embedding'siz arama yeterli: uzun iki belgedeki 8 soruda doğru parçanın sırası BM25 → reranker ile embedding + BM25 hibritiyle aynı. Tüm parçaları reranker'a vermek de aynı sırayı veriyor ama soru başına 0,7–0,8 sn (BM25 ön elemesiyle ~0,3 sn).
+- Sabit parça sayısı yetmiyor: B'de "GPT-4o" geçen parça üç yöntemde de 6. sırada; sabit 3 parçayla 13/17, bütçeyle 16–17/17.
+- İlk token: tam metin kipinde ~1,9 sn, uzun belgede ~3,8 sn (prompt ~6.500 token).
+- Düzeltilen hata: B'de bilgi tabanı sorusu (YTÜ kredi sınırı) sorulduğunda model makaledeki İzmir Ekonomi Üniversitesi yönetmelik alıntılarını (6/12 AKTS) YTÜ kuralı gibi verdi; bağlamın skora göre sıralanması (bilgi tabanı chunk'ı 0,999 ile [1] oldu) ve kısa not ile düzeldi.
+- Belgede olmayan soruda (A: yayın şartı, B: GPU) model "belgede yok" diyor.
+- Sınırlılık: 17 soruluk küçük test; doğruluk anahtar ifade + elle okuma ile.
+
+### 6.13 Takip soruları (13 Aralık 2026)
+
+`pipeline.sor(..., gecmis=[{"soru","yanit"}, ...])`, test `scripts/eval_takip.py`, çıktılar `deneyler/takip_sorulari_son/` (prompt denemeleri `takip_sorulari`, `_v2`, `_v3`).
+
+- Geçmiş varsa soru önce dil modeliyle tek başına anlaşılır hale getirilir (son 2 tur, yanıtlar 400 karakterle kırpılır; num_predict 80, ~0,7 sn). Kurallar: "o/bu/orada/aynı" gibi göndermeleri konuyla değiştir, eksik konu/program adını geçmişten ekle; geçmişte olmayan bilgi (özellikle lisans/lisansüstü) ekleme; kendi başına anlaşılır ya da konu değiştiren soruyu değiştirme. Retrieval ve yanıt yeniden yazılmış soruyla yapılır.
+- Yedek arama: yeniden yazılmış sorunun en iyi skoru eşiğin altındaysa "önceki soru + takip sorusu" ile bir kez daha aranır, eşiği geçerse o sonuç kullanılır.
+- Test: 167 soruluk setten 24 takip sorusu (ilk tur sorusu + yanıtı uçtan uca testten) + 4 konu değiştiren kontrol sorusu. Ölçüt: hedef sorunun doğru belgesinin sırası ve eşik.
+
+| Sorgu (24 takip sorusu) | doğru belge @1 | @5 | eşiği geçen |
+|---|---|---|---|
+| Ham takip sorusu | 15 | 20 | 16 |
+| Önceki soru + takip (birleşik) | 10 | 22 | 23 |
+| Yeniden yazım (v1 → v2 → v3 → son) | 18 → 16 → 17 → 17 | 23 → 23 → 24 → 23 | 23 → 22 → 21 → 22 |
+| **Yeniden yazım + yedek arama (son)** | 16 | 23 | **24** |
+
+- Konu değiştiren 4 kontrol sorusunda birleşik sorgu 2'sini bozuyor (@5: 2/4); yeniden yazım (v2'den sonra) bu soruları değiştirmiyor (@5: 4/4).
+- Yedek arama 3 soruda devreye girdi (TS-014, TS-059, TS-003); üçünde de doğru belge ilk 3'te ve yanıt doğru.
+- Prompt sorunları: v1 soruya "Lisans öğrencisi olarak" ekliyordu, v2 program adını düşürüyordu, v3'te prompt'taki örnek ("2026-2027 güz yarıyılı") soruya sızdı; örnek çıkarıldı.
+- Süre: yeniden yazım medyan 0,74 sn, ilk token medyan 2,2 sn (geçmişsiz ~1,6 sn). 28 sorunun hepsinde dil modeli çağrıldı.
+- Sınırlılık: prompt aynı 24 soru üzerinde düzeltildi (aşırı uyum riski); doğruluk belge sırası + elle okuma ile ölçüldü, hakem kullanılmadı. Yeniden yazım ayrı çağrı olduğundan testteki iki çağrı arasında küçük fark olabiliyor (TS-014).
+
+**Bağımsız set** (`eval_takip.py --set yeni`, `deneyler/takip_sorulari_yeni/`): prompt ayarlanırken hiç bakılmamış 25 takip + 5 konu değişimi sohbeti (ilk tur ve hedef soruların hiçbiri ayar setinde yok); prompt ve yedek arama bu sete göre değiştirilmedi.
+
+| Sorgu | Ayar seti (24): @1 / @5 / eşik | Bağımsız set (25): @1 / @5 / eşik |
+|---|---|---|
+| Ham takip sorusu | 15 / 20 / 16 | 13 / 20 / 16 |
+| Önceki soru + takip | 10 / 22 / 23 | 13 / 19 / 25 |
+| Yeniden yazım | 17 / 23 / 22 | 17 / 20 / 23 |
+| Yeniden yazım + yedek arama | 16 / 23 / 24 | 17 / 21 / 25 |
+| Konu değişimi kontrolleri, yeniden yazım @5 | 4/4 | 5/5 (birleşik sorgu: 4/5, @1 1/5) |
+
+- @1 ve eşik ayar setiyle aynı düzeyde; @5 %96'dan %84'e düşüyor (ayar setine uyumun bir kısmı burada görünüyor). Yedek arama 2 soruda devreye girdi (TS-087'de doğru belgeyi 8. sıradan 1. sıraya getirdi).
+- Yeniden yazım hataları (5/30): geçmişte olmayan bilgi eklemesi — "koop" (İşletmede Mesleki Eğitim) → "Erasmus+ stajı" (TS-072), siber güvenlik sorusuna önceki sorudaki "Bilgi Teknolojileri Tezsiz YL programında" eklenmesi (TS-117, yanıt "bulunamadı"), "danışmanın görevleri" → "doktora tez danışmanı" (TS-073); önceki soruyla takip sorusunu tek soruda birleştirme (TS-144); konu değişimi sorusuna "Bilgisayar Mühendisliği Bölümü'ndeki" eklenmesi (TS-018, retrieval etkilenmedi).
+- TS-120'de doğru belge üç sorguda da ilk 10'da yok (takip sorusunun ifadesinden); TS-110 tek başına sorulduğunda da "bulunamadı" alıyor (takiple ilgisiz).
+
+**Örneksiz prompt (son hali):** prompt'taki ayar setinden alınmış örnekler ("mezuniyet sınavında", "staj defterleri", "Erasmus+ hareketliliği için") çıkarıldı, kurallar aynı kaldı; iki set birer kez çalıştırıldı, başka değişiklik yapılmadı (`deneyler/takip_sorulari_genel_yeni/`, `takip_sorulari_genel_ayar/`).
+
+| Yeniden yazım + yedek arama | Ayar seti (24): @1 / @5 / eşik | Bağımsız set (25): @1 / @5 / eşik | Konu değişimi (bağımsız, 5): doğru yanıt |
+|---|---|---|---|
+| Örnekli prompt | 16 / 23 / 24 | 17 / 21 / 25 | 5/5 |
+| **Örneksiz prompt** | 17 / 23 / 24 | 18 / 21 / 25 | 4/5 |
+
+- Takip sorularında örneksiz prompt aynı ya da 1 soru daha iyi; örnekler ayar setine özgü olduğundan örneksiz hali tutuldu.
+- Yeni hata: konu değiştiren GRE/ALES sorusuna önceki konudan "Erasmus+ KA131 hareketliliği için" eklendi (TS-111), skor eşiğin altına düştü, yedek arama "önceki soru + takip" sorgusuna geçti ve o da yanlış belgeleri getirdi → "bulunamadı". Yedek aramanın bilinen zayıflığı: yeniden yazım konu değişimini kaçırırsa yedek de kaçırır.
+- Diğer yeniden yazım hataları (TS-072 koop → Erasmus+, TS-117 program karışması, TS-073 doktora eklenmesi) örneksiz prompt'ta da sürüyor; bunlar için prompt değiştirilmedi.

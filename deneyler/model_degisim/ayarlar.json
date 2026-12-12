@@ -1,0 +1,21 @@
+{
+  "sira": [
+    "gemma4-e4b-metin",
+    "qwen35-4b",
+    "ministral3-3b",
+    "gemma4-e4b"
+  ],
+  "tur": 3,
+  "sorular": [
+    "Kayıt dondurma için hangi belgeler gerekir?",
+    "Lisans öğrencileri bir yarıyılda en fazla kaç kredilik ders alabilir?",
+    "Yaz okulunda başka üniversiteden ders alınabilir mi?"
+  ],
+  "emb_device": "cpu",
+  "retriever_yukleme_sn": 30.6,
+  "vram_bos_mb": 0,
+  "vram_retriever_mb": 1171,
+  "reranker_cihaz": "cuda:0",
+  "keep_alive": -1,
+  "baslangic": "2026-12-12 22:54"
+}

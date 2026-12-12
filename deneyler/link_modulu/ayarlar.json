@@ -1,0 +1,13 @@
+{
+  "embedding": "bge-m3",
+  "reranker": "bge-v2-m3",
+  "k": 20,
+  "turler": [
+    "dis_baglanti",
+    "dosya",
+    "menu",
+    "sayfa"
+  ],
+  "baglam": "bge-m3_167",
+  "tarih": "2026-12-12 23:38"
+}

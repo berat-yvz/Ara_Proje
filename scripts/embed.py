@@ -46,12 +46,14 @@ def load_chunks():
     return [json.loads(l) for l in open(CHUNKS, encoding="utf-8")]
 
 
-def load_model(key, device=None):
-    """device: None = varsa GPU; "cpu" ile GPU'yu dil modeline bırakmak için CPU'da yüklenir."""
+def load_model(key, device=None, cpu_dtype=None):
+    """device: None = varsa GPU; "cpu" ile GPU'yu dil modeline bırakmak için CPU'da yüklenir.
+    cpu_dtype: CPU'da ağırlık tipi (None = fp32). Uygulamada torch.bfloat16: bge-m3 için bellek 2,4 -> 1,6 GB,
+    sorgu süresi 0,19 -> 0,08 sn, sorgu vektörü fp32 ile kosinüs >= 0,998 (bkz. calisma_notlari.md 5.9)."""
     cfg = MODELS[key]
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
-    model = SentenceTransformer(cfg["hf"], device=device,
-                                model_kwargs={"torch_dtype": cfg["dtype"]} if device == "cuda" else {})
+    dtype = cfg["dtype"] if device == "cuda" else cpu_dtype
+    model = SentenceTransformer(cfg["hf"], device=device, model_kwargs={"torch_dtype": dtype} if dtype else {})
     if cfg.get("max_len"):
         model.max_seq_length = cfg["max_len"]
     return model

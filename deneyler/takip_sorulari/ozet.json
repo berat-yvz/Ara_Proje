@@ -1,0 +1,40 @@
+{
+  "takip": {
+    "sohbet": 24,
+    "ham": {
+      "belge@1": 15,
+      "belge@5": 20,
+      "esik_gecti": 16
+    },
+    "birlesik": {
+      "belge@1": 10,
+      "belge@5": 22,
+      "esik_gecti": 23
+    },
+    "yeniden": {
+      "belge@1": 18,
+      "belge@5": 23,
+      "esik_gecti": 23
+    }
+  },
+  "konu_degisimi": {
+    "sohbet": 4,
+    "ham": {
+      "belge@1": 3,
+      "belge@5": 4,
+      "esik_gecti": 4
+    },
+    "birlesik": {
+      "belge@1": 2,
+      "belge@5": 2,
+      "esik_gecti": 4
+    },
+    "yeniden": {
+      "belge@1": 3,
+      "belge@5": 4,
+      "esik_gecti": 4
+    }
+  },
+  "yeniden_yazim_sn_medyan": 0.734,
+  "ilk_token_sn_medyan": 2.072
+}
