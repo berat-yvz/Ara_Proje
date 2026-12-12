@@ -1,0 +1,45 @@
+{
+  "belgeler": {
+    "A": {
+      "baslik": "donem projesi 2024",
+      "sayfa": 4,
+      "token": 1878,
+      "kip": "tam_metin",
+      "parca": 7,
+      "donusum_sn": 0.26,
+      "parcalama_sn": 0.03,
+      "dosya": "donem_projesi_2024.pdf",
+      "toplam_sn": 0.29
+    },
+    "B": {
+      "baslik": "[05] Topalli (2025)   EkoBot Turkce Destekli Akilli Sanal Akademik Danisman",
+      "sayfa": 10,
+      "token": 10932,
+      "kip": "parca",
+      "parca": 35,
+      "donusum_sn": 1.42,
+      "parcalama_sn": 0.11,
+      "dosya": "[05] Topalli (2025) - EkoBot Turkce Destekli Akilli Sanal Akademik Danisman.pdf",
+      "toplam_sn": 1.53
+    },
+    "C": {
+      "baslik": "usul esaslar 2025",
+      "sayfa": 24,
+      "token": 19527,
+      "kip": "parca",
+      "parca": 66,
+      "donusum_sn": 2.94,
+      "parcalama_sn": 0.23,
+      "dosya": "usul_esaslar_2025.pdf",
+      "toplam_sn": 3.17
+    }
+  },
+  "dogru": 17,
+  "soru": 17,
+  "belge_bazinda": {
+    "A": "6/6",
+    "B": "8/8",
+    "C": "2/2",
+    "null": "1/1"
+  }
+}

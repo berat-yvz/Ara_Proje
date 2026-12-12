@@ -1,0 +1,8 @@
+{
+  "model": "gemma4-e4b-metin",
+  "gecmis_tur": 2,
+  "gecmis_yanit_kar": 400,
+  "esik": 0.83,
+  "onceki_yanitlar": "deneyler\\uctan_uca_v1\\gemma4-e4b-metin_v1.jsonl",
+  "tarih": "2026-12-13 00:45"
+}
