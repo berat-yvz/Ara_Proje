@@ -1,0 +1,3302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YTÜ Öğrenci İşleri Asistanı</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-base: #090B0F;
+      --bg-panel: #0D1017;
+      --bg-elevated: #131823;
+      --bg-hover: #1A2131;
+      --bg-input: #0F131C;
+      --bg-topbar: rgba(9, 11, 15, 0.84);
+      --bg-inspector: rgba(13, 16, 23, 0.96);
+      --bg-inspector-foot: rgba(13, 16, 23, 0.98);
+      --bg-popover: #171D2B;
+      --bg-link-item: rgba(9, 11, 15, 0.65);
+      --bg-user-bubble: linear-gradient(180deg, #191F2E 0%, #141926 100%);
+      --text-user-bubble: #EFF2F7;
+      --bg-ghost: rgba(255, 255, 255, 0.02);
+      --bg-chip-hover: rgba(255, 255, 255, 0.04);
+      --bg-badge-neutral: rgba(255, 255, 255, 0.06);
+      --bg-shell-glow:
+        radial-gradient(920px 380px at 50% -110px, rgba(30, 40, 89, 0.34), transparent 72%),
+        radial-gradient(540px 240px at 50% 4%, rgba(194, 171, 126, 0.07), transparent 70%),
+        var(--bg-base);
+      --dot-grid: rgba(255, 255, 255, 0.055);
+      --hero-title-grad: linear-gradient(180deg, #FFFFFF 20%, #CBD5E8 100%);
+      --hero-halo-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(30, 40, 89, 0.28));
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.145);
+      --border-subtle: rgba(255, 255, 255, 0.055);
+      --specular: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --shadow-card-hover: 0 10px 24px rgba(0, 0, 0, 0.38);
+      --shadow-composer: 0 12px 32px rgba(0, 0, 0, 0.40);
+      --shadow-composer-focus: 0 14px 38px rgba(0, 0, 0, 0.48);
+      --shadow-popover: 0 10px 28px rgba(0, 0, 0, 0.55);
+      --shadow-medallion: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 28px rgba(194, 171, 126, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      --composer-fade: rgba(9, 11, 15, 0);
+      --track-bg: rgba(255, 255, 255, 0.14);
+      --thumb-knob: #EFF2F7;
+      --thumb-active-knob: #090B0F;
+      --send-btn-bg: linear-gradient(180deg, #D9C49A 0%, #BFA676 100%);
+      --send-btn-color: #090B0F;
+      --send-btn-border: rgba(222, 203, 165, 0.45);
+      --scrollbar-thumb: rgba(255, 255, 255, 0.11);
+      --scrollbar-thumb-hover: rgba(255, 255, 255, 0.22);
+      --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239AA4B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      --ytu-navy: #1E2859;
+      --ytu-gold: #C2AB7E;
+      --ytu-gold-bright: #DECBA5;
+      --ytu-gold-text: #DFCCA6;
+      --ytu-gold-tint: rgba(194, 171, 126, 0.11);
+      --ytu-gold-border: rgba(194, 171, 126, 0.34);
+      --text-primary: #EFF2F7;
+      --text-strong: #FFFFFF;
+      --text-secondary: #9AA4B8;
+      --text-muted: #788296;
+      --ok-text: #34D399;
+      --ok-bg: rgba(52, 211, 153, 0.10);
+      --ok-border: rgba(52, 211, 153, 0.24);
+      --warn-text: #DFCCA6;
+      --warn-bg: rgba(194, 171, 126, 0.10);
+      --warn-border: rgba(194, 171, 126, 0.30);
+      --err-text: #F87171;
+      --err-bg: rgba(248, 113, 113, 0.10);
+      --err-border: rgba(248, 113, 113, 0.24);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+      --radius-xl: 16px;
+      --radius-lg: 13px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+      --content-max: 780px;
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg-base: #F4F6FA;
+      --bg-panel: #EBEEF5;
+      --bg-elevated: #FFFFFF;
+      --bg-hover: #F0F3FA;
+      --bg-input: #F8F9FC;
+      --bg-topbar: rgba(244, 246, 250, 0.88);
+      --bg-inspector: rgba(235, 238, 245, 0.96);
+      --bg-inspector-foot: rgba(235, 238, 245, 0.98);
+      --bg-popover: #FFFFFF;
+      --bg-link-item: rgba(255, 255, 255, 0.90);
+      --bg-user-bubble: linear-gradient(180deg, #222D64 0%, #19224D 100%);
+      --text-user-bubble: #FFFFFF;
+      --bg-ghost: rgba(19, 26, 59, 0.03);
+      --bg-chip-hover: rgba(19, 26, 59, 0.05);
+      --bg-badge-neutral: rgba(19, 26, 59, 0.06);
+      --bg-shell-glow:
+        radial-gradient(920px 380px at 50% -110px, rgba(30, 40, 89, 0.08), transparent 72%),
+        radial-gradient(540px 240px at 50% 4%, rgba(171, 150, 109, 0.08), transparent 70%),
+        var(--bg-base);
+      --dot-grid: rgba(30, 40, 89, 0.06);
+      --hero-title-grad: linear-gradient(180deg, #1E2859 15%, #111735 100%);
+      --hero-halo-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(30, 40, 89, 0.08));
+      --border: rgba(19, 26, 59, 0.09);
+      --border-strong: rgba(19, 26, 59, 0.16);
+      --border-subtle: rgba(19, 26, 59, 0.07);
+      --specular: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --shadow-card-hover: 0 10px 24px rgba(19, 26, 59, 0.10);
+      --shadow-composer: 0 10px 28px rgba(19, 26, 59, 0.08);
+      --shadow-composer-focus: 0 14px 34px rgba(19, 26, 59, 0.12);
+      --shadow-popover: 0 10px 28px rgba(19, 26, 59, 0.15);
+      --shadow-medallion: 0 10px 26px rgba(19, 26, 59, 0.12), 0 0 24px rgba(171, 150, 109, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --composer-fade: rgba(244, 246, 250, 0);
+      --track-bg: rgba(19, 26, 59, 0.14);
+      --thumb-knob: #FFFFFF;
+      --thumb-active-knob: #FFFFFF;
+      --send-btn-bg: linear-gradient(180deg, #25316D 0%, #1A2352 100%);
+      --send-btn-color: #FFFFFF;
+      --send-btn-border: rgba(30, 40, 89, 0.55);
+      --scrollbar-thumb: rgba(19, 26, 59, 0.15);
+      --scrollbar-thumb-hover: rgba(19, 26, 59, 0.28);
+      --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2347526B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      --ytu-gold: #9E8557;
+      --ytu-gold-bright: #B09768;
+      --ytu-gold-text: #7A6034;
+      --ytu-gold-tint: rgba(158, 133, 87, 0.12);
+      --ytu-gold-border: rgba(158, 133, 87, 0.36);
+      --text-primary: #141B30;
+      --text-strong: #0B1020;
+      --text-secondary: #48536D;
+      --text-muted: #68738C;
+      --ok-text: #0F766E;
+      --ok-bg: rgba(15, 118, 110, 0.09);
+      --ok-border: rgba(15, 118, 110, 0.25);
+      --warn-text: #856122;
+      --warn-bg: rgba(158, 133, 87, 0.10);
+      --warn-border: rgba(158, 133, 87, 0.32);
+      --err-text: #B91C1C;
+      --err-bg: rgba(185, 28, 28, 0.08);
+      --err-border: rgba(185, 28, 28, 0.24);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Uygulama Kabuğu + Atmosferik Derinlik */
+    .app-shell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100%;
+      background: var(--bg-shell-glow);
+      isolation: isolate;
+    }
+
+    /* Merkeze odaklanıp kenarlarda eriyen ultra ince nokta ızgarası */
+    .app-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+      background-size: 24px 24px;
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 42%, #000 18%, transparent 80%);
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 42%, #000 18%, transparent 80%);
+    }
+
+    /* Üst kenarda 2px zarif YTÜ altın kurumsal imza çizgisi */
+    .brand-signature {
+      position: relative;
+      height: 2px;
+      flex-shrink: 0;
+      width: 100%;
+      background: linear-gradient(90deg, transparent 5%, rgba(194, 171, 126, 0.55) 50%, transparent 95%);
+      z-index: 35;
+    }
+
+    /* Minimal 58px Üst Çubuk */
+    .topbar {
+      position: relative;
+      height: 58px;
+      flex-shrink: 0;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-topbar);
+      backdrop-filter: blur(16px);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      z-index: 30;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      padding: 2px;
+      border: 1px solid var(--ytu-gold-border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-crumbs {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-org {
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+    .brand-sep { color: var(--text-muted); font-weight: 400; }
+    .brand-app { color: var(--text-secondary); font-weight: 500; }
+
+    /* Orta Mod Geçişi */
+    .mode-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 9px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      box-shadow: var(--specular);
+      gap: 2px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .mode-btn svg { width: 14px; height: 14px; stroke: currentColor; }
+    .mode-btn:hover { color: var(--text-primary); }
+    .mode-btn.active {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+    .mode-btn[data-mode="rnd"].active {
+      color: var(--ytu-gold-text);
+      background: var(--ytu-gold-tint);
+      box-shadow: inset 0 0 0 1px var(--ytu-gold-border);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      min-width: 0;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      box-shadow: var(--specular);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 310px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    body.mode-student .status-pill { max-width: 240px; }
+    .ghost-btn.inspector-toggle-btn { display: none; }
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ok-text);
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.16);
+      flex-shrink: 0;
+    }
+    .ghost-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-ghost);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .ghost-btn svg { width: 14px; height: 14px; stroke: currentColor; }
+    .ghost-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    /* Ana Gövde */
+    .app-body {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* Sol AR-GE Inspector Paneli (Sabit Alt Çubuklu) */
+    .inspector {
+      width: 304px;
+      flex-shrink: 0;
+      background: var(--bg-inspector);
+      border-right: 1px solid var(--border);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    body.mode-rnd .inspector { display: flex; }
+
+    .inspector-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 12px 15px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sec-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sec-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sec-title svg {
+      width: 12px;
+      height: 12px;
+      stroke: var(--ytu-gold);
+      flex-shrink: 0;
+    }
+
+    /* Tek-Tık Hazır Deney Profilleri (Preset Bar) */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .preset-btn {
+      position: relative;
+      text-align: left;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      box-shadow: var(--specular);
+      color: var(--text-secondary);
+      border-radius: 7px;
+      padding: 6px 9px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+    .preset-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    .preset-btn.active {
+      background: var(--ytu-gold-tint);
+      border-color: var(--ytu-gold-border);
+      box-shadow: inset 2px 0 0 var(--ytu-gold);
+      color: var(--ytu-gold-text);
+    }
+    .preset-name {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .preset-sub {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .preset-btn.active .preset-sub { color: var(--ytu-gold-text); opacity: 0.85; }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .seg-control {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 2px;
+      border-radius: 7px;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 4px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .seg-btn:hover { color: var(--text-secondary); }
+    .seg-btn.active {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+
+    .ctrl-select, .ctrl-input {
+      width: 100%;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 26px 6px 9px;
+      font-family: inherit;
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .ctrl-select {
+      appearance: none;
+      background-image: var(--select-arrow);
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+      cursor: pointer;
+    }
+    .ctrl-input { padding-right: 9px; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .ctrl-select:focus, .ctrl-input:focus { border-color: var(--ytu-gold-border); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Slider */
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    input[type="range"].tau-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 2px;
+      background: var(--track-bg);
+      border-radius: 2px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].tau-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--ytu-gold);
+      border: 2px solid var(--bg-panel);
+      box-shadow: 0 0 0 1px var(--ytu-gold-border);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    input[type="range"].tau-slider::-webkit-slider-thumb:hover { transform: scale(1.14); }
+    input[type="range"].tau-slider::-moz-range-thumb {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--ytu-gold);
+      border: 2px solid var(--bg-panel);
+      cursor: pointer;
+    }
+    .tau-readout {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ytu-gold-text);
+      background: var(--ytu-gold-tint);
+      border: 1px solid var(--ytu-gold-border);
+      border-radius: 5px;
+      padding: 2px 7px;
+      min-width: 44px;
+      text-align: center;
+    }
+
+    /* CSS Toggle Switch */
+    .switch-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 9px;
+      border-radius: 7px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+    .switch-row:hover { border-color: var(--border-strong); }
+    .switch-meta { min-width: 0; }
+    .switch-meta strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    .switch-meta span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+    .switch-input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .switch-track {
+      position: relative;
+      width: 32px;
+      height: 17px;
+      border-radius: 999px;
+      background: var(--track-bg);
+      flex-shrink: 0;
+      transition: background 0.16s ease;
+    }
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--thumb-knob);
+      transition: transform 0.16s ease;
+    }
+    .switch-input:checked + .switch-track { background: var(--ytu-gold); }
+    .switch-input:checked + .switch-track::after {
+      transform: translateX(15px);
+      background: var(--thumb-active-knob);
+    }
+
+    /* Sabit Alt Çubuk */
+    .inspector-footer {
+      flex-shrink: 0;
+      padding: 10px 15px 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--bg-inspector-foot);
+    }
+    .btn-accent {
+      border: 1px solid var(--ytu-gold-border);
+      background: var(--ytu-gold-tint);
+      color: var(--ytu-gold-text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+    .btn-accent:hover {
+      background: rgba(194, 171, 126, 0.18);
+      border-color: var(--ytu-gold);
+    }
+    :root[data-theme="light"] .btn-accent {
+      background: var(--send-btn-bg);
+      color: #FFFFFF;
+      border-color: var(--send-btn-border);
+      box-shadow: 0 2px 8px rgba(30, 40, 89, 0.18);
+    }
+    :root[data-theme="light"] .btn-accent:hover {
+      background: var(--send-btn-bg);
+      filter: brightness(1.08);
+    }
+    :root[data-theme="light"] .preset-btn.active {
+      background: #FFFFFF;
+      border-color: var(--ytu-gold);
+      box-shadow: inset 3px 0 0 var(--ytu-gold), 0 2px 8px rgba(19, 26, 59, 0.08);
+      color: var(--ytu-navy);
+    }
+    :root[data-theme="light"] .preset-btn.active .preset-sub {
+      color: var(--ytu-gold-text);
+    }
+    :root[data-theme="light"] .oos-box,
+    :root[data-theme="light"] .scope-hint-box {
+      background: rgba(158, 133, 87, 0.07);
+    }
+    .btn-accent svg { width: 13px; height: 13px; stroke: currentColor; }
+    .btn-subtle {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-subtle:hover { color: var(--text-primary); border-color: var(--border-strong); }
+
+    /* Sağ Ana Sohbet Sahnesi */
+    .stage {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .scroll-area {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 28px 24px 18px;
+      display: flex;
+      flex-direction: column;
+    }
+    .thread {
+      width: 100%;
+      max-width: var(--content-max);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      flex: 1;
+    }
+
+    /* Başlangıç Ekranı */
+    .empty-state {
+      margin: auto 0;
+      padding: 12px 0 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    /* Çift Halkalı Kurumsal Madalyon Logo */
+    .hero-medallion {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      padding: 7px;
+      background: var(--hero-halo-bg);
+      border: 1px solid var(--ytu-gold-border);
+      box-shadow: var(--shadow-medallion);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .hero-emblem {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      padding: 3px;
+      border: 1px solid rgba(30, 40, 89, 0.22);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-emblem img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    .empty-state h1 {
+      margin: 0 0 9px;
+      font-size: 30px;
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      background: var(--hero-title-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .empty-sub {
+      margin: 0 0 26px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 640px;
+      text-wrap: balance;
+      line-height: 1.55;
+    }
+
+    .prompt-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+    @media (max-width: 860px) {
+      .topbar { grid-template-columns: auto 1fr auto; padding: 0 12px; gap: 8px; }
+      .brand-sep, .brand-app { display: none; }
+      .status-pill { max-width: 150px; font-size: 10.5px; }
+      body.mode-rnd .ghost-btn.inspector-toggle-btn { display: inline-flex; }
+      body.mode-rnd .inspector {
+        position: fixed; top: 60px; left: 0; bottom: 0; z-index: 45;
+        width: min(304px, 86vw);
+        transform: translateX(-104%);
+        transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+        box-shadow: 16px 0 40px rgba(0, 0, 0, 0.45);
+      }
+      body.mode-rnd.inspector-open .inspector { transform: translateX(0); }
+    }
+    @media (max-width: 700px) {
+      .prompt-grid { grid-template-columns: 1fr; }
+      .status-pill { display: none; }
+      .composer-wrap { padding: 8px 12px 12px; }
+      .scroll-area { padding: 20px 14px 14px; }
+      .scope-pills { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+      .scope-pills::-webkit-scrollbar { display: none; }
+      .scope-chip { flex-shrink: 0; }
+    }
+
+    .prompt-card {
+      text-align: left;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      box-shadow: var(--specular);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .prompt-card:hover {
+      background: var(--bg-hover);
+      border-color: var(--ytu-gold-border);
+      box-shadow: var(--shadow-card-hover), inset 0 1px 0 rgba(194, 171, 126, 0.16);
+      transform: translateY(-1px);
+    }
+    .prompt-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.015em;
+    }
+    .prompt-cat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+    }
+    .prompt-cat svg {
+      width: 13.5px;
+      height: 13.5px;
+      stroke: var(--ytu-gold);
+      flex-shrink: 0;
+    }
+    .prompt-meta-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .prompt-id {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ytu-gold-text);
+      font-weight: 500;
+    }
+    body.mode-rnd .prompt-id { display: inline; }
+    .prompt-arrow {
+      width: 13px;
+      height: 13px;
+      stroke: var(--text-muted);
+      opacity: 0.4;
+      transition: opacity 0.15s ease, transform 0.15s ease, stroke 0.15s ease;
+    }
+    .prompt-card:hover .prompt-arrow {
+      opacity: 1;
+      stroke: var(--ytu-gold-text);
+      transform: translateX(2px);
+    }
+    .prompt-text {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    /* Konuşma Akışı */
+    .turn {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      animation: fadeUp 0.18s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .user-query {
+      align-self: flex-end;
+      max-width: 82%;
+      background: var(--bg-user-bubble);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--specular), 0 6px 18px rgba(19, 26, 59, 0.14);
+      border-radius: 13px 13px 3px 13px;
+      padding: 11px 16px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-user-bubble);
+    }
+
+    .assistant-entry {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .assistant-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .assistant-head-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .assistant-mark {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      background: var(--ytu-navy);
+      border: 1px solid var(--ytu-gold-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ytu-gold-text);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .assistant-scope-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .assistant-body {
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--text-primary);
+    }
+    .assistant-body p { margin: 0 0 10px; }
+    .assistant-body p:last-child { margin-bottom: 0; }
+    .assistant-body ul, .assistant-body ol { margin: 6px 0 10px 20px; padding: 0; }
+    .assistant-body li { margin: 5px 0; color: var(--text-primary); }
+    .assistant-body strong { color: var(--text-strong); font-weight: 600; }
+    .assistant-body code {
+      font-family: var(--font-mono); font-size: 12.5px;
+      padding: 1px 6px; border-radius: 5px;
+      background: var(--bg-panel); border: 1px solid var(--border);
+      color: var(--ytu-gold-text);
+    }
+    .assistant-body h3, .assistant-body h4 {
+      margin: 14px 0 6px; font-size: 14px; font-weight: 650; color: var(--text-strong);
+    }
+    .md-table-wrap { overflow-x: auto; margin: 10px 0; border-radius: 8px; border: 1px solid var(--border); }
+    .assistant-body table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .assistant-body th, .assistant-body td { padding: 7px 11px; border-bottom: 1px solid var(--border); text-align: left; }
+    .assistant-body th { background: var(--bg-panel); color: var(--text-secondary); font-weight: 600; font-size: 12px; }
+    .assistant-body tbody tr:last-child td { border-bottom: none; }
+    .assistant-body tbody tr:nth-child(even) td { background: var(--bg-ghost); }
+    .streaming-cursor {
+      display: inline-block; width: 2px; height: 1em; margin-left: 2px;
+      background: var(--ytu-gold); vertical-align: -2px;
+      animation: caretBlink 0.9s steps(1) infinite;
+    }
+    @keyframes caretBlink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+    .assistant-latency {
+      font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .scope-hint-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 9px 12px; border-radius: 8px;
+      background: var(--warn-bg); border: 1px solid var(--warn-border);
+      border-left: 3px solid var(--ytu-gold);
+      color: var(--warn-text); font-size: 12.5px; line-height: 1.45;
+    }
+    .scope-hint-left { display: flex; align-items: flex-start; gap: 8px; flex: 1; min-width: 200px; }
+    .scope-hint-box svg { width: 15px; height: 15px; stroke: currentColor; flex-shrink: 0; margin-top: 2px; }
+    .scope-retry-all {
+      border: 1px solid var(--ytu-gold-border); background: var(--bg-elevated);
+      color: var(--ytu-gold-text); font-family: inherit; font-size: 11.5px; font-weight: 600;
+      padding: 4px 10px; border-radius: 6px; cursor: pointer; white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .scope-retry-all:hover { background: var(--bg-hover); border-color: var(--ytu-gold); }
+    .student-only { display: inline; }
+    .rnd-only { display: none; }
+    body.mode-rnd .student-only { display: none; }
+    body.mode-rnd .rnd-only { display: inline; }
+
+    /* Tıklanabilir Atıf Rozeti + Hover Belge Önizlemesi */
+    .cite-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      margin: 0 1px 0 3px;
+      color: var(--ytu-gold-text);
+      background: var(--ytu-gold-tint);
+      border: 1px solid var(--ytu-gold-border);
+      border-radius: 999px;
+      cursor: pointer;
+      vertical-align: 1px;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .cite-btn:hover, .cite-btn:focus-visible {
+      outline: none;
+      background: var(--ytu-gold);
+      color: var(--thumb-active-knob);
+      border-color: var(--ytu-gold);
+      transform: translateY(-1px);
+    }
+    .cite-btn[data-tip]::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      width: max-content;
+      max-width: 280px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      background: var(--bg-popover);
+      border: 1px solid var(--ytu-gold-border);
+      box-shadow: var(--shadow-popover);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.35;
+      white-space: normal;
+      text-align: left;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      z-index: 50;
+    }
+    .cite-btn:hover[data-tip]::after, .cite-btn:focus-visible[data-tip]::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Asistan Mesajı Altı Etkileşim Çubuğu */
+    .msg-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .action-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+    }
+    .action-btn svg { width: 12.5px; height: 12.5px; stroke: currentColor; }
+    .action-btn:hover {
+      background: var(--bg-elevated);
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+    .action-btn.copied { color: var(--ok-text); }
+    .action-rnd-only { display: none; }
+    body.mode-rnd .action-rnd-only { display: inline-flex; }
+
+    /* Perplexity Tarzı Kaynak Kartları */
+    .sources-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .strip-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .strip-label svg { width: 12px; height: 12px; stroke: currentColor; }
+
+    .source-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 9px;
+    }
+    .src-card {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      box-shadow: var(--specular);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    .src-card:hover {
+      background: var(--bg-hover);
+      border-color: var(--ytu-gold-border);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover), inset 0 1px 0 rgba(194, 171, 126, 0.18);
+    }
+    .src-card:active {
+      transform: translateY(0) scale(0.99);
+    }
+    .src-card.cited {
+      border-color: var(--ytu-gold-border);
+      box-shadow: inset 2.5px 0 0 var(--ytu-gold), var(--specular);
+    }
+    .src-card.cited:hover {
+      border-color: var(--ytu-gold);
+      box-shadow: inset 2.5px 0 0 var(--ytu-gold), var(--shadow-card-hover), inset 0 1px 0 rgba(194, 171, 126, 0.22);
+    }
+    .src-card.flash {
+      background: var(--bg-hover);
+      border-color: var(--ytu-gold);
+      box-shadow: inset 2.5px 0 0 var(--ytu-gold), 0 0 0 2px rgba(194, 171, 126, 0.26);
+    }
+    .src-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+    }
+    .src-top-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .src-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      color: var(--text-secondary);
+      background: var(--bg-badge-neutral);
+      border: 1px solid var(--border);
+    }
+    .src-card.cited .src-num {
+      color: var(--ytu-gold-text);
+      background: var(--ytu-gold-tint);
+      border-color: rgba(194, 171, 126, 0.34);
+    }
+    .src-unit {
+      color: var(--text-muted);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .src-ext {
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      transition: color 0.16s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .src-ext svg { width: 13px; height: 13px; stroke: currentColor; }
+    .src-card:hover .src-ext {
+      color: var(--ytu-gold-text);
+      transform: translate(2px, -2px);
+    }
+    .src-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .src-foot {
+      margin-top: auto;
+      padding-top: 3px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .src-card:hover .src-title { color: var(--text-strong); }
+
+    body.mode-student .sources-strip:not(.expanded) .src-card.secondary {
+      display: none;
+    }
+    .other-sources-toggle {
+      align-self: flex-start;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 4px 0;
+      transition: color 0.14s ease;
+    }
+    .other-sources-toggle:hover { color: var(--ytu-gold-text); }
+    .other-sources-toggle svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      transition: transform 0.15s ease;
+    }
+    .sources-strip.expanded .other-sources-toggle svg { transform: rotate(90deg); }
+    body.mode-rnd .other-sources-toggle { display: none; }
+
+    /* Eşik Altı / linkler.json Yönlendirme Bloğu */
+    .oos-box {
+      border: 1px solid var(--warn-border);
+      border-left: 3px solid var(--ytu-gold);
+      background: var(--warn-bg);
+      border-radius: 9px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .oos-note {
+      font-size: 12.5px;
+      color: var(--ytu-gold-text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+    }
+    .oos-note svg { width: 14px; height: 14px; stroke: currentColor; flex-shrink: 0; }
+    .link-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 11px;
+      border-radius: 7px;
+      background: var(--bg-link-item);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .link-item:hover {
+      background: var(--bg-elevated);
+      border-color: var(--ytu-gold-border);
+    }
+    .link-item-title { font-size: 12.5px; font-weight: 600; color: var(--text-primary); }
+    .link-item-path { font-size: 11px; color: var(--text-muted); }
+    .link-item-go {
+      font-size: 11.5px;
+      color: var(--ytu-gold-text);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .link-item-go svg { width: 12px; height: 12px; stroke: currentColor; }
+
+    /* AR-GE Telemetri Barı */
+    .telemetry {
+      display: none;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+    }
+    body.mode-rnd .telemetry { display: block; }
+
+    .t-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .t-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .t-pill b { color: var(--text-primary); font-weight: 600; }
+    .t-pill.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .t-pill.ok b { color: var(--ok-text); }
+    .t-pill.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .t-pill.warn b { color: var(--warn-text); }
+
+    .t-warn-msg {
+      margin-top: 7px;
+      padding: 6px 9px;
+      border-radius: 6px;
+      background: var(--err-bg);
+      border: 1px solid var(--err-border);
+      color: var(--err-text);
+      font-size: 11.5px;
+    }
+
+    .t-details { margin-top: 8px; }
+    .t-details summary {
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-weight: 500;
+      user-select: none;
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .t-details summary:hover { color: var(--ytu-gold-text); }
+    .t-details summary svg { width: 12px; height: 12px; stroke: currentColor; transition: transform 0.16s ease; }
+    .t-details[open] summary svg { transform: rotate(90deg); }
+
+    .chunk-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 11.5px;
+    }
+    .chunk-table th, .chunk-table td {
+      padding: 6px 8px;
+      border-top: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .chunk-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .chunk-table code {
+      font-family: var(--font-mono);
+      color: var(--ytu-gold-text);
+      font-size: 11px;
+    }
+    .score-track {
+      width: 58px;
+      height: 3px;
+      background: var(--track-bg);
+      border-radius: 2px;
+      margin-top: 4px;
+      overflow: hidden;
+    }
+    .score-fill { height: 100%; background: var(--ytu-gold); }
+
+    /* Yazıyor Göstergesi */
+    .thinking {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    .pulse-ring {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ytu-gold);
+      animation: pulse 1.1s infinite ease-in-out;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.3; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* 2 Katmanlı Flagship Composer */
+    .composer-wrap {
+      flex-shrink: 0;
+      padding: 8px 24px 16px;
+      background: linear-gradient(180deg, var(--composer-fade) 0%, var(--bg-base) 28%);
+    }
+    .composer-inner {
+      max-width: var(--content-max);
+      margin: 0 auto;
+    }
+    .composer-box {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--specular), var(--shadow-composer);
+      border-radius: var(--radius-xl);
+      padding: 11px 12px 9px 15px;
+      gap: 8px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .composer-box:focus-within {
+      border-color: var(--ytu-gold-border);
+      box-shadow: var(--specular), 0 0 0 3px var(--ytu-gold-tint), var(--shadow-composer-focus);
+    }
+    .composer-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.5;
+      resize: none;
+      min-height: 38px;
+      max-height: 140px;
+      padding: 2px 0;
+      outline: none;
+    }
+    .composer-input::placeholder { color: var(--text-muted); }
+
+    .composer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 7px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .scope-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .scope-chip {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .scope-chip:hover {
+      color: var(--text-secondary);
+      background: var(--bg-chip-hover);
+    }
+    .scope-chip.active {
+      color: var(--ytu-gold-text);
+      background: var(--ytu-gold-tint);
+      border-color: var(--ytu-gold-border);
+    }
+
+    .composer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+    .send-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--send-btn-border);
+      background: var(--send-btn-bg);
+      color: var(--send-btn-color);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: filter 0.14s ease, transform 0.12s ease;
+    }
+    .send-btn svg { width: 15px; height: 15px; stroke: currentColor; }
+    .send-btn:hover { filter: brightness(1.07); }
+    .send-btn:active { transform: scale(0.95); }
+
+    .composer-foot {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 0 4px;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+
+    /* Durdurma ve PDF Eki Kontrolleri */
+    .send-btn.streaming {
+      background: var(--err-bg);
+      color: var(--err-text);
+      border-color: var(--err-border);
+      box-shadow: none;
+    }
+    .attach-btn {
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-ghost);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .attach-btn svg { width: 13px; height: 13px; stroke: currentColor; }
+    .attach-btn:hover { border-color: var(--ytu-gold-border); color: var(--ytu-gold-text); }
+    .attach-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .pdf-chip-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 11px;
+      margin-bottom: 8px;
+      border-radius: 9px;
+      background: var(--ytu-gold-tint);
+      border: 1px solid var(--ytu-gold-border);
+      font-size: 12px;
+      color: var(--text-primary);
+    }
+    .pdf-chip-bar.visible { display: flex; }
+    .pdf-chip-meta { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .pdf-chip-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pdf-chip-sub { color: var(--text-secondary); font-size: 11px; white-space: nowrap; }
+    .pdf-chip-remove {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 15px;
+      line-height: 1;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .pdf-chip-remove:hover { background: var(--bg-hover); color: var(--err-text); }
+
+    .live-dot.loading { background: var(--ytu-gold); animation: pulse 1s infinite ease-in-out; }
+    .live-dot.warn { background: var(--ytu-gold); box-shadow: 0 0 0 3px rgba(194, 171, 126, 0.22); }
+    .live-dot.err { background: var(--err-text); box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.20); }
+
+    /* Uygulama İçi Yerel Belge Görüntüleyici Drawer */
+    .doc-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      justify-content: flex-end;
+    }
+    .doc-backdrop.open { display: flex; }
+    .doc-drawer {
+      width: min(640px, 94vw);
+      height: 100%;
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.45);
+    }
+    .doc-drawer-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .doc-drawer-title { font-size: 15px; font-weight: 600; color: var(--text-strong); margin: 0; }
+    .doc-drawer-sub { font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
+    .doc-drawer-actions {
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .doc-drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+    .doc-backdrop.open .doc-drawer { animation: docSlide .26s cubic-bezier(.2,.8,.2,1); }
+    @keyframes docSlide { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+    .doc-md p { margin: 0 0 .85em; line-height: 1.75; }
+    .doc-md p:last-child { margin-bottom: 0; }
+    .doc-md hr { border: 0; border-top: 1px solid var(--border); margin: 1.1em 0; }
+    .doc-md ul, .doc-md ol { margin: 0 0 .85em 20px; padding: 0; }
+    .doc-md li { margin: 4px 0; line-height: 1.65; }
+    .doc-md .doc-table-wrap { overflow-x: auto; margin: .7em 0; border-radius: 8px; border: 1px solid var(--border); }
+    .doc-md table { width: 100%; border-collapse: collapse; margin: 0; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .doc-md th, .doc-md td { padding: 6px 10px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); text-align: left; }
+    .doc-md th:last-child, .doc-md td:last-child { border-right: none; }
+    .doc-md tbody tr:last-child td { border-bottom: none; }
+    .doc-md th { background: var(--bg-hover); color: var(--text-secondary); font-weight: 600; }
+    .doc-md tbody tr:nth-child(even) td { background: var(--bg-ghost); }
+    .doc-md .doc-h { margin: 1.3em 0 .5em; color: var(--text-strong); font-weight: 650; line-height: 1.35; }
+    .doc-md h2.doc-h { font-size: 15px; padding-bottom: 6px; border-bottom: 1px solid var(--border); letter-spacing: .01em; }
+    .doc-md h3.doc-h { font-size: 13px; color: var(--ytu-gold-text); text-transform: uppercase; letter-spacing: .05em; }
+    .doc-md h4.doc-h, .doc-md h5.doc-h { font-size: 13px; }
+    .doc-md strong { color: var(--text-strong); }
+    .doc-md .madde-tag {
+      display: inline-block; font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      padding: 1px 7px; margin-right: 5px; border-radius: 5px;
+      color: var(--ytu-gold-text); background: var(--ytu-gold-tint); border: 1px solid var(--ytu-gold-border);
+    }
+    .doc-md mark {
+      background: rgba(194, 171, 126, 0.34); color: var(--text-strong);
+      border-radius: 3px; padding: 0 2px;
+    }
+    .doc-full-text { opacity: .94; }
+
+    /* Belge İçi Arama Çubuğu */
+    .doc-search-bar {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 18px; border-bottom: 1px solid var(--border);
+      background: var(--bg-input);
+    }
+    .doc-search-bar svg { width: 13.5px; height: 13.5px; stroke: var(--text-muted); flex-shrink: 0; }
+    .doc-search-input {
+      flex: 1; background: transparent; border: none; outline: none;
+      color: var(--text-primary); font-family: inherit; font-size: 12.5px;
+    }
+    .doc-search-input::placeholder { color: var(--text-muted); }
+    .doc-search-count {
+      font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+
+    /* Profesyonel Cila: İskelet Yükleme, Toast, Scroll-to-Bottom, Ollama İpucu, Tablo Tıklama */
+    :focus-visible { outline: 2px solid var(--ytu-gold); outline-offset: 2px; }
+    .composer-input:focus-visible, .doc-search-input:focus-visible, .ctrl-select:focus-visible, .ctrl-input:focus-visible { outline: none; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+    .mock-badge {
+      display: inline-block; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+      padding: 1px 7px; margin-right: 6px; border-radius: 5px; letter-spacing: .03em;
+      color: var(--warn-text); background: var(--warn-bg); border: 1px solid var(--warn-border);
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 11px; margin-bottom: 12px; border-radius: 999px;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--ytu-gold-text); background: var(--ytu-gold-tint); border: 1px solid var(--ytu-gold-border);
+    }
+    .thinking-wrap { display: flex; flex-direction: column; gap: 10px; }
+    .thinking-skel { display: flex; flex-direction: column; gap: 7px; max-width: 520px; }
+    .thinking-skel i {
+      display: block; height: 9px; border-radius: 5px;
+      background: linear-gradient(90deg, var(--bg-elevated) 25%, var(--bg-hover) 50%, var(--bg-elevated) 75%);
+      background-size: 200% 100%; animation: shimmer 1.35s infinite linear;
+    }
+    .thinking-skel i:nth-child(2) { width: 84%; }
+    .thinking-skel i:nth-child(3) { width: 58%; }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+
+    .chunk-table tbody tr[data-doc-id] { cursor: pointer; transition: background 0.14s ease; }
+    .chunk-table tbody tr[data-doc-id]:hover { background: var(--bg-hover); }
+
+    .ollama-hint {
+      display: none; flex-direction: column; gap: 6px;
+      padding: 9px 10px; border-radius: 8px;
+      background: var(--warn-bg); border: 1px solid var(--warn-border);
+      font-size: 11.5px; color: var(--warn-text); line-height: 1.4;
+    }
+    .ollama-hint.visible { display: flex; }
+    .ollama-hint-cmd {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 5px 7px; border-radius: 6px;
+      background: var(--bg-base); border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 10.5px; color: var(--text-primary);
+      cursor: pointer; text-align: left; word-break: break-all;
+    }
+    .ollama-hint-cmd:hover { border-color: var(--ytu-gold-border); }
+
+    .stage { position: relative; }
+    .scroll-down-btn {
+      position: absolute; right: 24px; bottom: 132px; z-index: 20;
+      width: 34px; height: 34px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: var(--bg-elevated);
+      color: var(--text-secondary); box-shadow: var(--shadow-card-hover);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(8px);
+      transition: opacity 0.18s ease, transform 0.18s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .scroll-down-btn.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .scroll-down-btn:hover { border-color: var(--ytu-gold-border); color: var(--ytu-gold-text); }
+    .scroll-down-btn svg { width: 15px; height: 15px; stroke: currentColor; }
+
+    .send-btn:disabled { opacity: 0.42; cursor: not-allowed; filter: none; transform: none; }
+
+    .toast-stack {
+      position: fixed; right: 20px; bottom: 20px; z-index: 120;
+      display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      display: inline-flex; align-items: center; gap: 8px;
+      max-width: 360px; padding: 9px 14px; border-radius: 9px;
+      background: var(--bg-popover); border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-popover); color: var(--text-primary);
+      font-size: 12.5px; font-weight: 500;
+      animation: toastIn 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .toast.ok { border-color: var(--ok-border); color: var(--ok-text); }
+    .toast.err { border-color: var(--err-border); color: var(--err-text); }
+    .toast.warn { border-color: var(--warn-border); color: var(--warn-text); }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    .kbd-hint {
+      font-family: var(--font-mono); font-size: 10px; opacity: 0.65;
+      padding: 1px 4px; border-radius: 4px; border: 1px solid var(--border);
+    }
+
+    .src-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .src-unit { max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .doc-highlight-box {
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: var(--ytu-gold-tint);
+      border: 1px solid var(--ytu-gold-border);
+      border-left: 3px solid var(--ytu-gold);
+    }
+    .doc-highlight-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ytu-gold-text);
+      margin-bottom: 6px;
+    }
+    .doc-full-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 12px 0 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .assistant-body a {
+      color: var(--ytu-gold-text);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      word-break: break-all;
+    }
+    .assistant-body a:hover { filter: brightness(1.15); }
+  </style>
+</head>
+<body class="mode-student">
+  <div class="app-shell">
+    <div class="brand-signature" aria-hidden="true"></div>
+
+    <!-- Minimal 54px Üst Çubuk -->
+    <header class="topbar">
+      <div class="brand-left">
+        <button type="button" class="ghost-btn inspector-toggle-btn" id="btnToggleInspector" title="AR-GE ayar panelini aç/kapat" aria-label="AR-GE paneli">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="logo-badge" title="Yıldız Teknik Üniversitesi">
+          <img src="logo.png" alt="YTÜ" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg style="display:none;width:20px;height:20px;" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#1E2859" stroke-width="1.8"/>
+            <polygon points="12,4 14.2,9.8 20.4,9.8 15.4,13.4 17.3,19.3 12,15.7 6.7,19.3 8.6,13.4 3.6,9.8 9.8,9.8" stroke="#AB966D" stroke-width="1.4" fill="#1E2859"/>
+          </svg>
+        </div>
+        <div class="brand-crumbs">
+          <span class="brand-org">YTÜ</span>
+          <span class="brand-sep">/</span>
+          <span class="brand-app">Öğrenci İşleri Asistanı</span>
+        </div>
+      </div>
+
+      <nav class="mode-switch" role="tablist" aria-label="Arayüz Modu">
+        <button type="button" class="mode-btn active" data-mode="student" id="btnStudentMode">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Öğrenci
+        </button>
+        <button type="button" class="mode-btn" data-mode="rnd" id="btnRndMode">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>
+          AR-GE
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="status-pill" id="statusPill" title="Sistem Durumu">
+          <span class="live-dot" id="liveDot"></span>
+          <span id="topStatusText">Bağlanıyor...</span>
+        </div>
+        <button type="button" class="ghost-btn" id="btnThemeToggle" title="Açık temaya geç" aria-label="Tema değiştir">
+          <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="6.34" y1="17.66" x2="4.93" y2="19.07"/><line x1="19.07" y1="4.93" x2="17.66" y2="6.34"/></svg>
+          <svg id="themeIconMoon" style="display:none;" viewBox="0 0 24 24" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span id="themeLabel">Açık</span>
+        </button>
+        <button type="button" class="ghost-btn" id="btnClearChat">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Yeni sohbet
+        </button>
+      </div>
+    </header>
+
+    <!-- Gövde -->
+    <div class="app-body">
+      <!-- Sol AR-GE Inspector Paneli -->
+      <aside class="inspector" aria-label="AR-GE Deney Ayarları">
+        <div class="inspector-scroll">
+          <div class="sec-block">
+            <div class="sec-title">Hazır Profiller</div>
+            <div class="preset-grid" id="presetGrid">
+              <button type="button" class="preset-btn active" data-preset="recommended">
+                <span class="preset-name">Önerilen</span>
+                <span class="preset-sub">Gemma 4B · v1 · τ=0.83</span>
+              </button>
+              <button type="button" class="preset-btn" data-preset="qwen4b">
+                <span class="preset-name">Qwen 4B</span>
+                <span class="preset-sub">Qwen 3.5 · v2 · τ=0.83</span>
+              </button>
+              <button type="button" class="preset-btn" data-preset="ministral3b">
+                <span class="preset-name">Hızlı 3B</span>
+                <span class="preset-sub">Ministral · v2 · τ=0.83</span>
+              </button>
+              <button type="button" class="preset-btn" data-preset="mock">
+                <span class="preset-name">Mock Mod</span>
+                <span class="preset-sub">Yalnızca Retrieval</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sec-block">
+            <div class="sec-title">Erişim ve Sıralama (Hibrit + Reranker)</div>
+
+            <div class="field">
+              <div class="field-head"><span>Embedding Modeli</span></div>
+              <select id="selEmb" class="ctrl-select">
+                <option value="bge-m3" selected>BAAI/bge-m3 (1024d)</option>
+                <option value="e5-instruct">multilingual-e5-large-instruct</option>
+                <option value="gemma2">google/embeddinggemma-2</option>
+                <option value="qwen3-0.6b">Qwen3-Embedding-0.6B</option>
+                <option value="cosmos-tr">cosmos/modernbert-tr-embed</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <div class="field-head"><span>Cross-Encoder Reranker</span></div>
+              <select id="selReranker" class="ctrl-select">
+                <option value="bge-v2-m3" selected>BAAI/bge-reranker-v2-m3 (τ=0.83)</option>
+                <option value="cosmos-tr">cosmos/modernbert-tr-reranker (τ=0.97)</option>
+                <option value="qwen3-0.6b">Qwen3-Reranker-0.6B (τ=5.76)</option>
+                <option value="none">Kapalı (Reranker Yok)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="sec-block">
+            <div class="sec-title">Eşik ve Bağlam</div>
+
+            <div class="field" id="thresholdField">
+              <div class="field-head"><span>Güven Eşiği (τ)</span></div>
+              <div class="slider-row">
+                <input type="range" id="rngThreshold" class="tau-slider" min="0" max="1" step="0.01" value="0.83">
+                <span class="tau-readout" id="valThreshold">0.83</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-head"><span>Bağlam Parçası (Top-N)</span></div>
+              <input type="number" id="inpTopN" class="ctrl-input" min="1" max="10" value="5">
+            </div>
+          </div>
+
+          <div class="sec-block">
+            <div class="sec-title">Dil Modeli (Yerel Ollama)</div>
+
+            <div class="field">
+              <div class="field-head"><span>Sağlayıcı</span></div>
+              <select id="selBackend" class="ctrl-select">
+                <option value="auto" selected>Otomatik (Ollama / Mock)</option>
+                <option value="ollama">Ollama · Lokal GGUF</option>
+                <option value="mock">Mock (Yalnızca Retrieval)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <div class="field-head"><span>Model</span></div>
+              <select id="selLlmModel" class="ctrl-select">
+                <option value="hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M" selected>Gemma-4-E4B (Q4_K_M · Önerilen)</option>
+                <option value="hf.co/unsloth/Qwen3.5-4B-GGUF:Q4_K_M">Qwen3.5-4B (Q4_K_M)</option>
+                <option value="hf.co/unsloth/Ministral-3-3B-Instruct-2512-GGUF:Q4_K_M">Ministral-3-3B (Q4_K_M · Hızlı)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <div class="field-head"><span>Prompt Sürümü</span></div>
+              <select id="selPromptVer" class="ctrl-select">
+                <option value="v1" selected>v1 (Gemma için önerilen)</option>
+                <option value="v2">v2 (Qwen / Ministral için önerilen)</option>
+              </select>
+            </div>
+
+            <div class="ollama-hint" id="ollamaHint">
+              <span>Ollama ayakta ancak kurulu model yok. Seçili modeli indirmek için tıklayıp kopyalayın:</span>
+              <button type="button" class="ollama-hint-cmd" id="btnCopyPullCmd" title="Komutu kopyala">
+                <span id="ollamaPullCmdText">ollama pull hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M</span>
+                <svg style="width:12px;height:12px;stroke:var(--ytu-gold-text);flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="inspector-footer">
+          <button type="button" class="btn-accent" id="btnRerunLast">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Son soruyu yeniden çalıştır
+          </button>
+          <button type="button" class="btn-subtle" id="btnResetDefaults">Varsayılanlara sıfırla (τ = 0.83)</button>
+        </div>
+      </aside>
+
+      <!-- Sağ Sohbet Sahnesi -->
+      <main class="stage">
+        <div class="scroll-area" id="scrollArea">
+          <div class="thread" id="thread">
+            <section class="empty-state" id="emptyState">
+              <div class="hero-medallion">
+                <div class="hero-emblem">
+                  <img src="logo.png" alt="YTÜ" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                  <svg style="display:none;width:28px;height:28px;" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="10" stroke="#1E2859" stroke-width="1.8"/>
+                    <polygon points="12,4 14.2,9.8 20.4,9.8 15.4,13.4 17.3,19.3 12,15.7 6.7,19.3 8.6,13.4 3.6,9.8 9.8,9.8" stroke="#AB966D" stroke-width="1.4" fill="#1E2859"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="hero-eyebrow">Yıldız Teknik Üniversitesi · Resmî Mevzuat RAG</div>
+              <h1>YTÜ Mevzuat Asistanı</h1>
+              <p class="empty-sub">
+                ÖİDB, Fen Bilimleri Enstitüsü, Bilgisayar Mühendisliği, Erasmus+ ve EEF resmî belgelerinden kaynak atıflı yanıtlar.
+              </p>
+
+              <div class="prompt-grid">
+                <button type="button" class="prompt-card" data-key="TS-003">
+                  <div class="prompt-meta">
+                    <span class="prompt-cat">
+                      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                      Ders Kaydı
+                    </span>
+                    <span class="prompt-meta-right">
+                      <span class="prompt-id">TS-003</span>
+                      <svg class="prompt-arrow" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </span>
+                  </div>
+                  <div class="prompt-text">Daha önce alıp başarısız olduğum (F0 hariç) teorik bir dersi tekrar aldığımda derse devam zorunluluğu var mıdır?</div>
+                </button>
+
+                <button type="button" class="prompt-card" data-key="TS-010">
+                  <div class="prompt-meta">
+                    <span class="prompt-cat">
+                      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                      İzin ve Mazeret
+                    </span>
+                    <span class="prompt-meta-right">
+                      <span class="prompt-id">TS-010</span>
+                      <svg class="prompt-arrow" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </span>
+                  </div>
+                  <div class="prompt-text">Hastalık veya askerlik gibi öngörülemeyen nedenlerle yarıyıl içinde izinli sayılan öğrencinin mazeret başvuru süresi nedir?</div>
+                </button>
+
+                <button type="button" class="prompt-card" data-key="TS-163">
+                  <div class="prompt-meta">
+                    <span class="prompt-cat">
+                      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                      Tez Şablonları
+                    </span>
+                    <span class="prompt-meta-right">
+                      <span class="prompt-id">TS-163</span>
+                      <svg class="prompt-arrow" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </span>
+                  </div>
+                  <div class="prompt-text">Fen Bilimleri Enstitüsü Word ve LaTeX tez yazım şablonlarını nereden indirebilirim?</div>
+                </button>
+
+                <button type="button" class="prompt-card" data-key="TS-100">
+                  <div class="prompt-meta">
+                    <span class="prompt-cat">
+                      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                      Kampüs Bilgisi
+                    </span>
+                    <span class="prompt-meta-right">
+                      <span class="prompt-id">TS-100</span>
+                      <svg class="prompt-arrow" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </span>
+                  </div>
+                  <div class="prompt-text">Davutpaşa Kampüsü öğrenci otopark aboneliği ücreti ne kadar ve araç sticker başvurusu nereye yapılıyor?</div>
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <button type="button" class="scroll-down-btn" id="btnScrollDown" title="En alta in" aria-label="En alta in">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+        </button>
+
+        <!-- 2 Katmanlı Flagship Composer -->
+        <footer class="composer-wrap">
+          <div class="composer-inner">
+            <div class="pdf-chip-bar" id="pdfChipBar">
+              <div class="pdf-chip-meta">
+                <span>PDF Eki:</span>
+                <span class="pdf-chip-name" id="pdfChipName"></span>
+                <span class="pdf-chip-sub" id="pdfChipSub"></span>
+              </div>
+              <button type="button" class="pdf-chip-remove" id="btnRemovePdf" title="PDF ekini kaldır">&times;</button>
+            </div>
+            <div class="composer-box">
+              <textarea
+                id="chatInput"
+                class="composer-input"
+                rows="1"
+                placeholder="YTÜ yönetmelikleri, ders kaydı, staj, proje veya Erasmus+ hakkında sorun..."
+              ></textarea>
+              <div class="composer-bar">
+                <div class="scope-pills" id="scopePills" role="group" aria-label="Birim Kapsamı">
+                  <button type="button" class="scope-chip active" data-scope="tumu" data-label="Tümü">Tümü</button>
+                  <button type="button" class="scope-chip" data-scope="ogi" data-label="Lisans">Lisans</button>
+                  <button type="button" class="scope-chip" data-scope="fbe" data-label="Lisansüstü">Lisansüstü</button>
+                  <button type="button" class="scope-chip" data-scope="ce" data-label="Bilgisayar Müh.">Bilgisayar Müh.</button>
+                  <button type="button" class="scope-chip" data-scope="elk" data-label="EEF">EEF</button>
+                  <button type="button" class="scope-chip" data-scope="erasmus" data-label="Erasmus+">Erasmus+</button>
+                </div>
+                <div class="composer-actions">
+                  <input type="file" id="inpPdfFile" accept=".pdf,application/pdf" style="display:none;">
+                  <button type="button" class="attach-btn" id="btnAttachPdf" title="Sadece bu sohbette soru sormak için geçici PDF ekle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                    <span>PDF Ekle</span>
+                  </button>
+                  <button type="button" class="send-btn" id="btnSend" aria-label="Gönder">
+                    <svg id="sendIconArrow" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+                    <svg id="sendIconStop" style="display:none;" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="composer-foot">
+              Yanıtlar resmî YTÜ belgelerinden üretilir; bağlayıcı işlemler öncesi kaynak bağlantısını doğrulayın.
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Yerel Belge Görüntüleyici Drawer -->
+  <div class="doc-backdrop" id="docBackdrop" aria-hidden="true">
+    <div class="doc-drawer" role="dialog" aria-modal="true" aria-labelledby="docDrawerTitle">
+      <div class="doc-drawer-head">
+        <div>
+          <h3 class="doc-drawer-title" id="docDrawerTitle">Belge</h3>
+          <div class="doc-drawer-sub" id="docDrawerSub"></div>
+        </div>
+        <button type="button" class="ghost-btn" id="btnCloseDoc">Kapat <span class="kbd-hint">Esc</span></button>
+      </div>
+      <div class="doc-drawer-actions" id="docDrawerActions"></div>
+      <div class="doc-search-bar">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="docSearchInput" class="doc-search-input" placeholder="Belge içinde ara (ör. Madde 7, AGNO, mazeret)..." autocomplete="off">
+        <span class="doc-search-count" id="docSearchCount"></span>
+      </div>
+      <div class="doc-drawer-body" id="docDrawerBody">Yükleniyor...</div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    const API_BASE = "";
+
+    const SAMPLE_QUESTIONS = {
+      "TS-003": "Daha önce alıp başarısız olduğum (F0 hariç) teorik bir dersi tekrar aldığımda derse devam zorunluluğu var mıdır?",
+      "TS-010": "Hastalık veya askerlik gibi öngörülemeyen nedenlerle yarıyıl içinde izinli sayılan öğrencinin mazeret başvuru süresi nedir?",
+      "TS-163": "Fen Bilimleri Enstitüsü Word ve LaTeX tez yazım şablonlarını nereden indirebilirim?",
+      "TS-100": "Davutpaşa Kampüsü öğrenci otopark aboneliği ücreti ne kadar ve araç sticker başvurusu nereye yapılıyor?"
+    };
+
+    const RERANKER_THRESHOLDS = {
+      "bge-v2-m3": 0.83,
+      "cosmos-tr": 0.97,
+      "qwen3-0.6b": 5.76,
+      "none": null
+    };
+
+    const PRESETS = {
+      recommended: {
+        embKey: "bge-m3",
+        rerankerKey: "bge-v2-m3",
+        threshold: 0.83,
+        llmBackend: "auto",
+        ollamaModel: "hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M",
+        promptVersion: "v1"
+      },
+      qwen4b: {
+        embKey: "bge-m3",
+        rerankerKey: "bge-v2-m3",
+        threshold: 0.83,
+        llmBackend: "auto",
+        ollamaModel: "hf.co/unsloth/Qwen3.5-4B-GGUF:Q4_K_M",
+        promptVersion: "v2"
+      },
+      ministral3b: {
+        embKey: "bge-m3",
+        rerankerKey: "bge-v2-m3",
+        threshold: 0.83,
+        llmBackend: "auto",
+        ollamaModel: "hf.co/unsloth/Ministral-3-3B-Instruct-2512-GGUF:Q4_K_M",
+        promptVersion: "v2"
+      },
+      mock: {
+        embKey: "bge-m3",
+        rerankerKey: "bge-v2-m3",
+        threshold: 0.83,
+        llmBackend: "mock",
+        ollamaModel: "hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M",
+        promptVersion: "v1"
+      }
+    };
+
+    const state = {
+      mode: "student",
+      birim: "tumu",
+      birimLabel: "Tümü",
+      activePreset: "recommended",
+      embKey: "bge-m3",
+      rerankerKey: "bge-v2-m3",
+      threshold: 0.83,
+      topN: 5,
+      llmBackend: "auto",
+      ollamaModel: "hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M",
+      promptVersion: "v1",
+      lastQuery: null,
+      attachment: null,
+      abortCtrl: null,
+      health: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    const ICON_EXT   = `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>`;
+    const ICON_DOC   = `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`;
+    const ICON_LINK  = `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`;
+    const ICON_COPY  = `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+    const ICON_CHK   = `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+    const ICON_RERUN = `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>`;
+    const ICON_INFO  = `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`;
+
+    function showToast(msg, type = "info") {
+      const stack = $("toastStack");
+      if (!stack) return;
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(6px)";
+        el.style.transition = "opacity 0.18s ease, transform 0.18s ease";
+        setTimeout(() => el.remove(), 200);
+      }, 2800);
+    }
+
+    // "Madde /" gibi bozuk/boş madde etiketlerini ele (rakam içermeyen madde etiketi gösterilmez)
+    function cleanMadde(m) { const s = String(m || "").trim(); return /\d/.test(s) ? s : ""; }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Belge görüntüleyici için güvenli mini Markdown (başlık, liste, kalın, tablo, ayraç, MADDE rozeti)
+    function docMdToHtml(src) {
+      const lines = String(src || "").replace(/\r/g, "").split("\n");
+      const inl = (s) => escapeHtml(s)
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/^(MADDE\s+\d+\s*[–—-]?)/, '<span class="madde-tag">$1</span>');
+      let out = "", para = [], rows = [], listType = null;
+      const flushP = () => { if (para.length) { out += `<p>${para.map(inl).join("<br>")}</p>`; para = []; } };
+      const flushL = () => { if (listType) { out += `</${listType}>`; listType = null; } };
+      const flushT = () => {
+        if (!rows.length) return;
+        const cells = (r) => r.replace(/^\||\|$/g, "").split("|").map((x) => x.trim());
+        const body = rows.filter((r) => !/^\|?\s*:?-{3,}/.test(r));
+        const head = cells(body[0] || "");
+        const hasHead = head.some(Boolean);
+        out += '<div class="doc-table-wrap"><table>' + (hasHead ? `<thead><tr>${head.map((h) => `<th>${inl(h)}</th>`).join("")}</tr></thead>` : "") +
+          "<tbody>" + body.slice(1).map((r) => `<tr>${cells(r).map((x) => `<td>${inl(x)}</td>`).join("")}</tr>`).join("") + "</tbody></table></div>";
+        rows = [];
+      };
+      for (const raw of lines) {
+        const l = raw.trim();
+        if (l.startsWith("|")) { flushP(); flushL(); rows.push(l); continue; }
+        flushT();
+        if (!l) { flushP(); flushL(); continue; }
+        if (/^[-_]{3,}$/.test(l)) { flushP(); flushL(); out += "<hr>"; continue; }
+        if (/^#{1,4}\s+/.test(l)) {
+          flushP(); flushL();
+          const lv = Math.min(l.match(/^#+/)[0].length, 4);
+          out += `<h${lv + 1} class="doc-h">${inl(l.replace(/^#+\s+/, ""))}</h${lv + 1}>`;
+          continue;
+        }
+        const ulM = l.match(/^[-•*]\s+(.*)$/);
+        const olM = l.match(/^\d+[.)]\s+(.*)$/);
+        if (ulM) {
+          flushP();
+          if (listType !== "ul") { flushL(); out += "<ul>"; listType = "ul"; }
+          out += `<li>${inl(ulM[1])}</li>`;
+        } else if (olM) {
+          flushP();
+          if (listType !== "ol") { flushL(); out += "<ol>"; listType = "ol"; }
+          out += `<li>${inl(olM[1])}</li>`;
+        } else {
+          flushL();
+          para.push(l);
+        }
+      }
+      flushP(); flushL(); flushT();
+      return out;
+    }
+
+    function formatInline(escapedLine, msgId, byNum) {
+      // **kalın** ve `kod`
+      let out = escapedLine
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>");
+      out = out.replace(/\[Mock Modu?\]/g, '<span class="mock-badge">MOCK</span>');
+      // Güvenli https?:// otomatik tıklanabilir link
+      out = out.replace(/(https?:\/\/[^\s<>"')]+)/g, (rawUrl) => {
+        const cleanUrl = rawUrl.replace(/[.,;:!?]+$/, "");
+        const trailing = rawUrl.slice(cleanUrl.length);
+        return `<a href="${cleanUrl}" target="_blank" rel="noopener">${cleanUrl}</a>${trailing}`;
+      });
+      // [1, 2] birleşik atıfları -> [1][2]
+      out = out.replace(/\[(\d+(?:\s*,\s*\d+)+)\]/g, (_, grp) =>
+        grp.split(",").map((x) => `[${x.trim()}]`).join("")
+      );
+      // [n] -> etkileşimli atıf rozeti
+      out = out.replace(/\s*\[(\d+)\]/g, (_, n) => {
+        const c = byNum.get(String(n));
+        const tip = c ? `${c.baslik}${cleanMadde(c.madde) ? " · " + cleanMadde(c.madde) : ""}` : `Kaynak ${n}`;
+        return `<button type="button" class="cite-btn" data-msg="${msgId}" data-cite="${n}" data-tip="${escapeHtml(tip)}">${n}</button>`;
+      });
+      return out;
+    }
+
+    function formatAnswerHtml(rawText, msgId, sources = [], streaming = false) {
+      const escaped = escapeHtml(rawText || "");
+      const byNum = new Map((sources || []).map((s) => [String(s.sira), s]));
+      const lines = escaped.split("\n");
+      const htmlParts = [];
+      let listType = null; // "ul" | "ol" | null
+      let paraBuf = [];
+      let tableRows = [];
+
+      const flushPara = () => {
+        if (paraBuf.length) {
+          htmlParts.push(`<p>${paraBuf.map((l) => formatInline(l, msgId, byNum)).join("<br>")}</p>`);
+          paraBuf = [];
+        }
+      };
+      const flushList = () => {
+        if (listType) {
+          htmlParts.push(`</${listType}>`);
+          listType = null;
+        }
+      };
+      const flushTable = () => {
+        if (!tableRows.length) return;
+        const cells = (r) => r.replace(/^\||\|$/g, "").split("|").map((x) => x.trim());
+        const body = tableRows.filter((r) => !/^\|?\s*:?-{3,}/.test(r));
+        const head = cells(body[0] || "");
+        const hasHead = head.some(Boolean);
+        htmlParts.push(
+          '<div class="md-table-wrap"><table>' +
+          (hasHead ? `<thead><tr>${head.map((h) => `<th>${formatInline(h, msgId, byNum)}</th>`).join("")}</tr></thead>` : "") +
+          "<tbody>" +
+          body.slice(1).map((r) => `<tr>${cells(r).map((x) => `<td>${formatInline(x, msgId, byNum)}</td>`).join("")}</tr>`).join("") +
+          "</tbody></table></div>"
+        );
+        tableRows = [];
+      };
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (line.startsWith("|")) {
+          flushPara();
+          flushList();
+          tableRows.push(line);
+          continue;
+        }
+        flushTable();
+        if (!line) {
+          flushPara();
+          flushList();
+          continue;
+        }
+        const hMatch = line.match(/^#{2,4}\s+(.*)$/);
+        if (hMatch) {
+          flushPara();
+          flushList();
+          htmlParts.push(`<h4>${formatInline(hMatch[1], msgId, byNum)}</h4>`);
+          continue;
+        }
+        const ulMatch = line.match(/^[-•*]\s+(.*)$/);
+        const olMatch = line.match(/^\d+[.)]\s+(.*)$/);
+        if (ulMatch) {
+          flushPara();
+          if (listType !== "ul") {
+            flushList();
+            htmlParts.push("<ul>");
+            listType = "ul";
+          }
+          htmlParts.push(`<li>${formatInline(ulMatch[1], msgId, byNum)}</li>`);
+        } else if (olMatch) {
+          flushPara();
+          if (listType !== "ol") {
+            flushList();
+            htmlParts.push("<ol>");
+            listType = "ol";
+          }
+          htmlParts.push(`<li>${formatInline(olMatch[1], msgId, byNum)}</li>`);
+        } else {
+          flushList();
+          paraBuf.push(line);
+        }
+      }
+      flushPara();
+      flushList();
+      flushTable();
+      let html = htmlParts.join("");
+      if (streaming && html) {
+        html = html.replace(/(<\/(?:p|li|h4)>)$/, '<span class="streaming-cursor" aria-hidden="true"></span>$1');
+      }
+      return html;
+    }
+
+    function setTheme(theme) {
+      const next = theme === "light" ? "light" : "dark";
+      if (next === "light") document.documentElement.dataset.theme = "light";
+      else delete document.documentElement.dataset.theme;
+      $("themeIconSun").style.display = next === "light" ? "none" : "block";
+      $("themeIconMoon").style.display = next === "light" ? "block" : "none";
+      $("themeLabel").textContent = next === "light" ? "Koyu" : "Açık";
+      $("btnThemeToggle").title = next === "light" ? "Koyu temaya geç" : "Açık temaya geç";
+      try { localStorage.setItem("ytu_theme", next); } catch (_) {}
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      document.body.classList.toggle("mode-rnd", mode === "rnd");
+      document.body.classList.toggle("mode-student", mode === "student");
+      $("btnStudentMode").classList.toggle("active", mode === "student");
+      $("btnRndMode").classList.toggle("active", mode === "rnd");
+      renderTopStatus();
+    }
+
+    function shortModelName(name) {
+      if (!name || name === "mock") return "mock";
+      if (name.toLowerCase().includes("gemma")) return "Gemma-4-E4B";
+      if (name.toLowerCase().includes("qwen")) return "Qwen3.5-4B";
+      if (name.toLowerCase().includes("ministral")) return "Ministral-3-3B";
+      return name.split("/").pop().slice(0, 24);
+    }
+
+    function renderTopStatus() {
+      const dot = $("liveDot");
+      const label = $("topStatusText");
+      const h = state.health;
+      if (!h) {
+        dot.className = "live-dot loading";
+        label.textContent = "Bağlanıyor...";
+        return;
+      }
+      if (h.durum === "degraded") {
+        dot.className = "live-dot err";
+        label.textContent = "Veri eksik";
+        return;
+      }
+      const ys = h.yukleme_durumu || {};
+      if (h.durum === "loading" || ys.yukleniyor) {
+        dot.className = "live-dot loading";
+        label.textContent = ys.mesaj || "Modeller yükleniyor...";
+        return;
+      }
+      const ollamaEmpty = h.ollama_erisilebilir && (!h.ollama_modeller || h.ollama_modeller.length === 0);
+      const hintEl = $("ollamaHint");
+      if (hintEl) hintEl.classList.toggle("visible", Boolean(ollamaEmpty));
+      const isMockFallback = h.llm_backend === "mock" && state.llmBackend === "auto" && ollamaEmpty;
+      const isMockActive = state.llmBackend === "mock" || isMockFallback || h.llm_backend === "mock";
+      dot.className = isMockActive ? "live-dot warn" : "live-dot";
+      const modelTxt = state.llmBackend === "mock"
+        ? "mock"
+        : (isMockFallback ? "mock (Ollama model yok)" : shortModelName(h.aktif_model || state.ollamaModel));
+      if (state.mode === "student") {
+        label.textContent = isMockActive ? "Hazır · Önizleme Modu" : `Hazır · ${shortModelName(h.aktif_model || state.ollamaModel)}`;
+      } else {
+        const tauTxt = state.rerankerKey === "none" ? "eşik yok" : `τ=${Number(state.threshold).toFixed(2)}`;
+        label.textContent = `${modelTxt} · ${state.embKey} · ${tauTxt}`;
+      }
+    }
+
+    async function pollHealth() {
+      try {
+        const r = await fetch(`${API_BASE}/api/health`);
+        if (r.ok) {
+          state.health = await r.json();
+          renderTopStatus();
+          if (state.health.durum === "loading") {
+            setTimeout(pollHealth, 2000);
+          }
+        }
+      } catch (_) {
+        $("liveDot").className = "live-dot err";
+        $("topStatusText").textContent = "Sunucuya ulaşılamıyor";
+      }
+    }
+
+    async function loadOptions() {
+      try {
+        const r = await fetch(`${API_BASE}/api/options`);
+        if (!r.ok) return;
+        const opt = await r.json();
+        if (opt.reranker_esikleri) {
+          Object.assign(RERANKER_THRESHOLDS, opt.reranker_esikleri);
+        }
+        // Hazır embedding indekslerini işaretle
+        if (Array.isArray(opt.hazir_embedding_modelleri)) {
+          const readyEmb = new Set(opt.hazir_embedding_modelleri);
+          Array.from($("selEmb").options).forEach((o) => {
+            const base = o.textContent.replace(/\s*\(İndeks yok\)$/, "");
+            if (!readyEmb.has(o.value)) {
+              o.textContent = `${base} (İndeks yok)`;
+            } else {
+              o.textContent = base;
+            }
+          });
+        }
+        // Sistemde kurulu Ollama modellerini işaretle ve ekstra modelleri ekle
+        const selLlm = $("selLlmModel");
+        const installedSet = new Set(opt.ollama_kurulu_modeller || []);
+        const existing = new Set(Array.from(selLlm.options).map((o) => o.value));
+        Array.from(selLlm.options).forEach((o) => {
+          const base = o.textContent.replace(/^✓\s*/, "");
+          o.textContent = installedSet.has(o.value) ? `✓ ${base}` : base;
+        });
+        for (const m of installedSet) {
+          if (!existing.has(m)) {
+            const o = document.createElement("option");
+            o.value = m;
+            o.textContent = `✓ ${m} (Kurulu)`;
+            selLlm.appendChild(o);
+            existing.add(m);
+          }
+        }
+        if (opt.varsayilanlar) {
+          const v = opt.varsayilanlar;
+          if (v.emb_key) $("selEmb").value = v.emb_key;
+          if (v.reranker_key) $("selReranker").value = v.reranker_key;
+          if (v.top_n) $("inpTopN").value = String(v.top_n);
+          if (v.llm_backend) $("selBackend").value = v.llm_backend;
+          if (v.ollama_model && existing.has(v.ollama_model)) $("selLlmModel").value = v.ollama_model;
+          if (v.prompt_version) $("selPromptVer").value = v.prompt_version;
+          configureThresholdSlider(v.reranker_key || "bge-v2-m3", v.threshold);
+        }
+        syncControls(false);
+      } catch (_) {}
+    }
+
+    function configureThresholdSlider(rrKey, explicitVal = null) {
+      const rng = $("rngThreshold");
+      const fld = $("thresholdField");
+      if (rrKey === "none") {
+        fld.style.opacity = "0.45";
+        rng.disabled = true;
+        $("valThreshold").textContent = "Kapalı";
+        state.threshold = null;
+        return;
+      }
+      fld.style.opacity = "1";
+      rng.disabled = false;
+      const isQwen = rrKey === "qwen3-0.6b";
+      rng.min = isQwen ? "-5" : "0";
+      rng.max = isQwen ? "12" : "1";
+      rng.step = isQwen ? "0.1" : "0.01";
+      const val = explicitVal !== null && explicitVal !== undefined
+        ? Number(explicitVal)
+        : (RERANKER_THRESHOLDS[rrKey] ?? 0.83);
+      rng.value = String(val);
+      $("valThreshold").textContent = val.toFixed(2);
+      state.threshold = val;
+    }
+
+    function clearPresetActive() {
+      state.activePreset = null;
+      document.querySelectorAll("#presetGrid .preset-btn").forEach((b) => b.classList.remove("active"));
+    }
+
+    function applyPreset(name) {
+      const p = PRESETS[name];
+      if (!p) return;
+      state.activePreset = name;
+      $("selEmb").value = p.embKey;
+      $("selReranker").value = p.rerankerKey;
+      configureThresholdSlider(p.rerankerKey, p.threshold);
+      $("selBackend").value = p.llmBackend;
+      $("selLlmModel").value = p.ollamaModel;
+      $("selPromptVer").value = p.promptVersion;
+      document.querySelectorAll("#presetGrid .preset-btn").forEach((b) => b.classList.toggle("active", b.dataset.preset === name));
+      syncControls(false);
+    }
+
+    function syncControls(clearPreset = true) {
+      if (clearPreset) clearPresetActive();
+      state.embKey = $("selEmb").value;
+      state.rerankerKey = $("selReranker").value;
+      if (state.rerankerKey !== "none") {
+        state.threshold = parseFloat($("rngThreshold").value);
+        $("valThreshold").textContent = state.threshold.toFixed(2);
+      } else {
+        state.threshold = null;
+        $("valThreshold").textContent = "Kapalı";
+      }
+      state.topN = Math.max(1, Math.min(10, parseInt($("inpTopN").value || "5", 10)));
+      state.llmBackend = $("selBackend").value;
+      state.ollamaModel = $("selLlmModel").value;
+      state.promptVersion = $("selPromptVer").value;
+      const pullTxt = $("ollamaPullCmdText");
+      if (pullTxt && state.ollamaModel) {
+        pullTxt.textContent = `ollama pull ${state.ollamaModel}`;
+      }
+      renderTopStatus();
+    }
+
+    function updateSendBtnState() {
+      const btn = $("btnSend");
+      if (state.abortCtrl) {
+        btn.disabled = false;
+        return;
+      }
+      btn.disabled = $("chatInput").value.trim().length === 0;
+    }
+
+    function setStreamingUi(isStreaming) {
+      const btn = $("btnSend");
+      btn.classList.toggle("streaming", isStreaming);
+      btn.setAttribute("aria-label", isStreaming ? "Durdur" : "Gönder");
+      btn.title = isStreaming ? "Yanıt üretimini durdur" : "Gönder";
+      $("sendIconArrow").style.display = isStreaming ? "none" : "block";
+      $("sendIconStop").style.display = isStreaming ? "block" : "none";
+      updateSendBtnState();
+    }
+
+    function scrollBottom(force = false) {
+      const area = $("scrollArea");
+      const nearBottom = area.scrollHeight - area.scrollTop - area.clientHeight < 140;
+      if (force || nearBottom) {
+        area.scrollTop = area.scrollHeight;
+      }
+      updateScrollDownBtn();
+    }
+
+    function updateScrollDownBtn() {
+      const area = $("scrollArea");
+      const btn = $("btnScrollDown");
+      if (!btn) return;
+      const dist = area.scrollHeight - area.scrollTop - area.clientHeight;
+      btn.classList.toggle("visible", dist > 180);
+    }
+
+    function createTurnElement(queryText, pdfName) {
+      const empty = $("emptyState");
+      if (empty) empty.style.display = "none";
+
+      const turn = document.createElement("div");
+      turn.className = "turn";
+
+      const qDiv = document.createElement("div");
+      qDiv.className = "user-query";
+      qDiv.textContent = pdfName ? `[PDF: ${pdfName}] ${queryText}` : queryText;
+      turn.appendChild(qDiv);
+
+      const entry = document.createElement("div");
+      entry.className = "assistant-entry";
+      entry.innerHTML = `
+        <div class="assistant-head">
+          <div class="assistant-head-left">
+            <span class="assistant-mark">YTÜ</span>
+            <span>Mevzuat Asistanı</span>
+          </div>
+        </div>
+        <div class="thinking-wrap">
+          <div class="thinking"><span class="pulse-ring"></span><span class="thinking-text">Belgeler taranıyor...</span></div>
+          <div class="thinking-skel" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+      `;
+      turn.appendChild(entry);
+      $("thread").appendChild(turn);
+      scrollBottom(true);
+      return entry;
+    }
+
+    function renderSourceCard(c, cited, secondary, msgId) {
+      const isLocalDoc = c.belge_id && !c.belge_id.startsWith("pdf-");
+      const hrefAttr = isLocalDoc ? "#" : (c.url || "#");
+      const dataDoc = isLocalDoc ? `data-doc-id="${escapeHtml(c.belge_id)}" data-chunk-id="${escapeHtml(c.chunk_id || "")}"` : "";
+      const targetAttr = isLocalDoc ? "" : `target="_blank" rel="noopener"`;
+      return `
+        <a class="src-card ${cited ? "cited" : ""} ${secondary ? "secondary" : ""}" href="${escapeHtml(hrefAttr)}" ${targetAttr} ${dataDoc} id="${msgId}-src-${c.sira}">
+          <div class="src-card-top">
+            <span class="src-top-left">
+              <span class="src-num">${c.sira}</span>
+              <span class="src-unit">${escapeHtml(c.birim_adi || c.birim)}</span>
+            </span>
+            <span class="src-ext" aria-hidden="true">${ICON_EXT}</span>
+          </div>
+          <div class="src-title">${escapeHtml(c.baslik)}</div>
+          <div class="src-foot">${escapeHtml(cleanMadde(c.madde) || c.bolum || "Genel Belge")}</div>
+        </a>
+      `;
+    }
+
+    function renderFinalEntry(entry, msgId, resp) {
+      const sources = resp.kaynaklar || [];
+      const atiflar = resp.atiflar || [];
+      const links = resp.onerilen_linkler || [];
+      const hasCited = atiflar.length > 0;
+      const ordered = hasCited
+        ? [...sources.filter((c) => atiflar.includes(c.sira)), ...sources.filter((c) => !atiflar.includes(c.sira))]
+        : sources;
+      const hiddenCount = hasCited ? sources.filter((c) => !atiflar.includes(c.sira)).length : 0;
+
+      const showSources = resp.esik_gecti && sources.length && !(resp.bulunamadi && atiflar.length === 0);
+      const sourcesHtml = showSources ? `
+        <div class="sources-strip">
+          <div class="strip-label">${ICON_DOC} Kaynaklar (Yerel belge incelemek için tıklayın)</div>
+          <div class="source-row">
+            ${ordered.map((c) => renderSourceCard(c, atiflar.includes(c.sira), hasCited && !atiflar.includes(c.sira), msgId)).join("")}
+          </div>
+          ${hiddenCount ? `
+            <button type="button" class="other-sources-toggle" data-count="${hiddenCount}">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              <span>Diğer ${hiddenCount} ilgili belge</span>
+            </button>
+          ` : ""}
+        </div>
+      ` : "";
+
+      const linksHtml = links.length ? `
+        <div class="oos-box">
+          <div class="oos-note">${ICON_LINK} <span class="student-only">İlgili Resmî YTÜ Sayfaları</span><span class="rnd-only">Resmî Yönlendirme Ağacı · linkler.json</span></div>
+          <div class="link-list">
+            ${links.map((l) => `
+              <a class="link-item" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">
+                <div>
+                  <div class="link-item-title">${escapeHtml(l.baslik)}</div>
+                  <div class="link-item-path">${escapeHtml(l.yol || l.url)}</div>
+                </div>
+                <span class="link-item-go">Aç ${ICON_EXT}</span>
+              </a>
+            `).join("")}
+          </div>
+        </div>
+      ` : "";
+
+      const t = resp.telemetri || {};
+      const topSkorStr = resp.top_skor !== null && resp.top_skor !== undefined ? Number(resp.top_skor).toFixed(3) : "-";
+      const esikStr = resp.esik !== null && resp.esik !== undefined ? Number(resp.esik).toFixed(2) : "yok";
+      const gateChip = resp.ek_pdf_adi
+        ? `<span class="t-pill ok">PDF EKİ <b>${escapeHtml(t.ek_pdf_modu || "direct")}</b></span>`
+        : resp.esik_gecti
+          ? `<span class="t-pill ok">EŞİK GEÇİLDİ <b>${topSkorStr} ≥ ${esikStr}</b></span>${resp.bulunamadi ? `<span class="t-pill warn">MODEL RED (BULUNAMADI)</span>` : ""}`
+          : `<span class="t-pill warn">EŞİK ALTI <b>${topSkorStr} &lt; ${esikStr}</b></span>`;
+
+      const scoreBarPct = (skor) => {
+        const v = Number(skor);
+        if (Number.isNaN(v)) return 0;
+        if (v >= 0 && v <= 1) return Math.round(v * 100);
+        // Qwen3-Reranker logit aralığı [-5, 12] için normalize
+        return Math.max(4, Math.min(100, Math.round(((v + 5) / 17) * 100)));
+      };
+
+      const tokenPill = (t.girdi_token || t.cikti_token)
+        ? `<span class="t-pill">TOKEN <b>${t.girdi_token ?? "-"}→${t.cikti_token ?? "-"}</b></span>`
+        : "";
+      const gpuPill = (t.gpu_payi !== null && t.gpu_payi !== undefined)
+        ? `<span class="t-pill">GPU <b>%${Math.round(Number(t.gpu_payi) * 100)}</b></span>`
+        : "";
+
+      const telemetryHtml = `
+        <div class="telemetry">
+          <div class="t-row">
+            ${gateChip}
+            <span class="t-pill">MODEL <b>${escapeHtml(shortModelName(resp.model))} (${escapeHtml(t.prompt_surumu || state.promptVersion)})</b></span>
+            <span class="t-pill">ERİŞİM <b>${Math.round((t.retrieval_ms || 0) + (t.rerank_ms || 0))} ms</b></span>
+            <span class="t-pill">LLM <b>${Math.round(t.llm_ms || 0)} ms${t.token_sn ? ` · ${t.token_sn} t/s` : ""}</b></span>
+            ${tokenPill}
+            ${gpuPill}
+            <span class="t-pill">CİHAZ <b>emb:${escapeHtml(t.emb_cihaz || "cpu")} · rr:${escapeHtml(t.reranker_cihaz || "cpu")}</b></span>
+          </div>
+          ${sources.length ? `
+          <details class="t-details">
+            <summary><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg> Bağlam parçaları ve skorlar (${sources.length})</summary>
+            <table class="chunk-table">
+              <thead><tr><th>#</th><th>Chunk ID</th><th>Birim · Belge</th><th>Skor</th><th>Önizleme</th></tr></thead>
+              <tbody>
+                ${sources.map((c) => {
+                  const isLocal = c.belge_id && !c.belge_id.startsWith("pdf-");
+                  const rowAttrs = isLocal ? `data-doc-id="${escapeHtml(c.belge_id)}" data-chunk-id="${escapeHtml(c.chunk_id || "")}" title="Belgeyi incelemek için tıklayın"` : "";
+                  return `
+                  <tr ${rowAttrs}>
+                    <td><b>[${c.sira}]</b></td>
+                    <td><code>${escapeHtml(c.chunk_id)}</code></td>
+                    <td>${escapeHtml(c.birim_adi)}<br><span style="color:var(--text-muted)">${escapeHtml(c.baslik)}${cleanMadde(c.madde) ? " · " + escapeHtml(cleanMadde(c.madde)) : ""}</span></td>
+                    <td>
+                      <span style="font-family:var(--font-mono);color:var(--text-primary)">${Number(c.skor).toFixed(3)}</span>
+                      <div class="score-track"><div class="score-fill" style="width:${scoreBarPct(c.skor)}%"></div></div>
+                    </td>
+                    <td style="color:var(--text-secondary)">${escapeHtml(c.snippet || "")}</td>
+                  </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </details>` : ""}
+        </div>
+      `;
+
+      const badgeText = resp.ek_pdf_adi
+        ? `<span class="assistant-scope-tag">· Ek PDF: ${escapeHtml(resp.ek_pdf_adi)}</span>`
+        : (state.birim !== "tumu" ? `<span class="assistant-scope-tag">· Kapsam: ${escapeHtml(state.birimLabel)}</span>` : "");
+
+      const latencyLabel = resp.sure_ms ? `${(resp.sure_ms / 1000).toFixed(1)} sn` : "";
+      const scopeHintHtml = resp.kapsam_uyarisi
+        ? `<div class="scope-hint-box"><div class="scope-hint-left">${ICON_INFO}<span>${escapeHtml(resp.kapsam_uyarisi)}</span></div><button type="button" class="scope-retry-all">Tüm birimlerde ara</button></div>`
+        : "";
+
+      entry.innerHTML = `
+        <div class="assistant-head">
+          <div class="assistant-head-left">
+            <span class="assistant-mark">YTÜ</span>
+            <span>Mevzuat Asistanı</span>
+            ${badgeText}
+          </div>
+          ${latencyLabel ? `<span class="assistant-latency">${latencyLabel}</span>` : ""}
+        </div>
+        <div class="assistant-body" id="${msgId}-body">${formatAnswerHtml(resp.yanit, msgId, sources, false)}</div>
+        ${scopeHintHtml}
+        ${linksHtml}
+        ${sourcesHtml}
+        <div class="msg-actions">
+          <button type="button" class="action-btn btn-copy" data-target="${msgId}-body">${ICON_COPY} Kopyala</button>
+          <button type="button" class="action-btn action-rnd-only btn-compare-rerun">${ICON_RERUN} Bu ayarla tekrar dene</button>
+        </div>
+        ${telemetryHtml}
+      `;
+      scrollBottom();
+    }
+
+    async function sendQuery(text) {
+      const cleaned = text.trim();
+      if (!cleaned) return;
+      if (state.abortCtrl) {
+        state.abortCtrl.abort();
+      }
+      state.lastQuery = cleaned;
+      const msgId = "m-" + Date.now() + "-" + Math.floor(Math.random() * 1000);
+      const pdfName = state.attachment ? state.attachment.dosya_adi : null;
+      const entry = createTurnElement(cleaned, pdfName);
+
+      const ctrl = new AbortController();
+      state.abortCtrl = ctrl;
+      setStreamingUi(true);
+
+      const payload = {
+        soru: cleaned,
+        top_n: state.topN,
+        attachment_id: state.attachment ? state.attachment.attachment_id : null,
+        options: {
+          birim: state.birim,
+          emb_key: state.embKey,
+          reranker_key: state.rerankerKey,
+          threshold: state.rerankerKey === "none" ? null : state.threshold,
+          top_n: state.topN,
+          llm_backend: state.llmBackend,
+          ollama_model: state.ollamaModel,
+          prompt_version: state.promptVersion
+        }
+      };
+
+      let streamSources = [];
+      let streamedText = "";
+      let bodyEl = null;
+
+      try {
+        const res = await fetch(`${API_BASE}/api/chat/stream`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal: ctrl.signal
+        });
+        if (!res.ok || !res.body) {
+          const errDetail = await res.text().catch(() => `HTTP ${res.status}`);
+          throw new Error(errDetail || `API HTTP ${res.status}`);
+        }
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder("utf-8");
+        let buffer = "";
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+
+          const blocks = buffer.split("\n\n");
+          buffer = blocks.pop() || "";
+
+          for (const block of blocks) {
+            let evName = "message";
+            let dataStr = "";
+            for (const line of block.split("\n")) {
+              if (line.startsWith("event:")) evName = line.slice(6).trim();
+              else if (line.startsWith("data:")) dataStr += line.slice(5).trim();
+            }
+            if (!dataStr) continue;
+            const data = JSON.parse(dataStr);
+
+            if (evName === "status") {
+              const th = entry.querySelector(".thinking-text");
+              if (th) th.textContent = data.mesaj || "İşleniyor...";
+            } else if (evName === "sources") {
+              streamSources = data.kaynaklar || [];
+            } else if (evName === "token") {
+              if (!bodyEl) {
+                const th = entry.querySelector(".thinking-wrap") || entry.querySelector(".thinking");
+                if (th) th.remove();
+                bodyEl = document.createElement("div");
+                bodyEl.className = "assistant-body";
+                bodyEl.id = `${msgId}-body`;
+                entry.appendChild(bodyEl);
+              }
+              streamedText += data.text || "";
+              bodyEl.innerHTML = formatAnswerHtml(streamedText, msgId, streamSources, true);
+              scrollBottom();
+            } else if (evName === "done") {
+              renderFinalEntry(entry, msgId, data);
+            } else if (evName === "error") {
+              throw new Error(data.mesaj || "Bilinmeyen akış hatası");
+            }
+          }
+        }
+      } catch (err) {
+        if (err.name === "AbortError") {
+          const th = entry.querySelector(".thinking-wrap") || entry.querySelector(".thinking");
+          if (th) th.remove();
+          if (bodyEl) bodyEl.innerHTML = formatAnswerHtml(streamedText, msgId, streamSources, false);
+          const note = document.createElement("div");
+          note.className = "t-warn-msg";
+          note.textContent = "Yanıt üretimi kullanıcı tarafından durduruldu.";
+          entry.appendChild(note);
+        } else {
+          entry.innerHTML = `<div class="t-warn-msg">Yanıt alınamadı: ${escapeHtml(err.message)}</div>`;
+        }
+      } finally {
+        if (state.abortCtrl === ctrl) {
+          state.abortCtrl = null;
+          setStreamingUi(false);
+        }
+        pollHealth();
+      }
+    }
+
+    // Yerel Belge Görüntüleyici Drawer (ilgili madde/parçayı en üstte vurgular + belge içi arama)
+    let _docLastFocus = null;
+    let _docRawHtml = "";
+    let _docMatchedPlain = "";
+
+    function applyDocSearch(query) {
+      const body = $("docDrawerBody");
+      const countEl = $("docSearchCount");
+      if (!_docRawHtml) return;
+      const q = (query || "").trim();
+      if (!q) {
+        body.innerHTML = _docRawHtml;
+        countEl.textContent = "";
+        return;
+      }
+      body.innerHTML = _docRawHtml;
+      const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const re = new RegExp(`(${escapedQ})`, "gi");
+      let hits = 0;
+      const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) {
+        if (n.nodeValue && re.test(n.nodeValue)) nodes.push(n);
+      }
+      for (const node of nodes) {
+        const span = document.createElement("span");
+        span.innerHTML = escapeHtml(node.nodeValue).replace(re, (m) => {
+          hits++;
+          return `<mark>${m}</mark>`;
+        });
+        node.parentNode.replaceChild(span, node);
+      }
+      countEl.textContent = hits ? `${hits} eşleşme` : "Eşleşme yok";
+      const firstMark = body.querySelector("mark");
+      if (firstMark) firstMark.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    async function openDocumentViewer(belgeId, chunkId = null) {
+      _docLastFocus = document.activeElement;
+      _docRawHtml = "";
+      _docMatchedPlain = "";
+      const backdrop = $("docBackdrop");
+      backdrop.classList.add("open");
+      backdrop.setAttribute("aria-hidden", "false");
+      $("docDrawerTitle").textContent = "Belge yükleniyor...";
+      $("docDrawerSub").textContent = belgeId;
+      $("docDrawerActions").innerHTML = "";
+      $("docSearchInput").value = "";
+      $("docSearchCount").textContent = "";
+      $("docDrawerBody").innerHTML = `<div class="thinking-wrap"><div class="thinking"><span class="pulse-ring"></span><span>Belge yükleniyor...</span></div><div class="thinking-skel" aria-hidden="true"><i></i><i></i><i></i></div></div>`;
+      $("btnCloseDoc").focus();
+
+      try {
+        const r = await fetch(`${API_BASE}/api/documents/${encodeURIComponent(belgeId)}`);
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const doc = await r.json();
+        $("docDrawerTitle").textContent = doc.baslik;
+        $("docDrawerSub").textContent = `${doc.birim_adi} · ${doc.parca_sayisi} parça`;
+
+        const matched = chunkId ? (doc.parcalar || []).find((p) => p.chunk_id === chunkId) : null;
+        _docMatchedPlain = matched ? matched.metin : (doc.metin || "");
+
+        const actions = [];
+        if (doc.ham_dosya_mevcut && doc.ham_dosya_url) {
+          actions.push(`<a class="ghost-btn" href="${escapeHtml(doc.ham_dosya_url)}" target="_blank" rel="noopener">Ham Dosyayı / PDF'i Aç ${ICON_EXT}</a>`);
+        }
+        const extUrl = doc.kaynak_url || doc.sayfa_url;
+        if (extUrl) {
+          actions.push(`<a class="ghost-btn" href="${escapeHtml(extUrl)}" target="_blank" rel="noopener">Resmî Web Sayfası ${ICON_EXT}</a>`);
+        }
+        if (_docMatchedPlain) {
+          actions.push(`<button type="button" class="ghost-btn" id="btnCopyDocQuote">${ICON_COPY} ${matched ? "Alıntıyı kopyala" : "Metni kopyala"}</button>`);
+        }
+        $("docDrawerActions").innerHTML = actions.join("");
+
+        const copyQuoteBtn = $("btnCopyDocQuote");
+        if (copyQuoteBtn) {
+          copyQuoteBtn.addEventListener("click", () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(_docMatchedPlain).catch(() => {});
+            }
+            showToast(matched ? "İlgili madde alıntısı kopyalandı." : "Belge metni kopyalandı.", "ok");
+          });
+        }
+
+        if (matched) {
+          const lbl = [matched.bolum, cleanMadde(matched.madde)].filter(Boolean).join(" › ") || matched.chunk_id;
+          _docRawHtml = `
+            <div class="doc-highlight-box">
+              <div class="doc-highlight-label">Atıf Yapılan İlgili Parça · ${escapeHtml(lbl)}</div>
+              <div class="doc-md">${docMdToHtml(matched.metin)}</div>
+            </div>
+            <div class="doc-full-label">Tam Belge Metni</div>
+            <div class="doc-md doc-full-text">${docMdToHtml(doc.metin || "")}</div>
+          `;
+        } else {
+          _docRawHtml = `<div class="doc-md">${docMdToHtml(doc.metin || "Belge metni bulunamadı.")}</div>`;
+        }
+        $("docDrawerBody").innerHTML = _docRawHtml;
+      } catch (err) {
+        $("docDrawerTitle").textContent = "Belge açılamadı";
+        $("docDrawerBody").innerHTML = `<div class="t-warn-msg">${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    function closeDocumentViewer() {
+      const backdrop = $("docBackdrop");
+      if (!backdrop.classList.contains("open")) return;
+      backdrop.classList.remove("open");
+      backdrop.setAttribute("aria-hidden", "true");
+      if (_docLastFocus && typeof _docLastFocus.focus === "function") {
+        _docLastFocus.focus();
+      }
+    }
+
+    // İsteğe Bağlı Geçici PDF Eki
+    function renderPdfChip() {
+      const bar = $("pdfChipBar");
+      if (!state.attachment) {
+        bar.classList.remove("visible");
+        $("chatInput").placeholder = "YTÜ yönetmelikleri, ders kaydı, staj, proje veya Erasmus+ hakkında sorun...";
+        return;
+      }
+      const a = state.attachment;
+      const modeTxt = a.mod === "direct" ? "Tam metin" : "Akıllı bölüm seçimi";
+      $("pdfChipName").textContent = a.dosya_adi;
+      $("pdfChipSub").textContent = `${a.sayfa_sayisi} sayfa · ${modeTxt}` + (a.uyari ? ` · Uyarı: ${a.uyari}` : "");
+      bar.classList.add("visible");
+      $("chatInput").placeholder = `"${a.dosya_adi}" hakkında bir soru sorun...`;
+    }
+
+    async function handlePdfUpload(file) {
+      if (!file) return;
+      const btn = $("btnAttachPdf");
+      btn.disabled = true;
+      btn.querySelector("span").textContent = "Yükleniyor...";
+      try {
+        const fd = new FormData();
+        fd.append("file", file);
+        const r = await fetch(`${API_BASE}/api/attachments/pdf`, { method: "POST", body: fd });
+        const data = await r.json();
+        if (!r.ok) throw new Error(data.detail || `HTTP ${r.status}`);
+        state.attachment = data;
+        renderPdfChip();
+        showToast(data.uyari ? `PDF yüklendi (uyarı var)` : `"${data.dosya_adi}" eklendi (${data.sayfa_sayisi} sayfa).`, data.uyari ? "warn" : "ok");
+      } catch (err) {
+        showToast(`PDF yüklenemedi: ${err.message}`, "err");
+      } finally {
+        btn.disabled = false;
+        btn.querySelector("span").textContent = "PDF Ekle";
+        $("inpPdfFile").value = "";
+      }
+    }
+
+    async function removePdfAttachment() {
+      if (state.attachment) {
+        const id = state.attachment.attachment_id;
+        state.attachment = null;
+        renderPdfChip();
+        fetch(`${API_BASE}/api/attachments/${encodeURIComponent(id)}`, { method: "DELETE" }).catch(() => {});
+      }
+    }
+
+    // Olay Dinleyicileri
+    $("btnStudentMode").addEventListener("click", () => {
+      document.body.classList.remove("inspector-open");
+      setMode("student");
+    });
+    $("btnRndMode").addEventListener("click", () => setMode("rnd"));
+    $("btnToggleInspector").addEventListener("click", () => document.body.classList.toggle("inspector-open"));
+    $("btnCloseDoc").addEventListener("click", closeDocumentViewer);
+    $("docBackdrop").addEventListener("click", (e) => { if (e.target === $("docBackdrop")) closeDocumentViewer(); });
+    $("docSearchInput").addEventListener("input", (e) => applyDocSearch(e.target.value));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeDocumentViewer();
+        document.body.classList.remove("inspector-open");
+      }
+    });
+    $("scrollArea").addEventListener("scroll", updateScrollDownBtn);
+    $("btnScrollDown").addEventListener("click", () => scrollBottom(true));
+    $("btnCopyPullCmd").addEventListener("click", () => {
+      const cmd = $("btnCopyPullCmd").innerText.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cmd).catch(() => {});
+      }
+      showToast("Ollama indirme komutu kopyalandı.", "ok");
+    });
+
+    $("btnAttachPdf").addEventListener("click", () => $("inpPdfFile").click());
+    $("inpPdfFile").addEventListener("change", (e) => handlePdfUpload(e.target.files[0]));
+    $("btnRemovePdf").addEventListener("click", removePdfAttachment);
+
+    $("btnClearChat").addEventListener("click", () => {
+      if (state.abortCtrl) state.abortCtrl.abort();
+      const thread = $("thread");
+      const empty = $("emptyState");
+      thread.innerHTML = "";
+      empty.style.display = "flex";
+      thread.appendChild(empty);
+      state.lastQuery = null;
+    });
+
+    document.querySelectorAll(".prompt-card").forEach((card) => {
+      card.addEventListener("click", () => sendQuery(SAMPLE_QUESTIONS[card.dataset.key] || ""));
+    });
+
+    document.querySelectorAll("#scopePills .scope-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#scopePills .scope-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.birim = chip.dataset.scope;
+        state.birimLabel = chip.dataset.label || chip.textContent;
+      });
+    });
+
+    $("btnSend").addEventListener("click", () => {
+      if (state.abortCtrl) {
+        state.abortCtrl.abort();
+        return;
+      }
+      const inp = $("chatInput");
+      const val = inp.value;
+      inp.value = "";
+      inp.style.height = "auto";
+      sendQuery(val);
+    });
+
+    $("chatInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        if (!state.abortCtrl) $("btnSend").click();
+      }
+    });
+
+    $("chatInput").addEventListener("input", function () {
+      this.style.height = "auto";
+      this.style.height = Math.min(this.scrollHeight, 140) + "px";
+      updateSendBtnState();
+    });
+
+    $("thread").addEventListener("click", (e) => {
+      const docTrigger = e.target.closest("a.src-card[data-doc-id], tr[data-doc-id]");
+      if (docTrigger) {
+        e.preventDefault();
+        openDocumentViewer(docTrigger.dataset.docId, docTrigger.dataset.chunkId || null);
+        return;
+      }
+
+      const toggleBtn = e.target.closest(".other-sources-toggle");
+      if (toggleBtn) {
+        const strip = toggleBtn.closest(".sources-strip");
+        if (!strip) return;
+        const expanded = strip.classList.toggle("expanded");
+        const cnt = toggleBtn.dataset.count;
+        toggleBtn.querySelector("span").textContent = expanded ? "Diğer belgeleri gizle" : `Diğer ${cnt} ilgili belge`;
+        return;
+      }
+
+      const citeBtn = e.target.closest(".cite-btn");
+      if (citeBtn) {
+        const card = document.getElementById(`${citeBtn.dataset.msg}-src-${citeBtn.dataset.cite}`);
+        if (!card) return;
+        const strip = card.closest(".sources-strip");
+        if (strip && card.classList.contains("secondary") && !strip.classList.contains("expanded")) {
+          strip.classList.add("expanded");
+          const tb = strip.querySelector(".other-sources-toggle span");
+          if (tb) tb.textContent = "Diğer belgeleri gizle";
+        }
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        card.classList.remove("flash");
+        void card.offsetWidth;
+        card.classList.add("flash");
+        setTimeout(() => card.classList.remove("flash"), 1400);
+        return;
+      }
+
+      const copyBtn = e.target.closest(".btn-copy");
+      if (copyBtn) {
+        const bodyEl = document.getElementById(copyBtn.dataset.target);
+        if (!bodyEl) return;
+        const plain = bodyEl.innerText.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(plain).catch(() => {});
+        }
+        copyBtn.classList.add("copied");
+        copyBtn.innerHTML = `${ICON_CHK} Kopyalandı`;
+        setTimeout(() => {
+          copyBtn.classList.remove("copied");
+          copyBtn.innerHTML = `${ICON_COPY} Kopyala`;
+        }, 1600);
+        return;
+      }
+
+      const retryAllBtn = e.target.closest(".scope-retry-all");
+      if (retryAllBtn) {
+        document.querySelectorAll("#scopePills .scope-chip").forEach((c) => c.classList.toggle("active", c.dataset.scope === "tumu"));
+        state.birim = "tumu";
+        state.birimLabel = "Tümü";
+        sendQuery(state.lastQuery || SAMPLE_QUESTIONS["TS-003"]);
+        return;
+      }
+
+      const rerunBtn = e.target.closest(".btn-compare-rerun");
+      if (rerunBtn) {
+        syncControls(false);
+        sendQuery(state.lastQuery || SAMPLE_QUESTIONS["TS-003"]);
+      }
+    });
+
+    document.querySelectorAll("#presetGrid .preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
+    });
+
+    $("selReranker").addEventListener("change", () => {
+      configureThresholdSlider($("selReranker").value);
+      syncControls(true);
+    });
+
+    $("selLlmModel").addEventListener("change", () => {
+      const m = $("selLlmModel").value.toLowerCase();
+      if (m.includes("gemma")) $("selPromptVer").value = "v1";
+      else if (m.includes("qwen") || m.includes("ministral")) $("selPromptVer").value = "v2";
+      syncControls(true);
+    });
+
+    ["selEmb", "rngThreshold", "inpTopN", "selBackend", "selPromptVer"].forEach((id) => {
+      $(id).addEventListener("input", () => syncControls(true));
+      $(id).addEventListener("change", () => syncControls(true));
+    });
+
+    $("btnRerunLast").addEventListener("click", () => {
+      syncControls(false);
+      sendQuery(state.lastQuery || SAMPLE_QUESTIONS["TS-003"]);
+    });
+
+    $("btnResetDefaults").addEventListener("click", () => {
+      $("inpTopN").value = "5";
+      applyPreset("recommended");
+      showToast("Ayarlar varsayılanlara sıfırlandı (τ = 0.83).", "ok");
+    });
+
+    $("btnThemeToggle").addEventListener("click", () => {
+      const isLight = document.documentElement.dataset.theme === "light";
+      setTheme(isLight ? "dark" : "light");
+    });
+
+    (function init() {
+      let saved = "dark";
+      try { saved = localStorage.getItem("ytu_theme") || "dark"; } catch (_) {}
+      setTheme(saved);
+      syncControls(false);
+      updateSendBtnState();
+      loadOptions();
+      pollHealth();
+    })();
+  </script>
+</body>
+</html>

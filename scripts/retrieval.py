@@ -90,10 +90,10 @@ RERANKERS = {
 }
 
 
-def load_reranker(key, max_length=1024):
+def load_reranker(key, max_length=1024, device=None):
     import torch
     from sentence_transformers import CrossEncoder
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     return CrossEncoder(RERANKERS[key], device=device, max_length=max_length,
                         model_kwargs={"torch_dtype": torch.float16} if device == "cuda" else {})
 
