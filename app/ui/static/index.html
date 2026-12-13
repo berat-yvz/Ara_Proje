@@ -313,6 +313,7 @@
       max-width: 310px;
       transition: border-color 0.2s ease, background 0.2s ease;
     }
+    body.mode-student .status-pill.is-idle { display: none; }
     body.mode-student .status-pill { max-width: 240px; }
     .ghost-btn.inspector-toggle-btn { display: none; }
     .live-dot {
@@ -977,9 +978,11 @@
     }
     @keyframes caretBlink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
     .assistant-latency {
+      display: none;
       font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);
       font-variant-numeric: tabular-nums;
     }
+    body.mode-rnd .assistant-latency { display: inline; }
     .scope-hint-box {
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
       padding: 9px 12px; border-radius: 8px;
@@ -1990,10 +1993,9 @@
                   </svg>
                 </div>
               </div>
-              <div class="hero-eyebrow">Yıldız Teknik Üniversitesi · Resmî Mevzuat RAG</div>
-              <h1>YTÜ Mevzuat Asistanı</h1>
+              <h1>Öğrenci İşleri Asistanı</h1>
               <p class="empty-sub">
-                ÖİDB, Fen Bilimleri Enstitüsü, Bilgisayar Mühendisliği, Erasmus+ ve EEF resmî belgelerinden kaynak atıflı yanıtlar.
+                ÖİDB, Fen Bilimleri Enstitüsü, Bilgisayar Mühendisliği, Erasmus+ ve EEF yönetmelik ve yönergeleri.
               </p>
 
               <div class="prompt-grid">
@@ -2077,7 +2079,7 @@
                 id="chatInput"
                 class="composer-input"
                 rows="1"
-                placeholder="YTÜ yönetmelikleri, ders kaydı, staj, proje veya Erasmus+ hakkında sorun..."
+                placeholder="Yönetmelik, ders kaydı, staj veya Erasmus+ hakkında sorun..."
               ></textarea>
               <div class="composer-bar">
                 <div class="scope-pills" id="scopePills" role="group" aria-label="Birim Kapsamı">
@@ -2102,7 +2104,7 @@
               </div>
             </div>
             <div class="composer-foot">
-              Yanıtlar resmî YTÜ belgelerinden üretilir; bağlayıcı işlemler öncesi kaynak bağlantısını doğrulayın.
+              Bağlayıcı işlemler öncesi ilgili resmî belgeyi doğrulayınız.
             </div>
           </div>
         </footer>
@@ -2123,7 +2125,7 @@
       <div class="doc-drawer-actions" id="docDrawerActions"></div>
       <div class="doc-search-bar">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" id="docSearchInput" class="doc-search-input" placeholder="Belge içinde ara (ör. Madde 7, AGNO, mazeret)..." autocomplete="off">
+        <input type="search" id="docSearchInput" class="doc-search-input" placeholder="Belge içinde ara..." autocomplete="off">
         <span class="doc-search-count" id="docSearchCount"></span>
       </div>
       <div class="doc-drawer-body" id="docDrawerBody">Yükleniyor...</div>
@@ -2434,25 +2436,30 @@
     }
 
     function renderTopStatus() {
+      const pill = $("statusPill");
       const dot = $("liveDot");
       const label = $("topStatusText");
       const h = state.health;
       if (!h) {
+        pill.classList.remove("is-idle");
         dot.className = "live-dot loading";
         label.textContent = "Bağlanıyor...";
         return;
       }
       if (h.durum === "degraded") {
+        pill.classList.remove("is-idle");
         dot.className = "live-dot err";
         label.textContent = "Veri eksik";
         return;
       }
       const ys = h.yukleme_durumu || {};
       if (h.durum === "loading" || ys.yukleniyor) {
+        pill.classList.remove("is-idle");
         dot.className = "live-dot loading";
         label.textContent = ys.mesaj || "Modeller yükleniyor...";
         return;
       }
+      pill.classList.add("is-idle");
       const ollamaEmpty = h.ollama_erisilebilir && (!h.ollama_modeller || h.ollama_modeller.length === 0);
       const hintEl = $("ollamaHint");
       if (hintEl) hintEl.classList.toggle("visible", Boolean(ollamaEmpty));
@@ -2463,7 +2470,7 @@
         ? "mock"
         : (isMockFallback ? "mock (Ollama model yok)" : shortModelName(h.aktif_model || state.ollamaModel));
       if (state.mode === "student") {
-        label.textContent = isMockActive ? "Hazır · Önizleme Modu" : `Hazır · ${shortModelName(h.aktif_model || state.ollamaModel)}`;
+        label.textContent = "Hazır";
       } else {
         const tauTxt = state.rerankerKey === "none" ? "eşik yok" : `τ=${Number(state.threshold).toFixed(2)}`;
         label.textContent = `${modelTxt} · ${state.embKey} · ${tauTxt}`;
@@ -2481,6 +2488,7 @@
           }
         }
       } catch (_) {
+        $("statusPill").classList.remove("is-idle");
         $("liveDot").className = "live-dot err";
         $("topStatusText").textContent = "Sunucuya ulaşılamıyor";
       }
@@ -2656,13 +2664,10 @@
         <div class="assistant-head">
           <div class="assistant-head-left">
             <span class="assistant-mark">YTÜ</span>
-            <span>Mevzuat Asistanı</span>
+            <span>Öğrenci İşleri Asistanı</span>
           </div>
         </div>
-        <div class="thinking-wrap">
-          <div class="thinking"><span class="pulse-ring"></span><span class="thinking-text">Belgeler taranıyor...</span></div>
-          <div class="thinking-skel" aria-hidden="true"><i></i><i></i><i></i></div>
-        </div>
+        <div class="thinking"><span class="pulse-ring"></span><span class="thinking-text">Belgeler taranıyor...</span></div>
       `;
       turn.appendChild(entry);
       $("thread").appendChild(turn);
@@ -2703,7 +2708,7 @@
       const showSources = resp.esik_gecti && sources.length && !(resp.bulunamadi && atiflar.length === 0);
       const sourcesHtml = showSources ? `
         <div class="sources-strip">
-          <div class="strip-label">${ICON_DOC} Kaynaklar (Yerel belge incelemek için tıklayın)</div>
+          <div class="strip-label">${ICON_DOC} Kaynaklar</div>
           <div class="source-row">
             ${ordered.map((c) => renderSourceCard(c, atiflar.includes(c.sira), hasCited && !atiflar.includes(c.sira), msgId)).join("")}
           </div>
@@ -2808,7 +2813,7 @@
         <div class="assistant-head">
           <div class="assistant-head-left">
             <span class="assistant-mark">YTÜ</span>
-            <span>Mevzuat Asistanı</span>
+            <span>Öğrenci İşleri Asistanı</span>
             ${badgeText}
           </div>
           ${latencyLabel ? `<span class="assistant-latency">${latencyLabel}</span>` : ""}
@@ -3061,7 +3066,7 @@
       const bar = $("pdfChipBar");
       if (!state.attachment) {
         bar.classList.remove("visible");
-        $("chatInput").placeholder = "YTÜ yönetmelikleri, ders kaydı, staj, proje veya Erasmus+ hakkında sorun...";
+        $("chatInput").placeholder = "Yönetmelik, ders kaydı, staj veya Erasmus+ hakkında sorun...";
         return;
       }
       const a = state.attachment;
