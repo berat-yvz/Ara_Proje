@@ -1,0 +1,42 @@
+{
+  "baglam": "bge-m3_167",
+  "tur": "uctan_uca",
+  "calismalar": {
+    "gemma4-e4b_v1": {
+      "model": "hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M",
+      "prompt": "v1",
+      "esik": 0.83,
+      "top_n": 5,
+      "max_token": 400,
+      "num_ctx": 8192,
+      "ornekleme": {
+        "temperature": 0,
+        "top_k": 1,
+        "seed": 0,
+        "num_predict": 400,
+        "num_ctx": 8192
+      },
+      "emb_device": "cpu",
+      "limit": null,
+      "baslangic": "2026-12-12 21:46"
+    },
+    "gemma4-e4b-metin_v1": {
+      "model": "gemma4-e4b-metin:latest",
+      "prompt": "v1",
+      "esik": 0.83,
+      "top_n": 5,
+      "max_token": 400,
+      "num_ctx": 8192,
+      "ornekleme": {
+        "temperature": 0,
+        "top_k": 1,
+        "seed": 0,
+        "num_predict": 400,
+        "num_ctx": 8192
+      },
+      "emb_device": "cpu",
+      "limit": null,
+      "baslangic": "2026-12-12 22:39"
+    }
+  }
+}

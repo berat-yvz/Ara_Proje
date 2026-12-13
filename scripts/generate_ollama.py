@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEG = ROOT / "veriseti" / "degerlendirme"
 TEST_SET = DEG / "test_seti.jsonl"
 DENEY_DIR = ROOT / "deneyler"
-OLLAMA = "http://localhost:11434"
+OLLAMA = "http://127.0.0.1:11434"  # "localhost" Windows'ta önce IPv6 denediği için her istekte ~2 sn ekliyor
 NUM_CTX = 8192  # en uzun girdi ~4000 token + çıktı
 NUM_CTX_DUSUNME = 16384  # düşünme modunda çıktı (akıl yürütme + yanıt) uzun
 # Qwen3.5 düşünme modu için önerilen örnekleme; greedy decoding'de akıl yürütme bitmeden token sınırına dayanıyor.

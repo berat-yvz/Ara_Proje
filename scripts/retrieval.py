@@ -94,8 +94,11 @@ def load_reranker(key, max_length=1024, device=None):
     import torch
     from sentence_transformers import CrossEncoder
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
-    return CrossEncoder(RERANKERS[key], device=device, max_length=max_length,
-                        model_kwargs={"torch_dtype": torch.float16} if device == "cuda" else {})
+    if device == "cpu":
+        return CrossEncoder(RERANKERS[key], device=device, max_length=max_length)
+    # device_map: ağırlıklar CPU'da fp32 kopya oluşturmadan doğrudan GPU'ya yüklenir (CPU belleği ~2,7 -> 1,4 GB)
+    return CrossEncoder(RERANKERS[key], max_length=max_length,
+                        model_kwargs={"torch_dtype": torch.float16, "device_map": device})
 
 
 def rerank(model, query, cand_idx, chunks, batch_size=16, top_n=None):
@@ -144,7 +147,8 @@ class Retriever:
         self.chunks = chunks or embed.load_chunks()
         self.emb_key, self.k = emb_key, k
         self.E, _ = embed.load_embeddings(emb_key, self.chunks)
-        self.emb_model = embed.load_model(emb_key, emb_device)
+        import torch
+        self.emb_model = embed.load_model(emb_key, emb_device, cpu_dtype=torch.bfloat16)
         self.bm25 = BM25([c["embed_metin"] for c in self.chunks])
         self.reranker = load_reranker(reranker_key) if reranker_key else None
 

@@ -1,0 +1,17 @@
+{
+  "link_belgesi": 1616,
+  "sure_sn_medyan": 0.191,
+  "link_sorusu": 11,
+  "link_modulu_hit@1": 5,
+  "link_modulu_hit@3": 6,
+  "link_modulu_hit@5": 8,
+  "chunk_url_hit@1": 5,
+  "chunk_url_hit@3": 5,
+  "chunk_url_hit@5": 5,
+  "link_top_skor_medyan": {
+    "link": 0.706,
+    "bulunamadi": 0.001,
+    "kapsam_ici": 0.088
+  },
+  "auc_link_vs_bulunamadi": 0.98
+}

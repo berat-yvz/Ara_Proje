@@ -1,0 +1,54 @@
+{
+  "takip": {
+    "sohbet": 25,
+    "ham": {
+      "belge@1": 13,
+      "belge@5": 20,
+      "esik_gecti": 16
+    },
+    "birlesik": {
+      "belge@1": 13,
+      "belge@5": 19,
+      "esik_gecti": 25
+    },
+    "yeniden": {
+      "belge@1": 18,
+      "belge@5": 21,
+      "esik_gecti": 25
+    },
+    "yeniden_yedek": {
+      "belge@1": 18,
+      "belge@5": 21,
+      "esik_gecti": 25
+    }
+  },
+  "konu_degisimi": {
+    "sohbet": 5,
+    "ham": {
+      "belge@1": 5,
+      "belge@5": 5,
+      "esik_gecti": 5
+    },
+    "birlesik": {
+      "belge@1": 1,
+      "belge@5": 4,
+      "esik_gecti": 4
+    },
+    "yeniden": {
+      "belge@1": 5,
+      "belge@5": 5,
+      "esik_gecti": 4
+    },
+    "yeniden_yedek": {
+      "belge@1": 4,
+      "belge@5": 4,
+      "esik_gecti": 5
+    }
+  },
+  "yedek_arama_kullanilan": 1,
+  "yanit_kapi": {
+    "gecti": 30
+  },
+  "yeniden_yazim_sn_medyan": 0.724,
+  "ilk_token_sn_medyan": 2.146
+}
