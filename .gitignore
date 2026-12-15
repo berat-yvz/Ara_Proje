@@ -1,7 +1,12 @@
 proje_tanim_dosyalari
 build/
 __pycache__/
+*.py[cod]
+.venv/
+venv/
 .env
+.env.*
+!.env.example
 .vscode
 
 # LaTeX gecici ve derleme dosyalari

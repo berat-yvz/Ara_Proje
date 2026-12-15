@@ -90,10 +90,10 @@ RERANKERS = {
 }
 
 
-def load_reranker(key, max_length=1024):
+def load_reranker(key, max_length=1024, device=None):
     import torch
     from sentence_transformers import CrossEncoder
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     if device == "cpu":
         return CrossEncoder(RERANKERS[key], device=device, max_length=max_length)
     # device_map: ağırlıklar CPU'da fp32 kopya oluşturmadan doğrudan GPU'ya yüklenir (CPU belleği ~2,7 -> 1,4 GB)
