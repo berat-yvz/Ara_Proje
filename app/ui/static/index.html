@@ -894,6 +894,15 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    .rewrite-note {
+      align-self: flex-end;
+      max-width: 82%;
+      margin-top: -6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
     .user-query {
       align-self: flex-end;
       max-width: 82%;
@@ -1560,6 +1569,25 @@
       transition: all 0.14s ease;
     }
     .attach-btn svg { width: 13px; height: 13px; stroke: currentColor; }
+
+    /* Öğrenci modunda da görünen hızlı model seçici (AR-GE panelindeki seçiciyle senkron) */
+    .model-quick {
+      height: 30px;
+      padding: 0 24px 0 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-ghost);
+      background-image: var(--select-arrow);
+      background-repeat: no-repeat;
+      background-position: right 7px center;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      appearance: none;
+      cursor: pointer;
+    }
+    .model-quick:focus { outline: none; border-color: var(--ytu-gold-border); }
     .attach-btn:hover { border-color: var(--ytu-gold-border); color: var(--ytu-gold-text); }
     .attach-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
@@ -1872,15 +1900,15 @@
             <div class="preset-grid" id="presetGrid">
               <button type="button" class="preset-btn active" data-preset="recommended">
                 <span class="preset-name">Önerilen</span>
-                <span class="preset-sub">Gemma 4B · v1 · τ=0.83</span>
+                <span class="preset-sub">Gemma 4B · v1 · τ=0.50</span>
               </button>
               <button type="button" class="preset-btn" data-preset="qwen4b">
                 <span class="preset-name">Qwen 4B</span>
-                <span class="preset-sub">Qwen 3.5 · v2 · τ=0.83</span>
+                <span class="preset-sub">Qwen 3.5 · v2 · τ=0.50</span>
               </button>
               <button type="button" class="preset-btn" data-preset="ministral3b">
                 <span class="preset-name">Hızlı 3B</span>
-                <span class="preset-sub">Ministral · v2 · τ=0.83</span>
+                <span class="preset-sub">Ministral · v1 · τ=0.50</span>
               </button>
               <button type="button" class="preset-btn" data-preset="mock">
                 <span class="preset-name">Mock Mod</span>
@@ -1906,7 +1934,7 @@
             <div class="field">
               <div class="field-head"><span>Cross-Encoder Reranker</span></div>
               <select id="selReranker" class="ctrl-select">
-                <option value="bge-v2-m3" selected>BAAI/bge-reranker-v2-m3 (τ=0.83)</option>
+                <option value="bge-v2-m3" selected>BAAI/bge-reranker-v2-m3 (τ=0.50)</option>
                 <option value="cosmos-tr">cosmos/modernbert-tr-reranker (τ=0.97)</option>
                 <option value="qwen3-0.6b">Qwen3-Reranker-0.6B (τ=5.76)</option>
                 <option value="none">Kapalı (Reranker Yok)</option>
@@ -1920,8 +1948,8 @@
             <div class="field" id="thresholdField">
               <div class="field-head"><span>Güven Eşiği (τ)</span></div>
               <div class="slider-row">
-                <input type="range" id="rngThreshold" class="tau-slider" min="0" max="1" step="0.01" value="0.83">
-                <span class="tau-readout" id="valThreshold">0.83</span>
+                <input type="range" id="rngThreshold" class="tau-slider" min="0" max="1" step="0.01" value="0.5">
+                <span class="tau-readout" id="valThreshold">0.50</span>
               </div>
             </div>
 
@@ -1946,7 +1974,7 @@
             <div class="field">
               <div class="field-head"><span>Model</span></div>
               <select id="selLlmModel" class="ctrl-select">
-                <option value="hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M" selected>Gemma-4-E4B (Q4_K_M · Önerilen)</option>
+                <option value="gemma4-e4b-metin:latest" selected>Gemma-4-E4B metin (Q4_K_M · Önerilen)</option>
                 <option value="hf.co/unsloth/Qwen3.5-4B-GGUF:Q4_K_M">Qwen3.5-4B (Q4_K_M)</option>
                 <option value="hf.co/unsloth/Ministral-3-3B-Instruct-2512-GGUF:Q4_K_M">Ministral-3-3B (Q4_K_M · Hızlı)</option>
               </select>
@@ -1955,8 +1983,8 @@
             <div class="field">
               <div class="field-head"><span>Prompt Sürümü</span></div>
               <select id="selPromptVer" class="ctrl-select">
-                <option value="v1" selected>v1 (Gemma için önerilen)</option>
-                <option value="v2">v2 (Qwen / Ministral için önerilen)</option>
+                <option value="v1" selected>v1 (Gemma / Ministral için önerilen)</option>
+                <option value="v2">v2 (Qwen için önerilen)</option>
               </select>
             </div>
 
@@ -1975,7 +2003,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
             Son soruyu yeniden çalıştır
           </button>
-          <button type="button" class="btn-subtle" id="btnResetDefaults">Varsayılanlara sıfırla (τ = 0.83)</button>
+          <button type="button" class="btn-subtle" id="btnResetDefaults">Varsayılanlara sıfırla (τ = 0.50)</button>
         </div>
       </aside>
 
@@ -2091,6 +2119,11 @@
                   <button type="button" class="scope-chip" data-scope="erasmus" data-label="Erasmus+">Erasmus+</button>
                 </div>
                 <div class="composer-actions">
+                  <select id="selModelQuick" class="model-quick" title="Dil modeli (değiştirince ilk yanıt model yüklendiği için birkaç saniye gecikir)" aria-label="Dil modeli">
+                    <option value="gemma4-e4b-metin:latest" selected>Gemma 4 · önerilen</option>
+                    <option value="hf.co/unsloth/Qwen3.5-4B-GGUF:Q4_K_M">Qwen 3.5</option>
+                    <option value="hf.co/unsloth/Ministral-3-3B-Instruct-2512-GGUF:Q4_K_M">Ministral 3 · hızlı</option>
+                  </select>
                   <input type="file" id="inpPdfFile" accept=".pdf,application/pdf" style="display:none;">
                   <button type="button" class="attach-btn" id="btnAttachPdf" title="Sadece bu sohbette soru sormak için geçici PDF ekle">
                     <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
@@ -2145,7 +2178,7 @@
     };
 
     const RERANKER_THRESHOLDS = {
-      "bge-v2-m3": 0.83,
+      "bge-v2-m3": 0.5,
       "cosmos-tr": 0.97,
       "qwen3-0.6b": 5.76,
       "none": null
@@ -2155,15 +2188,15 @@
       recommended: {
         embKey: "bge-m3",
         rerankerKey: "bge-v2-m3",
-        threshold: 0.83,
+        threshold: 0.5,
         llmBackend: "auto",
-        ollamaModel: "hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M",
+        ollamaModel: "gemma4-e4b-metin:latest",
         promptVersion: "v1"
       },
       qwen4b: {
         embKey: "bge-m3",
         rerankerKey: "bge-v2-m3",
-        threshold: 0.83,
+        threshold: 0.5,
         llmBackend: "auto",
         ollamaModel: "hf.co/unsloth/Qwen3.5-4B-GGUF:Q4_K_M",
         promptVersion: "v2"
@@ -2171,17 +2204,17 @@
       ministral3b: {
         embKey: "bge-m3",
         rerankerKey: "bge-v2-m3",
-        threshold: 0.83,
+        threshold: 0.5,
         llmBackend: "auto",
         ollamaModel: "hf.co/unsloth/Ministral-3-3B-Instruct-2512-GGUF:Q4_K_M",
-        promptVersion: "v2"
+        promptVersion: "v1"
       },
       mock: {
         embKey: "bge-m3",
         rerankerKey: "bge-v2-m3",
-        threshold: 0.83,
+        threshold: 0.5,
         llmBackend: "mock",
-        ollamaModel: "hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M",
+        ollamaModel: "gemma4-e4b-metin:latest",
         promptVersion: "v1"
       }
     };
@@ -2193,12 +2226,13 @@
       activePreset: "recommended",
       embKey: "bge-m3",
       rerankerKey: "bge-v2-m3",
-      threshold: 0.83,
+      threshold: 0.5,
       topN: 5,
       llmBackend: "auto",
-      ollamaModel: "hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M",
+      ollamaModel: "gemma4-e4b-metin:latest",
       promptVersion: "v1",
       lastQuery: null,
+      gecmis: [],
       attachment: null,
       abortCtrl: null,
       health: null
@@ -2522,8 +2556,10 @@
           const base = o.textContent.replace(/^✓\s*/, "");
           o.textContent = installedSet.has(o.value) ? `✓ ${base}` : base;
         });
+        // Orijinal (görüntü katmanlı) Gemma GPU'ya sığmıyor; yalnızca metin modelinin kaynağı, seçilemez
+        const GIZLI_MODELLER = new Set(["hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M"]);
         for (const m of installedSet) {
-          if (!existing.has(m)) {
+          if (!existing.has(m) && !GIZLI_MODELLER.has(m)) {
             const o = document.createElement("option");
             o.value = m;
             o.textContent = `✓ ${m} (Kurulu)`;
@@ -2563,7 +2599,7 @@
       rng.step = isQwen ? "0.1" : "0.01";
       const val = explicitVal !== null && explicitVal !== undefined
         ? Number(explicitVal)
-        : (RERANKER_THRESHOLDS[rrKey] ?? 0.83);
+        : (RERANKER_THRESHOLDS[rrKey] ?? 0.5);
       rng.value = String(val);
       $("valThreshold").textContent = val.toFixed(2);
       state.threshold = val;
@@ -2603,9 +2639,14 @@
       state.llmBackend = $("selBackend").value;
       state.ollamaModel = $("selLlmModel").value;
       state.promptVersion = $("selPromptVer").value;
+      const quick = $("selModelQuick");
+      if (quick && Array.from(quick.options).some((o) => o.value === state.ollamaModel)) quick.value = state.ollamaModel;
       const pullTxt = $("ollamaPullCmdText");
       if (pullTxt && state.ollamaModel) {
-        pullTxt.textContent = `ollama pull ${state.ollamaModel}`;
+        // metin modeli indirilmez, orijinal GGUF'tan yerelde üretilir (scripts/ollama_metin_modeli.py)
+        pullTxt.textContent = state.ollamaModel === "gemma4-e4b-metin:latest"
+          ? "ollama pull hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M && python scripts/ollama_metin_modeli.py"
+          : `ollama pull ${state.ollamaModel}`;
       }
       renderTopStatus();
     }
@@ -2644,6 +2685,16 @@
       if (!btn) return;
       const dist = area.scrollHeight - area.scrollTop - area.clientHeight;
       btn.classList.toggle("visible", dist > 180);
+    }
+
+    // Takip sorusu: aramada kullanılan, geçmişe göre netleştirilmiş soru (kullanıcı sorusunun altında)
+    function showRewrite(entry, yeniSoru) {
+      const turn = entry.parentElement;
+      if (!turn || turn.querySelector(".rewrite-note")) return;
+      const note = document.createElement("div");
+      note.className = "rewrite-note";
+      note.textContent = `Aranan: ${yeniSoru}`;
+      turn.insertBefore(note, entry);
     }
 
     function createTurnElement(queryText, pdfName) {
@@ -2768,6 +2819,8 @@
             ${gateChip}
             <span class="t-pill">MODEL <b>${escapeHtml(shortModelName(resp.model))} (${escapeHtml(t.prompt_surumu || state.promptVersion)})</b></span>
             <span class="t-pill">ERİŞİM <b>${Math.round((t.retrieval_ms || 0) + (t.rerank_ms || 0))} ms</b></span>
+            ${t.yeniden_yazim_ms ? `<span class="t-pill">YENİDEN YAZIM <b>${Math.round(t.yeniden_yazim_ms)} ms</b></span>` : ""}
+            ${t.ilk_token_ms ? `<span class="t-pill">İLK TOKEN <b>${Math.round(t.ilk_token_ms)} ms</b></span>` : ""}
             <span class="t-pill">LLM <b>${Math.round(t.llm_ms || 0)} ms${t.token_sn ? ` · ${t.token_sn} t/s` : ""}</b></span>
             ${tokenPill}
             ${gpuPill}
@@ -2850,6 +2903,8 @@
         soru: cleaned,
         top_n: state.topN,
         attachment_id: state.attachment ? state.attachment.attachment_id : null,
+        // takip soruları: son 2 tur (backend soruyu bu geçmişe göre tek başına anlaşılır hale getirir)
+        gecmis: state.gecmis.slice(-2).map((t) => ({ soru: t.soru, yanit: (t.yanit || "").slice(0, 2000) })),
         options: {
           birim: state.birim,
           emb_key: state.embKey,
@@ -2903,6 +2958,8 @@
             if (evName === "status") {
               const th = entry.querySelector(".thinking-text");
               if (th) th.textContent = data.mesaj || "İşleniyor...";
+            } else if (evName === "rewrite") {
+              if (data.yeni_soru && data.yeni_soru !== data.soru) showRewrite(entry, data.yeni_soru);
             } else if (evName === "sources") {
               streamSources = data.kaynaklar || [];
             } else if (evName === "token") {
@@ -2919,6 +2976,8 @@
               scrollBottom();
             } else if (evName === "done") {
               renderFinalEntry(entry, msgId, data);
+              state.gecmis.push({ soru: data.yeni_soru || cleaned, yanit: data.yanit || "" });  // yeniden yazıldıysa o hali
+              if (state.gecmis.length > 6) state.gecmis = state.gecmis.slice(-6);
             } else if (evName === "error") {
               throw new Error(data.mesaj || "Bilinmeyen akış hatası");
             }
@@ -3147,6 +3206,7 @@
       empty.style.display = "flex";
       thread.appendChild(empty);
       state.lastQuery = null;
+      state.gecmis = [];
     });
 
     document.querySelectorAll(".prompt-card").forEach((card) => {
@@ -3265,10 +3325,16 @@
       syncControls(true);
     });
 
+    $("selModelQuick").addEventListener("change", () => {
+      $("selLlmModel").value = $("selModelQuick").value;
+      $("selLlmModel").dispatchEvent(new Event("change"));
+    });
+
     $("selLlmModel").addEventListener("change", () => {
       const m = $("selLlmModel").value.toLowerCase();
       if (m.includes("gemma")) $("selPromptVer").value = "v1";
-      else if (m.includes("qwen") || m.includes("ministral")) $("selPromptVer").value = "v2";
+      else if (m.includes("ministral")) $("selPromptVer").value = "v1";
+      else if (m.includes("qwen")) $("selPromptVer").value = "v2";
       syncControls(true);
     });
 
@@ -3285,7 +3351,7 @@
     $("btnResetDefaults").addEventListener("click", () => {
       $("inpTopN").value = "5";
       applyPreset("recommended");
-      showToast("Ayarlar varsayılanlara sıfırlandı (τ = 0.83).", "ok");
+      showToast("Ayarlar varsayılanlara sıfırlandı (τ = 0.50).", "ok");
     });
 
     $("btnThemeToggle").addEventListener("click", () => {

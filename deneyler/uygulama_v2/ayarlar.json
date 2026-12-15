@@ -1,0 +1,58 @@
+{
+  "saglik": {
+    "durum": "ok",
+    "surum": "0.1.0",
+    "yukleme_durumu": {
+      "hazir": true,
+      "yukleniyor": false,
+      "mesaj": "Hazır",
+      "son_hata": null,
+      "aktif_emb": "bge-m3",
+      "aktif_reranker": "bge-v2-m3",
+      "emb_cihaz": "cpu",
+      "reranker_cihaz": "cuda"
+    },
+    "llm_backend": "ollama",
+    "aktif_model": "gemma4-e4b-metin:latest",
+    "ollama_erisilebilir": true,
+    "ollama_modeller": [
+      "gemma4-e4b-metin:latest",
+      "hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M",
+      "hf.co/unsloth/Ministral-3-3B-Instruct-2512-GGUF:Q4_K_M",
+      "hf.co/unsloth/Qwen3.5-4B-GGUF:Q4_K_M",
+      "qwen3.5-4b-uncensored:latest",
+      "qwen3.5:4b"
+    ],
+    "emb_key": "bge-m3",
+    "reranker_key": "bge-v2-m3",
+    "threshold": 0.83,
+    "emb_cihaz": "cpu",
+    "reranker_cihaz": "cuda",
+    "offline_mode": false,
+    "dosyalar": {
+      "chunks_path": true,
+      "belgeler_path": true,
+      "links_path": true,
+      "embedding_matrix_path": true,
+      "embedding_meta_path": true
+    }
+  },
+  "varsayilanlar": {
+    "emb_key": "bge-m3",
+    "reranker_key": "bge-v2-m3",
+    "threshold": 0.83,
+    "top_n": 5,
+    "llm_backend": "auto",
+    "ollama_model": "gemma4-e4b-metin:latest",
+    "prompt_version": "v1",
+    "max_new_tokens": 400,
+    "enable_thinking": false
+  },
+  "pdf_limitleri": {
+    "max_mb": 15,
+    "butce_token": 5000,
+    "ttl_dakika": 30
+  },
+  "referans": "deneyler\\uctan_uca_v1\\gemma4-e4b-metin_v1.jsonl",
+  "tarih": "2026-12-15 20:30"
+}

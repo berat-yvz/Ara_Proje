@@ -76,14 +76,29 @@ YENIDEN_YAZ_SISTEM = (
     "Kurallar: 1) \"o, bu, orada, aynı\" gibi göndermeleri geçmişteki asıl konuyla değiştir; son soruda konunun "
     "ya da programın adı geçmiyorsa geçmişten ekle. 2) Geçmişte ya da son soruda "
     "geçmeyen bilgi ekleme; özellikle öğrencinin lisans mı lisansüstü mü olduğunu yalnızca açıkça belliyse yaz. "
-    "3) Son soru zaten tek başına anlaşılıyorsa ya da yeni bir konuya geçiyorsa hiç değiştirmeden aynen yaz. "
+    "3) Son soru zaten tek başına anlaşılıyorsa ya da yeni bir konuya geçiyorsa geçmişten bir şey ekleme. "
+    "4) Her durumda hitap, selamlaşma ve dolgu sözcüklerini çıkar; ağız ya da argo yazımı ve yazım hatalarını "
+    "düzelt, gündelik kısaltmaları açık adıyla yaz; sorunun anlamını değiştirme. "
     "Soruyu yanıtlama; yalnızca yeniden yazılmış soruyu tek satır olarak yaz.")
+
+# Geçmiş olmayan ilk soru için: yalnızca dil düzeltmesi. Gündelik ifadeler reranker skorunu düşürüyor
+# (ör. soruya eklenen tek bir hitap sözcüğü skoru 0,93'ten 0,42'ye indirdi).
+SORU_DUZELT_SISTEM = (
+    "Bir üniversite öğrenci işleri sohbet asistanı için soru düzelticisisin. Kullanıcının sorusunu, resmi "
+    "belgelerde arama yapmaya uygun, düzgün Türkçe bir soruya çevir. Kurallar: 1) Hitap, selamlaşma ve dolgu "
+    "sözcüklerini çıkar. 2) Ağız ya da argo yazımı ve yazım hatalarını düzelt; gündelik kısaltmaları ve "
+    "takma adları açık adıyla yaz. 3) Soruda geçmeyen bilgi ekleme; sorunun anlamını ve kapsamını değiştirme. "
+    "4) Soru zaten düzgünse hiç değiştirmeden aynen yaz. "
+    "Soruyu yanıtlama; yalnızca düzeltilmiş soruyu tek satır olarak yaz.")
 GECMIS_TUR = 2  # yeniden yazımda kullanılan son soru-cevap turu sayısı
 GECMIS_YANIT_KAR = 400  # geçmişteki yanıtlar kısaltılır
 
 
 def yeniden_yaz_mesajlari(soru, gecmis):
-    """gecmis: [{"soru", "yanit"}, ...] eskiden yeniye."""
+    """gecmis: [{"soru", "yanit"}, ...] eskiden yeniye. Geçmiş boşsa yalnızca dil düzeltmesi yapılır."""
+    if not gecmis:
+        return [{"role": "system", "content": SORU_DUZELT_SISTEM},
+                {"role": "user", "content": f"Soru: {soru}\n\nDüzeltilmiş soru:"}]
     satirlar = []
     for t in gecmis[-GECMIS_TUR:]:
         y = " ".join(t.get("yanit", "").split())

@@ -5,6 +5,12 @@ FastAPI tabanlı backend ve dahili web sohbet arayüzü.
 ## Hızlı Başlangıç
 
 ```bash
+# 0. Dil modelleri (bir kez): varsayılan model metin-only Gemma, orijinal GGUF'tan yerelde üretilir
+ollama pull hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M
+python scripts/ollama_metin_modeli.py            # -> gemma4-e4b-metin:latest
+ollama pull hf.co/unsloth/Qwen3.5-4B-GGUF:Q4_K_M  # isteğe bağlı
+ollama pull hf.co/unsloth/Ministral-3-3B-Instruct-2512-GGUF:Q4_K_M  # isteğe bağlı
+
 # 1. Ortamı doğrulayın (veri dosyaları, cihazlar, Ollama erişimi)
 python -m app --check
 

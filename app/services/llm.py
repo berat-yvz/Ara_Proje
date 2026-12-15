@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import json
 import logging
 import time
@@ -34,6 +35,7 @@ class LLMResult:
     gpu_payi: Optional[float] = None
     model: str = ""
     backend: str = ""
+    ilk_token_ms: Optional[float] = None  # akışta istekten ilk görünür token'a kadar
 
 
 class _ThinkStreamFilter:
@@ -86,15 +88,85 @@ class OllamaClient:
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
         self.base_url = settings.ollama_base_url
+        self._model_lock = asyncio.Lock()
+        self._yuklu_model: Optional[str] = None
+        self._http_client: Optional[httpx.AsyncClient] = None
+        self._http_loop: Any = None
+        self._durum_onbellek: tuple[float, bool, list[str]] = (0.0, False, [])
 
-    async def status_and_models(self) -> tuple[bool, list[str]]:
-        """Tek HTTP çağrısıyla Ollama erişilebilirliğini ve kurulu model listesini döner."""
+    def _http(self) -> httpx.AsyncClient:
+        """Paylaşılan HTTP istemcisi. Her çağrıda yeni AsyncClient açmak (SSL bağlamı yükleme) Windows'ta
+        istemci başına ~0,2 sn sürüyordu; istek başına 3 istemciyle ilk token ~0,5 sn gecikiyordu."""
+        loop = asyncio.get_running_loop()
+        if self._http_client is None or self._http_loop is not loop or self._http_client.is_closed:
+            self._http_client = httpx.AsyncClient(
+                timeout=httpx.Timeout(self.settings.ollama_timeout_s, connect=10.0), trust_env=False
+            )
+            self._http_loop = loop
+        return self._http_client
+
+    @contextlib.asynccontextmanager
+    async def _istemci(self) -> AsyncIterator[httpx.AsyncClient]:
+        yield self._http()
+
+    def _keep_alive(self) -> Any:
+        """Ollama sayı ("-1" -> -1) ya da birimli süre ("30m") kabul eder; birimsiz metin 400 hatası verir."""
+        ka = str(self.settings.ollama_keep_alive).strip()
         try:
-            async with httpx.AsyncClient(timeout=2.5) as client:
-                r = await client.get(f"{self.base_url}/api/tags")
+            return int(ka)
+        except ValueError:
+            return ka
+
+    async def ensure_model(self, model: str) -> None:
+        """Model değişiminde diğer modelleri VRAM'den boşaltır (6 GB kartta iki model birlikte sığmıyor;
+        keep_alive=-1 iken eski model kendiliğinden inmez). Aynı model için maliyet yok."""
+        if self._yuklu_model == model:
+            return
+        async with self._model_lock:
+            if self._yuklu_model == model:
+                return
+            try:
+                async with self._istemci() as client:
+                    r = await client.get(f"{self.base_url}/api/ps")
+                    r.raise_for_status()
+                    for m in r.json().get("models", []):
+                        ad = m.get("name") or m.get("model")
+                        if ad and ad != model:
+                            await client.post(f"{self.base_url}/api/generate", json={"model": ad, "keep_alive": 0})
+                            logger.info("Model boşaltıldı: %s", ad)
+                self._yuklu_model = model
+            except Exception:
+                logger.warning("Model boşaltma denetimi başarısız (%s)", model, exc_info=True)
+
+    async def rewrite(self, messages: list[dict[str, str]], *, model: Optional[str] = None) -> str:
+        """Takip sorusunu tek başına anlaşılır hale getiren kısa, greedy çağrı (num_predict 80, düşünme kapalı)."""
+        use_model = model or self.settings.ollama_model
+        await self.ensure_model(use_model)
+        body = self._build_body(use_model, messages, max_tokens=80, enable_thinking=False, stream=False)
+        timeout = httpx.Timeout(self.settings.ollama_timeout_s, connect=10.0)
+        async with self._istemci() as client:
+            resp = await client.post(f"{self.base_url}/api/chat", json=body)
+            if resp.status_code == 400 and "think" in resp.text:
+                body.pop("think", None)
+                resp = await client.post(f"{self.base_url}/api/chat", json=body)
+            resp.raise_for_status()
+            data = resp.json()
+        metin = (data.get("message", {}).get("content") or "").strip()
+        return " ".join(metin.split("\n")[0].split()) if metin else ""
+
+    async def status_and_models(self, max_yas_sn: float = 0.0) -> tuple[bool, list[str]]:
+        """Tek HTTP çağrısıyla Ollama erişilebilirliğini ve kurulu model listesini döner.
+        max_yas_sn > 0: o kadar yeni bir sonuç varsa tekrar sorulmaz (her sohbet isteğinde sormamak için)."""
+        t, ok, models = self._durum_onbellek
+        if max_yas_sn > 0 and ok and time.monotonic() - t < max_yas_sn:
+            return ok, models
+        try:
+            async with self._istemci() as client:
+                r = await client.get(f"{self.base_url}/api/tags", timeout=2.5)
                 if r.status_code != 200:
                     return False, []
                 models = [m.get("name", "") for m in r.json().get("models", []) if m.get("name")]
+                self._durum_onbellek = (time.monotonic(), True, models)
                 return True, models
         except Exception:
             return False, []
@@ -109,8 +181,8 @@ class OllamaClient:
 
     async def gpu_share(self, model: str) -> Optional[float]:
         try:
-            async with httpx.AsyncClient(timeout=2.5) as client:
-                r = await client.get(f"{self.base_url}/api/ps")
+            async with self._istemci() as client:
+                r = await client.get(f"{self.base_url}/api/ps", timeout=2.5)
                 r.raise_for_status()
                 for m in r.json().get("models", []):
                     if m.get("name") == model or m.get("model") == model:
@@ -141,7 +213,7 @@ class OllamaClient:
             "messages": messages,
             "stream": stream,
             "think": enable_thinking,
-            "keep_alive": self.settings.ollama_keep_alive,
+            "keep_alive": self._keep_alive(),
             "options": options,
         }
 
@@ -157,12 +229,13 @@ class OllamaClient:
         use_max = max_tokens or self.settings.max_new_tokens
         use_think = self.settings.enable_thinking if enable_thinking is None else enable_thinking
 
+        await self.ensure_model(use_model)
         body = self._build_body(
             use_model, messages, max_tokens=use_max, enable_thinking=use_think, stream=False
         )
         t0 = time.perf_counter()
         timeout = httpx.Timeout(self.settings.ollama_timeout_s, connect=10.0)
-        async with httpx.AsyncClient(timeout=timeout) as client:
+        async with self._istemci() as client:
             resp = await client.post(f"{self.base_url}/api/chat", json=body)
             if resp.status_code == 400 and "think" in resp.text and not use_think:
                 body.pop("think", None)
@@ -205,6 +278,7 @@ class OllamaClient:
         use_max = max_tokens or self.settings.max_new_tokens
         use_think = self.settings.enable_thinking if enable_thinking is None else enable_thinking
 
+        await self.ensure_model(use_model)
         body = self._build_body(
             use_model, messages, max_tokens=use_max, enable_thinking=use_think, stream=True
         )
@@ -216,8 +290,9 @@ class OllamaClient:
         prompt_tokens: Optional[int] = None
         eval_count: Optional[int] = None
         eval_ns: int = 0
+        ilk_token_ms: Optional[float] = None
 
-        async with httpx.AsyncClient(timeout=timeout) as client:
+        async with self._istemci() as client:
             for attempt in range(2):
                 async with client.stream("POST", f"{self.base_url}/api/chat", json=body) as resp:
                     if resp.status_code == 400 and attempt == 0 and not use_think:
@@ -240,6 +315,8 @@ class OllamaClient:
                             thinking_parts.append(t_piece)
                         piece = msg.get("content") or ""
                         if piece:
+                            if not raw_parts:
+                                ilk_token_ms = (time.perf_counter() - t0) * 1000.0
                             raw_parts.append(piece)
                             visible = think_filter.feed(piece)
                             if visible:
@@ -273,6 +350,7 @@ class OllamaClient:
                 gpu_payi=gpu_p,
                 model=use_model,
                 backend="ollama",
+                ilk_token_ms=round(ilk_token_ms, 1) if ilk_token_ms is not None else None,
             ),
         }
 

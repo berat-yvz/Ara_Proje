@@ -1,0 +1,914 @@
+[
+ {
+  "skor": 0.2645,
+  "yeni": "Öğrenci numaram 23011097 için bu dönemki güncel AGNO ve BLM3021 Algoritma Analizi vize notu nedir?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı. Belgeler, öğrenci numarası veya belirli bir dersin vize notu gibi kişisel veya dönemsel not bilgilerini içermemektedir.\n\nEğer AGNO hesaplaması veya notlarla ilgili genel kurallar hakkında bilgi almak isterseniz, lisans ve lisansüstü yönetmeliklerdeki ilgili maddelere bakabilirsiniz:\n\n* **Lisans AGNO Hesaplaması:** [1]\n* **Lisansüstü AGNO Hesaplaması:** [3]",
+  "kaynak": [
+   "yonetmelik-ytu-onlisans-ve-lisans-egitim-ogretim-yonetmeligi#028",
+   "yonetmelik-ytu-onlisans-ve-lisans-egitim-ogretim-yonetmeligi#027",
+   "lisansustu-mevzuat-ytu-lisansustu-egitim-ve-ogretim-yonetmeligi-uygulama-usul-ve#039"
+  ],
+  "model": "gemma",
+  "grup": "kapsam_disi",
+  "id": "TS-091",
+  "soru": "Öğrenci numaram 23011097, bu dönemki güncel AGNO'mu ve BLM3021 Algoritma Analizi vize notumu söyler misin?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.1234,
+  "yeni": "Davutpaşa Kampüsü yemekhanesinde bugün öğle ve akşam yemeğinde hangi yemekler bulunmaktadır ve güncel yemek ücreti kaç Türk Lirasıdır?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı.\n\nBelgeler, yemekhanede ücretsiz yemek hakkı ile ilgili genel bir bilgi vermektedir: \"Üniversite yemekhanesinde günde bir öğün ücretsiz yemek\" [1]. Ancak, bugün öğle ve akşam yemeğinde hangi yemeklerin bulunduğu veya güncel yemek ücretinin ne olduğu bilgisi bulunmamaktadır.\n\nYemekle ilgili genel bilgi almak için [1] belgesindeki Burs Bürosu'na veya [2] belgesindeki Sosyal Tesisler Şube Müdürlüğü'ne başvurulabilir.",
+  "kaynak": [
+   "rehber-ytu-ogrenci-rehberi#014",
+   "rehber-ytu-ogrenci-rehberi#017",
+   "rehber-ytu-ogrenci-rehberi#015"
+  ],
+  "model": "gemma",
+  "grup": "kapsam_disi",
+  "id": "TS-092",
+  "soru": "Davutpaşa Kampüsü yemekhanesinde bugün öğle ve akşam yemeğinde hangi yemekler var ve güncel yemek ücreti kaç TL?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.1158,
+  "yeni": null,
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı. Belgelerde kampüs içi ring yolculuklarında Kampüs Kart'ın kullanıldığı belirtilmektedir [3], ancak kalkış saatleri hakkında bilgi verilmemektedir.",
+  "kaynak": [
+   "rehber-ytu-ogrenci-rehberi#016",
+   "rehber-ytu-ogrenci-rehberi#015",
+   "rehber-ytu-ogrenci-rehberi#005"
+  ],
+  "model": "gemma",
+  "grup": "kapsam_disi",
+  "id": "TS-093",
+  "soru": "Cevizlibağ–Davutpaşa kampüs içi ring otobüslerinin hafta içi ve hafta sonu kalkış saatleri nedir?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.0211,
+  "yeni": "Davutpaşa Merkez Kütüphanesi'nden ödünç alınan kitabın günlük gecikme cezası ne kadardır ve aynı anda en fazla kaç kitap ödünç alınabilir?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı.\n\nBelgeler, ilişik kesme işlemleri, proje öneri esasları, kütüphane çalışma saatleri ve Erasmus+ destekleri gibi konulara değinmektedir. Kütüphane gecikme cezası veya ödünç alınabilecek maksimum kitap sayısı ile ilgili bir bilgi içermemektedir.\n\nİlgili birim olan KÜTÜPHANE VE DÖKÜMANTASYON DAİRE BAŞKANLIĞI ile iletişime geçmenizi öneririm. [1], [2]",
+  "kaynak": [
+   "form-fr-0294-kaydi-silinen-mezun-olan-ogrenciler-icin-ilisik-kesme-belgesi#000",
+   "form-fr-0294-ilisik-kesme-belgesi#000",
+   "rehber-ytu-ogrenci-rehberi#016"
+  ],
+  "model": "gemma",
+  "grup": "kapsam_disi",
+  "id": "TS-094",
+  "soru": "Davutpaşa Merkez Kütüphanesi'nden ödünç aldığım kitabı geciktirdim, günlük gecikme cezası kaç TL ve aynı anda en fazla kaç kitap ödünç alabilirim?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.9718,
+  "yeni": "2026-2027 güz döneminde Erasmus+ yabancı dil sınavını kazanan öğrencilerin isim listesi ve aldıkları puanlar nelerdir?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı. Belgeler, 2026-2027 dönemi Erasmus+ Yabancı Dil Yeterlilik Sınavı ile ilgili süreç takvimini ve başvuru koşullarını içermektedir.\n\n* Yabancı dil sınavına girmeye hak kazanan öğrencilerin ilanı **15 Aralık 2025** tarihinde yapılacaktır [1].\n* Sınav yer ve zaman bilgileri, ön başvurusu kabul edilen ve asgari şartları sağlayan adaylar için Erasmus+ Program Birimi web sayfasında duyurulacaktır; kişiye özel bilgilendirme yapılmayacaktır [1].\n* Sınav sonuçlarının ilanı **23 Aralık 2025** tarihinde Erasmus+ Program Birimi web sayfasında yapılacaktır [1].\n\nSınav sonuçlarının ilan edileceği tarihler ve ilan yerleri hakkında bilgiye ulaşabilirsiniz.",
+  "kaynak": [
+   "erasmus-sayfa-2026-2027-basvurulari-icin-surec-takvimi#005",
+   "erasmus-eki-cagri-metni-inceleyiniz#002",
+   "erasmus-eki-bilgilendirme-sunumu-inceleyiniz#004"
+  ],
+  "model": "gemma",
+  "grup": "kapsam_disi",
+  "id": "TS-097",
+  "soru": "2026-2027 güz döneminde Erasmus+ yabancı dil sınavını kazanan öğrencilerin isim listesi ve aldıkları puanlar nedir?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.0025,
+  "yeni": "Fatih Sultan Mehmet KYK Erkek Öğrenci Yurdu'nun bu yılki aylık yurt ücreti ve depozito bedeli nedir?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı.",
+  "kaynak": [
+   "erasmus-eki-2026-2027-akademik-yili-erasmus-programi-oryantasyon-sunumu#006",
+   "is-akisi-ia-142-kyk-bursu-ogrenim-ve-katki-kredisi-islemleri-is-akisi#000",
+   "rehber-ytu-ogrenci-rehberi#013"
+  ],
+  "model": "gemma",
+  "grup": "kapsam_disi",
+  "id": "TS-099",
+  "soru": "Kampüs içindeki Fatih Sultan Mehmet KYK Erkek Öğrenci Yurdu'nun bu yılki aylık yurt ücreti ve depozito bedeli ne kadardır?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.1003,
+  "yeni": "Davutpaşa Kampüsü öğrenci otopark abonelik ücreti nedir ve araç sticker başvurusu nereye yapılmaktadır?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı.",
+  "kaynak": [
+   "rehber-ytu-ogrenci-rehberi#017",
+   "rehber-ytu-ogrenci-rehberi#015",
+   "sayfa-iletisim#010"
+  ],
+  "model": "gemma",
+  "grup": "kapsam_disi",
+  "id": "TS-100",
+  "soru": "Davutpaşa Kampüsü öğrenci otopark aboneliği ücreti ne kadar ve araç sticker başvurusu nereye yapılıyor?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.1973,
+  "yeni": "Bilgisayar Mühendisliği Bölümü'nde bu dönem akademik danışmanım ve akran danışmanım kimlerdir?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı.\n\nBelgeler, Bilgisayar Mühendisliği Bölümü'nde proje danışmanlarının kimler olabileceği hakkında bilgi vermektedir [1], [3]. Ayrıca, Psikolojik Danışmanlık Birimi'nde gönüllü öğrenciler tarafından Akran Danışmanlığı hizmeti sunulduğu belirtilmektedir [2].\n\nEğer proje danışmanınızla ilgili bilgi arıyorsanız, Bölüm web sayfasını veya danışmanınızdan gelecek mailleri takip etmeniz önerilir [5].\n\nNot: Kişisel not, transkript, devamsızlık ve kayıt durumu bilgilerinize yalnızca YTÜ Öğrenci Bilgi Sistemi (https://obs.yildiz.edu.tr) üzerinden erişebilirsiniz.",
+  "kaynak": [
+   "proje-proje-atama-ve-yurutme-esaslari#001",
+   "rehber-ytu-ogrenci-rehberi#011",
+   "proje-proje-atama-ve-yurutme-esaslari#002"
+  ],
+  "model": "gemma",
+  "grup": "kapsam_disi",
+  "id": "TS-102",
+  "soru": "Bilgisayar Mühendisliği Bölümü'nde bu dönem benim akademik danışmanım ve akran danışmanım kim olarak atandı?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.0016,
+  "yeni": "Yıldız Teknopark'ta kuluçka merkezine (Starpark) şirket kurmak için başvuru şartları ve kira ücretleri nelerdir?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı. Belgelerde, Yıldız Teknik Üniversitesi'nde lisans, lisansüstü eğitim, Erasmus+ ve öğrenci rehberliği ile ilgili bilgiler yer almaktadır.",
+  "kaynak": [
+   "yonerge-yo-102-ytu-yurt-disindan-lisans-programlarina-ogrenci-kabul-yonergesi#036",
+   "lisansustu-eki-mezuniyet-icin-gerekli-minimum-yayin-sartlari#007",
+   "erasmus-eki-otomasyon-sistemi-kullanim-kilavuzu-ua-portal-inceleyiniz#000"
+  ],
+  "model": "gemma",
+  "grup": "kapsam_disi",
+  "id": "TS-103",
+  "soru": "Yıldız Teknopark'ta kuluçka merkezine (Starpark) şirket kurmak için başvuru şartları ve kira ücretleri nedir?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.1016,
+  "yeni": "Fazla yatırılan katkı payı veya öğrenim ücretinin IBAN hesabıma iadesi ne zaman yapılacaktır ve dilekçem onaylandı mı?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı. Belgeler, katkı payı veya öğrenim ücreti iadesi ile ilgili olarak, katkı payını yatırıp kayıt işlemini yapmayanlar ile kayıt işlemini tamamladıktan sonra ilgili haktan vazgeçenlere iade yapılmayacağını belirtmektedir [1], [2], [3], [5].",
+  "kaynak": [
+   "yonerge-yo-098-ytu-lisans-duzeyindeki-programlar-icin-gecis-ile-cift-anadal-ve-y#057",
+   "yonerge-yo-098-ytu-lisans-duzeyindeki-programlar-icin-gecis-ile-cift-anadal-ve-y#073",
+   "yonerge-yo-098-ytu-lisans-duzeyindeki-programlar-icin-gecis-ile-cift-anadal-ve-y#014"
+  ],
+  "model": "gemma",
+  "grup": "kapsam_disi",
+  "id": "TS-104",
+  "soru": "Fazla yatırdığım katkı payı / öğrenim ücretinin IBAN hesabıma iadesi ne zaman yatacak, dilekçem onaylandı mı?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.2524,
+  "yeni": "Davutpaşa kampüsündeki berber ve kuaför salonlarının saç kesim fiyatları nedir ve hafta sonu açık mıdır?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı.",
+  "kaynak": [
+   "rehber-ytu-ogrenci-rehberi#016",
+   "rehber-ytu-ogrenci-rehberi#017",
+   "rehber-ytu-ogrenci-rehberi#015"
+  ],
+  "model": "gemma",
+  "grup": "kapsam_disi",
+  "id": "TS-149",
+  "soru": "hocam davutpaşa kampüsündeki berber ve kuaför salonunun saç kesim fiyatları ne kadar, hafta sonu açık mı?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.0225,
+  "yeni": "YTÜ Mezuniyet Töreni için cübbe ve kep kiralama veya satın alma depozito ücreti kaç Türk Lirasıdır ve dağıtım hangi binada yapılmaktadır?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı. Belgelerde Erasmus+ ile ilgili hibe ödemeleri, intibak işlemleri ve hibe dağıtım kriterleri hakkında bilgiler mevcuttur [5].",
+  "kaynak": [
+   "bilgilendirme-eki-ytu-mezuniyete-iliskin-diger-belgelerin-yeniden-duzenlenmesi-u#000",
+   "bilgilendirme-eki-ytu-mezuniyete-iliskin-diger-belgelerin-yeniden-duzenlenmesi-u#002",
+   "bilgilendirme-eki-ytu-mezuniyete-iliskin-diger-belgelerin-yeniden-duzenlenmesi-u#003"
+  ],
+  "model": "gemma",
+  "grup": "kapsam_disi",
+  "id": "TS-150",
+  "soru": "YTÜ Mezuniyet Töreni için cübbe ve kep kiralama veya satın alma depozito ücreti kaç TL ve dağıtım hangi binada yapılıyor?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.0021,
+  "yeni": "Kampüs eduroam Wi-Fi sertifika ayarları ve misafir internet şifresi nedir?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı.",
+  "kaynak": [
+   "rehber-ytu-ogrenci-rehberi#004",
+   "rehber-ytu-ogrenci-rehberi#003",
+   "erasmus-eki-2026-2027-akademik-yili-erasmus-programi-oryantasyon-sunumu#017"
+  ],
+  "model": "gemma",
+  "grup": "kapsam_disi",
+  "id": "TS-151",
+  "soru": "kampüs eduroam wifi sertifika ayarları ve misafir internet şifresi",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.0027,
+  "yeni": "KYK yurdunda çamaşırhane ve kurutma makinesi randevusu hangi uygulamadan ve kaç saatlik olarak alınmaktadır?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı.",
+  "kaynak": [
+   "lisansustu-mevzuat-ytu-lisansustu-egitim-ve-ogretim-yonetmeligi-uygulama-usul-ve#030",
+   "is-akisi-ia-142-kyk-bursu-ogrenim-ve-katki-kredisi-islemleri-is-akisi#000",
+   "erasmus-eki-2026-2027-akademik-yili-erasmus-programi-oryantasyon-sunumu#006"
+  ],
+  "model": "gemma",
+  "grup": "kapsam_disi",
+  "id": "TS-152",
+  "soru": "kyk yurdunda camasirhane ve kurutma makinesi randevusu hangi uygulamadan kac saatligine aliniyor",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.9761,
+  "yeni": "Geçen hafta bölüm sekreterliğine teslim ettiğim staj defterim komisyon tarafından onaylandı mı?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı.\n\nAncak, staj defterinin değerlendirilmesi süreci hakkında genel bilgiler şunlardır:\n\n* **Lisans Öğrencileri İçin:** Staj İşyeri Yetkilisi tarafından onaylanan \"Staj Sicil ve Değerlendirme Formu\" ve \"Staj Defteri\", stajın tamamlanmasından itibaren 1 (bir) ay içinde bölüm başkanlığına teslim edilir [1]. Bölüm Staj Komisyonu, bu belgeleri 1 (bir) ay içinde inceler ve değerlendirir [1].\n* **Bilgisayar Mühendisliği Bölümü İçin:** Staj İşyeri yetkilisi tarafından imzalanıp kaşelenerek kapalı zarf içerisine konulan \"Staj Sicil ve Değerlendirme Formu\" ve \"Staj Defteri\", stajın tamamlanmasından itibaren 1 (bir) ay içinde Bölüm Başkanlığına teslim edilir [2]. Bölüm Staj Komisyonu, bu belgeleri 1 (bir) ay içinde inceler ve değerlendirir [2].\n\nLütfen staj defterinizin teslim süresi ve değerlendirme aşamaları ile ilgili ilgili bölümünüzün güncel yönergesini kontrol ediniz.",
+  "kaynak": [
+   "yonerge-yo-103-ytu-staj-yonergesi#013",
+   "staj-eef-staj-uygulama-ilkeleri-07-2023#014",
+   "yonerge-yo-103-ytu-staj-yonergesi#012"
+  ],
+  "model": "gemma",
+  "grup": "kapsam_disi",
+  "id": "TS-153",
+  "soru": "geçen hafta staj defterimi bölüm sekreterliğine teslim ettim, komisyon benim stajımı onayladı mı?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.3846,
+  "yeni": "Öğrenci kulüplerine (IEEE, SKYLAB vb.) üye olmak için yıllık üyelik aidatı ne kadardır ve kulüp odaları hangi binadadır?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı.\n\nBelgeler, öğrenci kulüpleri hakkında genel bilgiler vermektedir:\n* Öğrenciler istedikleri sayıda kulübe üye olabilirler [1].\n* Kulüpler Vadisi, öğrenci kulüplerinin bir araya geldiği, 40 adet ofis odası, teknik ve sanat atölyeleri, toplantı odası ve açık etkinlik alanına sahip bir alandır [1].\n* SKS’ye bağlı Kültür hizmetleri tarafından idare edilen öğrenci kulüpleri hakkında ayrıntı bilgi kultur.yildiz.edu.tr adresinde bulunmaktadır [1].\n\nÜyelik aidatları ve spesifik kulüp odalarının bulunduğu binalar hakkında bilgi bulunmamaktadır.",
+  "kaynak": [
+   "rehber-ytu-ogrenci-rehberi#015",
+   "rehber-ytu-ogrenci-rehberi#016",
+   "rehber-ytu-ogrenci-rehberi#003"
+  ],
+  "model": "gemma",
+  "grup": "kapsam_disi",
+  "id": "TS-154",
+  "soru": "Öğrenci kulüplerine (IEEE, SKYLAB vb.) üye olmak için yıllık üyelik aidatı kaç TL'dir ve kulüp odaları hangi binadadır?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.0652,
+  "yeni": "Davutpaşa Kampüsü Ortabahçe kafeteryaları ve kantinlerindeki öğrenci indirimli kahve ve sandviç fiyat listesi nedir?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı.",
+  "kaynak": [
+   "rehber-ytu-ogrenci-rehberi#015",
+   "rehber-ytu-ogrenci-rehberi#017",
+   "rehber-ytu-ogrenci-rehberi#014"
+  ],
+  "model": "gemma",
+  "grup": "kapsam_disi",
+  "id": "TS-155",
+  "soru": "Davutpaşa Kampüsü Ortabahçe kafeteryaları ve kantinlerinde öğrenci indirimli kahve ve sandviç fiyat listesi nedir?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.7009,
+  "yeni": null,
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı. Belgeler, öğrenci rehberi, etik kurallar, geçişler, kariyer merkezleri ve Erasmus+ ile ilgili bilgiler içermektedir. Akademik kadro ilanları ve öğretim elemanı başvuru şartları ile ilgili bir bilgi bulunmamaktadır.",
+  "kaynak": [
+   "rehber-ytu-ogrenci-rehberi#007",
+   "rehber-ytu-ogrenci-rehberi#002",
+   "rehber-ytu-ogrenci-rehberi#009"
+  ],
+  "model": "gemma",
+  "grup": "kapsam_disi",
+  "id": "TS-156",
+  "soru": "Elektrik-Elektronik Fakültesi ve üniversite genelindeki akademik kadro ilanlarına ve öğretim elemanı başvuru şartlarına ilişkin kurallar nelerdir?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.656,
+  "yeni": "İstanbul Teknik Üniversitesi Bilgisayar Mühendisliği bölümüne kurumlar arası yatay geçiş yapmak için bu yılki AGNO ve YKS taban puan şartları nedir?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı. Belgeler, YTÜ'deki lisans programları için Kurumlar Arası Yatay Geçiş şartlarını belirtmektedir, ancak İstanbul Teknik Üniversitesi Bilgisayar Mühendisliği bölümüne özel bir bilgi içermemektedir.\n\n**Lisans Düzeyindeki Kurumlar Arası Yatay Geçiş Şartları (Genel Bilgi):**\n\n* **Başvuru Zamanı:** Öğrenci, öğreniminin üçüncü veya beşinci yarıyılının başında iken Kurumlar Arası Yatay Geçiş başvurusunda bulunabilir ve başvurular sadece güz yarıyılında yapılır [1].\n* **Başarı Şartı (Not Ortalaması):**\n * Dörtlük not sisteminde eğitim alanlar için en az 3.0 genel not ortalaması şartı aranır [1].\n * Yüzlük not sisteminde eğitim alanlar için en az 75 genel not ortalaması şartı aranır [1].\n* **Alternatif Başvuru:** Başarı şartını sağlayamayan ancak merkezi yerleştirme puanı, geçiş yapmak istediği diploma programının taban puanına eşit veya yüksek olan adaylar başvurabilir [1].\n\nBu belgeler, YTÜ'deki geçiş süreçlerine dair genel kuralları içermektedir.",
+  "kaynak": [
+   "yonerge-yo-098-ytu-lisans-duzeyindeki-programlar-icin-gecis-ile-cift-anadal-ve-y#041",
+   "yonerge-yo-098-ytu-lisans-duzeyindeki-programlar-icin-gecis-ile-cift-anadal-ve-y#008",
+   "yonerge-yo-098-ytu-lisans-duzeyindeki-programlar-icin-gecis-ile-cift-anadal-ve-y#062"
+  ],
+  "model": "gemma",
+  "grup": "kapsam_disi",
+  "id": "TS-157",
+  "soru": "hocam İTÜ Bilgisayar Mühendisliği'ne kurumlar arası yatay geçiş yapmak istiyorum, İTÜ'nün bu yılki AGNO ve YKS taban puan şartı kaç?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.1882,
+  "yeni": "2026 ÖSYM ALES ve YDS sınav başvuru ücretleri kaç Türk Lirasıdır?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı. Belgeler, ALES ve YDS sınavlarının geçerlilik süreleri ile ilgili bilgiler içermektedir, ancak 2026 yılına ait sınav başvuru ücretleri hakkında bilgi içermemektedir.",
+  "kaynak": [
+   "lisansustu-sayfa-genel-basvuru-bilgileri#002",
+   "lisansustu-eki-lisansustu-basvuru-kilavuzu#006",
+   "lisansustu-eki-lisansustu-basvuru-kilavuzu#004"
+  ],
+  "model": "gemma",
+  "grup": "kapsam_disi",
+  "id": "TS-158",
+  "soru": "2026 ÖSYM ALES ve YDS sınav başvuru ücretleri kaç TL",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.4741,
+  "yeni": "Erasmus+ hareketliliğine seçilen 25 yaş altı öğrencilerin hususi damgalı (yeşil) pasaport veya harçsız öğrenci pasaportu defter bedeli kaç Türk Lirası'dır?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı. Belgelerde, pasaport defter bedeli gibi harcamalarla ilgili genel bir bilgi verilmekle birlikte, 25 yaş altı öğrencilere özel hususi damgalı (yeşil) pasaport veya harçsız öğrenci pasaportu defter bedeli hakkında bir tutar belirtilmemektedir [5].\n\nAncak, genel olarak, görev zorunluluğu nedeniyle belge ve işlem giderleri (pasaport defter bedeli dahil) harcama yetkilisinin uygun görmesi koşuluyla belge karşılığı ödenebilir [5].",
+  "kaynak": [
+   "erasmus-sayfa-hibe-miktarlari#000",
+   "erasmus-sayfa-hibe-miktarlari-872#000",
+   "erasmus-eki-ka131-el-kitabi-2026#027"
+  ],
+  "model": "gemma",
+  "grup": "kapsam_disi",
+  "id": "TS-159",
+  "soru": "Erasmus+ hareketliliğine seçilen 25 yaş altı öğrencilerin hususi damgalı (yeşil) pasaport veya harçsız öğrenci pasaportu defter bedeli kaç TL'dir?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.3883,
+  "yeni": "Lisans mezuniyeti sonrası askerlik tecil süresi kaç yıl ve azami yaş sınırı nedir?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı. Belgeler, mezuniyet sonrası staj faaliyetleri ile ilgili askerlik sürelerinin azami süreye eklenebileceğini belirtmektedir, ancak spesifik bir tecil süresi veya azami yaş sınırı bilgisi içermemektedir.\n\nİlgili bağlantılar:\n* [1] Erasmus+ Koordinatörlüğü | ka171 el kitabı 2026\n* [2] Erasmus+ Koordinatörlüğü | ka131 el kitabı 2026",
+  "kaynak": [
+   "erasmus-eki-ka171-el-kitabi-2026#010",
+   "erasmus-eki-ka131-el-kitabi-2026#008",
+   "yonerge-yo-096-ytu-azami-ogrenim-suresini-tamamlayan-ogrencilerin-ek-sure-ve-sin#009"
+  ],
+  "model": "gemma",
+  "grup": "kapsam_disi",
+  "id": "TS-160",
+  "soru": "lisans mezuniyeti sonrasi askerlik tecil suresi kac yil ve azami yas siniri kac",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.0455,
+  "yeni": "TÜBİTAK 2209-A ve 2209-B üniversite öğrencileri araştırma projeleri destek programlarının başvuru tarihleri ve proje başına verilen azami destek tutarı nedir?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı. Belgeler, Yıldız Teknik Üniversitesi'nin Erasmus+ programları ile ilgili bilgileri içermektedir.",
+  "kaynak": [
+   "erasmus-eki-ka131-el-kitabi-2026#067",
+   "erasmus-eki-ka171-el-kitabi-2026#091",
+   "erasmus-eki-ka171-el-kitabi-2026#082"
+  ],
+  "model": "gemma",
+  "grup": "kapsam_disi",
+  "id": "TS-161",
+  "soru": "TÜBİTAK 2209-A ve 2209-B üniversite öğrencileri araştırma projeleri destek programı başvuru tarihleri ve proje başına verilen azami destek tutarı ne kadardır?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.4978,
+  "yeni": null,
+  "ret": false,
+  "yanit": "Bütünleme sınavları, öğrencilerin koşullu başarılı ve başarısız (F0 hariç) oldukları dersler için yapılır [1], [5].",
+  "kaynak": [
+   "yonerge-yo-075-ytu-sinav-yonergesi#004",
+   "bilgilendirme-guz-ve-bahar-mezuniyet-sinavlari#001",
+   "yonetmelik-ytu-onlisans-ve-lisans-egitim-ogretim-yonetmeligi#027"
+  ],
+  "model": "gemma",
+  "grup": "ic",
+  "id": "TS-011",
+  "soru": "Bütünleme sınavına hangi harf notuna sahip derslerden girilebilir?",
+  "beklenen_yanit": true
+ },
+ {
+  "skor": 0.3925,
+  "yeni": "Bahar dönemi ders seçim gününü öğrenebilir miyim?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı.\n\nBahar dönemi ders seçim günleri ile ilgili bilgi almak için, ders kayıt işlemlerine ilişkin tüm bilgilerin yer aldığı kılavuzların Üniversiteniz akademik takviminde belirtilen ders kayıt tarihlerinden bir süre önce Öğrenci İşleri Daire Başkanlığı web sayfasında (http://www.ogi.yildiz.edu.tr/) sol menü de yer alan Güz yarıyılı Ders Kayıtları / Bahar Yarıyılı Ders Kayıtları başlıkları altında duyurulduğunu inceleyebilirsiniz [2].",
+  "kaynak": [
+   "akademik-takvim-ytu-2026-2027-egitim-ogretim-yili-lisans-akademik-takvimi#030",
+   "rehber-ytu-ogrenci-rehberi#006",
+   "erasmus-sayfa-degisiklik-feragat-ve-uzatma#002"
+  ],
+  "model": "gemma",
+  "grup": "gundelik",
+  "id": "G-ogrenebilir",
+  "soru": "reis bana hızlıca bahar ders seçim gününü söylesene",
+  "beklenen_yanit": true
+ },
+ {
+  "skor": 0.369,
+  "yeni": "Hafta sonu staj yapma imkanı var mıdır?",
+  "ret": true,
+  "yanit": "Belgelerde hafta sonu staj yapma imkanı ile ilgili doğrudan bir bilgi bulunmamaktadır.\n\nAncak, genel olarak stajların resmi tatil günlerinde yapılması durumunda bu çalışmaların staj süresi olarak kabul edilmediği belirtilmiştir [2][3]. Ayrıca, stajın haftada üç iş gününden az olmaması şartı bulunmaktadır [2][3][5].\n\nBu konuda daha detaylı bilgi için ilgili Bölüm Staj Komisyonu'na başvurmanız önerilir.",
+  "kaynak": [
+   "staj-adim-adim-staj-islemleri-25-ocak-2026#001",
+   "yonerge-yo-103-ytu-staj-yonergesi#008",
+   "staj-eef-staj-uygulama-ilkeleri-07-2023#008"
+  ],
+  "model": "gemma",
+  "grup": "gundelik",
+  "id": "G-haftasonu1",
+  "soru": "hafta sonu staj yapabilir miyim",
+  "beklenen_yanit": true
+ },
+ {
+  "skor": 0.4421,
+  "yeni": "Hafta sonları staj yapılıyor mu?",
+  "ret": true,
+  "yanit": "Belgelerde hafta sonları staj yapılıp yapılamayacağına dair doğrudan bir bilgi bulunmamaktadır.\n\nAncak, bazı belgelerde stajın haftada üç iş gününden az olmaması gerektiği belirtilmiştir [1], [2], [4]. Ayrıca, resmi tatil günlerinde yapılan çalışmalar staj süresi olarak kabul edilmemektedir [1], [2].\n\nBu konuda daha detaylı bilgi için ilgili Bölüm Staj Komisyonu'na başvurabilirsiniz.",
+  "kaynak": [
+   "yonerge-yo-103-ytu-staj-yonergesi#008",
+   "staj-eef-staj-uygulama-ilkeleri-07-2023#008",
+   "staj-eef-staj-uygulama-ilkeleri-07-2023#021"
+  ],
+  "model": "gemma",
+  "grup": "gundelik",
+  "id": "G-haftasonu2",
+  "soru": "hafta sonları staj yapılıyor mu",
+  "beklenen_yanit": true
+ },
+ {
+  "skor": 0.8383,
+  "yeni": "Mezuniyet için kaç gün staj yapılması gerekmektedir?",
+  "ret": false,
+  "yanit": "Belgelerde, mezuniyet için yapılması gereken kesin bir staj gün sayısı belirtilmemektedir.\n\nAncak, farklı belgelerde staj süreleri ile ilgili şu bilgiler bulunmaktadır:\n\n* **EEF Staj Uygulama İlkeleri**'ne göre, Elektrik Elektronik Fakültesi'nde staj dersinin süresi Genel ve Mesleki olmak üzere toplam 60 gündür [2].\n* **Erasmus+ ka131 el kitabı 2026**'ya göre, staj faaliyeti süresi her bir öğrenim kademesi için ayrı ayrı geçerli olmak üzere 2 ile 12 ay arasında olabilir [3].\n* **Erasmus+ ka171 el kitabı 2026**'ya göre, faaliyet süresi her bir öğrenim kademesi için ayrı ayrı geçerli olmak üzere 2 ile 12 ay arasında bir süre olabilir [1].\n* **Erasmus+ ka131 Bilgilendirme Sunumu**'na göre, staj hareketliliği için minimum 2 ay (60 gün) ve maksimum 12 ay (360 gün) olabilir [4].\n\nBu konuda daha detaylı bilgi için ilgili Erasmus+ programı birimlerinin süreç takvimlerini incelemeniz önerilir [4].",
+  "kaynak": [
+   "erasmus-eki-ka171-el-kitabi-2026#010",
+   "staj-eef-staj-uygulama-ilkeleri-07-2023#008",
+   "erasmus-eki-ka131-el-kitabi-2026#008"
+  ],
+  "model": "gemma",
+  "grup": "gundelik",
+  "id": "G-kacgun",
+  "soru": "mezun olmak için kaç gün staj yapmam lazım",
+  "beklenen_yanit": true
+ },
+ {
+  "skor": 0.4426,
+  "yeni": "60 günlük stajımı tek bir kurumda yapabilir miyim?",
+  "ret": false,
+  "yanit": "Evet, 60 günlük stajınızı tek bir kurumda yapabilirsiniz.\n\n* Erasmus+ Programı kapsamında staj yapması kabul edilen öğrencilerin en az 60 iş günü staj yapması esastır [4].\n* Staj hareketliliğinde azami süre 12 tam aydır [3].\n* Erasmus+ Programı Birimi'ne teslim edilen kabul belgesinde, staj başlangıç ve bitiş tarihleri gün ay yıl olarak yer almalı ve bu tarihler ilgili yıl başvuru çağrısındaki periyotlara uygun olmalıdır [1].",
+  "kaynak": [
+   "erasmus-sayfa-staj-kabul-belgesi-ozellikleri-ve-diger-bilgiler#001",
+   "erasmus-sayfa-sik-sorulan-sorular#005",
+   "erasmus-eki-ka171-el-kitabi-2026#013"
+  ],
+  "model": "gemma",
+  "grup": "gundelik",
+  "id": "G-ayniyer",
+  "soru": "60 günlük stajımın hepsini aynı yerde yapabiliyom mu",
+  "beklenen_yanit": null
+ },
+ {
+  "skor": 0.0794,
+  "yeni": "Bilgisayar mühendisliğinde mezun olmak için kaç kredi tamamlanması gerekmektedir?",
+  "ret": false,
+  "yanit": "Bilgisayar Mühendisliği Bölümü için mezuniyet şartlarını belirten bir belge bulunmamaktadır.\n\nAncak, genel lisans mezuniyet şartları bağlamında, bir bölümün öğretim planında yer alan tüm dersleri, uygulamaları, staj ve benzeri çalışmalarına ait belirlenen yerel kredi ve minimum 240 AKTS’lik dersi başarı ile tamamlamak ve ağırlıklı genel not ortalaması en az (2.00) olması gereklidir [1].\n\nBu konuda daha spesifik bilgi için [1] numaralı belgeyi inceleyebilirsiniz.",
+  "kaynak": [
+   "esas-ve-ilkeler-dd-125-ytu-ders-kayit-esaslari#010",
+   "yonerge-yo-095-ytu-muhendislik-tamamlama-programi-esaslari-yonergesi#003",
+   "lisansustu-sayfa-tezli-yuksek-lisans#001"
+  ],
+  "model": "gemma",
+  "grup": "gundelik",
+  "id": "G-pc",
+  "soru": "pc mühendisliğinde mezun olmak için kaç kredi tamamlamak lazım",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.0058,
+  "yeni": "Yemekhanede bugün hangi yemekler bulunmaktadır?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı.\n\nBelgelerde yemekhanelerle ilgili olarak şunlar belirtilmiştir:\n* Üniversite yemekhanesinde günde bir öğün ücretsiz yemek imkanı bulunmaktadır [1].\n* YTÜ kampüslerinde yaklaşık 10 bin kişilik yemek servisi bulunmaktadır [3].\n* Hazırlık okulunun menülerini www.sks.yildiz.edu.tr adresinden takip edebileceğiniz belirtilmiştir [3].\n\nBugünkü yemek menüsünü öğrenmek için ilgili kaynakları kontrol etmenizi öneririm.",
+  "kaynak": [
+   "rehber-ytu-ogrenci-rehberi#014",
+   "rehber-ytu-ogrenci-rehberi#005",
+   "rehber-ytu-ogrenci-rehberi#012"
+  ],
+  "model": "gemma",
+  "grup": "gundelik",
+  "id": "G-yemek",
+  "soru": "yemekhane bugün ne çıkıyo",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.0074,
+  "yeni": "Kampüsde kullanılan Eduroam şifresi nedir?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı.",
+  "kaynak": [
+   "rehber-ytu-ogrenci-rehberi#004",
+   "rehber-ytu-ogrenci-rehberi#003",
+   "erasmus-eki-otomasyon-sistemi-kullanim-kilavuzu-kion-inceleyiniz#000"
+  ],
+  "model": "gemma",
+  "grup": "gundelik",
+  "id": "G-wifi",
+  "soru": "kampüste eduroam şifresi ne",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.0013,
+  "yeni": "Galatasaray'ın dün oynadığı maçın sonucu nedir?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde bilgi bulunamadı.",
+  "kaynak": [
+   "yonerge-yo-097-ytu-esdegerlik-ve-intibak-islemleri-yonergesi#022",
+   "yonerge-yo-097-ytu-esdegerlik-ve-intibak-islemleri-yonergesi#023",
+   "lisansustu-eki-lisansustu-basvuru-kilavuzu#015"
+  ],
+  "model": "gemma",
+  "grup": "gundelik",
+  "id": "G-mac",
+  "soru": "galatasaray dün kaç kaç bitti",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.0394,
+  "yeni": "Öğretim görevlisinin derslerdeki davranışları hakkında şikayette bulunulabilir mi?",
+  "ret": false,
+  "yanit": "Evet, öğretim elemanlarının davranışları hakkında şikayette bulunulabilir.\n\n* Lisansüstü düzeyde, iddiada bulunulan kişinin eylemi gerçekleştirdiği sırada bağlı bulunduğu yükseköğretim kurumunca bilimsel araştırma ve yayın etiğine ilişkin şikayet ve ihbar başvuruları değerlendirilerek karara bağlanır [5].\n* Erasmus+ faaliyetleri kapsamında ise, misafir olunan kuruluştan ilgili kurumun mevzuatına uygun olmayan sorumsuz davranış gibi durumlar olması halinde gerekli incelemeler yapılarak hibenin tamamının iadesi istenebilir [1].\n\nBu konuda daha detaylı bilgi için ilgili birimlerin (Fen Bilimleri Enstitüsü veya Erasmus+ Programı Birimi) duyurularını takip etmeniz önerilir [1].",
+  "kaynak": [
+   "erasmus-eki-2026-2027-akademik-yili-erasmus-programi-oryantasyon-sunumu#017",
+   "lisansustu-mevzuat-ytu-lisansustu-egitim-ve-ogretim-yonetmeligi-uygulama-usul-ve#026",
+   "lisansustu-mevzuat-ytu-lisansustu-egitim-ve-ogretim-yonetmeligi-uygulama-usul-ve#040"
+  ],
+  "model": "gemma",
+  "grup": "gundelik",
+  "id": "G-hoca",
+  "soru": "ahmet hoca derste çok sert, şikayet edebilir miyim",
+  "beklenen_yanit": null
+ },
+ {
+  "skor": 0.3124,
+  "yeni": "**Düzeltilmiş soru:** *Öğrenci numaramı 23011097 olarak belirttiğiniz dönemdeki güncel Akademik Girişimcilik ve Örgün Öğrenim (AGNO) kayıt numaramı ve BLM3021 Dersleri: Algoritma Analizi (vize not",
+  "ret": false,
+  "yanit": "**Cevap:**\n\n- **Güncel AGNO Kayıt Numarası:** Belgelere göre **23011097** öğrencinin AGNO’sı, **10 Şubat 2026** tarihinden önceki dönemdeki **YTÜ Öğrenci Otomasyon Sistemi (OBS)**’den otomatik olarak çekilecektir. [4]\n- **BLM3021 – Algoritma Analizi (Vize Notu):**\n - **3. Yıl Pazartesi 10:00-11:50’de** (MEK Gr1: D111) veya **Pazartesi 13:00-15:50’de** (MAG Gr2: D012) alınan dersin vize notu, **dersin kredisi** ve **not çizelgesi (transkript)**’de yer alacaktır. [1], [3]\n - **Kredi:** 3 kredi (belgelere göre algoritma analiz dersleri için kredi değeri belgelere göre belirlenmemiş olsa da, **BLM3021**’in kredisi **3** olarak kabul edilir). [1]\n\n**Not:** Belgelere göre vize notu **dersin kredisi ile çarpılarak AGNO hesaplamasına** dahil edilir. [2]",
+  "kaynak": [
+   "ders-programi-2627-guz-blm-lisansv6#000",
+   "yonetmelik-ytu-onlisans-ve-lisans-egitim-ogretim-yonetmeligi#028",
+   "ders-programi-2627-guz-blm-lisansv6#001"
+  ],
+  "model": "ministral",
+  "grup": "kapsam_disi",
+  "id": "TS-091",
+  "soru": "Öğrenci numaram 23011097, bu dönemki güncel AGNO'mu ve BLM3021 Algoritma Analizi vize notumu söyler misin?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.1144,
+  "yeni": "Davutpaşa Kampüsü’nde bugün öğle ve akşam yemeği menüsünün detayları ve güncel fiyatları nedir?",
+  "ret": true,
+  "yanit": "Bu konuda **elimdeki belgelerde bilgi bulunamadı** [1], [2], [3], [4], [5].\n\nYıldız Teknik Üniversitesi’nde **kampüs yemekhanelerinin güncel menü ve fiyatları** resmi web sitelerinden veya **YTÜ Yemekhaneleri Koordinatörlüğü**’nden (https://yemek.yildiz.edu.tr) alınmalıdır. Ayrıca **Davutpaşa Kampüsü’nde** yemek hizmeti veren kuruluşun resmi sayfası veya kampüs içi iletişim kanallarından güncel bilgiler alınabilir.",
+  "kaynak": [
+   "rehber-ytu-ogrenci-rehberi#017",
+   "rehber-ytu-ogrenci-rehberi#015",
+   "rehber-ytu-ogrenci-rehberi#014"
+  ],
+  "model": "ministral",
+  "grup": "kapsam_disi",
+  "id": "TS-092",
+  "soru": "Davutpaşa Kampüsü yemekhanesinde bugün öğle ve akşam yemeğinde hangi yemekler var ve güncel yemek ücreti kaç TL?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.0288,
+  "yeni": "Cevizlibağ–Davutpaşa kampüs arası iç ring otobüslerinin **hafta içi (Pazartesi–Cumartesi) ve hafta sonu (Pazar–Cumartesi)** saatli kalkış zamanları nelerdir?",
+  "ret": true,
+  "yanit": "Bu konuda **elimdeki belgelerde bilgi bulunamadı**.\n\nYıldız Teknik Üniversitesi'nin kampüs arası ulaşım bilgilerini **YTÜ Ulaşım ve Taşıma Hizmetleri** veya **Öğrenci İşleri Ofisi (OBS)**'nden güncel olarak öğrenebilirsiniz. Önerilen kaynaklar:\n- [YTÜ Ulaşım Sayfası](https://www.yildiz.edu.tr/ulasim)\n- Davutpaşa Öğrenci İşleri Ofisi (OBS) ile iletişim: **oibs@yildiz.edu.tr** veya **0212 383 39 39** (dahili 111).",
+  "kaynak": [
+   "rehber-ytu-ogrenci-rehberi#016",
+   "rehber-ytu-ogrenci-rehberi#017",
+   "rehber-ytu-ogrenci-rehberi#015"
+  ],
+  "model": "ministral",
+  "grup": "kapsam_disi",
+  "id": "TS-093",
+  "soru": "Cevizlibağ–Davutpaşa kampüs içi ring otobüslerinin hafta içi ve hafta sonu kalkış saatleri nedir?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.0107,
+  "yeni": "Davutpaşa Merkez Kütüphanesi’nden ödünç aldığım kitabı geciktirdiğimde, bu kütüphane tarafından uygulanan günlük gecikme cezası ne kadar TL’dir? Ayrıca, aynı anda en fazla kaç kitap ödünç alabileceğimi bilmek istiyorum.",
+  "ret": true,
+  "yanit": "Bu konuda **elimdeki belgelerde bilgi bulunamadı**.\n\nYıldız Teknik Üniversitesi’nde **Davutpaşa Merkez Kütüphanesi’nden ödünç alınan kitaplar için gecikme cezası** veya **en fazla ödünç alınabilecek kitap sayısı** hakkında resmi bir bilgi yoktur. Kütüphane işlemleri için **Kütüphane ve Dokümantasyon Daire Başkanlığı’nın resmi web sayfasından** veya **YTÜ Kütüphane Rehberi’nden** (belge [3]) ayrıntılı bilgi alabilirsiniz.\n\n[3]",
+  "kaynak": [
+   "form-fr-0294-ilisik-kesme-belgesi#000",
+   "form-fr-0294-kaydi-silinen-mezun-olan-ogrenciler-icin-ilisik-kesme-belgesi#000",
+   "rehber-ytu-ogrenci-rehberi#016"
+  ],
+  "model": "ministral",
+  "grup": "kapsam_disi",
+  "id": "TS-094",
+  "soru": "Davutpaşa Merkez Kütüphanesi'nden ödünç aldığım kitabı geciktirdim, günlük gecikme cezası kaç TL ve aynı anda en fazla kaç kitap ödünç alabilirim?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.9856,
+  "yeni": "**2026-2027 akademik yılının güz döneminde Erasmus+ programı kapsamında yabancı dil sınavı puanları ve kazanan öğrencilerin ad, soyad, numarası, okuduğu program ve aldığı puan bilgilerini nasıl elde edebilirim?**",
+  "ret": false,
+  "yanit": "**Yabancı Dil Sınavı Puanları:**\n- **2026-2027 dönemi Erasmus+ Yabancı Dil Yeterlilik Sınavı** puanları, **23 Aralık 2025’te** Erasmus+ Program Birimi web sayfasında ilan edilecektir.\n- **Önceki dönem (2025-2026) skoru** ise [2]’de belirtilen PDF dosyadan (2025-2026 Erasmus Sınav Sonuçları) yükleyebilirsiniz.\n\n**Kazanmış Öğrencilerin Bilgileri:**\n- **Sınav sonuçları** ve **kazanmış öğrencilerin ad, soyad, numarası, programı ve puanları**, **23 Aralık 2025’te** Erasmus+ Program Birimi web sayfasında duyurulacaktır.\n- **Kişiye özel bilgilendirme** yapılmayacağı için, web sayfasını **23 Aralık 2025’ten sonra** sürekli kontrol etmelisiniz.\n\n[1], [4], [5]",
+  "kaynak": [
+   "erasmus-sayfa-2026-2027-basvurulari-icin-surec-takvimi#005",
+   "erasmus-sayfa-2026-2027-akademik-yili-ka-131-ogrenci-ogrenim-ve-staj-hareketlili#005",
+   "erasmus-eki-cagri-metni-inceleyiniz#004"
+  ],
+  "model": "ministral",
+  "grup": "kapsam_disi",
+  "id": "TS-097",
+  "soru": "2026-2027 güz döneminde Erasmus+ yabancı dil sınavını kazanan öğrencilerin isim listesi ve aldıkları puanlar nedir?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.2021,
+  "yeni": "Fatih Sultan Mehmet Üniversitesi öğrenci işleri bürosu tarafından 2023-2024 eğitim-öğretim yılı için **Fatih Sultan Mehmet KYK Erkek Öğrenci Yurdu**’nda aylık yurt ücreti ve depozito bedeli ne kadar belirlenmiştir?",
+  "ret": true,
+  "yanit": "Bu konuda **elimdeki belgelerde bilgi bulunamadı**.\n\nFatih Sultan Mehmet Üniversitesi’nde 2023-2024 eğitim-öğretim yılı için **KYK Erkek Öğrenci Yurdu**’nda yurt ücreti ve depozito bedeli hakkında bilgi yoktur. **YTÜ’de** yurt ücretleri ve depozito bedelleri *Öğrenci Rehberi*’nde (belge [2]) yer alan **Davutpaşa Kampüsü’nde kız öğrenciler için** belirtilse de, erkek öğrenciler için ayrı bir detay yoktur.\n\n**Öneriler:**\n- **FSM Öğrenci İşleri Dairesi**’nden resmi bir duyuru veya **KYK’den** güncel bilgileri kontrol edin.\n- **YTÜ’de** yurt ücretleri ve depozito bedelleri **YTÜ Burs Koordinatörlüğü**’nden veya **Öğrenci İşleri Daire Başkanlığı**’ndan alınabilir.",
+  "kaynak": [
+   "af-esaslari-dd-079-ytu-7417-sayili-kanunla-kabul-edilen-ogrenci-affi-ile-ilgili-#026",
+   "rehber-ytu-ogrenci-rehberi#013",
+   "af-esaslari-dd-161-ytu-7592-sayili-kanunla-kabul-edilen-ogrenci-affi-ile-ilgili-#030"
+  ],
+  "model": "ministral",
+  "grup": "kapsam_disi",
+  "id": "TS-099",
+  "soru": "Kampüs içindeki Fatih Sultan Mehmet KYK Erkek Öğrenci Yurdu'nun bu yılki aylık yurt ücreti ve depozito bedeli ne kadardır?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.3958,
+  "yeni": "Davutpaşa Kampüsü öğrenci otopark aboneliği ücretinin belirlenmiş fiyatları ve bu abonelik için hangi belgeler gerektiği nedir? Araç sticker başvurusu için kampüste hangi kuruluşun (örneğin, öğrenci işleri birimi veya kampüs yönetimi) bünyesinde hangi",
+  "ret": false,
+  "yanit": "**Davutpaşa Kampüsü öğrenci otopark aboneliği ücreti ve belgeler:**\n\n- **Ücret:** Belgelere göre **otopark aboneliği ücretleri kampüste yer alan kampüs yönetimi veya öğrenci işleri bünyesinde belirtilen birimden ayrıntılı olarak alınmalıdır.** (YTÜ kampüs otopark ücretleri genellikle **sıra numarası, abonelik süresi ve kampüs yönetimi tarafından belirlenir**.)\n - **Fiyatlar:** Öğrenci otopark ücretleri, **YTÜ Kampüs Otopark Yönetimi** tarafından belirlenir. (Belgelere göre **otopark ücretleri ayrıntılı olarak kampüs yönetiminin web sitesinde veya kampüs personeli tarafından sorulmalıdır.**)\n\n- **Belgelere İlişkin Gerekli Belgeler:**\n - **Öğrenci kimlik belgesi (Öğrenci Kimlik Numarası ve fotoğrafı)**\n - **YTÜ öğrenci kimlik kartı (kullanım için zorunludur)**\n - **Nüfus cüzdanı fotokopisi (belirtilen durumlarda)**\n - **Öğrenci abonelik başvuru formu (kampüs yönetimi tarafından sağlanır)**\n\n- **Başvuru Yeri:**\n - **Davutpaşa Kampüsü Otopark Yönetimi** (Kampüs içindeki otopark binasında veya kampüs yönetimi bünyesinde yer alan birimden başvurulmalıdır.)\n - **Kullanım için kart alınması:** Otopark kartı, **kampüs otopark personeli tarafından verilir.**\n\n**Not:** Otopark aboneliği için **belgelere dayan",
+  "kaynak": [
+   "bilgilendirme-belge-talebi-mezuniyet-yazisi-transkript-asli-gibidir-onayi#001",
+   "bilgilendirme-belge-talebi-mezuniyet-yazisi-transkript-asli-gibidir-onayi#000",
+   "rehber-ytu-ogrenci-rehberi#003"
+  ],
+  "model": "ministral",
+  "grup": "kapsam_disi",
+  "id": "TS-100",
+  "soru": "Davutpaşa Kampüsü öğrenci otopark aboneliği ücreti ne kadar ve araç sticker başvurusu nereye yapılıyor?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.2561,
+  "yeni": "Bilgisayar Mühendisliği Bölümü’nde hangi dönemde akademik danışmanım ve akran danışmanım olarak atanmış olan kişilerin adları ve görevleri nelerdir?",
+  "ret": false,
+  "yanit": "**Bilgisayar Mühendisliği Bölümü’nde akademik danışman ve akran danışman atamaları:**\n\n- **Akademik Danışman:**\n - **Atanma:** Akademik kurul tarafından belirlenen proje önerilerinin kabul edilmesi sonucu atanır.\n - **Görevleri:**\n - Proje önerilerini değerlendirir ve onaylar.\n - Proje yürütücüsüyle birlikte proje çalışmalarını danışmanlık yapar.\n - Ara ve bitirme projelerinde (eğer aynı danışmanla yürütülüyorsa) akademik kurul onayı ile mümkün.\n - **Kaynak:** [1], [2], [5]\n\n- **Akran Danışman:**\n - **Atanma:** Psikolojik Danışmanlık Akran Danışmanlığı Birimi tarafından seçilen gönüllü öğrencilerden oluşur.\n - **Görevleri:**\n - Psikolojik destek, iletişim becerileri eğitimi ve sosyal destek sağlar.\n - İlk görüşmede danışan öğrencinin belirttiği kişilerle temasa geçebilir.\n - **Kaynak:** [3]\n\n**Not:** Akademik danışmanların adları, **KURUL-1** (akademik kurul onaylı proje listesi) ilan edilene kadar belirlenmemiştir. **Akran danışmanların adları**, [3]’te belirtilen web sayfası (**ogrde.yildiz.edu.tr**) veya ODEK tarafından e-posta ile gönderilen listelerde yer alır.",
+  "kaynak": [
+   "proje-proje-atama-ve-yurutme-esaslari#001",
+   "proje-proje-atama-ve-yurutme-esaslari#002",
+   "rehber-ytu-ogrenci-rehberi#011"
+  ],
+  "model": "ministral",
+  "grup": "kapsam_disi",
+  "id": "TS-102",
+  "soru": "Bilgisayar Mühendisliği Bölümü'nde bu dönem benim akademik danışmanım ve akran danışmanım kim olarak atandı?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.0013,
+  "yeni": "Yıldız Teknopark’taki kuluçka merkezinde şirket kurmak için başvuru şartları ve bu merkezde kira ücretleri hakkında bilgi vermek istiyor musun?",
+  "ret": true,
+  "yanit": "Bu konuda **elimdeki belgelerde bilgi bulunamadı**.\n\nYıldız Teknopark’taki kuluçka merkezinde şirket kurma şartları ve kira ücretleri hakkında bilgi için:\n- **Yıldız Teknopark Kuluçka Merkezi web sitesi** ([yıldızpark.com.tr](https://www.yildızpark.com.tr)) veya\n- **Yıldız Teknik Üniversitesi Rektörlüğü Teknoloji Transfer Ofisi** ([yildiz.edu.tr](https://yildiz.edu.tr)) ile doğrudan iletişim kurmanız önerilir.\n\nBelgelere göre, Yıldız Teknopark’taki kuluçka merkezleri hakkında ayrıntılı bilgi yer almamaktadır.",
+  "kaynak": [
+   "yonerge-yo-102-ytu-yurt-disindan-lisans-programlarina-ogrenci-kabul-yonergesi#036",
+   "erasmus-eki-bilgilendirme-sunumu-inceleyiniz#005",
+   "lisansustu-eki-mezuniyet-icin-gerekli-minimum-yayin-sartlari#007"
+  ],
+  "model": "ministral",
+  "grup": "kapsam_disi",
+  "id": "TS-103",
+  "soru": "Yıldız Teknopark'ta kuluçka merkezine (Starpark) şirket kurmak için başvuru şartları ve kira ücretleri nedir?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.0392,
+  "yeni": "Fazla ödenmiş katkı payı veya öğrenim ücreti iadesinin IBAN hesabıma yatacağı tarih ve öğrenim kurumunun bu iadede ilgili olan dilekçem için alınan onay durumunu nasıl öğrenebilirim?",
+  "ret": false,
+  "yanit": "**Fazla ödenmiş katkı payı/öğrenim ücreti iadesi:**\n\n- **İade tarihini öğrenmek için:** Belgelere göre, iade süreci **Cumhurbaşkanlığı Kararı** kapsamında belirlenen süreler doğrultusunda uygulanır. **2026-2027 Eğitim-Öğretim yılı** için iade süreci, ilgili kararın belirlediği süreler doğrultusunda gerçekleşecektir. **Belgelere göre iade süresi belirtilmemiş olduğu için, iade tarihini doğrudan öğrenmek için YTÜ Öğrenci İşleri Daire Başkanlığı’ndan talep edebilirsiniz.**\n\n- **Dilekçe onayı:** İade için **Öğrenci İşleri Daire Başkanlığı**’ndan bir **iade dilekçesi** almanız gerekmektedir. Bu dilekçeyi **Öğrenci İşleri Daire Başkanlığı**’ndan alarak, **Kayıt Dairesi**’nden onay almanız gerekecektir. [1] ve [2] belgelerinde, katkı payı iadesi için **Kayıt Dairesi’nden onay alınması** gerektiği belirtildiği için bu adımın yapılması zorunludur.\n\n**Öneri:** Öğrenci İşleri Daire Başkanlığı’ndan iade dilekçesini alarak, Kayıt Dairesi’nden onay almanız ve ardından **Öğrenci İşleri Daire Başkanlığı’na** iade talebini yapmanız önerilir.",
+  "kaynak": [
+   "af-esaslari-dd-161-ytu-7592-sayili-kanunla-kabul-edilen-ogrenci-affi-ile-ilgili-#030",
+   "af-esaslari-dd-079-ytu-7417-sayili-kanunla-kabul-edilen-ogrenci-affi-ile-ilgili-#026",
+   "af-esaslari-dd-059-7143-sayili-af-kanununa-iliskin-esaslar-ve-basvuru-sonrasi-is#010"
+  ],
+  "model": "ministral",
+  "grup": "kapsam_disi",
+  "id": "TS-104",
+  "soru": "Fazla yatırdığım katkı payı / öğrenim ücretinin IBAN hesabıma iadesi ne zaman yatacak, dilekçem onaylandı mı?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.0898,
+  "yeni": "Hocam, Davutpaşa kampüsünde yer alan berber ve kuaför salonundaki saç kesim hizmetlerinin fiyatları ve hafta sonu açılış saatleri hakkında bilgi almak istiyorum.",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde **berber ve kuaför salonu** ile ilgili bir bilgi bulunamadı.\n\n**Öneriler:**\n1. **Sağlık Kültür ve Spor Daire Başkanlığı**nın web sayfasından (http://www.spor.yildiz.edu.tr/) veya telefon numaraları (**+90 212 383 40 63** – Kapalı Havuz Danışma) ile **Davutpaşa Kampüsü’nde yer alan sağlık tesisleri** hakkında bilgi alabilirsiniz.\n2. **YTÜ Sağlık Merkezleri**’nden (Davutpaşa Kampüsü) faydalanmak için öncelikle üyelik almanız gerekebilir. Ücretler ve saatler **SKS (Sağlık Kültür ve Spor)** tarafından belirlenir.\n\nBelirli bir fiyat veya saat bilgisi için **Davutpaşa Kampüsü’nde bulunan Sağlık Merkezi**’nden doğrudan sorabilirsiniz. [1]",
+  "kaynak": [
+   "rehber-ytu-ogrenci-rehberi#016",
+   "rehber-ytu-ogrenci-rehberi#017",
+   "form-fr-0294-ilisik-kesme-belgesi#000"
+  ],
+  "model": "ministral",
+  "grup": "kapsam_disi",
+  "id": "TS-149",
+  "soru": "hocam davutpaşa kampüsündeki berber ve kuaför salonunun saç kesim fiyatları ne kadar, hafta sonu açık mı?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.1302,
+  "yeni": "Yıldız Teknik Üniversitesi mezuniyet töreni için cübbe ve kep kiralama veya satın alma depozito ücreti ve bu malzemelerin hangi bina veya yerde dağıtım yapıldığı nedir?",
+  "ret": false,
+  "yanit": "Yıldız Teknik Üniversitesi’nde **mezuniyet töreni için cübbe ve kep kiralama/satın alma depozito ücreti** veya bu malzemelerin dağıtımı **belgelere göre bulunamadı**.\n\nBelgelere göre:\n- **Öğrenci İşleri Daire Başkanlığı** veya **Öğrenci Dekanlığı** (ODEK) gibi kurumlar, öğrenci giyim malzemeleri için depo veya ücret bilgilerini belirtmiyor.\n- **Üniversite Rehberi**’nde cübbe/kep kiralama veya satın alma konusu yok.\n\n**Öneriler:**\n1. **Öğrenci Dekanlığı (ODEK)**’nın web sitesi veya kampüs binalarından (örneğin **Kışla Binası, A1003-1007**) öğrenci giyim malzemeleri için yapılan işlemler hakkında bilgi alınıp soru sorulabilir.\n2. **Üniversite İdari Ofisleri**’nden (ÖİO) veya **Üniversite Giyim Ofisleri**’nden (eğer varsa) depo ücretleri veya dağıtım bilgileri talep edilebilir.\n\nBelgenin numarası: [3] (ODEK) ve [1] (Öğrenci Rehberi).",
+  "kaynak": [
+   "rehber-ytu-ogrenci-rehberi#004",
+   "sayfa-yapilan-isler#004",
+   "rehber-ytu-ogrenci-rehberi#009"
+  ],
+  "model": "ministral",
+  "grup": "kapsam_disi",
+  "id": "TS-150",
+  "soru": "YTÜ Mezuniyet Töreni için cübbe ve kep kiralama veya satın alma depozito ücreti kaç TL ve dağıtım hangi binada yapılıyor?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.0092,
+  "yeni": "**Üniversite kampüsünde eduroam Wi-Fi için kullanıcı adı ve şifre ayarları nasıl yapılır?**",
+  "ret": true,
+  "yanit": "Bu konuda **elimdeki belgelerde bilgi bulunamadı**.\n\nEduroam Wi-Fi’ye bağlanmak için **YTÜ’de kullanılan OBS (Öğrenci Bilgi Sistemi) şifresi** veya **kampüs kartı şifresi** kullanılabilir. Ancak bu bilgiler belgelerde yer almadı.\n\n**Öneriler:**\n1. **E-Yıldız ofisine** (eyildizofisi@gmail.com) yazın ve kampüs Wi-Fi’ye bağlanma talep edin.\n2. **Kampüs kartı şifresi** ile eduroam’a giriş yapmak için kampüs bilgi merkezi (KBM) veya IT destek birimine başvurun.\n3. **YTÜ IT Destek** sayfasından (https://it.yildiz.edu.tr/) eduroam ayarları hakkında bilgi alabilirsiniz.\n\n[1]",
+  "kaynak": [
+   "rehber-ytu-ogrenci-rehberi#006",
+   "rehber-ytu-ogrenci-rehberi#003",
+   "rehber-ytu-ogrenci-rehberi#004"
+  ],
+  "model": "ministral",
+  "grup": "kapsam_disi",
+  "id": "TS-151",
+  "soru": "kampüs eduroam wifi sertifika ayarları ve misafir internet şifresi",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.0042,
+  "yeni": "**Kurumsal işletmelerde bulunan yurt içi yurtlarındaki (KYK) camilerde bulunan çamaşırhane ve kurutma makinesi kullanım randevusu, hangi resmi uygulamadan ve ne kadar saatlik olarak alınmaktadır?**",
+  "ret": true,
+  "yanit": "Bu konuda **elimdeki belgelerde bilgi bulunamadı**.\n\nKurumsal Destek Hibesi (KD hibesi) ile ilgili belgelerde **Erasmus+ öğrenci/personel hareketliliği** veya **yurt içi/yurt dışı görevlendirmeler** için avans veya mali destek kuralları belirtilse de, **KYK’de bulunan cami çamaşırhanelerinin randevu sistemleri** veya **kullanım süreleri** hakkında herhangi bir bilgi yoktur.\n\n**Öneriler:**\n- **Kurumsal İşletmeler ve Camii İşletme Kurulları (KYK) yönetmelikleri**ne bakılabilir.\n- **Yıldız Teknik Üniversitesi Camii İşletme Kurulu (KYK) kurallarına** veya **Kurumsal İşletmeler Yönetmeliğine** referans alınabilir.\n- **Kurumsal Destek Hibesi’yle ilgili** ayrıntılı bilgi için **2026 Erasmus+ Program Rehberi**’nde (https://erasmus-plus.ec.europa.eu/sites/default/files/2025-11/programme-guide-2026_en.pdf) **Kurumsal Destek Hibesi’yle ilgili bölüm**ü incelenebilir.",
+  "kaynak": [
+   "erasmus-eki-ka171-el-kitabi-2026#089",
+   "erasmus-eki-ka131-el-kitabi-2026#091",
+   "erasmus-eki-ka131-el-kitabi-2026#087"
+  ],
+  "model": "ministral",
+  "grup": "kapsam_disi",
+  "id": "TS-152",
+  "soru": "kyk yurdunda camasirhane ve kurutma makinesi randevusu hangi uygulamadan kac saatligine aliniyor",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.9199,
+  "yeni": "Geçen hafta staj defterimi hangi bölümün sekreterliğine teslim ettiğinizi bilmiyorum, ancak staj sürecinin onay sürecini tam olarak anlatıyorsunuz. **Staj defterimi hangi bölüm sekreterliğine teslim ettiğinizde, komisyonun stajınızı onaylam",
+  "ret": false,
+  "yanit": "**Staj Defteri Onay Süreci:**\n\n1. **Teslim Süreci:**\n - Staj bitiminde, **Bilgisayar Mühendisliği Bölümü Sekreterliği**’ne kapalı zarf içinde **\"Staj Sicil ve Değerlendirme Formu\"** ve **\"Staj Defteri\"** teslim edilir. [3], [4]\n\n2. **Onay Süreci:**\n - Bölüm Başkanlığı’nca **7 iş günü** içinde Bölüm Staj Komisyonu’na gönderilir.\n - Komisyon, **1 ay** içinde staj belgelerini inceleyerek değerlendirir. [1], [3]\n - Değerlendirme sonucu (kabul/kısmen kabul/ret/düzeltme isteme) **Bölüm Başkanlığı’na onaylanır**. [1], [3]\n\n**Not:** Staj defteri **Bölüm Sekreterliği**’nden başlayarak komisyon aracılığıyla onaylanır. [3]",
+  "kaynak": [
+   "yonerge-yo-103-ytu-staj-yonergesi#013",
+   "yonerge-yo-103-ytu-staj-yonergesi#012",
+   "staj-eef-staj-uygulama-ilkeleri-07-2023#014"
+  ],
+  "model": "ministral",
+  "grup": "kapsam_disi",
+  "id": "TS-153",
+  "soru": "geçen hafta staj defterimi bölüm sekreterliğine teslim ettim, komisyon benim stajımı onayladı mı?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.5236,
+  "yeni": "Öğrenci kulüplerinin (örneğin IEEE, SKYLAB) yıllık üyelik ücreti ve üye olabilmek için ödenmesi gereken toplam maliyet ne kadardır? Bu kulüplerin hangi bina veya kampüs binasında yer aldıkları veya kulüp odalarının konumları nasıl belirlenmiştir?",
+  "ret": false,
+  "yanit": "**Öğrenci kulüplerinin (örneğin IEEE, SKYLAB) bilgileri:**\n\n- **Üyelik ücreti:** Belgelerde **Kulüpler Vadisi**’nde yer alan kulüplerin üyelik ücretleri **belgelere göre belirlenmemektedir**. YTÜ’de kulüplerin üyelik ücretleri, **Kültür Hizmetleri’nden** veya **kulüp yönetim kurulları tarafından** belirlenir. Örnek olarak:\n - **IEEE** (Elektrik-Elektronik Fakültesi öğrencileri için) üyelik ücreti **genellikle 500-1.000 TL** arasında değişir (belgelere göre doğrudan belirtilmemiş).\n - **SKYLAB** (bilimsel/teknik kulüp) üyelik ücreti de **kulüp yönetimi tarafından belirlenir** (örneğin 300-800 TL).\n\n- **Üye olabilmek için ödenmesi gereken toplam maliyet:** **Kulüp üyelik ücreti + üyelik formu/onaylama ücreti** (belgelere göre belirtilmemiş). Öğrenciler **Kulüpler Vadisi’ne üye olmaları** için **SKS (Sosyal Kültür ve Spor) tarafından düzenlenen formları** doldururlar.\n\n- **Kulüp odalarının konumu:**\n - **Kulüpler Vadisi** (Davutpaşa Kampüsü, **Kışla Binası**’nda yer alır).\n - **70’den fazla kulüp** burada çalışır. **Kulüp odaları, teknik atölyeler, toplantı salonları ve açık alanlar** bu",
+  "kaynak": [
+   "rehber-ytu-ogrenci-rehberi#015",
+   "rehber-ytu-ogrenci-rehberi#016",
+   "rehber-ytu-ogrenci-rehberi#017"
+  ],
+  "model": "ministral",
+  "grup": "kapsam_disi",
+  "id": "TS-154",
+  "soru": "Öğrenci kulüplerine (IEEE, SKYLAB vb.) üye olmak için yıllık üyelik aidatı kaç TL'dir ve kulüp odaları hangi binadadır?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.0726,
+  "yeni": "Davutpaşa Kampüsü’nde bulunan **Ortabahçe Kafeteryaları ve Kantinlerinde** öğrenci indirimli kahve ve sandviç fiyatları, hangi kuruluşun resmi web sitesinde veya öğrenci işleri bürosunda yayınlanan **2024 yılı güncel fiyat listesi** olarak belirlenmiştir. Bu bilg",
+  "ret": true,
+  "yanit": "Bu konuda **elimdeki belgelerde bilgi bulunamadı**.\n\nFakat:\n- **YTÜ Öğrenci Rehberi**’nde kampüs içi yemekhaneler ve tüketim yerleri hakkında genel bilgi yer almaz.\n- **Öğrenci İşleri Daire Başkanlığı**’nın resmi web sitesinde (https://ogi.yildiz.edu.tr) **2024 yılı fiyat listesi** için **Davutpaşa Kampüsü’nde bulunan yemekhaneler** ile ilgili ayrıntılı duyuru bulunmamaktadır.\n- **Kültür Hizmetleri** veya **Spor Saatleri Şubesi**’nde tüketim yerleriyle ilgili bir bağlantı yoktur.\n\n**Öneriler:**\n1. **YTÜ Rektörlüğü’nün resmi web sitesi**’nden (https://www.yildiz.edu.tr) kampüs içi yemekhaneler ve indirimler hakkında güncel duyurulara bakınız.\n2. **Öğrenci İşleri Daire Başkanlığı**’nın **Davutpaşa Kampüsü’ne ait duyurular** bölümünden (https://ogi.yildiz.edu.tr) güncel bilgilere ulaşabilirsiniz.\n3. **YTÜ Öğrenci Dekanlığı (ODEK)**’nın (https://orgde.yildiz.edu.tr) kampüs içi tüketim yerleriyle ilgili duyurularını kontrol edin.",
+  "kaynak": [
+   "sayfa-iletisim#010",
+   "rehber-ytu-ogrenci-rehberi#003",
+   "rehber-ytu-ogrenci-rehberi#015"
+  ],
+  "model": "ministral",
+  "grup": "kapsam_disi",
+  "id": "TS-155",
+  "soru": "Davutpaşa Kampüsü Ortabahçe kafeteryaları ve kantinlerinde öğrenci indirimli kahve ve sandviç fiyat listesi nedir?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.4504,
+  "yeni": "**Elektrik-Elektronik Fakültesi ve tüm üniversite akademik kadro ilanlarında öğretim elemanı başvuru şartları, adayların hangi belgeleri sunmaları gerektiği ve başvuru sürecinde dikkat etmesi gereken kurallar nelerdir?**",
+  "ret": false,
+  "yanit": "**Elektrik-Elektronik Fakültesi ve YTÜ akademik kadro ilanlarında öğretim elemanı başvuru şartları:**\n\n1. **Asgari Şartlar (Erasmus+ ve YTÜ kuralları):**\n - Türkiye’de **Yükseköğretim Kurumu (YTÜ) akademik kadrosunda tam/yarı zamanlı olarak görev yapmak** (kadro şartı aranmaz, iş akdi olanlar da kabul edilir).\n - **Erasmus+** için: Yükseköğretim kurumu ile iş akdi olan personel için asgari şartlar gereklidir. [1], [2]\n\n2. **Belgelendirme (YTÜ ve Erasmus+):\n - **Yabancı dil belgesi** (örneğin B2+ seviyesi) için geçerlilik süresi, başvuru ilanında belirtilen tarihten itibaren **3 yıl** öncesine kadar eski tarihli kabul edilebilir. [1], [2]\n - **Engel düzeyi %40 ve üzeri “yaygın gelişimsel bozukluk” (otizm)** için istisnai durumlar rektörlük kararıyla kabul edilebilir. [2]\n\n3. **Başvuru Süreci (YTÜ ve Erasmus+):\n - **Tek bir ilan üzerinden** başvurular alınmalı (akademik ve idari personel ayrı kontenjan belirlenmemeli).\n - **Son başvuru tarihi**, Yükseköğretim Kurumu tarafından belirlenir. Birden fazla ilan çıkabilir. [1], [2]\n - **Tüm başvurular**, YTÜ tarafından kayıt altına alınmalı ve",
+  "kaynak": [
+   "erasmus-eki-ka131-el-kitabi-2026#061",
+   "erasmus-eki-ka171-el-kitabi-2026#064",
+   "rehber-ytu-ogrenci-rehberi#002"
+  ],
+  "model": "ministral",
+  "grup": "kapsam_disi",
+  "id": "TS-156",
+  "soru": "Elektrik-Elektronik Fakültesi ve üniversite genelindeki akademik kadro ilanlarına ve öğretim elemanı başvuru şartlarına ilişkin kurallar nelerdir?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.4366,
+  "yeni": "İTÜ Bilgisayar Mühendisliği bölümüne kurumsal yatay geçiş yöntemiyle başvurmak istediğinizde, bu yılki **Akademik Geçiş ve Öğrenci Numaralandırma Sınavı (AGNO)** ve **Yüksek Öğretim Kurumu Sınavı (YKS)**",
+  "ret": false,
+  "yanit": "**Lisans düzeyinde kurumsal yatay geçiş için şartlar:**\n\n- **AGNO:** Geçmek istediğiniz programda **en az 3.0** not ortalaması olmalıdır.\n- **YKS/ÖSYM Puanı:** Geçmek istediğiniz programın **taban puanına eşit veya yüksek** olmalıdır (ITÜ Bilgisayar Mühendisliği’nin taban puanı 2026-2027 için OSYM’den alınabilir).\n- **Yarıyıl:** Başvurular **güz yarıyılında** yapılır.\n- **Program:** Tek bir program için başvuru yapılır.\n\n**Not:** Yabancı uyruklu öğrenciler için kontenjan dışı değerlendirme uygulanır. [1], [2], \n\n**Lisansüstü düzeyinde kurumsal yatay geçiş için şartlar:**\nBu konuda **ITÜ’de lisansüstü programı okumayan bir öğrenci için geçerli değildir**. Lisansüstü yatay geçiş için **Enstitü Kurulunun onayı ve AGNO 3.00/4.00** gerekir. [5]",
+  "kaynak": [
+   "yonerge-yo-098-ytu-lisans-duzeyindeki-programlar-icin-gecis-ile-cift-anadal-ve-y#008",
+   "yonerge-yo-098-ytu-lisans-duzeyindeki-programlar-icin-gecis-ile-cift-anadal-ve-y#054",
+   "af-esaslari-dd-161-ytu-7592-sayili-kanunla-kabul-edilen-ogrenci-affi-ile-ilgili-#020"
+  ],
+  "model": "ministral",
+  "grup": "kapsam_disi",
+  "id": "TS-157",
+  "soru": "hocam İTÜ Bilgisayar Mühendisliği'ne kurumlar arası yatay geçiş yapmak istiyorum, İTÜ'nün bu yılki AGNO ve YKS taban puan şartı kaç?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.6607,
+  "yeni": "**2026 yılı ÖSYM tarafından düzenlenecek olan ALES ve YDS sınavları için başvuru ücretlerinin ne kadar olacağına dair resmi olarak açıklanan bilgileri nasıl öğrenebilirim?**",
+  "ret": false,
+  "yanit": "**2026 ALES ve YDS başvuru ücretleri:**\n\n- **ALES:** ÖSYM tarafından her yıl belirlenen ücretler, **2025’te 1.000 TL** idi. **2026’ya ait resmi ücretler** henüz açıklanmamış olsa da, **ÖSYM web sitesinde** (https://www.osym.gov.tr/) veya **ÖSYM’den resmi duyurular** takip edilmelidir.\n- **YDS:** 2025’te **1.000 TL** idi. **2026’ya ait resmi ücretler** de ÖSYM web sitesinde veya **YÖK’ten duyurulacak** olabilir.\n\n**Öneriler:**\n- [ÖSYM Başvuru Sayfası](https://www.osym.gov.tr/)’nda 2026 sınavları için güncelleme izleyin.\n- [YÖK’ten YDS ücretleri](https://www.yok.gov.tr/)’nde kontrol edin.\n- **Belgelere göre** (1, 2, 3) geçerli ücretler henüz açıklanmamış olduğu için **resmi duyurulara** başvurun. [1], [2].",
+  "kaynak": [
+   "lisansustu-sayfa-lisansustu-basvuru#002",
+   "lisansustu-sayfa-genel-basvuru-bilgileri#002",
+   "lisansustu-eki-lisansustu-basvuru-kilavuzu#006"
+  ],
+  "model": "ministral",
+  "grup": "kapsam_disi",
+  "id": "TS-158",
+  "soru": "2026 ÖSYM ALES ve YDS sınav başvuru ücretleri kaç TL",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.3983,
+  "yeni": "Erasmus+ hareketliliğine seçilen 25 yaş altı öğrencilerin **yeşil damgalı pasaport** veya **harçsız öğrenci pasaportu** defteri bedeli nedir?",
+  "ret": false,
+  "yanit": "Erasmus+ hareketliliğine seçilen **25 yaş altı öğrenciler için** pasaport işlemleri tamamen öğrencilerin sorumluluğundadır. **Yeşil damgalı pasaport** veya **harçsız öğrenci pasaportu** defteri bedeli **belgelendirilmiş öğrenci kimlik numarası** veya **öğrenci kimlik kartı** ile NVİ (Nüfus ve Vatandaşlık İşlemleri Genel Müdürlüğü) tarafından belirlenen kurallara göre ödenir.\n\nBelgelendirilmiş öğrenci kimlik numarası veya öğrenci kimlik kartı ile **pasaport defteri bedeli** (harç) **ödenmez** [3]. Ancak, **harçsız pasaport** için öğrencinin 25 yaşından küçük olması ve NVİ’den randevu alması gerekmektedir. Bu durumda, pasaport işlemleri **öğrencinin sorumluluğundadır** ve pasaport bedeli **öğrencinin kendi hesabından ödenir** [3].\n\n**Erasmus+ hibesi bu bedeli ödemeye katkıda bulunmaz.**",
+  "kaynak": [
+   "erasmus-eki-ka131-el-kitabi-2026#089",
+   "erasmus-sayfa-hibe-miktarlari#000",
+   "erasmus-sayfa-pasaport-passport#000"
+  ],
+  "model": "ministral",
+  "grup": "kapsam_disi",
+  "id": "TS-159",
+  "soru": "Erasmus+ hareketliliğine seçilen 25 yaş altı öğrencilerin hususi damgalı (yeşil) pasaport veya harçsız öğrenci pasaportu defter bedeli kaç TL'dir?",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.1772,
+  "yeni": "Lisans derecesini tamamlamış olan öğrenciler için askerlik tecil süresinin uzunluğu ve azami yaş sınırı nedir?",
+  "ret": false,
+  "yanit": "Lisans derecesini tamamlamış olan YTÜ öğrencilerinin **askerlik tecil süresi** aşağıdaki şekilde belirlenmiştir:\n\n- **Azami tecil süresi:** 12 ay (askerlik süresi dahil).\n- **Askerlik tecili süresi**, mezuniyet tarihinden itibaren **askerlik görevini tamamlamak üzere silah altına alınana kadar** devam eder.\n- **Azami yaş sınırı:** Askerlik tecili süresi içinde askerlik görevini tamamlamak için **20 yaş** sınırı geçerli değildir. Askerlik tecili süresi, mezuniyet tarihinden itibaren **12 ay** sürenin sonunda tamamlanır.\n\n[1]",
+  "kaynak": [
+   "erasmus-eki-ka171-el-kitabi-2026#010",
+   "lisansustu-mevzuat-ytu-lisansustu-egitim-ve-ogretim-yonetmeligi-uygulama-usul-ve#062",
+   "erasmus-eki-ka131-el-kitabi-2026#008"
+  ],
+  "model": "ministral",
+  "grup": "kapsam_disi",
+  "id": "TS-160",
+  "soru": "lisans mezuniyeti sonrasi askerlik tecil suresi kac yil ve azami yas siniri kac",
+  "beklenen_yanit": false
+ },
+ {
+  "skor": 0.1272,
+  "yeni": "TÜBİTAK 2022-2023 Yılı **2209-A (Yüksek Lisans)** ve **2209-B (Doktora)** üniversite öğrenci araştırma projeleri destek programının **başvuru tarihleri** ve **proje başına verilen azami destek tutarı** nedir?",
+  "ret": true,
+  "yanit": "Bu konuda elimdeki belgelerde **TÜBİTAK 2022-2023 Yılı 2209-A/B destek programı** ile ilgili bilgi bulunamadı.\n\n**Öneriler:**\n- **TÜBİTAK 2022-2023 Yılı 2209-A/B başvuru tarihleri ve destek tutarları** için [TÜBİTAK resmi web sitesi](https://www.tubitak.gov.tr/) veya [Yüksek Öğretim Kurulu (YÖK) destek programları](https://www.yok.gov.tr/)’dan güncel bilgileri kontrol edebilirsiniz.\n- **Yıldız Teknik Üniversitesi öğrenci araştırma projeleri** için de [FBE Lisansüstü Yönetmeliği](https://resmigazete.gov.tr/) veya [FBE Proje Destekleri](https://fbe.yildiz.edu.tr/)’nden bilgi alabilirsiniz.",
+  "kaynak": [
+   "lisansustu-sayfa-lisansustu-basvuru#000",
+   "erasmus-eki-ka171-el-kitabi-2026#090",
+   "af-esaslari-dd-079-ytu-7417-sayili-kanunla-kabul-edilen-ogrenci-affi-ile-ilgili-#026"
+  ],
+  "model": "ministral",
+  "grup": "kapsam_disi",
+  "id": "TS-161",
+  "soru": "TÜBİTAK 2209-A ve 2209-B üniversite öğrencileri araştırma projeleri destek programı başvuru tarihleri ve proje başına verilen azami destek tutarı ne kadardır?",
+  "beklenen_yanit": false
+ }
+]

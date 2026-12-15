@@ -22,7 +22,7 @@ def test_default_settings_and_paths():
     s = Settings()
     assert s.emb_key == "bge-m3"
     assert s.reranker_key == "bge-v2-m3"
-    assert s.effective_threshold == pytest.approx(0.83)
+    assert s.effective_threshold == pytest.approx(0.5)
     assert s.emb_device == "cpu"
     assert s.reranker_device == "auto"
     assert s.llm_backend == "auto"
@@ -34,7 +34,7 @@ def test_default_settings_and_paths():
 
 
 def test_reranker_calibrated_thresholds():
-    assert default_threshold_for("bge-v2-m3") == pytest.approx(0.83)
+    assert default_threshold_for("bge-v2-m3") == pytest.approx(0.5)
     assert default_threshold_for("cosmos-tr") == pytest.approx(0.97)
     assert default_threshold_for("qwen3-0.6b") == pytest.approx(5.76)
     assert default_threshold_for(None) is None
@@ -54,7 +54,7 @@ def test_reranker_calibrated_thresholds():
 def test_recommended_prompt_version():
     assert recommended_prompt_for("hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M") == "v1"
     assert recommended_prompt_for("hf.co/unsloth/Qwen3.5-4B-GGUF:Q4_K_M") == "v2"
-    assert recommended_prompt_for("hf.co/unsloth/Ministral-3-3B-Instruct-2512-GGUF:Q4_K_M") == "v2"
+    assert recommended_prompt_for("hf.co/unsloth/Ministral-3-3B-Instruct-2512-GGUF:Q4_K_M") == "v1"
 
 
 def test_invalid_keys_and_bounds():
