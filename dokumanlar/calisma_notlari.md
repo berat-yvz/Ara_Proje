@@ -644,3 +644,96 @@ Yavaşlık ve çözümleri (16 GB RAM'li laptop):
 - Takip sorularında örneksiz prompt aynı ya da 1 soru daha iyi; örnekler ayar setine özgü olduğundan örneksiz hali tutuldu.
 - Yeni hata: konu değiştiren GRE/ALES sorusuna önceki konudan "Erasmus+ KA131 hareketliliği için" eklendi (TS-111), skor eşiğin altına düştü, yedek arama "önceki soru + takip" sorgusuna geçti ve o da yanlış belgeleri getirdi → "bulunamadı". Yedek aramanın bilinen zayıflığı: yeniden yazım konu değişimini kaçırırsa yedek de kaçırır.
 - Diğer yeniden yazım hataları (TS-072 koop → Erasmus+, TS-117 program karışması, TS-073 doktora eklenmesi) örneksiz prompt'ta da sürüyor; bunlar için prompt değiştirilmedi.
+
+### 6.14 Uygulama (app/, FastAPI + arayüz) entegrasyonu ve uçtan uca test (15 Aralık 2026)
+
+Berat'ın backend'i (`app/`, main'den) kendi RAG hattını kullanıyordu; deneylerdeki geliştirmeler bu yapıya eklendi. Test `scripts/eval_uygulama.py` (istekler arayüzün kullandığı `/api/chat/stream` ve `/api/attachments/pdf`'e gider), çıktılar `deneyler/uygulama_v1/` (düzeltmelerden önce) ve `deneyler/uygulama_v2/`.
+
+Eklenenler:
+- Takip soruları: istekte `gecmis` (arayüz son 2 turu gönderir, "Yeni sohbet" sıfırlar); 6.13'teki yeniden yazım + yedek arama; aranan soru arayüzde kullanıcı sorusunun altında ("Aranan: ...").
+- PDF: `belge_yukle.py` çıkarımı (tablolar markdown, iki sütun), 5.000 token bütçesi (`PDF_BUTCE_TOKEN`, eski 12.000 karakter sınırı yerine), bağlamda bilgi tabanından 2 chunk + "Yüklenen belge YTÜ'ye ait olmayabilir" notu (6.12).
+- Linkler: `linkler.py` LinkArama (eski: eşiksiz BM25, bulunamadı sorularına hep 3 link). Her soruda, yanıt akışından sonra; eşik 0,3; "bulunamadı"da uygun link yoksa birimin iletişim sayfası.
+- Varsayılanlar: Ollama 127.0.0.1, model metin-only Gemma, keep_alive -1 (birimsiz "-1" metni Ollama'da 400 veriyordu), Ministral prompt v1. Orijinal Gemma model listesinden çıkarıldı (GPU payı 0,56, 25 t/s; yalnızca metin modelinin kaynağı). Model değişiminde diğer model VRAM'den boşaltılır. Embedding CPU'da bf16. Model seçici öğrenci modunda da var.
+- Gecikme düzeltmesi: backend her Ollama çağrısında yeni `httpx.AsyncClient` açıyordu (Windows'ta ~0,2 sn, istek başına 3 kez); paylaşılan istemci + model listesi önbelleği ile ilk token medyanı 2,27 -> 1,77 sn.
+- Açılışta dil modeli ısınma çağrısı: model önceden yüklüyken uygulama yeniden başlatılıp reranker GPU'ya yüklenince ilk istekte prompt işleme 4 token/sn'ye düşüp ~1 dk sürdü (sonraki çağrılar normal).
+
+| uygulama_v2 | Sonuç |
+|---|---|
+| 167 soru, hata | 0 |
+| Bağlam / eşik kapısı referansla (uctan_uca_v1) aynı | 167/167, 167/167 |
+| Yanıt aynı (atıf biçimi ayıklanınca) | 165/167 (2 fark backend son işleminden: geçersiz atıf silme, ÖBS notu) |
+| "Bulunamadı" soruları doğru ret / gerçek link önerilen | 23/23 / 1 (TS-097) |
+| Link soruları beklenen link (URL birebir) | 5/11 (uygulama_v1: 1/11; elle TS-096, TS-166 da doğru) |
+| Kapsam içi sorularda ek link gösterilen | 41/133 |
+| İlk token / toplam medyan (istemci, LLM çağrılan) | 1,77 / 5,18 sn (referans 1,60 / 4,91) |
+| Takip: ayar seti @1/@5/eşik | 17 / 23 / 24 (24 soru) |
+| Takip: bağımsız set @1/@5/eşik | 18 / 21 / 25 (25 soru) |
+| Takip: yeniden yazım / ilk token medyan | 0,73 / 2,55 sn |
+| PDF (17 soru) | 16/17 (A 5/6, B 8/8, C 2/2, kontrol 1/1); ilk token A 2,1, B/C 4,0 sn |
+
+- PDF A'daki yanlış (Turnitin oranları): referansta da model "bulunamadı" ile başlıyordu, oranları yanıtın devamında verdiği için doğru sayılmıştı; prompt başlığındaki küçük farkla greedy çıktı değişti. Modelin bu sorudaki zayıflığı.
+
+Model değiştirme (her geçişte 2 soru; ilk soru model yüklemeyi içerir):
+
+| Model | 1. soru | 2. soru | t/s | Yüklü model |
+|---|---|---|---|---|
+| Gemma 4 E4B metin | 4,9 sn | 7,0 sn | 48 | yalnızca kendisi, 3,2 GB |
+| Qwen3.5-4B | 10,8 sn | 6,2 sn | 53 | yalnızca kendisi, 3,5 GB |
+| Ministral 3 3B | 7,3 sn | 7,7 sn | 65 | yalnızca kendisi, 3,3 GB |
+| Gemma 4 E4B metin (geri dönüş) | 11,4 sn | 7,0 sn | 48 | yalnızca kendisi |
+
+- Berat'ın 20 birim testi geçiyor (Ministral prompt beklentisi v1'e, embedding mock'u yeni parametreye göre güncellendi).
+
+**Eşik 0,83 -> 0,5 (15 Aralık 2026):** "Hafta sonu staj yapabilir miyim, cumartesi günleri staj gününe sayılır mı?" sorusunda doğru belgeler (Staj Yönergesi ve EEF Staj İlkeleri'ndeki "iş günü" tanımı) ilk iki sıradaydı, ama reranker skoru 0,75 olduğu için eşik (0,83) yanıtı engelledi. Test setindeki sorular belgelerin diline yakın yazıldığı için kapsam içi 133 sorunun 131'i 0,83'ün üstünde; gündelik sorularda skor düşebiliyor, yani test seti eşiğin maliyetini olduğundan düşük gösteriyor.
+- Karar: eşik tüm modeller için 0,5 (`app/config.py` `RERANKER_THRESHOLDS`). Eşik artık yalnızca gerçekten alakasız soruları kesiyor; sınırdaki kapsam dışı soruları dil modeli kendisi reddediyor.
+- 167 soruda yalnızca iki sonuç değişiyor: TS-008 (kapsam içi, 0,52) artık yanıtlanıyor ve doğru; TS-156 (kapsam dışı, 0,70) dil modeline gidiyor, Gemma reddediyor. "Bulunamadı" 23/23 korunuyor (Gemma ile), eşik yüzünden yanıtlanmayan kapsam içi soru 2 -> 1 (TS-011, 0,498).
+- Sınırlılık: 0,5'te eşiği geçen 4 kapsam dışı sorunun (TS-156, 157, 153, 097) 4'ünü Gemma reddediyor, ama Ministral TS-156'ya uydurma yanıt veriyor. Qwen/Ministral seçiliyken kapsam dışı sorularda uydurma riski 0,83'e göre daha yüksek.
+
+**Gündelik dille 9 soru (eşik 0,5, Gemma):** Kullanıcının yazdığı gündelik ifadeli sorular. Embedding top-1 kosinüs karşılaştırması: test setinde kapsam içi medyan 0,729 (en düşük 0,610), kapsam dışı medyan 0,577 (en yüksek 0,703). Gündelik sorular 0,58-0,71 aralığında, yani kapsam dışıyla örtüşüyor; eşik için embedding tek başına kullanılamaz, reranker gerekli.
+
+| Soru | Emb. kos. | Reranker | Sonuç |
+|---|---|---|---|
+| reis akademik takvimde güz yarıyılı ders seçimleri ne zaman | 0,621 | 0,42 | bulunamadı (aynı soru "reis" olmadan 0,93 ve doğru) |
+| staj belgelerini nasıl hazırlamam lazım | 0,682 | 0,87 | yanıt, staj formları + Erasmus karışık |
+| en fazla kaç kredilik ders alabiliyom | 0,684 | 0,96 | doğru (25/28 kredi) |
+| bahar yarıyılı vize/final aralıkları ve derslerin son günü | 0,671 | 0,86 | doğru |
+| erasmus başvurusu için hangi şartlar | 0,710 | 0,98 | doğru |
+| erasmusa nasıl başvuruluyo | 0,688 | 0,99 | doğru |
+| pc mühendisliğinde mezun olmak için kaç kredi | 0,581 | 0,04 | bulunamadı; bölümün toplam mezuniyet kredisi/AKTS bilgisi bilgi tabanında yok, ret doğru |
+| mezun olmak için kaç gün staj | 0,682 | 0,74 | karışık yanıt; bağlam Erasmus ağırlıklı, BLM'nin 30+30 iş günü bilgisi ("Çalışılan iş günlerinin zorunlu staja saydırılması" duyurusu) bağlama girmedi |
+| 60 günlük stajın hepsi aynı yerde yapılabilir mi | 0,632 | 0,66 | net olmayan yanıt; bilgi tabanında bununla ilgili açık bir kural bulunamadı |
+
+- Sorunlar eşikten çok retrieval'da: soruya eklenen hitap sözcüğü ("reis") skoru 0,93'ten 0,42'ye düşürüyor; "kaç gün staj" gibi kısa sorularda Erasmus belgeleri staj yönergelerinin önüne geçiyor.
+
+**Her soruda yeniden yazım (15 Aralık 2026):** Yukarıdaki bulgu üzerine yeniden yazım yalnızca takip sorularında değil, her soruda çalışıyor. Neden: kullanıcılar gündelik dille yazıyor (hitap, ağız/argo yazım, "pc" gibi kısaltmalar); reranker bu ifadelere duyarlı ve eşik bu yüzden ilgili soruları kesebiliyor. Bedeli soru başına 0,3-1 sn; öğrenci işleri sohbeti için kabul edilebilir.
+- Geçmiş yoksa ayrı bir "soru düzeltici" prompt'u (`scripts/pipeline.py` `SORU_DUZELT_SISTEM`): hitap/dolgu sözcüklerini çıkar, yazım ve ağız hatalarını düzelt, kısaltmaları aç, bilgi ekleme, düzgün soruya dokunma. Prompt'ta örnek yok; kurallar yukarıdaki 9 soruya bakılarak yazıldı ama bu sorulara özgü sözcük içermiyor.
+- Takip prompt'una aynı dil düzeltme kuralı (kural 4) eklendi; kural 3 "geçmişten bir şey ekleme" olarak yumuşatıldı.
+- Yedek arama: düzeltilmiş soru eşiğin altındaysa geçmiş yoksa özgün soruyla bir kez daha aranıyor.
+- Hızlı kontrol (9 soru + hafta sonu sorusu, 167 soruluk ölçüm yapılmadı, arayüzden elle denenecek): "reis ... ders seçimleri" 0,42 -> 0,88 ve yanıtlanıyor; "pc mühendisliği" -> "Bilgisayar mühendisliği" (bilgi yok, ret doğru); "kaç gün staj" hâlâ karışık; "hafta sonu staj yapabilir miyim" yedek aramayla eşiği geçiyor ama yanıt net değil. Eşik (0,5) yeniden yazımdan sonra tekrar değerlendirilecek.
+
+**Eşiksiz smoke test (15 Aralık 2026, `deneyler/esiksiz_smoke`):** Eşik 0 (reranker'ın ilk 5 chunk'ı her zaman dil modeline gidiyor), karar LLM'de.
+- 23 kapsam dışı soru: Gemma 23/23 reddetti (çoğu "bulunamadı" dedikten sonra bağlamdaki yakın bilgiyi de özetliyor). Ministral 13/23'e yanıt uydurdu (ör. TS-091'de belgede olmayan öğrenci numarası/AGNO, TS-158'de ALES ücreti); 13'ünün 12'si 0,1'in üstünde skor aldığı için düşük bir taban eşik Ministral'i korumuyor.
+- Eşiğin kestiği kapsam içi TS-011 (0,498) doğru yanıtlandı.
+- Gündelik sorularda (Gemma) kazanç sınırlı: "...öğrenebilir miyim?" sorusunda doğru chunk 1. sırada olduğu halde model de "bulunamadı" dedi; hafta sonu sorularında "doğrudan bilgi yok, ancak..." diye kısmi yanıt verdi; "60 gün aynı yerde" sorusuna Erasmus belgesine dayanarak yanlış temelli "Evet" dedi; "hoca şikayeti" sorusuna lisansüstü etik yönergesinden yanıt verdi. Yemekhane, eduroam, maç sonucu reddedildi.
+- Sonuç: Gemma ile eşiği kaldırmak kapsam dışı sorularda güvenli görünüyor, ama düşük skorlu gündelik soruların çoğu eşiksiz de iyi yanıtlanmıyor; sorun büyük ölçüde retrieval ve ifade. Ministral eşiksiz kullanılamaz.
+
+**Yedek arama smoke test (15 Aralık 2026, `deneyler/yedek_arama_smoke`):** Test setindeki 30 kapsam içi soru gündelik dille yeniden yazıldı ("büte hangi notlarla girebiliyoz", "çap a ne zaman başvurulur abi" vb.). Eşik 0,5 (değiştirilmedi).
+- Eşiği geçen: asıl soruyla 21-22/30, yeniden yazılmış soruyla 25/30, yedek arama dahil 26/30. Yeniden yazım 4 soruyu kurtardı (TS-011 0,04 -> 0,82; TS-018 0,12 -> 0,74; TS-108 0,18 -> 0,79; TS-012 0,36 -> 0,64).
+- Yedek arama 30 sorunun 1'inde devreye girdi ve onu kurtardı: TS-061'de yeniden yazım "MÜDEK"i "müfredat"a çevirdi (0,16), asıl soru 0,69 ile geçti. Yani yedek arama yeniden yazımın soruyu bozduğu durumda işe yarıyor; seyrek tetikleniyor, maliyeti tek bir ek arama (~0,2-1 sn, LLM yok).
+- Yeniden yazımın zararı: 2 soruda eşik geçildiği halde hedef belge ilk 5'ten düştü (TS-084, TS-145); bunları yedek arama yakalamıyor çünkü eşik geçilmiş.
+- İkisinin de kurtaramadığı 4 soru: TS-001 (iki soru bir arada), TS-021 ("çap" kısaltması açılmadı), TS-083 ve TS-087 (doğru belge 1-2. sırada ama skor 0,09/0,29). Bunlar "bulunamadı" olarak kabul edildi.
+- Karar: yedek arama uygulamadan kaldırıldı (takip soruları dahil). Seyrek devreye giriyor ve yeniden yazım sonrası en sık görülen zararı (hedef belgenin eşik geçildiği halde ilk 5'ten düşmesi) zaten yakalamıyor. Not: takip sorularında 6.13'teki ölçümlerde 2-3 soruyu kurtarmıştı; bu kazanç kabul edilerek vazgeçildi. `scripts/pipeline.py` deney kodunda yedek arama duruyor (6.13 sonuçları onunla üretildi).
+
+**"Önce asıl soru" smoke test (15 Aralık 2026, Qwen3.5-4B, `deneyler/once_asil_smoke`):** A = her soruda yeniden yazım (şu anki), B = önce asıl soruyla ara, eşiğin altındaysa yeniden yaz. Eşik geçen / hedef @1 / hedef @5:
+
+| Grup | n | A (her zaman) | B (önce asıl) |
+|---|---|---|---|
+| Gündelik (geçmiş yok) | 30 | 22/15/25 | 24/16/26 |
+| Takip, ayar seti | 24 | 23/15/23 | 23/15/20 |
+| Takip, bağımsız set | 25 | 23/15/20 | 25/14/21 |
+| Konu değişimi | 9 | 8/7/8 | 9/8/9 |
+
+- Geçmiş yoksa B biraz daha iyi: yeniden yazımın soruyu bozduğu durumlar (TS-061 "müdek" -> "müdürü", TS-145 "danışman ne zaman atanıyo" 0,89 -> 0,07) hiç oluşmuyor.
+- Takip sorularında B riskli: konusu yazılmayan takip sorusu 8 sohbette eşiği yanlış belgelerle geçiyor (ör. "peki çift anadal öğrencileri için bu sınır ne?" 0,91, hedef ilk 5'te yok); üstelik bu durumda dil modeli soruyu geçmiş olmadan görüyor. Kullanıcının örneği ("buna göre dönemde 14 ders varsa...") de B'de 0,58 ile yanlış belgelerle geçiyor.
+- Qwen'in yeniden yazımı Gemma'dan zayıf: "büte" -> "BÜTE ... girebilmiştir?" (Gemma: "Bütünleme sınavına..."), bir soruda talimat metnini çıktı olarak verdi ("Yeni bir konuya geçildiği için soru değiştirilmedi."), birkaç soruyu düz cümleye çevirdi. Kullanıcının örneğindeki hatalı yeniden yazım da Qwen'den.
+- Karar: takip soruları her zaman yeniden yazılıyor; sohbetin ilk sorusu yalnızca asıl soru eşiğin altında kalırsa yeniden yazılıyor. Geçmişe önceki soru, o turda yeniden yazıldıysa yeniden yazılmış haliyle, yazılmadıysa asıl haliyle giriyor (arayüz `yeni_soru`yu saklıyor). Yeniden yazım çıktısına ek koruma (soru işareti vb.) konmadı; gözlenen hatalara göre yazılmış bir kural olacağı için.

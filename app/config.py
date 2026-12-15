@@ -35,18 +35,26 @@ VALID_RERANKER_KEYS: tuple[str, ...] = (
 )
 
 # deneyler/retrieval_167/esik.csv (tüm kapsam dışı sorulara göre kalibre eşikler)
+# bge-v2-m3: 167 soruluk sette kalibre eşik 0,83 (deneyler/retrieval_167/esik.csv), ancak test sorularının dili
+# belgelere yakın (kapsam içi 131/133 >= 0,83); gündelik sorularda doğru belge ilk sıralarda olduğu hâlde skor
+# 0,5-0,8 aralığına düşüp yanıt engelleniyordu. Uygulamada 0,5: eşiği geçen alakasız soruları dil modeli kendisi
+# reddeder (calisma_notlari.md 6.14). Diğer reranker'lar kalibre değerinde.
 RERANKER_THRESHOLDS: dict[str, float] = {
-    "bge-v2-m3": 0.83,
+    "bge-v2-m3": 0.5,
     "cosmos-tr": 0.97,
     "qwen3-0.6b": 5.76,
 }
 
 # scripts/generate_ollama.py ile uyumlu önerilen GGUF model kataloğu
+# Varsayılan: görüntü katmanı (mmproj) çıkarılmış metin-only Gemma; aynı ağırlıklar, tamamı GPU'da (~3,2 GB,
+# ilk token ~1,6 sn). Yoksa `python scripts/ollama_metin_modeli.py` ile oluşturulur (calisma_notlari.md 6.9-6.10).
+# Orijinal Unsloth GGUF (hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M) katalogda yok: GPU'ya sığmıyor (pay 0,56, ~25 t/s);
+# yalnızca metin modelinin kaynağı olarak Ollama'da kurulu kalır.
 OLLAMA_MODEL_CATALOG: list[dict[str, Any]] = [
     {
-        "key": "gemma4-e4b",
-        "name": "hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M",
-        "label": "Gemma-4-E4B (Q4_K_M · Önerilen)",
+        "key": "gemma4-e4b-metin",
+        "name": "gemma4-e4b-metin:latest",
+        "label": "Gemma-4-E4B metin (Q4_K_M · Önerilen)",
         "default_prompt": "v1",
         "supports_thinking": False,
     },
@@ -61,7 +69,7 @@ OLLAMA_MODEL_CATALOG: list[dict[str, Any]] = [
         "key": "ministral3-3b",
         "name": "hf.co/unsloth/Ministral-3-3B-Instruct-2512-GGUF:Q4_K_M",
         "label": "Ministral-3-3B (Q4_K_M · Hızlı)",
-        "default_prompt": "v2",
+        "default_prompt": "v1",
         "supports_thinking": False,
     },
 ]
@@ -90,7 +98,7 @@ def recommended_prompt_for(model_name: str) -> PromptVersion:
     lower = (model_name or "").lower()
     if "gemma" in lower:
         return "v1"
-    if "qwen" in lower or "ministral" in lower:
+    if "qwen" in lower:  # Ministral v1 ile daha iyi (deneyler/uctan_uca_v1, model_degisim)
         return "v2"
     return "v1"
 
@@ -148,10 +156,10 @@ class Settings(BaseModel):
 
     # Dil modeli (LLM) — yerel Ollama (+ servis yoksa/test için Mock)
     llm_backend: LLMBackend = Field(default="auto")
-    ollama_base_url: str = Field(default="http://localhost:11434")
+    ollama_base_url: str = Field(default="http://127.0.0.1:11434")  # localhost Windows'ta IPv6 denemesiyle istek başına ~2 sn ekliyor
     ollama_model: str = Field(default=DEFAULT_OLLAMA_MODEL)
     ollama_num_ctx: int = Field(default=8192, ge=2048, le=32768)
-    ollama_keep_alive: str = Field(default="30m")
+    ollama_keep_alive: str = Field(default="-1")  # -1: model bellekte kalır; "30m" gibi süre de olur
     ollama_timeout_s: float = Field(default=120.0, ge=5.0, le=1800.0)
     prompt_version: PromptVersion = Field(default="v1")
     max_new_tokens: int = Field(default=400, ge=32, le=2048)
@@ -159,7 +167,9 @@ class Settings(BaseModel):
 
     # İsteğe bağlı sohbet PDF eki (yalnızca RAM, kalıcı kayıt/embed yok)
     pdf_max_mb: int = Field(default=15, ge=1, le=50)
-    pdf_direct_max_chars: int = Field(default=12000, ge=2000, le=50000)
+    # Token bütçesi: PDF bunu aşmıyorsa tamamı, aşıyorsa en ilgili parçalar bu bütçe dolana kadar prompt'a girer
+    # (sabit 3 parça 13/17, bütçe 17/17 doğru; calisma_notlari.md 6.12)
+    pdf_butce_token: int = Field(default=5000, ge=1000, le=6000)
     pdf_ttl_minutes: int = Field(default=30, ge=5, le=240)
     pdf_max_items: int = Field(default=5, ge=1, le=20)
 
@@ -365,7 +375,7 @@ class Settings(BaseModel):
             "max_new_tokens": self.max_new_tokens,
             "enable_thinking": self.enable_thinking,
             "pdf_max_mb": self.pdf_max_mb,
-            "pdf_direct_max_chars": self.pdf_direct_max_chars,
+            "pdf_butce_token": self.pdf_butce_token,
             "api_host": self.api_host,
             "api_port": self.api_port,
             "cors_origins": self.cors_origins,

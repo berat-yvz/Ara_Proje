@@ -107,7 +107,11 @@ class SearchService:
 
             device = self.settings.resolve_device(self.settings.emb_device)
             matrix, _ = E.load_embeddings(emb_key, self.chunks)
-            model = E.load_model(emb_key, device=device)
+            import torch
+
+            # CPU'da bf16: bge-m3 bellek 2,4 -> 1,6 GB, sorgu 0,19 -> 0,08 sn, vektör fp32 ile kosinüs >= 0,998
+            # (scripts/embed.py, calisma_notlari.md 5.9); 16 GB RAM'de dil modeliyle birlikte sayfalamayı önler
+            model = E.load_model(emb_key, device=device, cpu_dtype=torch.bfloat16 if device == "cpu" else None)
 
             self._emb_matrix = matrix
             self._emb_model = model
@@ -280,14 +284,18 @@ class SearchService:
     async def asearch(self, query: str, **kwargs: Any) -> SearchResult:
         return await run_in_threadpool(self.search_sync, query, **kwargs)
 
-    def rerank_texts_sync(self, query: str, texts: list[str], top_n: int = 5) -> list[tuple[int, float]]:
+    def rerank_texts_sync(
+        self, query: str, texts: list[str], top_n: int = 5, cand_k: int = 15
+    ) -> list[tuple[int, float]]:
         """Uzun geçici PDF eki parçalarını BM25 + aktif GPU reranker ile sıralar."""
         if not texts:
             return []
         bm25 = R.BM25(texts)
-        cand_k = min(len(texts), 15)
+        cand_k = min(len(texts), cand_k)
         cand_idx, bm_scores = bm25.search(query, k=cand_k)
         cand_list = [int(i) for i in cand_idx]
+        if not cand_list:  # soruyla ortak kelime yok: ilk cand_k parça reranker'a
+            cand_list = list(range(cand_k))
 
         with self._lock:
             rr_model = self._reranker_model
@@ -310,5 +318,7 @@ class SearchService:
 
         return [(int(i), float(s)) for i, s in list(zip(cand_idx, bm_scores))[:top_n]]
 
-    async def arerank_texts(self, query: str, texts: list[str], top_n: int = 5) -> list[tuple[int, float]]:
-        return await run_in_threadpool(self.rerank_texts_sync, query, texts, top_n)
+    async def arerank_texts(
+        self, query: str, texts: list[str], top_n: int = 5, cand_k: int = 15
+    ) -> list[tuple[int, float]]:
+        return await run_in_threadpool(self.rerank_texts_sync, query, texts, top_n, cand_k)

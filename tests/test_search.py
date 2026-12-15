@@ -52,7 +52,7 @@ def test_search_service_hybrid_and_threshold(monkeypatch):
     emb_matrix = np.array([[1.0, 0.0], [0.0, 1.0]], dtype=np.float32)
 
     monkeypatch.setattr(search_mod.E, "load_embeddings", lambda key, ch: (emb_matrix, {}))
-    monkeypatch.setattr(search_mod.E, "load_model", lambda key, device=None: _DummyEmbedModel())
+    monkeypatch.setattr(search_mod.E, "load_model", lambda key, device=None, **kw: _DummyEmbedModel())
     monkeypatch.setattr(
         search_mod.E, "encode", lambda m, k, texts, kind: np.array([[0.95, 0.05]], dtype=np.float32)
     )
@@ -63,7 +63,7 @@ def test_search_service_hybrid_and_threshold(monkeypatch):
     svc = SearchService(Settings(emb_device="cpu", reranker_device="cpu"), chunks=chunks)
     res = svc.search_sync("Staj kaç iş günü?", top_k=2, top_n=2)
     assert res.esik_gecti is True
-    assert res.esik == pytest.approx(0.83)
+    assert res.esik == pytest.approx(0.5)
     assert res.top_skor == pytest.approx(0.91)
     assert res.chunks[0][0]["chunk_id"] == "ce-staj#000"
 
@@ -78,7 +78,7 @@ def test_search_service_birim_filter_and_scope_hint(monkeypatch):
     emb_matrix = np.array([[1.0, 0.0], [0.0, 1.0]], dtype=np.float32)
 
     monkeypatch.setattr(search_mod.E, "load_embeddings", lambda key, ch: (emb_matrix, {}))
-    monkeypatch.setattr(search_mod.E, "load_model", lambda key, device=None: _DummyEmbedModel())
+    monkeypatch.setattr(search_mod.E, "load_model", lambda key, device=None, **kw: _DummyEmbedModel())
     monkeypatch.setattr(
         search_mod.E, "encode", lambda m, k, texts, kind: np.array([[0.98, 0.02]], dtype=np.float32)
     )
