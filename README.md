@@ -59,7 +59,7 @@ Cevabı bilgi tabanında yer almayan konularda halüsinasyon üretmek yerine gü
                                                                               + Yerel Belge İnceleme Çekmecesi
 ```
 
-Mimari şemanın yüksek çözünürlüklü görsellerine [`dokumanlar/mimari/algoritma_semasi.png`](dokumanlar/mimari/algoritma_semasi.png) ve [`rapor/assets/algoritma_semasi.png`](rapor/assets/algoritma_semasi.png) konumlarından erişilebilir.
+Mimari şemanın yüksek çözünürlüklü bölünmüş görsellerine [`dokumanlar/mimari/algoritma_semasi_cevrimdisi.png`](dokumanlar/mimari/algoritma_semasi_cevrimdisi.png) ve [`dokumanlar/mimari/algoritma_semasi_cevrimici.png`](dokumanlar/mimari/algoritma_semasi_cevrimici.png) (rapor kopyaları `rapor/assets/` altında) konumlarından erişilebilir.
 
 ---
 
@@ -195,7 +195,7 @@ Ara_Proje/
 │   └── model_degisim/                  # Çalışma zamanında dinamik model geçişi süre/bellek ölçümleri
 ├── dokumanlar/
 │   ├── literatur/                      # 26 makalelik doğrulanmış literatür taraması (Excel, CSV, PDF'ler)
-│   ├── mimari/                         # Uçtan uca RAG sistem mimarisi (`algoritma_semasi.png` / `.html`)
+│   ├── mimari/                         # Uçtan uca RAG sistem mimarisi (`algoritma_semasi_cevrimdisi.png`, `algoritma_semasi_cevrimici.png`)
 │   ├── modeller/                       # Gemma 2/3/4 ve Qwen 2.5/3 (1B–9B) dil modeli araştırma tablosu
 │   ├── raporlar/                       # Etkileşimli HTML deney raporları ve yanıt inceleme arayüzleri
 │   └── calisma_notlari.md              # Parçalama, OCR, embedding, reranker, eşik ve LLM çalışma notları
@@ -206,7 +206,7 @@ Ara_Proje/
 ├── rapor/                              # Overleaf ile senkronize LaTeX rapor kaynak dosyaları
 │   ├── RDTemplate.tex                  # Bölüm 1 (Giriş), Bölüm 2 (Analiz & Fizibilite), Bölüm 3 (Sistem Tasarımı)
 │   ├── kaynaklar.bib                   # 26 akademik kaynağın BibTeX veri tabanı
-│   └── assets/                         # Rapor görselleri (`logo.png`, `ara_proje_gantt.png`, `algoritma_semasi.png`)
+│   └── assets/                         # Rapor görselleri (`logo.png`, `ara_proje_gantt.png`, `algoritma_semasi_cevrimdisi.png`, `algoritma_semasi_cevrimici.png`)
 ├── veriseti/
 │   ├── islenmis/
 │   │   ├── belgeler.jsonl              # Resmî belgelerden oluşan temizlenmiş Markdown bilgi tabanı (278 aktif belge)
