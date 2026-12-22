@@ -1,0 +1,2049 @@
+[
+ {
+  "grup": "gundelik",
+  "id": "TS-001",
+  "soru": "kanka bi dönemde max kaç kredi alabiliyoz ortalaması yüksek olana fazladan veriyolar mı",
+  "yeni": "Bir dönem maksimum kaç kredi alınabilir ve yüksek ortalama puanı olan öğrenciler için ek kredi verilir mi?",
+  "asil": {
+   "skor": 0.0032,
+   "sira": 3
+  },
+  "yeniden": {
+   "skor": 0.2781,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.2781,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.2781,
+   "sira": 1
+  },
+  "B_yazdi": true
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-004",
+  "soru": "devamsızlık sınırı yüzde kaç ya ilk defa aldığım derslerde",
+  "yeni": "Devamsızlık sınırı yüzde kaçtır ve bu sınır ilk defa alınan derslerde uygulanır mı?",
+  "asil": {
+   "skor": 0.9236,
+   "sira": 3
+  },
+  "yeniden": {
+   "skor": 0.7754,
+   "sira": 2
+  },
+  "A": {
+   "skor": 0.7754,
+   "sira": 2
+  },
+  "B": {
+   "skor": 0.9236,
+   "sira": 3
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-011",
+  "soru": "büte hangi notlarla girebiliyoz",
+  "yeni": "BÜTE hangi notlarla girebilmiştir?",
+  "asil": {
+   "skor": 0.0392,
+   "sira": null
+  },
+  "yeniden": {
+   "skor": 0.0066,
+   "sira": null
+  },
+  "A": {
+   "skor": 0.0066,
+   "sira": null
+  },
+  "B": {
+   "skor": 0.0066,
+   "sira": null
+  },
+  "B_yazdi": true
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-012",
+  "soru": "hastaydım vizeye giremedim rapor kaç günlük olmalı ki mazerete girebileyim",
+  "yeni": "Hastalık nedeniyle vizeye girememek için gerekli olan raporun kaç günlük olması gerektiği sorulmaktadır.",
+  "asil": {
+   "skor": 0.3615,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.3692,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.3692,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.3692,
+   "sira": 1
+  },
+  "B_yazdi": true
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-014",
+  "soru": "tek ders sınavına kimler girebiliyo",
+  "yeni": "Tek ders sınavına kimler girebilir?",
+  "asil": {
+   "skor": 0.5568,
+   "sira": 2
+  },
+  "yeniden": {
+   "skor": 0.5552,
+   "sira": 2
+  },
+  "A": {
+   "skor": 0.5552,
+   "sira": 2
+  },
+  "B": {
+   "skor": 0.5568,
+   "sira": 2
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-017",
+  "soru": "notuma itiraz etcem kaç gün sürem var",
+  "yeni": "Notuma itiraz etme süresi kaç gündür?",
+  "asil": {
+   "skor": 0.7067,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.895,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.895,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.7067,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-018",
+  "soru": "sınava geç kalırsam kaç dk içinde alıyolar içeri",
+  "yeni": "Sınava geç kalma durumunda içeriye giriş süresi kaç dakikadır?",
+  "asil": {
+   "skor": 0.1174,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.6166,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.6166,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.6166,
+   "sira": 1
+  },
+  "B_yazdi": true
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-021",
+  "soru": "çap a ne zaman başvurulur abi",
+  "yeni": "Çap A başvuru süresi nedir?",
+  "asil": {
+   "skor": 0.0496,
+   "sira": 4
+  },
+  "yeniden": {
+   "skor": 0.1283,
+   "sira": null
+  },
+  "A": {
+   "skor": 0.1283,
+   "sira": null
+  },
+  "B": {
+   "skor": 0.1283,
+   "sira": null
+  },
+  "B_yazdi": true
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-022",
+  "soru": "yandal başvurusu kaçıncı dönemde yapılıyor söylesene",
+  "yeni": "Yandal başvuru süreci hangi dönemlerde gerçekleştirilmektedir?",
+  "asil": {
+   "skor": 0.8195,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.7582,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.7582,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.8195,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-025",
+  "soru": "yaz okulu kaç hafta sürüyo",
+  "yeni": "Yaz okulu kaç hafta sürer?",
+  "asil": {
+   "skor": 0.9342,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9946,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9946,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.9342,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-029",
+  "soru": "azami süreyi doldurdum ek sınav hakkım var mı kaç tane",
+  "yeni": "Azami süreyi doldurduğumda ek sınav hakkım kaç tane vardır?",
+  "asil": {
+   "skor": 0.9706,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.983,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.983,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.9706,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-030",
+  "soru": "edevlette mezun gözüktüm diploma ne zaman hazır olur",
+  "yeni": "Edevlette mezun gözüktüm, diploma ne zaman hazır olur?",
+  "asil": {
+   "skor": 0.9199,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.8078,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.8078,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.9199,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-033",
+  "soru": "öğrenci işleri kaçta açık kaçta kapanıyo",
+  "yeni": "Öğrenci İşleri birimindeki ofisin çalışma saatleri nelerdir?",
+  "asil": {
+   "skor": 0.7805,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9752,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9752,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.7805,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-052",
+  "soru": "bilgisayar mühendisliğinde zorunlu staj kaç gün",
+  "yeni": "Bilgisayar Mühendisliği bölümünde zorunlu staj süresi kaç gündür?",
+  "asil": {
+   "skor": 0.9964,
+   "sira": 4
+  },
+  "yeniden": {
+   "skor": 0.9969,
+   "sira": 2
+  },
+  "A": {
+   "skor": 0.9969,
+   "sira": 2
+  },
+  "B": {
+   "skor": 0.9964,
+   "sira": 4
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-053",
+  "soru": "dönem içinde okul devam ederken staj yapabiliyo muyuz",
+  "yeni": "Dönem içinde okul devam ederken staj yapılabilir mi?",
+  "asil": {
+   "skor": 0.7874,
+   "sira": 5
+  },
+  "yeniden": {
+   "skor": 0.7823,
+   "sira": 5
+  },
+  "A": {
+   "skor": 0.7823,
+   "sira": 5
+  },
+  "B": {
+   "skor": 0.7874,
+   "sira": 5
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-061",
+  "soru": "bölümümüzün müdek'i var mı",
+  "yeni": "Bölümümüzün müdürü var mı?",
+  "asil": {
+   "skor": 0.6901,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.0077,
+   "sira": null
+  },
+  "A": {
+   "skor": 0.0077,
+   "sira": null
+  },
+  "B": {
+   "skor": 0.6901,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-065",
+  "soru": "erasmus için ortalamam en az kaç olmalı",
+  "yeni": "Erasmus programı için ortalama puanımın en az kaç olması gerekir?",
+  "asil": {
+   "skor": 0.9359,
+   "sira": null
+  },
+  "yeniden": {
+   "skor": 0.9571,
+   "sira": 2
+  },
+  "A": {
+   "skor": 0.9571,
+   "sira": 2
+  },
+  "B": {
+   "skor": 0.9359,
+   "sira": null
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-066",
+  "soru": "erasmus parası tek seferde mi yatıyo",
+  "yeni": "Erasmus bursu tek seferde mi yatırılır?",
+  "asil": {
+   "skor": 0.5038,
+   "sira": null
+  },
+  "yeniden": {
+   "skor": 0.8356,
+   "sira": null
+  },
+  "A": {
+   "skor": 0.8356,
+   "sira": null
+  },
+  "B": {
+   "skor": 0.5038,
+   "sira": null
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-083",
+  "soru": "okulu en fazla kaç yılda bitirmem lazım atılmamak için",
+  "yeni": "Okulu en fazla kaç yıl içinde bitirmek için atılmamak gerekir?",
+  "asil": {
+   "skor": 0.0078,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.0069,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.0069,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.0069,
+   "sira": 1
+  },
+  "B_yazdi": true
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-084",
+  "soru": "mezun olmak için ortalama kaç olmalı",
+  "yeni": "Üniversiteden mezun olmak için ortalama not ortalaması kaç olmalıdır?",
+  "asil": {
+   "skor": 0.834,
+   "sira": 5
+  },
+  "yeniden": {
+   "skor": 0.916,
+   "sira": 3
+  },
+  "A": {
+   "skor": 0.916,
+   "sira": 3
+  },
+  "B": {
+   "skor": 0.834,
+   "sira": 5
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-086",
+  "soru": "dersi geçmek için en düşük harf notu ne",
+  "yeni": "Ders geçme notu nedir?",
+  "asil": {
+   "skor": 0.9322,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9278,
+   "sira": 2
+  },
+  "A": {
+   "skor": 0.9278,
+   "sira": 2
+  },
+  "B": {
+   "skor": 0.9322,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-087",
+  "soru": "kaldığım dersler ortalamamı düşürüyo mu",
+  "yeni": "Kaldığım dersler ortalamamı düşürüyor mu?",
+  "asil": {
+   "skor": 0.1103,
+   "sira": 3
+  },
+  "yeniden": {
+   "skor": 0.0458,
+   "sira": 2
+  },
+  "A": {
+   "skor": 0.0458,
+   "sira": 2
+  },
+  "B": {
+   "skor": 0.0458,
+   "sira": 2
+  },
+  "B_yazdi": true
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-107",
+  "soru": "reis güz ders kayıtları hangi gün benim sınıf için",
+  "yeni": "Reis Güz dönemi ders kayıtlarının hangi gün yapıldığı sorulabilir.",
+  "asil": {
+   "skor": 0.6721,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.5257,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.5257,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.6721,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-108",
+  "soru": "güz finalleri ne zaman başlıyo hocam",
+  "yeni": "Güz yarıyılı finallerinin başlangıç tarihleri nedir?",
+  "asil": {
+   "skor": 0.1805,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9045,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9045,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.9045,
+   "sira": 1
+  },
+  "B_yazdi": true
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-123",
+  "soru": "erasmus hibesi için hangi bankada hesap açmam lazım",
+  "yeni": "Erasmus bursu için hangi bankada hesap açılması gerekmektedir?",
+  "asil": {
+   "skor": 0.9982,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9961,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9961,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.9982,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-132",
+  "soru": "kütüphane kaça kadar açık",
+  "yeni": "Kütüphane ne zaman kapanıyor?",
+  "asil": {
+   "skor": 0.6801,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.7498,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.7498,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.6801,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-133",
+  "soru": "staj başvurusunda hangi formları doldurmam lazım bana hızlıca söyle",
+  "yeni": "Staj başvurusunda doldurulması gereken formlar nelerdir?",
+  "asil": {
+   "skor": 0.6364,
+   "sira": 2
+  },
+  "yeniden": {
+   "skor": 0.9744,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9744,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.6364,
+   "sira": 2
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-140",
+  "soru": "sgk evrakını stajdan kaç gün önce vermem lazım",
+  "yeni": "SGK evraklarını stajdan kaç gün önce vermem gerekiyor?",
+  "asil": {
+   "skor": 0.9031,
+   "sira": 2
+  },
+  "yeniden": {
+   "skor": 0.9392,
+   "sira": 2
+  },
+  "A": {
+   "skor": 0.9392,
+   "sira": 2
+  },
+  "B": {
+   "skor": 0.9031,
+   "sira": 2
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-144",
+  "soru": "geçtiğim dersi ortalama yükseltmek için tekrar alabilir miyim",
+  "yeni": "Geçtiğim dersin ortalama yükseltme işlemi için tekrar alabilme hakkım var mı?",
+  "asil": {
+   "skor": 0.8599,
+   "sira": 2
+  },
+  "yeniden": {
+   "skor": 0.673,
+   "sira": null
+  },
+  "A": {
+   "skor": 0.673,
+   "sira": null
+  },
+  "B": {
+   "skor": 0.8599,
+   "sira": 2
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "gundelik",
+  "id": "TS-145",
+  "soru": "danışman hocam ne zaman atanıyo",
+  "yeni": "Danışman hocamın atandığı tarih nedir?",
+  "asil": {
+   "skor": 0.8858,
+   "sira": 3
+  },
+  "yeniden": {
+   "skor": 0.0728,
+   "sira": 2
+  },
+  "A": {
+   "skor": 0.0728,
+   "sira": 2
+  },
+  "B": {
+   "skor": 0.8858,
+   "sira": 3
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_ayar",
+  "id": "TS-001->TS-006",
+  "soru": "peki çift anadal öğrencileri için bu sınır ne?",
+  "yeni": "Çift anadal öğrencileri için bir yarıyılda en fazla kaç yerel kredilik ders alabilir ve AGNO'su yüksek olanlar için bu sınır nedir?",
+  "asil": {
+   "skor": 0.914,
+   "sira": null
+  },
+  "yeniden": {
+   "skor": 0.9975,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9975,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.914,
+   "sira": null
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_ayar",
+  "id": "TS-011->TS-014",
+  "soru": "mezuniyet sınavı için de aynı şart mı geçerli?",
+  "yeni": "Bütünleme sınavı ile mezuniyet sınavı için hangi derslerden hangi harf notuna girilebilir?",
+  "asil": {
+   "skor": 0.8492,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.8041,
+   "sira": 4
+  },
+  "A": {
+   "skor": 0.8041,
+   "sira": 4
+  },
+  "B": {
+   "skor": 0.8492,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_ayar",
+  "id": "TS-012->TS-013",
+  "soru": "o sınav dönemin hangi haftasında yapılıyor?",
+  "yeni": "Hastalık nedeniyle yarıyıl içi (vize) mazeret sınavının hangi haftasında yapıldığı nedir?",
+  "asil": {
+   "skor": 0.3034,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9121,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9121,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.9121,
+   "sira": 1
+  },
+  "B_yazdi": true
+ },
+ {
+  "grup": "takip_ayar",
+  "id": "TS-014->TS-016",
+  "soru": "orada DC ya da DD alırsam notum düşer mi?",
+  "yeni": "Orada DC veya DD alırsam mezuniyet sınavına girebilme hakkım kaybolur mu?",
+  "asil": {
+   "skor": 0.8102,
+   "sira": null
+  },
+  "yeniden": {
+   "skor": 0.9085,
+   "sira": 2
+  },
+  "A": {
+   "skor": 0.9085,
+   "sira": 2
+  },
+  "B": {
+   "skor": 0.8102,
+   "sira": null
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_ayar",
+  "id": "TS-021->TS-022",
+  "soru": "yan dal için durum nasıl?",
+  "yeni": "Çift Anadal programında yan dal için en erken ve en geç hangi yarıyılların başında başvurulabilir, mezuniyet için AGNO şartı nedir ve yan dal için durum nasıl?",
+  "asil": {
+   "skor": 0.8973,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9995,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9995,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.8973,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_ayar",
+  "id": "TS-019->TS-023",
+  "soru": "merkezi yerleştirme puanıyla olanı bahar döneminde yapılabiliyor mu?",
+  "yeni": "Merkezi Yerleştirme puanıyla yapılan kurum içi yatay geçiş başvurularının bahar döneminde yapılabilirliği nedir?",
+  "asil": {
+   "skor": 0.9767,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9964,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9964,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.9767,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_ayar",
+  "id": "TS-036->TS-037",
+  "soru": "tezsizde nasıl?",
+  "yeni": "Tezli yüksek lisans programında tez çalışması nasıl ilerler?",
+  "asil": {
+   "skor": 0.6602,
+   "sira": 3
+  },
+  "yeniden": {
+   "skor": 0.9962,
+   "sira": 2
+  },
+  "A": {
+   "skor": 0.9962,
+   "sira": 2
+  },
+  "B": {
+   "skor": 0.6602,
+   "sira": 3
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_ayar",
+  "id": "TS-039->TS-143",
+  "soru": "bu sınavın jürisi kaç kişiden oluşuyor?",
+  "yeni": "Doktora yeterlik sınavının jürisi kaç kişiden oluşmaktadır?",
+  "asil": {
+   "skor": 0.9531,
+   "sira": 3
+  },
+  "yeniden": {
+   "skor": 0.9985,
+   "sira": 2
+  },
+  "A": {
+   "skor": 0.9985,
+   "sira": 2
+  },
+  "B": {
+   "skor": 0.9531,
+   "sira": 3
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_ayar",
+  "id": "TS-046->TS-045",
+  "soru": "doktorada makaleden oluşan tez için hangi yayınlar gerekiyor?",
+  "yeni": "Doktora tezi için makale bazlı hazırlanan tezde hangi yayın şartları aranmaktadır?",
+  "asil": {
+   "skor": 0.9441,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9872,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9872,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.9441,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_ayar",
+  "id": "TS-052->TS-053",
+  "soru": "eğitim dönemi devam ederken yapabilir miyim?",
+  "yeni": "Elektrik-Elektronik Fakültesi (EEF) lisans öğrencileri için zorunlu stajın eğitim dönemi içinde yapılabilir mi?",
+  "asil": {
+   "skor": 0.724,
+   "sira": null
+  },
+  "yeniden": {
+   "skor": 0.9949,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9949,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.724,
+   "sira": null
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_ayar",
+  "id": "TS-053->TS-054",
+  "soru": "defterler kaç yıl saklanıyor?",
+  "yeni": "Defterlerin saklama süresi nedir?",
+  "asil": {
+   "skor": 0.9828,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9835,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9835,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.9828,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_ayar",
+  "id": "TS-140->TS-135",
+  "soru": "staj sırasında iş kazası olursa ne kadar sürede bildirilmesi gerekiyor?",
+  "yeni": "Staj sırasında iş kazası olursa ne kadar sürede bildirilmesi gerekiyor?",
+  "asil": {
+   "skor": 0.995,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9952,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9952,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.995,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_ayar",
+  "id": "TS-062->TS-063",
+  "soru": "bunun dışında yeşil seyahat diye bir destek var mı, şartı ne?",
+  "yeni": "Erasmus+ KA131 programında \"Yeşil Seyahat\" destek programı var mı ve şartları nelerdir?",
+  "asil": {
+   "skor": 0.8866,
+   "sira": 2
+  },
+  "yeniden": {
+   "skor": 0.9855,
+   "sira": 2
+  },
+  "A": {
+   "skor": 0.9855,
+   "sira": 2
+  },
+  "B": {
+   "skor": 0.8866,
+   "sira": 2
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_ayar",
+  "id": "TS-066->TS-123",
+  "soru": "ödeme için hangi bankada hesap açmam lazım?",
+  "yeni": "Erasmus+ hibesi için hangi bankada hesap açmam gerekiyor?",
+  "asil": {
+   "skor": 0.9019,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9988,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9988,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.9019,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_ayar",
+  "id": "TS-065->TS-116",
+  "soru": "başvurular hangi tarihlerde yapılıyor?",
+  "yeni": "Erasmus+ KA131 öğrenim ve staj hareketliliği başvurularının tarihleri nedir?",
+  "asil": {
+   "skor": 0.8653,
+   "sira": null
+  },
+  "yeniden": {
+   "skor": 0.9999,
+   "sira": null
+  },
+  "A": {
+   "skor": 0.9999,
+   "sira": null
+  },
+  "B": {
+   "skor": 0.8653,
+   "sira": null
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_ayar",
+  "id": "TS-124->TS-125",
+  "soru": "gitmeden önce yaptıracağım sağlık sigortası neyi kapsamalı?",
+  "yeni": "Gitmeden önce yaptıracağım sağlık sigortası hangi kapsamda olmalıdır?",
+  "asil": {
+   "skor": 0.8756,
+   "sira": 2
+  },
+  "yeniden": {
+   "skor": 0.7144,
+   "sira": 2
+  },
+  "A": {
+   "skor": 0.7144,
+   "sira": 2
+  },
+  "B": {
+   "skor": 0.8756,
+   "sira": 2
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_ayar",
+  "id": "TS-030->TS-118",
+  "soru": "kaybedersem ikinci nüsha ücreti ne kadar?",
+  "yeni": "Kaybederse ikinci nüsha ücreti ne kadardır?",
+  "asil": {
+   "skor": 0.4612,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.3934,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.3934,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.3934,
+   "sira": 1
+  },
+  "B_yazdi": true
+ },
+ {
+  "grup": "takip_ayar",
+  "id": "TS-131->TS-130",
+  "soru": "diplomamın hazır olup olmadığını nereden sorgularım?",
+  "yeni": "Diplomamın hazırlanıp hazırlandığını nereden sorgulayabilirim?",
+  "asil": {
+   "skor": 0.9382,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9081,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9081,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.9382,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_ayar",
+  "id": "TS-009->TS-010",
+  "soru": "hastalık gibi öngörülemeyen nedenlerde ne oluyor?",
+  "yeni": "Öngörülemeyen nedenler (örneğin hastalık) durumunda ekonomik nedenler için geçerli olan yarıyıl başı ve üç hafta kuralı uygulanır mı?",
+  "asil": {
+   "skor": 0.6121,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9215,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9215,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.6121,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_ayar",
+  "id": "TS-017->TS-082",
+  "soru": "lisansüstünde de süre aynı mı?",
+  "yeni": "Lisansüstü sınav sonuçlarına itiraz süresi ve komisyon incelemesi sonuçlandırma süresi lisans sınavlarıyla aynı mıdır?",
+  "asil": {
+   "skor": 0.8785,
+   "sira": 2
+  },
+  "yeniden": {
+   "skor": 0.9169,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9169,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.8785,
+   "sira": 2
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_ayar",
+  "id": "TS-049->TS-051",
+  "soru": "ara rapor teslimlerinde hangi bölümler olmalı?",
+  "yeni": "Bilgisayar Mühendisliği Bölümü'nde BLM3010 Bilgisayar Projesi ve BLM9000 Bitirme Çalışması ara rapor teslimlerinde hangi bölümler olmalıdır?",
+  "asil": {
+   "skor": 0.677,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9704,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9704,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.677,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_ayar",
+  "id": "TS-058->TS-059",
+  "soru": "lisansüstündeki makine öğrenmesi dersi ne zaman?",
+  "yeni": "2026-2027 Güz yarıyılı Bilgisayar Mühendisliği lisans ders programına göre makine öğrenmesi dersi ne zaman yapılmaktadır?",
+  "asil": {
+   "skor": 0.8182,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9937,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9937,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.8182,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_ayar",
+  "id": "TS-004->TS-003",
+  "soru": "daha önce kaldığım bir dersi tekrar alırsam yine devam zorunluluğu var mı?",
+  "yeni": "Daha önce kaydolduğum ve tekrarladığım dersler için devam zorunluluğu var mı?",
+  "asil": {
+   "skor": 0.9157,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9436,
+   "sira": 2
+  },
+  "A": {
+   "skor": 0.9436,
+   "sira": 2
+  },
+  "B": {
+   "skor": 0.9157,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_ayar",
+  "id": "TS-037->TS-042",
+  "soru": "tezsizden aynı isimli tezliye geçebilir miyim?",
+  "yeni": "Tezsiz yüksek lisans programından tezli yüksek lisans programına geçiş mümkün mü?",
+  "asil": {
+   "skor": 0.9546,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9984,
+   "sira": 2
+  },
+  "A": {
+   "skor": 0.9984,
+   "sira": 2
+  },
+  "B": {
+   "skor": 0.9546,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "konu_degisimi",
+  "id": "TS-001->TS-063",
+  "soru": "Erasmus+ Yeşil Seyahat desteği nedir ve bu destekten yararlanmak için seyahatin ne kadarının hangi araçlarla yapılması gerekir?",
+  "yeni": "Erasmus+ Yeşil Seyahat desteği nedir ve bu destekten yararlanmak için seyahatin ne kadarının hangi araçlarla yapılması gerekir?",
+  "asil": {
+   "skor": 0.9994,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9994,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9994,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.9994,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "konu_degisimi",
+  "id": "TS-052->TS-032",
+  "soru": "YTÜ 4'lük sistemdeki 3.00 ve 3.50 AGNO değerlerinin 100'lük sistemdeki karşılıkları kaçtır?",
+  "yeni": "Yıldız Teknik Üniversitesi 4'lük sistemdeki 3.00 ve 3.50 AGNO değerlerinin 100'lük sistemdeki karşılıkları nedir?",
+  "asil": {
+   "skor": 0.8329,
+   "sira": 2
+  },
+  "yeniden": {
+   "skor": 0.94,
+   "sira": null
+  },
+  "A": {
+   "skor": 0.94,
+   "sira": null
+  },
+  "B": {
+   "skor": 0.8329,
+   "sira": 2
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "konu_degisimi",
+  "id": "TS-036->TS-025",
+  "soru": "YTÜ Yaz Okulu süresi en az kaç haftadır ve önlisans/lisans programlarında bir dersin yaz okulunda açılabilmesi için en az kaç öğrenci kayıt yaptırmalıdır?",
+  "yeni": "Yıldız Teknik Üniversitesi Yaz Okulu programının süresi, bir dersin yaz okulunda açılabilmesi için gereken minimum öğrenci sayısı ve bu durumun önlisans/lisans programlarına uygulanabilirliği nedir?",
+  "asil": {
+   "skor": 0.9997,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9989,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9989,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.9997,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "konu_degisimi",
+  "id": "TS-124->TS-083",
+  "soru": "YTÜ'de normal ve azami öğrenim süreleri kaç yarıyıldır?",
+  "yeni": "YTÜ'de normal ve azami öğrenim süreleri kaç yarıyıldır?",
+  "asil": {
+   "skor": 0.9968,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9968,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9968,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.9968,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_yeni",
+  "id": "TS-086->TS-087",
+  "soru": "peki başarısız olduğum dersler ortalamaya katılıyor mu?",
+  "yeni": "Başarısızlık durumunda ders notlarının ortalamaya etkisi nedir?",
+  "asil": {
+   "skor": 0.5273,
+   "sira": 4
+  },
+  "yeniden": {
+   "skor": 0.395,
+   "sira": 2
+  },
+  "A": {
+   "skor": 0.395,
+   "sira": 2
+  },
+  "B": {
+   "skor": 0.5273,
+   "sira": 4
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_yeni",
+  "id": "TS-087->TS-144",
+  "soru": "notunu yükseltmek için geçtiğim dersi tekrar alırsam hangisi sayılıyor?",
+  "yeni": "Lisans düzeyinde bir dersten (DD, FD veya FF) başarılı olamayan öğrenci başarısız sayılırken, lisansüstü düzeyde ise sadece başarılı dersler dikkate alınarak AGNO hesaplanır; bu durumda tekrar alınan dersin sayılıp sayılmayacağı sorulmuştur.",
+  "asil": {
+   "skor": 0.9062,
+   "sira": 2
+  },
+  "yeniden": {
+   "skor": 0.9939,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9939,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.9062,
+   "sira": 2
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_yeni",
+  "id": "TS-084->TS-008",
+  "soru": "onur öğrencisi olmak için kaç olmalı?",
+  "yeni": "Onur öğrencisi olmak için gereken en düşük genel not ortalaması (AGNO) kaçtır?",
+  "asil": {
+   "skor": 0.9334,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.8721,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.8721,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.9334,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_yeni",
+  "id": "TS-026->TS-085",
+  "soru": "en fazla kaç dönem ve kaç ders alabiliyorlar?",
+  "yeni": "Diğer yükseköğretim kurumlarında kayıtlı bir öğrencinin YTÜ'de ders alabilmek için en fazla kaç dönem ve kaç ders alabilir?",
+  "asil": {
+   "skor": 0.8024,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9966,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9966,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.8024,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_yeni",
+  "id": "TS-029->TS-090",
+  "soru": "bunları da kullanıp bitiremezsem kaydım siliniyor mu?",
+  "yeni": "Azami öğrenim süresini tamamlayamayan ve ek sınav hakkını kullanan öğrencilerin ders sayısını azaltamaması durumunda kaydının silinip silinmeyeceği?",
+  "asil": {
+   "skor": 0.2051,
+   "sira": null
+  },
+  "yeniden": {
+   "skor": 0.9918,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9918,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.9918,
+   "sira": 1
+  },
+  "B_yazdi": true
+ },
+ {
+  "grup": "takip_yeni",
+  "id": "TS-089->TS-020",
+  "soru": "aynı anda hem buna hem çift anadala başvurabilir miyim?",
+  "yeni": "Aynı anda yatay geçiş ve çift anadil başvurusu yapabilir miyim?",
+  "asil": {
+   "skor": 0.9813,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9805,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9805,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.9813,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_yeni",
+  "id": "TS-020->TS-024",
+  "soru": "çift anadala kaydolduktan sonra tekrar başvuru yapabiliyor muyum?",
+  "yeni": "Çift Anadal kaydolduktan sonra tekrar başvuru yapabilmem mümkün mü?",
+  "asil": {
+   "skor": 0.9549,
+   "sira": 2
+  },
+  "yeniden": {
+   "skor": 0.9552,
+   "sira": 2
+  },
+  "A": {
+   "skor": 0.9552,
+   "sira": 2
+  },
+  "B": {
+   "skor": 0.9549,
+   "sira": 2
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_yeni",
+  "id": "TS-081->TS-148",
+  "soru": "başvuruyu hangi birime ve ne zamana kadar yapıyorum?",
+  "yeni": "Yeni bir konuya geçildiği için soru değiştirilmedi.",
+  "asil": {
+   "skor": 0.8692,
+   "sira": null
+  },
+  "yeniden": {
+   "skor": 0.0273,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.0273,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.8692,
+   "sira": null
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_yeni",
+  "id": "TS-038->TS-043",
+  "soru": "kayıt aşamasında da birden fazla programa kaydolabilir miyim?",
+  "yeni": "Kayıt aşamasında YTÜ'de birden fazla yüksek lisans ve doktora programına kaydolup kaydedilebilir mi?",
+  "asil": {
+   "skor": 0.9366,
+   "sira": 3
+  },
+  "yeniden": {
+   "skor": 0.9824,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9824,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.9366,
+   "sira": 3
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_yeni",
+  "id": "TS-079->TS-044",
+  "soru": "savunmadan önce alınan benzerlik raporunda sınır kaç?",
+  "yeni": "Savunmadan önce alınan benzerlik raporunda sınır kaçtır?",
+  "asil": {
+   "skor": 0.8591,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.791,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.791,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.8591,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_yeni",
+  "id": "TS-044->TS-128",
+  "soru": "savunmayı geçince şablon kontrolü için tezi nereye yüklüyorum?",
+  "yeni": "Tez savunmasını geçtikten sonra şablon kontrolü için tezi nereye yüklemeliyim?",
+  "asil": {
+   "skor": 0.9822,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9873,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9873,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.9822,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_yeni",
+  "id": "TS-128->TS-127",
+  "soru": "kılavuza göre kenar boşlukları ve punto kaç olmalı?",
+  "yeni": "Lisansüstü sisteminde tez şablonu nasıl doldurulmalı?",
+  "asil": {
+   "skor": 0.7096,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9679,
+   "sira": null
+  },
+  "A": {
+   "skor": 0.9679,
+   "sira": null
+  },
+  "B": {
+   "skor": 0.7096,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_yeni",
+  "id": "TS-129->TS-120",
+  "soru": "peki savunma tez jüriye verildikten sonra en geç ne zaman yapılıyor?",
+  "yeni": "Savunma tez jüriye verildikten sonra EYK Süreci / Yeni Jüri Öneri Formu ekranı açılmadan önce danışman onayı ve Enstitü kontrolü aşamaları tamamlanmalıdır.",
+  "asil": {
+   "skor": 0.9817,
+   "sira": null
+  },
+  "yeniden": {
+   "skor": 0.9251,
+   "sira": null
+  },
+  "A": {
+   "skor": 0.9251,
+   "sira": null
+  },
+  "B": {
+   "skor": 0.9817,
+   "sira": null
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_yeni",
+  "id": "TS-133->TS-134",
+  "soru": "gönüllü olarak yapacaksam hangi dilekçeyi dolduruyorum, defter kaç sayfa olmalı?",
+  "yeni": "Gönüllü olarak staj yaparken doldurulacak dilekce türü ve defterin kaç sayfa olması gerektiği nedir?",
+  "asil": {
+   "skor": 0.3798,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.6265,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.6265,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.6265,
+   "sira": 1
+  },
+  "B_yazdi": true
+ },
+ {
+  "grup": "takip_yeni",
+  "id": "TS-141->TS-072",
+  "soru": "koop için başvururken AGNO şartı var mı?",
+  "yeni": "Koop programına başvururken AGNO şartı var mı?",
+  "asil": {
+   "skor": 0.6765,
+   "sira": null
+  },
+  "yeniden": {
+   "skor": 0.6429,
+   "sira": null
+  },
+  "A": {
+   "skor": 0.6429,
+   "sira": null
+  },
+  "B": {
+   "skor": 0.6765,
+   "sira": null
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_yeni",
+  "id": "TS-055->TS-139",
+  "soru": "peki EEF'de en fazla kaç iş günü üniversite laboratuvarında yapılabilir?",
+  "yeni": "EEF programında üniversite laboratuvarında en fazla kaç iş günü zorunlu staj sayılabilir?",
+  "asil": {
+   "skor": 0.9627,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9807,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9807,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.9627,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_yeni",
+  "id": "TS-064->TS-067",
+  "soru": "imkanı kısıtlı öğrencilere bunun üstüne ek destek veriliyor mu, ne kadar?",
+  "yeni": "Erasmus+ KA131 hareketliliklerinde imkanı kısıtlı öğrencilere ek destek veriliyor mu ve miktarı nedir?",
+  "asil": {
+   "skor": 0.8964,
+   "sira": 5
+  },
+  "yeniden": {
+   "skor": 0.9976,
+   "sira": null
+  },
+  "A": {
+   "skor": 0.9976,
+   "sira": null
+  },
+  "B": {
+   "skor": 0.8964,
+   "sira": 5
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_yeni",
+  "id": "TS-121->TS-122",
+  "soru": "kazandıktan sonra vazgeçersem ya da dönemi değiştirmek istersem ne yapmalıyım?",
+  "yeni": "Erasmus+ KA131 programında başarıyla tamamladıktan sonra programdan vazgeçmek veya dönemi değiştirmek durumunda ne yapmalıyım?",
+  "asil": {
+   "skor": 0.2939,
+   "sira": 5
+  },
+  "yeniden": {
+   "skor": 0.8501,
+   "sira": 5
+  },
+  "A": {
+   "skor": 0.8501,
+   "sira": 5
+  },
+  "B": {
+   "skor": 0.8501,
+   "sira": 5
+  },
+  "B_yazdi": true
+ },
+ {
+  "grup": "takip_yeni",
+  "id": "TS-119->TS-069",
+  "soru": "başvuruda hangi otomasyon sistemlerini kullanıyoruz?",
+  "yeni": "Bilgisayar Mühendisliği Bölümü'nde Erasmus+ başvurularında hangi otomasyon sistemleri kullanılmaktadır?",
+  "asil": {
+   "skor": 0.8679,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9247,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9247,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.8679,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_yeni",
+  "id": "TS-106->TS-107",
+  "soru": "peki ders kayıtları sınıflara göre hangi günler?",
+  "yeni": "2026-2027 eğitim-öğretim yılı güz yarıyılında YKS ile yerleşen lisans öğrencileri için ders kayıtları sınıflara göre hangi günler?",
+  "asil": {
+   "skor": 0.2431,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.999,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.999,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.999,
+   "sira": 1
+  },
+  "B_yazdi": true
+ },
+ {
+  "grup": "takip_yeni",
+  "id": "TS-107->TS-108",
+  "soru": "final ve bütünleme ne zaman?",
+  "yeni": "Final ve bütünleme sınavları hangi tarihlerde yapılacak?",
+  "asil": {
+   "skor": 0.8805,
+   "sira": null
+  },
+  "yeniden": {
+   "skor": 0.8407,
+   "sira": 2
+  },
+  "A": {
+   "skor": 0.8407,
+   "sira": 2
+  },
+  "B": {
+   "skor": 0.8805,
+   "sira": null
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_yeni",
+  "id": "TS-109->TS-114",
+  "soru": "bilgisayar mühendisliği doktorada kaç kontenjan var?",
+  "yeni": "2026-2027 Güz yarıyılı tezli yüksek lisans ve doktora programları için bilgisayar mühendisliği alanında kaç kontenjan var?",
+  "asil": {
+   "skor": 0.991,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9979,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9979,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.991,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_yeni",
+  "id": "TS-080->TS-117",
+  "soru": "siber güvenlik ve kriptografide seminer hangi gün?",
+  "yeni": "2026-2027 Güz yarıyılı Bilgisayar Mühendisliği Bilgi Teknolojileri Tezsiz Yüksek Lisans programında siber güvenlik ve kriptografide seminer hangi gün?",
+  "asil": {
+   "skor": 0.9374,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9988,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9988,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.9374,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_yeni",
+  "id": "TS-077->TS-138",
+  "soru": "o belgede hangi birimlerden onay almam lazım?",
+  "yeni": "Kendi isteği üzerine kaydını sildirmek isteyen bir lisans öğrencisinin dilekçesinde hangi birimlerden onay almaması gerekir?",
+  "asil": {
+   "skor": 0.8745,
+   "sira": 2
+  },
+  "yeniden": {
+   "skor": 0.9457,
+   "sira": 4
+  },
+  "A": {
+   "skor": 0.9457,
+   "sira": 4
+  },
+  "B": {
+   "skor": 0.8745,
+   "sira": 2
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "takip_yeni",
+  "id": "TS-145->TS-073",
+  "soru": "danışmanın görevleri neler?",
+  "yeni": "Danışman ataması hangi kurul/birim kararıyla yapılır ve danışmanın görevleri nelerdir?",
+  "asil": {
+   "skor": 0.8058,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9541,
+   "sira": null
+  },
+  "A": {
+   "skor": 0.9541,
+   "sira": null
+  },
+  "B": {
+   "skor": 0.8058,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "konu_degisimi",
+  "id": "TS-086->TS-033",
+  "soru": "Öğrenci İşleri Daire Başkanlığı'na şahsen başvuru saatleri hafta içi hangi saat aralıklarındadır?",
+  "yeni": "Öğrenci İşleri Daire Başkanlığı'na şahsen başvuru saatleri hafta içi hangi saat aralıklarındadır?",
+  "asil": {
+   "skor": 0.9996,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9996,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9996,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.9996,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "konu_degisimi",
+  "id": "TS-107->TS-061",
+  "soru": "Bilgisayar Mühendisliği Bölümü MÜDEK akreditasyonuna sahip midir?",
+  "yeni": "Bilgisayar Mühendisliği Bölümü MÜDEK akreditasyonuna sahip midir?",
+  "asil": {
+   "skor": 0.9553,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9553,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9553,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.9553,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "konu_degisimi",
+  "id": "TS-064->TS-111",
+  "soru": "fbe basvurusu icin yeni sistem gre 156 ve 160 puanlarinin ales karsiligi kac",
+  "yeni": "Erasmus+ KA156 ve KA160 başvurularında yeni sistemde GRE puanlarının ağırlığı nedir?",
+  "asil": {
+   "skor": 0.9038,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.2827,
+   "sira": 2
+  },
+  "A": {
+   "skor": 0.2827,
+   "sira": 2
+  },
+  "B": {
+   "skor": 0.9038,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "konu_degisimi",
+  "id": "TS-133->TS-018",
+  "soru": "Sınavların başlama saatinden itibaren ilk kaç dakika içinde sınava geç kalan öğrenci sınava alınabilir ve ilk kaç dakika dolmadan sınav salonundan çıkılamaz?",
+  "yeni": "Sınavların başlama saatinden itibaren ilk kaç dakika içinde sınava geç kalan öğrenci sınava alınabilir ve ilk kaç dakika dolmadan sınav salonundan çıkılamaz?",
+  "asil": {
+   "skor": 0.9965,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9965,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9965,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.9965,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "konu_degisimi",
+  "id": "TS-079->TS-110",
+  "soru": "4'lük sistemdeki 3.25 AGNO'nun YTÜ (DD-039) ve YÖK not dönüşüm tablolarındaki 100'lük karşılığı ile 5'lik sistemdeki 4.25 notunun 100'lük karşılığı kaçtır?",
+  "yeni": "Yüksek lisans ve doktora not sistemlerinde 4'lük sistemdeki 3.25 AGNO'nun YTÜ (DD-039) ve YÖK not dönüşüm tablolarındaki 100'lük karşılığı ile 5'lik sistemdeki 4.25 notunun 100'lük karşılığı nedir?",
+  "asil": {
+   "skor": 0.988,
+   "sira": 1
+  },
+  "yeniden": {
+   "skor": 0.9884,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.9884,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.988,
+   "sira": 1
+  },
+  "B_yazdi": false
+ },
+ {
+  "grup": "kullanici",
+  "id": "devamsizlik",
+  "soru": "buna göre dönemde 14 ders varsa kaçına gitmem gerekiyo en az",
+  "yeni": "14 dersli bir programda teorik dersler için devamsızlık sınırı %70, uygulama dersleri için ise %80'dir.",
+  "asil": {
+   "skor": 0.5778,
+   "sira": null
+  },
+  "yeniden": {
+   "skor": 0.985,
+   "sira": 1
+  },
+  "A": {
+   "skor": 0.985,
+   "sira": 1
+  },
+  "B": {
+   "skor": 0.5778,
+   "sira": null
+  },
+  "B_yazdi": false
+ }
+]

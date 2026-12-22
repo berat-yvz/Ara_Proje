@@ -97,7 +97,7 @@ async def get_options(request: Request) -> dict[str, Any]:
         "llm_backends": ["auto", "ollama", "mock"],
         "pdf_limitleri": {
             "max_mb": settings.pdf_max_mb,
-            "direct_max_chars": settings.pdf_direct_max_chars,
+            "butce_token": settings.pdf_butce_token,
             "ttl_dakika": settings.pdf_ttl_minutes,
         },
         "varsayilanlar": {

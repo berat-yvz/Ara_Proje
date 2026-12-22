@@ -31,6 +31,13 @@ class ChatOptions(BaseModel):
     enable_thinking: Optional[bool] = None
 
 
+class HistoryTurn(BaseModel):
+    """Sohbetin önceki bir turu (takip soruları için)."""
+
+    soru: str = Field(..., max_length=2000)
+    yanit: str = Field(default="", max_length=20000)
+
+
 class ChatRequest(BaseModel):
     """Öğrenci soru isteği (FG-1)."""
 
@@ -40,6 +47,12 @@ class ChatRequest(BaseModel):
         default=None, description="Opsiyonel geçici PDF eki kimliği"
     )
     options: Optional[ChatOptions] = Field(default=None, description="İstek bazlı ayarlar")
+    gecmis: list[HistoryTurn] = Field(
+        default_factory=list,
+        max_length=20,
+        description="Aynı sohbetin önceki turları (eskiden yeniye). Doluysa soru, geçmişe göre tek başına "
+        "anlaşılır hale getirilip öyle aranır (takip soruları).",
+    )
 
     @field_validator("soru")
     @classmethod
@@ -94,6 +107,8 @@ class TelemetryInfo(BaseModel):
     gpu_payi: Optional[float] = None
     prompt_surumu: str = "v1"
     ek_pdf_modu: Optional[Literal["direct", "rerank"]] = None
+    yeniden_yazim_ms: float = 0.0
+    ilk_token_ms: Optional[float] = None
 
 
 class ChatResponse(BaseModel):
@@ -102,6 +117,7 @@ class ChatResponse(BaseModel):
     soru: str
     yanit: str
     bulunamadi: bool
+    yeni_soru: Optional[str] = None  # geçmiş varsa: aramada ve yanıtta kullanılan yeniden yazılmış soru
     esik_gecti: bool
     top_skor: Optional[float] = None
     esik: Optional[float] = None

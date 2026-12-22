@@ -59,6 +59,17 @@ def create_app(
                     logger.info("Arka plan model ön yüklemesi tamamlandı.")
                 except Exception as exc:
                     logger.warning("Model ön yüklemesi tamamlanamadı: %s", exc)
+                # Dil modeli ısınması: reranker GPU'ya yüklendikten sonra kısa bir çağrı. Model önceden yüklüyse
+                # Windows belleğinin bir kısmını sistem belleğine taşıyabiliyor; ilk soruda prompt işleme
+                # 4 token/sn'ye düşüp ~1 dk sürdü (sonraki çağrılar ~2.800 token/sn).
+                if cfg.llm_backend != "mock":
+                    try:
+                        backend, client = await pipeline.resolve_llm()
+                        if backend == "ollama":
+                            await client.generate([{"role": "user", "content": "Merhaba"}], max_tokens=1)
+                            logger.info("Dil modeli ısındı (%s).", cfg.ollama_model)
+                    except Exception as exc:
+                        logger.warning("Dil modeli ısınması başarısız: %s", exc)
 
             warmup_task = asyncio.create_task(_run_warmup())
 

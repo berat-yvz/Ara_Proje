@@ -13,17 +13,18 @@
 
 **YTÜ Öğrenci İşleri Asistanı**, Yıldız Teknik Üniversitesi öğrencilerinin ders kaydı, sınav, staj, ara/bitirme projesi, mezuniyet, yatay geçiş, ÇAP/yandal, lisansüstü süreçler ve Erasmus+ gibi konulardaki sorularını üniversitenin resmî mevzuat dokümanlarına dayanarak, lisans/lisansüstü ayrımını gözeterek ve tıklanabilir kaynak atıflarıyla (`[1]`, `[2]`) yanıtlayan **tamamen yerel ve çevrimdışı çalışabilen** bir RAG (Retrieval-Augmented Generation) sistemidir.
 
-Cevabı bilgi tabanında yer almayan konularda halüsinasyon üretmek yerine güven eşiği ($\tau = 0.83$) ile çekimser kalır ve `linkler.json` üzerinden ilgili resmî YTÜ web sayfasına veya formuna yönlendirir.
+Cevabı bilgi tabanında yer almayan konularda halüsinasyon üretmek yerine reranker güven eşiği ($\tau = 0.5$) ile çekimser kalır ve `linkler.json` üzerinden ilgili resmî YTÜ web sayfasına veya formuna yönlendirir.
 
 ---
 
 ## Öne Çıkan Özellikler
 
 * **Hibrit Arama + Cross-Encoder Reranker:** `BAAI/bge-m3` yoğun vektör araması ile Türkçe F5 gövdelemeli `BM25` seyrek aramasını RRF ($c=60$) ile birleştirir; adayları `BAAI/bge-reranker-v2-m3` ile yeniden sıralar (167 soruluk test setinde **Belge Hit@3 = %97,0**, **Madde Hit@5 = %95,9**).
-* **Kapsam Dışı Soru Tespiti ve Akıllı Link Yönlendirme:** Reranker güven eşiği ($\tau = 0.83$) altında kalan sorularda çekimser kalır (`bulunamadi` sorularında **23/23 doğru ret**) ve 1.988 düğümlü `linkler.json` ağacında semantik arama yaparak (AUC = **0,98**) ilgili resmî YTÜ sayfalarını önerir.
-* **Yerel LLM + Canlı SSE Akışı:** Yerel **Ollama** üzerinden `Gemma-4-E4B`, `Qwen3.5-4B` ve `Ministral-3-3B` (GGUF Q4_K_M) modellerini destekler; Ollama erişilemezse veya model kurulu değilse otomatik `mock` yedek moduna geçerek arama/kaynak doğrulama akışını kesintisiz sürdürür.
+* **Kapsam Dışı Soru Tespiti ve Akıllı Link Yönlendirme:** Reranker güven eşiği ($\tau = 0.5$) altında kalan sorularda dil modeli çağrılmadan çekimser kalır; eşiği geçen ama belgelerde cevabı olmayan soruları dil modeli kendisi reddeder (`bulunamadi` sorularında **23/23 doğru ret**). Her yanıtta 1.988 düğümlü `linkler.json` ağacında semantik arama yapılarak (AUC = **0,98**) ilgili resmî YTÜ sayfaları önerilir.
+* **Soru Yeniden Yazımı:** Takip soruları sohbet geçmişine göre her zaman tek başına anlaşılır hale getirilir; sohbetin ilk sorusu yalnızca eşiğin altında kalırsa yeniden yazılır (hitap, argo, yazım hatası ve kısaltmalar düzeltilir). Yeniden yazılan soru arayüzde "Aranan: …" olarak gösterilir.
+* **Yerel LLM + Canlı SSE Akışı:** Yerel **Ollama** üzerinden `Gemma-4-E4B` (yalnızca metin sürümü, varsayılan), `Qwen3.5-4B` ve `Ministral-3-3B` (GGUF Q4_K_M) modellerini destekler; model öğrenci modunda da seçilebilir ve geçişte önceki model VRAM'den boşaltılır; Ollama erişilemezse veya model kurulu değilse otomatik `mock` yedek moduna geçerek arama/kaynak doğrulama akışını kesintisiz sürdürür.
 * **Öğrenci ve AR-GE Çift Modlu Web Arayüzü (`app/ui/static/index.html`):** Sıfır haricî CDN bağımlılığıyla tamamen çevrimdışı çalışır. **Öğrenci modu** sade, kaynak atıflı sohbet ve yerel belge inceleme çekmecesi (belge içi arama + madde vurgusu) sunar; **AR-GE modu** ise anlık embedding/reranker/eşik ($\tau$)/LLM/prompt profili değiştirme, adım adım gecikme/VRAM telemetrisi ve ham chunk skor tablosu sağlar.
-* **Geçici PDF Eki (Yalnızca RAM):** Kullanıcı sohbet sırasında kendi PDF belgesini ekleyip soru sorabilir; dosya diske yazılmaz, yalnızca bellekte TTL süresi boyunca tutulur ve mevzuat indeksiyle karışmaz.
+* **Geçici PDF Eki (Yalnızca RAM):** Kullanıcı sohbet sırasında kendi PDF belgesini ekleyip soru sorabilir; belge eşikten bağımsız olarak her zaman bağlama girer (kısaysa tamamı, uzunsa ~5.000 token'lık en ilgili parçaları; iki sütunlu sayfalar ve tablolar korunarak okunur). Dosya diske yazılmaz, yalnızca bellekte TTL süresi boyunca tutulur ve mevzuat indeksiyle karışmaz.
 * **6 GB VRAM Dostu Ayrık Cihaz Yerleşimi:** Embedding modeli CPU'da, Cross-Encoder reranker ve kuantize LLM GPU'da çalışacak şekilde yapılandırılmıştır (`EMB_DEVICE=cpu`, `RERANKER_DEVICE=auto`).
 
 ---
@@ -40,7 +41,7 @@ Cevabı bilgi tabanında yer almayan konularda halüsinasyon üretmek yerine gü
 
 [2. Çevrimiçi Sorgu, FastAPI/SSE ve Yanıt Üretim Hattı (app/)]
 Öğrenci Sorusu (q) [+ İsteğe Bağlı Birim Filtresi / Sohbet Geçmişi / RAM PDF Eki]
-  ├─> (Çok turlu sohbette) Takip Sorusu Yeniden Yazımı
+  ├─> Takip sorusu: her zaman yeniden yazım / İlk soru: yalnızca eşik altındaysa yeniden yazım + tekrar arama
   ├─> Yoğun Arama (BAAI/bge-m3 kosinüs benzerliği, top-20) ─┐
   └─> Seyrek Arama (Türkçe F5 gövdelemeli BM25, top-20)    ─┴─> RRF Birleştirme (c=60)
                                                                       │
@@ -48,7 +49,7 @@ Cevabı bilgi tabanında yer almayan konularda halüsinasyon üretmek yerine gü
                                               Cross-Encoder Reranker (BAAI/bge-reranker-v2-m3)
                                                                       │
                                             ┌─────────────────────────┴─────────────────────────┐
-                                    top-1 skoru < 0.83                                  top-1 skoru >= 0.83
+                                    top-1 skoru < 0.5                                   top-1 skoru >= 0.5 
                                             │                                                   │
                                             ▼                                                   ▼
                            Çekimser Yanıt + linkler.json                       Üst-5 Chunk ([1]..[5]) + prompt.py
@@ -95,12 +96,14 @@ Varsayılan önerilen profil (`.env.example`):
 | :--- | :--- | :--- |
 | `EMB_KEY` | `bge-m3` | Embedding modeli (`bge-m3`, `e5-instruct`, `gemma2`, `qwen3-0.6b`, `cosmos-tr`) |
 | `RERANKER_KEY` | `bge-v2-m3` | Cross-Encoder reranker (`bge-v2-m3`, `qwen3-0.6b`, `cosmos-tr`, `none`) |
-| `THRESHOLD` | `0.83` | Kapsam dışı soru karar eşiği (`bge-v2-m3=0.83`, `cosmos-tr=0.97`, `qwen3-0.6b=5.76`) |
+| `THRESHOLD` | `0.5` | Kapsam dışı soru karar eşiği (`bge-v2-m3=0.5`, `cosmos-tr=0.97`, `qwen3-0.6b=5.76`); kalibre değer 0,83 gündelik dille yazılmış soruları kestiği için düşürüldü |
 | `TOP_K` / `TOP_N` | `20` / `5` | RRF aday havuzu ve LLM'e gönderilecek üst bağlam parçası sayısı |
 | `EMB_DEVICE` / `RERANKER_DEVICE` | `cpu` / `auto` | Ayrık cihaz yerleşimi (6 GB VRAM için embedding CPU, reranker GPU) |
 | `LLM_BACKEND` | `auto` | `auto` (Ollama varsa kullan, yoksa `mock`), `ollama` veya `mock` |
-| `OLLAMA_MODEL` | `hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M` | Yerel Ollama GGUF model etiketi |
-| `PROMPT_VERSION` | `v1` | `v1` (Gemma için önerilen) veya `v2` (Qwen/Ministral için önerilen) |
+| `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | `localhost` yerine `127.0.0.1` (Windows'ta `localhost` her istekte ~2 sn ekliyor) |
+| `OLLAMA_MODEL` | `gemma4-e4b-metin:latest` | Yerel Ollama model etiketi (yalnızca metin Gemma; bkz. 3. adım) |
+| `PROMPT_VERSION` | `v1` | `v1` (Gemma/Ministral için önerilen) veya `v2` (Qwen için önerilen) |
+| `PDF_BUTCE_TOKEN` | `5000` | Sohbet PDF ekinden bağlama girecek en fazla token |
 | `OFFLINE_MODE` | `false` | `true` yapıldığında `HF_HUB_OFFLINE=1` ile tamamen çevrimdışı çalışır |
 
 ### 3. Yerel Dil Modelini İndirme (Ollama)
@@ -108,13 +111,17 @@ Varsayılan önerilen profil (`.env.example`):
 Canlı LLM yanıtları için [Ollama](https://ollama.com/) kuruluysa önerilen modeli bir kez indirin:
 
 ```bash
-# Önerilen birincil model (Gemma-4-E4B Q4_K_M)
+# Önerilen birincil model: Gemma-4-E4B Q4_K_M + yalnızca metin sürümü (görsel/ses projektörü çıkarılır;
+# 3,2 GB, tamamen GPU'da, ~48 tok/sn). Orijinal model metin sürümünün kaynağı olarak kurulu kalmalı.
 ollama pull hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M
+python scripts/ollama_metin_modeli.py   # -> gemma4-e4b-metin:latest
 
 # İsteğe bağlı alternatif modeller
 ollama pull hf.co/unsloth/Qwen3.5-4B-GGUF:Q4_K_M
 ollama pull hf.co/unsloth/Ministral-3-3B-Instruct-2512-GGUF:Q4_K_M
 ```
+
+> **Not:** Ollama'yı `LLAMA_ARG_CACHE_RAM=0` ortam değişkeniyle başlatmanız önerilir (aksi halde llama-server prompt önbelleği RAM kullanımını ~8 GB artırır).
 
 > **Not:** Ollama çalışmıyorsa veya henüz model indirilmediyse uygulama `LLM_BACKEND=auto` ile hata vermeden `mock` modunda açılır; hibrit arama, reranker, kapsam dışı tespiti, link yönlendirme ve yerel belge inceleme özellikleri eksiksiz test edilebilir.
 
@@ -152,7 +159,7 @@ Uygulama tek bir FastAPI servisi üzerinden hem REST/SSE API'yi hem de yerleşik
 | `GET` | `/api/health` | Sağlık durumu, cihaz/VRAM bilgisi, yüklü modeller ve Ollama erişimi |
 | `GET` | `/api/options` | Kullanılabilir embedding/reranker modelleri, kalibre eşikler ve kurulu Ollama modelleri |
 | `POST` | `/api/chat` | Senkron RAG yanıtı (kaynaklar, yönlendirme linkleri, telemetri) |
-| `POST` | `/api/chat/stream` | Server-Sent Events (SSE) canlı yanıt akışı (`status`, `sources`, `token`, `done`) |
+| `POST` | `/api/chat/stream` | Server-Sent Events (SSE) canlı yanıt akışı (`status`, `rewrite`, `sources`, `token`, `done`); istekte `gecmis` alanıyla son sohbet turları gönderilir |
 | `GET` | `/api/documents/{belge_id}` | Yerel mevzuat belgesi tam metni ve parçaları (belge çekmecesi için) |
 | `GET` | `/api/documents/{belge_id}/raw` | Ham PDF/HTML kaynak belgesini doğrudan görüntüleme |
 | `POST` | `/api/attachments/pdf` | Geçici sohbet PDF eki yükleme (yalnızca RAM, TTL korumalı) |
@@ -192,6 +199,11 @@ Ara_Proje/
 │   ├── link_modulu/                    # `linkler.json` yönlendirme modülü AUC ve hit metrikleri
 │   ├── belge_yukleme_v2/               # Geçici PDF yükleme (tam metin / parça kipi) 17 soruluk değerlendirme
 │   ├── takip_sorulari_son/             # Çok turlu takip sorusu yeniden yazımı ve konu değişimi deneyleri
+│   ├── takip_sorulari_yeni/            # Prompt ayarında kullanılmamış bağımsız 30 sohbetlik takip testi
+│   ├── uygulama_v2/                    # Uygulama (API) üzerinden uçtan uca test: 167 soru, takip, PDF, model değişimi
+│   ├── esiksiz_smoke/                  # Eşik kaldırıldığında kapsam dışı sorular (Gemma / Ministral)
+│   ├── yedek_arama_smoke/              # Gündelik dille 30 soruda yeniden yazım ve yedek arama
+│   ├── once_asil_smoke/                # "Önce asıl soru" ile "her zaman yeniden yazım" karşılaştırması
 │   └── model_degisim/                  # Çalışma zamanında dinamik model geçişi süre/bellek ölçümleri
 ├── dokumanlar/
 │   ├── literatur/                      # 26 makalelik doğrulanmış literatür taraması (Excel, CSV, PDF'ler)
@@ -223,7 +235,7 @@ Ara_Proje/
 │   │   └── README.md                   # Sıfır veri sızıntısı (zero data leakage) ve SFT şema dokümantasyonu
 │   ├── linkler.json                    # 1.988 düğümlü web bağlantı ağacı (5 birim sitesi yönlendirme indeksi)
 │   └── kaynaklar.json                  # Ham dosyaların kaynak URL ve sayfa meta verileri
-├── scripts/                            # Veri toplama, işleme, retrieval, LLM üretimi ve değerlendirme betikleri
+├── scripts/                            # Veri toplama, işleme, retrieval, LLM üretimi ve değerlendirme script'leri
 ├── .env.example                        # Ortam değişkenleri yapılandırma şablonu
 ├── requirements.txt                    # Python kütüphane bağımlılıkları
 └── README.md
@@ -237,11 +249,12 @@ Ara_Proje/
 - [x] **Akademik literatür taraması ve fizibilite analizi** (6 temada 26 hakemli makale, Ara Rapor-1 + danışman revizyonları)
 - [x] **Belge türüne duyarlı parçalama (chunking)** (`veriseti/islenmis/chunks.jsonl` — 6 yapısal tipte **2.678 chunk**, medyan 193 / maks 497 token)
 - [x] **Altın standart değerlendirme test soru seti — 167 soru + canlı URL doğrulaması** (`veriseti/degerlendirme/test_seti.jsonl`, Şema v2, 99 doğrulanmış benzersiz URL)
-- [x] **167 soruluk tam embedding, hibrit arama, reranker ve karar eşiği deneyleri** (`deneyler/retrieval_167/` — 5 embedding × 3 reranker matrisi, seçilen hat: `bge-m3 + BM25 (RRF)` $\rightarrow$ `bge-reranker-v2-m3`, $\tau = 0.83$)
+- [x] **167 soruluk tam embedding, hibrit arama, reranker ve karar eşiği deneyleri** (`deneyler/retrieval_167/` — 5 embedding × 3 reranker matrisi, seçilen hat: `bge-m3 + BM25 (RRF)` $\rightarrow$ `bge-reranker-v2-m3`, kalibre $\tau = 0.83$, uygulamada 0,5)
 - [x] **Sıfır veri sızıntılı SFT veri seti taslağı** (`veriseti/sft/sft_taslak.jsonl` — 187 örnek, %0 SSS örtüşmesi)
 - [x] **Dil modeli karşılaştırma deneyleri (HF full/8bit/4bit + yerel Ollama GGUF Q4_K_M)** (`deneyler/dil_modeli/`, `deneyler/dil_modeli_167/`, `deneyler/uctan_uca_v1/`)
 - [x] **Link yönlendirme, geçici PDF yükleme ve çok turlu takip sorusu modülleri ve değerlendirmeleri** (`deneyler/link_modulu/`, `deneyler/belge_yukleme_v2/`, `deneyler/takip_sorulari_son/`)
 - [x] **FastAPI backend servisi, SSE canlı akış ve Öğrenci/AR-GE Web Arayüzü** (`app/`, `tests/` — 20/20 test geçer)
+- [x] **Deney modüllerinin uygulamaya entegrasyonu ve uçtan uca uygulama testi** (soru yeniden yazımı, PDF eki, link önerisi, model değişimi; `deneyler/uygulama_v2/`)
 - [x] **Ara Rapor-2 Sistem Tasarımı** (`rapor/RDTemplate.tex`)
 - [ ] **Final Raporu ve son sunum hazırlığı**
 
@@ -297,6 +310,7 @@ Ham veri hazırlama aşamasında ikili Office dosyaları (`.doc`/`.xls`) ve Word
 | `cosmos-tr + BM25` $\rightarrow$ `BAAI/bge-reranker-v2-m3` | 0,812 | **0,970** | **0,970** | 0,884 | 0,699 | **0,959** | 0,808 | **0,844** |
 
 * **Kapsam Dışı Soru Tespiti ($\tau = 0.83$):** `bge-reranker-v2-m3` top-1 skoru kapsam içi soruları (medyan **0,997**) kapsam dışı sorulardan (tüm kapsam dışı medyan **0,279**, yalnızca `bulunamadi` medyan **0,074**) **ROC AUC = 0,917** (tüm kapsam dışı) ve **ROC AUC = 0,981** (yalnızca `bulunamadi`) ile ayırmaktadır. $\tau = 0.83$ eşiğinde 133 kapsam içi sorudan yalnızca 2'si eşik altında kalmaktadır.
+* **Uygulamada $\tau = 0.5$:** Test setindeki sorular belgelerin diline yakın yazıldığı için kalibre eşik (0,83) gündelik dille yazılmış soruları kesiyordu (ör. doğru belge 1. sıradayken skor 0,75). Uygulamada eşik 0,5'e indirildi; 167 soruda yalnızca 2 sonuç değişiyor (TS-008 artık doğru yanıtlanıyor, TS-156 dil modeline gidip Gemma tarafından reddediliyor). Eşik tamamen kaldırıldığında Gemma 23 kapsam dışı sorunun 23'ünü kendisi reddederken Ministral 13'üne uydurma yanıt verdi (`deneyler/esiksiz_smoke/`).
 
 ### 2.2. Yerel GGUF (Q4_K_M) Dil Modeli Karşılaştırması (`deneyler/dil_modeli_167/`)
 
@@ -314,7 +328,9 @@ Ham veri hazırlama aşamasında ikili Office dosyaları (`.doc`/`.xls`) ve Word
 
 * **Link Yönlendirme Modülü (`deneyler/link_modulu/ozet.json`):** 1.616 indekslenmiş link belgesi üzerinde medyan **0,191 sn** sürede çalışır; `link` sorularını `bulunamadi` sorularından **AUC = 0,98** ile ayırır (`link` medyan skoru **0,706**, `bulunamadi` medyan skoru **0,001**; 11 link sorusunda Hit@5 = **8/11**).
 * **Geçici PDF Eki Modülü (`deneyler/belge_yukleme_v2/ozet.json`):** Kısa belgeler (4 sayfa, 1.878 token) tam metin kipinde (0,29 sn), uzun belgeler (10–24 sayfa, 10.932–19.527 token) dinamik parça kipinde (1,53–3,17 sn) işlenerek 17 soruluk testte **17/17 (%100)** doğruluk elde edilmiştir.
-* **Çok Turlu Takip Sorusu Yeniden Yazımı (`deneyler/takip_sorulari_son/ozet.json`):** 24 takip sorusu + 4 konu değişimi sohbetinde yeniden yazım + yedek arama ile **23/24** takip sorusunda hedef belge ilk 5'e girmiş, konu değişiminde **4/4** korunmuş ve **28/28** yanıt kapısından geçmiştir (yeniden yazım medyan **0,74 sn**, ilk token medyan **2,19 sn**).
+* **Çok Turlu Takip Sorusu Yeniden Yazımı (`deneyler/takip_sorulari_son/`, `deneyler/takip_sorulari_yeni/`):** Prompt'un ayarlandığı 24 takip sorusunda hedef belge **23/24** ilk 5'te; prompt'a hiç bakılmadan yazılmış bağımsız 25 takip sorusunda **21/25** (yeniden yazımsız 20/25), konu değişimlerinde soru bozulmadı (yeniden yazım medyan **0,73 sn**). Ölçümler yedek arama varken yapıldı; yedek arama gündelik dille 30 soruda yalnızca 1 kez devreye girdiği için uygulamadan kaldırıldı (`deneyler/yedek_arama_smoke/`).
+* **İlk Soruda Koşullu Yeniden Yazım (`deneyler/once_asil_smoke/`):** Her soruyu yeniden yazmak bazen doğru soruyu bozuyordu (ör. "müdek" -> "müdür"); sohbetin ilk sorusu artık yalnızca eşiğin altında kalırsa yeniden yazılıyor. Takip sorularında asıl soruyla aramak, konusu yazılmayan soruların eşiği yanlış belgelerle geçmesine yol açtığı için takip soruları her zaman yeniden yazılıyor.
+* **Uygulama Üzerinden Uçtan Uca Test (`deneyler/uygulama_v2/`, eşik 0,83 iken):** 167 soruda bağlam ve eşik kararı deney hattıyla **167/167** aynı, `bulunamadi` **23/23**, ilk token medyan **1,77 sn**; PDF sorularında **16/17**; model değişiminde her an tek model yüklü.
 
 ---
 
@@ -384,6 +400,7 @@ python scripts/eval_linkler.py       # Link yönlendirme modülü değerlendirme
 python scripts/eval_belge_yukle.py   # Geçici PDF eki modülü değerlendirmesi
 python scripts/eval_takip.py         # Çok turlu takip sorusu yeniden yazımı değerlendirmesi
 python scripts/run_e2e.py            # Uçtan uca hat değerlendirmesi
+python scripts/eval_uygulama.py      # Çalışan uygulamanın API'si üzerinden uçtan uca test (python -m app açıkken)
 
 # 5. Uygulama birim ve entegrasyon testleri
 pytest -q
