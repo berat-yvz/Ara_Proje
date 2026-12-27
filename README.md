@@ -8,6 +8,8 @@
 * **Geliştiriciler:**
   * Berat YAVUZ (23011097)
   * Muhammet Sezai İNCE (23011013)
+* **Demo Videosu (İngilizce):** [https://youtu.be/GrfD0jY9SDs](https://youtu.be/GrfD0jY9SDs)
+* **Proje Posteri:** [İngilizce Poster (`EN`)](dokumanlar/poster/YTU_Student_Affairs_Assistant_Poster_EN.png) · [Türkçe Poster (`TR`)](dokumanlar/poster/YTU_Ogrenci_Isleri_Asistani_Poster_TR.png)
 
 ---
 
@@ -193,14 +195,14 @@ Ara_Proje/
 │   └── test_search.py                  # Hibrit arama ve kapsam dışı filtreleme testleri
 ├── deneyler/                           # Tekrarlanabilir deney çıktıları (CSV, JSON, JSONL)
 │   ├── retrieval_167/                  # 167 soruluk 5 embedding × 3 reranker matrisi ve eşik/AUC analizi
-│   ├── dil_modeli/                     # 1. parti (105 soru) HuggingFace full/8bit/4bit model karşılaştırması
-│   ├── dil_modeli_167/                 # 167 soruluk yerel Ollama GGUF (Q4_K_M) model karşılaştırması
-│   ├── uctan_uca_v1/                   # Uçtan uca Gemma-4-E4B (metin/tam) değerlendirme sonuçları
+│   ├── dil_modeli/                     # 1. aşama (88 ortak soru) HuggingFace full/8bit/4bit + kör hakem karşılaştırması
+│   ├── dil_modeli_167/                 # 2. aşama (167 soru) yerel Ollama GGUF (Q4_K_M) + kör hakem karşılaştırması
+│   ├── gemma_prompt_v2/ & qwen_prompt_v2/ # Prompt v1 vs v2 karşılaştırma deneyleri (167 soru)
+│   ├── uctan_uca_v1/                   # Uçtan uca Gemma-4-E4B (orijinal vs yalnızca metin) değerlendirmesi
 │   ├── link_modulu/                    # `linkler.json` yönlendirme modülü AUC ve hit metrikleri
 │   ├── belge_yukleme_v2/               # Geçici PDF yükleme (tam metin / parça kipi) 17 soruluk değerlendirme
-│   ├── takip_sorulari_son/             # Çok turlu takip sorusu yeniden yazımı ve konu değişimi deneyleri
-│   ├── takip_sorulari_yeni/            # Prompt ayarında kullanılmamış bağımsız 30 sohbetlik takip testi
-│   ├── uygulama_v2/                    # Uygulama (API) üzerinden uçtan uca test: 167 soru, takip, PDF, model değişimi
+│   ├── takip_sorulari_son/ & _genel_*/ # Çok turlu takip sorusu yeniden yazımı (ayar ve bağımsız 30 sohbetlik set)
+│   ├── uygulama_v1/ & uygulama_v2/     # Çalışan uygulama (FastAPI) üzerinden uçtan uca test: 167 soru, takip, PDF, model değişimi
 │   ├── esiksiz_smoke/                  # Eşik kaldırıldığında kapsam dışı sorular (Gemma / Ministral)
 │   ├── yedek_arama_smoke/              # Gündelik dille 30 soruda yeniden yazım ve yedek arama
 │   ├── once_asil_smoke/                # "Önce asıl soru" ile "her zaman yeniden yazım" karşılaştırması
@@ -209,16 +211,17 @@ Ara_Proje/
 │   ├── literatur/                      # 26 makalelik doğrulanmış literatür taraması (Excel, CSV, PDF'ler)
 │   ├── mimari/                         # Uçtan uca RAG sistem mimarisi (`algoritma_semasi_cevrimdisi.png`, `algoritma_semasi_cevrimici.png`)
 │   ├── modeller/                       # Gemma 2/3/4 ve Qwen 2.5/3 (1B–9B) dil modeli araştırma tablosu
+│   ├── poster/                         # Final proje posterleri (`YTU_Student_Affairs_Assistant_Poster_EN.png`, `_TR.png`)
 │   ├── raporlar/                       # Etkileşimli HTML deney raporları ve yanıt inceleme arayüzleri
-│   └── calisma_notlari.md              # Parçalama, OCR, embedding, reranker, eşik ve LLM çalışma notları
+│   └── calisma_notlari.md              # Parçalama, OCR, embedding, reranker, eşik, LLM ve uygulama çalışma notları
 ├── notebooks/
 │   ├── 01_embedding_karsilastirma.ipynb # 5 embedding modeli + Türkçe F5 BM25 + RRF karşılaştırma deneyleri
 │   ├── 02_reranker_karsilastirma.ipynb  # 5 embedding × 3 Cross-Encoder reranker matrisi ve AUC/eşik analizi
 │   └── 03_dil_modeli_colab.ipynb        # Colab GPU üzerinde aday dil modellerinin yanıt üretim deney defteri
-├── rapor/                              # Overleaf ile senkronize LaTeX rapor kaynak dosyaları
-│   ├── RDTemplate.tex                  # Bölüm 1 (Giriş), Bölüm 2 (Analiz & Fizibilite), Bölüm 3 (Sistem Tasarımı)
-│   ├── kaynaklar.bib                   # 26 akademik kaynağın BibTeX veri tabanı
-│   └── assets/                         # Rapor görselleri (`logo.png`, `ara_proje_gantt.png`, `algoritma_semasi_cevrimdisi.png`, `algoritma_semasi_cevrimici.png`)
+├── rapor/                              # Overleaf ile senkronize LaTeX Final Raporu kaynak dosyaları
+│   ├── RDTemplate.tex                  # Final Raporu: Özet/Abstract, Bölüm 1–5, Kaynakça ve Ekler
+│   ├── kaynaklar.bib                   # 32 akademik kaynağın BibTeX veri tabanı
+│   └── assets/                         # Rapor görselleri (`logo.png`, `ara_proje_gantt.png`, bölünmüş şemalar, deney grafikleri)
 ├── veriseti/
 │   ├── islenmis/
 │   │   ├── belgeler.jsonl              # Resmî belgelerden oluşan temizlenmiş Markdown bilgi tabanı (278 aktif belge)
@@ -255,8 +258,9 @@ Ara_Proje/
 - [x] **Link yönlendirme, geçici PDF yükleme ve çok turlu takip sorusu modülleri ve değerlendirmeleri** (`deneyler/link_modulu/`, `deneyler/belge_yukleme_v2/`, `deneyler/takip_sorulari_son/`)
 - [x] **FastAPI backend servisi, SSE canlı akış ve Öğrenci/AR-GE Web Arayüzü** (`app/`, `tests/` — 20/20 test geçer)
 - [x] **Deney modüllerinin uygulamaya entegrasyonu ve uçtan uca uygulama testi** (soru yeniden yazımı, PDF eki, link önerisi, model değişimi; `deneyler/uygulama_v2/`)
-- [x] **Ara Rapor-2 Sistem Tasarımı** (`rapor/RDTemplate.tex`)
-- [ ] **Final Raporu ve son sunum hazırlığı**
+- [x] **Ara Rapor-2 Sistem Tasarımı** (`rapor/RDTemplate.tex` — danışman revizyonları dahil)
+- [x] **Final Raporu (Özet, Abstract, Bölüm 4 Deneysel Sonuçlar, Bölüm 5 Sonuç ve Tartışma, Ekler)** (`rapor/RDTemplate.tex`)
+- [x] **İngilizce poster ve demo videosu** (`dokumanlar/poster/`, [Demo Videosu](https://youtu.be/GrfD0jY9SDs))
 
 ---
 
@@ -270,7 +274,7 @@ Ham veri hazırlama aşamasında ikili Office dosyaları (`.doc`/`.xls`) ve Word
 | :--- | :--- | :--- | :---: | :---: | :---: |
 | `erasmus` | Erasmus+ Koordinatörlüğü (`erasmus.yildiz.edu.tr`) | 96 süreç ve bilgilendirme sayfası; KA131/KA171 el kitapları, çağrı metinleri, hibe/kontenjan tabloları ve otomasyon kılavuzlarından oluşan 26 ek belge | 122 | 861 | 7,1 |
 | `ogi` | Öğrenci İşleri Daire Başkanlığı (`ogi.yildiz.edu.tr`) | 1 yönetmelik, 14 yönerge, 11 senato esas ve ilkesi, 4 öğrenci affı esası, 15 iş akışı, 12 bilgilendirme ve 3 eki, 4 sayfa, 3 form, 2 not dönüşüm tablosu, 1 akademik takvim | 70 | 1.024 | 14,6 |
-| `fbe` | Fen Bilimleri Enstitüsü (`fbe.yildiz.edu.tr`) | 6 lisansüstü mevzuat/esas, 13 sistem kılavuzu, 6 akademik takvim, 20 bilgilendirme sayfası; tez yazım kılavuzu ve kontenjan/dönüşüm tablolarından oluşan 15 ek belge | 60 | 606 | 9,9 |
+| `fbe` | Fen Bilimleri Enstitüsü (`fbe.yildiz.edu.tr`) | 6 lisansüstü mevzuat/esas, 13 sistem kılavuzu, 6 akademik takvim, 20 bilgilendirme sayfası; tez yazım kılavuzu ve kontenjan/dönüşüm tablolarından oluşan 15 ek belge | 60 | 606 | 10,1 |
 | `ce` | Bilgisayar Mühendisliği Bölümü (`ce.yildiz.edu.tr`) | 13 staj yönerge/takvim/form belgesi, 4 haftalık ders programı, 4 ara/bitirme projesi esası, 3 ÇDTP duyuru ve proje belgesi | 24 | 168 | 7,0 |
 | `elk` | Elektrik-Elektronik Fakültesi (`elk.yildiz.edu.tr`) | 39 sayfalık YTÜ Öğrenci Rehberi ve 1 fakülte iletişim sayfası | 2 | 19 | 9,5 |
 | **Toplam** | **5 Birim / 23 Alt Kategori** | **`linkler.json`: 1.988 düğümlü yönlendirme ağacı** | **278** | **2.678** | **9,6** |
@@ -287,8 +291,8 @@ Ham veri hazırlama aşamasında ikili Office dosyaları (`.doc`/`.xls`) ve Word
 | `madde` | 836 | %31,2 | 197 / 497 | Yönetmelik, yönerge ve senato esaslarında `MADDE N` veya `Geçici Madde N` sınırlarına göre ayrılan (uzunsa fıkra/bentten bölünen) maddeler |
 | `bolum` | 721 | %26,9 | 448 / 494 | Başlık (`##`) ve paragraf sınırlarına göre en fazla 60 token örtüşmeyle bölünen kılavuz, el kitabı ve bilgilendirme sayfaları |
 | `tam_belge` | 101 | %3,8 | 279 / 496 | Tek parçada bütünlüğü korunan kısa belgeler, iş akışları (`İA-*`) ve formlar (`FR-*`) |
-| `onsoz` | 24 | %0,9 | 101 / 377 | Madde veya kural yapılı mevzuat belgelerinde ilk maddeden önce yer alan amaç, kapsam ve karar bilgileri |
-| `numarali` | 16 | %0,6 | 401 / 479 | `MADDE` ibaresi taşımayan senato esaslarındaki `1.`, `2)` biçimli numaralı kuralların bölünmeden gruplanan parçaları |
+| `onsoz` | 24 | %0,9 | 99 / 377 | Madde veya kural yapılı mevzuat belgelerinde ilk maddeden önce yer alan amaç, kapsam ve karar bilgileri |
+| `numarali` | 16 | %0,6 | 400 / 479 | `MADDE` ibaresi taşımayan senato esaslarındaki `1.`, `2)` biçimli numaralı kuralların bölünmeden gruplanan parçaları |
 | **Toplam** | **2.678** | **%100,0** | **193 / 497** | **512 token sınırını aşan parça sayısı: 0 (ortalama: 258 token)** |
 
 ---
@@ -312,17 +316,21 @@ Ham veri hazırlama aşamasında ikili Office dosyaları (`.doc`/`.xls`) ve Word
 * **Kapsam Dışı Soru Tespiti ($\tau = 0.83$):** `bge-reranker-v2-m3` top-1 skoru kapsam içi soruları (medyan **0,997**) kapsam dışı sorulardan (tüm kapsam dışı medyan **0,279**, yalnızca `bulunamadi` medyan **0,074**) **ROC AUC = 0,917** (tüm kapsam dışı) ve **ROC AUC = 0,981** (yalnızca `bulunamadi`) ile ayırmaktadır. $\tau = 0.83$ eşiğinde 133 kapsam içi sorudan yalnızca 2'si eşik altında kalmaktadır.
 * **Uygulamada $\tau = 0.5$:** Test setindeki sorular belgelerin diline yakın yazıldığı için kalibre eşik (0,83) gündelik dille yazılmış soruları kesiyordu (ör. doğru belge 1. sıradayken skor 0,75). Uygulamada eşik 0,5'e indirildi; 167 soruda yalnızca 2 sonuç değişiyor (TS-008 artık doğru yanıtlanıyor, TS-156 dil modeline gidip Gemma tarafından reddediliyor). Eşik tamamen kaldırıldığında Gemma 23 kapsam dışı sorunun 23'ünü kendisi reddederken Ministral 13'üne uydurma yanıt verdi (`deneyler/esiksiz_smoke/`).
 
-### 2.2. Yerel GGUF (Q4_K_M) Dil Modeli Karşılaştırması (`deneyler/dil_modeli_167/`)
+### 2.2. Dil Modeli Karşılaştırması: Otomatik Metrikler, Kör LLM Hakem ve Yerel GGUF (`dil_modeli/`, `dil_modeli_167/`, `uctan_uca_v1/`)
 
-167 soruluk tam sette sabit `bge-m3 + bge-reranker-v2-m3` bağlamı (kanıtın bağlamda bulunma oranı **%94,0**) ile yerel Ollama üzerinde çalıştırılan 3 kuantize modelin sonuçları:
+Dil modelleri iki aşamada değerlendirilmiştir:
+1. **1. Aşama (88 ortak soru, Colab/Lokal — `deneyler/dil_modeli/`):** `full` (`bf16`/`fp16`) ve `4-bit NF4` hassasiyetlerinde 4B ile 8B/9B sınıfı modeller karşılaştırılmıştır. Otomatik metrikler (`sayi_isabeti`, `token_f1`) yön ve anlam hatalarını yakalayamadığından **DeepSeek V4.1 Flash** ile kör, karışık sıralı hakem değerlendirmesi yapılmıştır (doğruluk `0–2`, sadakat `0/1`, davranış `0/1`). `Gemma-4-E4B full` **1,70/2,00** doğruluk ve **%93** sadakat ile birinci olmuş; `Ministral-3-8B full` (`1,67`), `Qwen3.5-9B full` (`1,64`), `Qwen3.5-4B 4-bit` (`1,45`) ve `Ministral-3-3B` (`1,27–1,32`) onu izlemiştir.
+2. **2. Aşama (167 soru, Yerel Ollama GGUF `Q4_K_M` — `deneyler/dil_modeli_167/`):** Sabit `bge-m3 + bge-reranker-v2-m3` bağlamı (kanıtın bağlamda bulunma oranı **%94,0**) ile yerel RTX 4050 (6 GB VRAM) üzerinde çalıştırılan 3 kuantize modelin sonuçları:
 
-| Model (Ollama GGUF `Q4_K_M`) | Sayı İsabeti | Token F1 | Anlamsal Benzerlik | Uydurma Sayı | Atıf Oranı | Atıf Doğruluğu | Bulunamadı Doğru Ret | Ort. Süre (sn) | Hız (tok/sn) | Tepe VRAM |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`Gemma-4-E4B`** *(Önerilen)* | 0,705 | **0,525** | **0,871** | **0,008** | 0,985 | **0,746** | **23/23** | 7,3 | 42,4 | 4,24 GB |
-| `Qwen3.5-4B` | 0,698 | 0,492 | 0,864 | 0,018 | **0,992** | 0,715 | 20/23 | 6,6 | 53,6 | 3,95 GB |
-| `Ministral-3-3B` | **0,726** | 0,493 | 0,838 | 0,038 | 0,880 | 0,723 | 15/23 | **6,1** | **65,7** | **3,92 GB** |
+| Model (Ollama GGUF `Q4_K_M`) | Hakem Doğruluk (0–2) | Sadakat | Sayı İsabeti | Token F1 | Uydurma Sayı | Atıf Oranı / Doğruluğu | Bulunamadı Ret | Hız (tok/sn) | Tepe VRAM |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`Gemma-4-E4B`** *(Önerilen)* | **1,72** | **%91** | 0,705 | **0,525** | **0,008** | 0,985 / **0,746** | **23/23** | 42,4 | 4,24 GB |
+| `Qwen3.5-4B` | 1,51 | %68 | 0,698 | 0,492 | 0,018 | **0,992** / 0,715 | 20/23 | 53,6 | 3,95 GB |
+| `Ministral-3-3B` | 1,22 | %42 | **0,726** | 0,493 | 0,038 | 0,880 / 0,723 | 15/23 | **65,7** | **3,92 GB** |
 
-> Uçtan uca metin tabanlı `gemma4-e4b-metin_v1` çalıştırmasında (`deneyler/uctan_uca_v1/ozet.csv`) ortalama yanıt süresi **4,6 sn** (48,7 tok/sn), uydurma sayı oranı **0,000** ve `bulunamadi` doğru ret oranı **23/23** olarak ölçülmüştür.
+* **Sadece Metin Gemma Optimizasyonu (`gemma4-e4b-metin`, `deneyler/uctan_uca_v1/`):** Orijinal Unsloth GGUF paketi ~1 GB'lık görsel/ses projektörü (`mmproj`) nedeniyle 5,7 GB kaplayıp GPU'ya %56 sığarken, `scripts/ollama_metin_modeli.py` ile projektör çıkarıldığında model **3,2 GB** ile tamamen GPU'ya yerleşmektedir. Canlı 167 soruluk uçtan uca testte medyan ilk token süresi (**TTFT**) **6,4 sn → 1,6 sn**, medyan toplam yanıt süresi **12,1 sn → 4,9 sn**, hız **29,7 → 48,7 tok/sn**, tepe VRAM (reranker dahil) **5,7 → 4,9 GB** olmuş; doğruluk (**1,67/2**), sadakat (**%90**), uydurma sayı (**0,000**) ve `bulunamadi` doğru ret (**23/23**) korunmuştur.
+* **Cihaz Yerleşimi ve Dinamik Model Değiştirme (`deneyler/model_degisim/`):** Embedding CPU'da (`bf16`, `0,08 sn/sorgu`, `1,6 GB RAM`), reranker ve LLM GPU'da tutulduğunda toplam süre tümü GPU'da yerleşime göre **14,1 sn → 8,1 sn** düşmektedir. Çalışma zamanında modeller arası geçiş (boşaltma + yükleme) `3,6–5,6 sn` (3 tur medyanı) sürmekte ve her an yalnızca tek dil modeli VRAM'de tutulmaktadır.
+* **Prompt v2 Etkisi (`gemma_prompt_v2/`, `qwen_prompt_v2/`):** Kural sıkılaştırması Qwen'de doğruluğu `1,49 → 1,53` ve birim ayrımlı sadakati `%47 → %80` iyileştirirken, Gemma'da doğruluğu `1,65 → 1,62` hafifçe düşürdüğü için uygulamada Gemma/Ministral için `v1`, Qwen için `v2` varsayılan profil seçilmiştir.
 
 ### 2.3. Ek Modül Değerlendirmeleri
 
@@ -338,7 +346,7 @@ Ham veri hazırlama aşamasında ikili Office dosyaları (`.doc`/`.xls`) ve Word
 
 Değerlendirme veri kümesi (`veriseti/degerlendirme/test_seti.jsonl`) iki parti halinde **167 soru** (`TS-001`..`TS-167`, Şema v2) olarak hazırlanmış; her kapsam içi öğeye `belgeler.jsonl` içinde birebir geçen `kanit` metni, standart `madde` etiketi ve canlı doğrulanan **99 benzersiz URL** eklenmiştir.
 
-Toplam **126 SSS sorusu** (`ogi`: 73, `ce`: 41, `elk`: 12) tek tek denetlenerek **56 SSS** test setine, kalan **70 SSS** yalnızca SFT setine (`veriseti/sft/sft_taslak.jsonl`) ayrılmış ve **%0 veri sızıntısı** garanti edilmiştir:
+Toplam **126 SSS sorusu** (`ogi`: 73, `ce`: 41, `elk`: 12) bilgi tabanından ayrı tutulmuştur. Test kümesindeki (`test_seti.jsonl`) 167 sorunun **46'sı** doğrudan SSS kaynaklı (`sss_ogi`: 29, `sss_ce`: 10, `sss_elk`: 7), **77'si** doğrudan mevzuat belgelerinden yazılan, **13'ü** lisans/lisansüstü karşılaştırması ve **31'i** kapsam dışı/link yönlendirme sorusudur. Opsiyonel SFT veri seti taslağı (`veriseti/sft/sft_taslak.jsonl`, nihai modelde uygulanmadı) için test sorularıyla konu örtüşmesi taşıyan 56 SSS kaydı dışarıda bırakılıp kalan **70 SSS** üzerinden 187 örnek hazırlanarak **%0 veri sızıntısı** korunmuştur:
 
 | Beklenen Davranış | Test 1. Parti | Test 2. Parti | Test Toplam | SFT Örnek Sayısı | Hedeflenen Sistem Davranışı |
 | :--- | :---: | :---: | :---: | :---: | :--- |
@@ -352,12 +360,12 @@ Toplam **126 SSS sorusu** (`ogi`: 73, `ce`: 41, `elk`: 12) tek tek denetlenerek 
 
 ## 4. Literatür Taraması ve Raporlama (`rapor/RDTemplate.tex`)
 
-Proje kapsamında 6 ana tema altında **26 hakemli akademik makale** incelenmiştir:
+Proje kapsamında 6 ana tema altında **26 hakemli akademik makale** (rapor kaynakçasında klasik erişim, kök bulma ve güncel model teknik kaynaklarıyla birlikte toplam **32 kaynak**) incelenmiştir:
 1. **RAG Mimarisi ve Evrimi** (Lewis vd., Gao vd., Arslan vd., Jiang vd.)
-2. **Yükseköğretim Chatbotları** (Topallı / EkoBot, Neupane vd. / BARK-PLUG, Budak ve Aslan / UniROBO, Özer vd., Swacha, Németh vd.)
+2. **Yükseköğretim Chatbotları** (Kumluca Topallı / EkoBot, Neupane vd. / BARK-PLUG, Budak ve Aslan / UniROBO, Özer vd., Swacha ve Gracel, Németh vd.)
 3. **Yoğun Bilgi Erişimi ve Türkçe Temsil Modelleri** (Karpukhin vd. / DPR, Baysan vd. / TR-MTEB, Ezerceli vd. / TurkColBERT, Chen vd. / BGE-M3)
 4. **Yeniden Sıralama (Reranking) Stratejileri** (Al-Ammar vd., Wang vd., Atagün vd., Çetin)
-5. **Açık Kaynaklı Dil Modelleri ve PEFT/QLoRA** (Gemma 4, Qwen 3, Hu vd. / LoRA, Dettmers vd. / QLoRA, Bilgin ve Bozdemir)
+5. **Açık Kaynaklı Dil Modelleri ve PEFT/QLoRA** (Gemma 4, Qwen 3 / 3.5, Hu vd. / LoRA, Dettmers vd. / QLoRA, Bilgin ve Bozdemir)
 6. **RAG Değerlendirme ve Sadakat Metrikleri** (Es vd. / RAGAS, Yu vd., Liu vd. / Lost in the Middle)
 
 Özet tabloya [`dokumanlar/literatur/Literatür özet.xlsx`](dokumanlar/literatur/Literatür%20özet.xlsx), tam metinlere [`dokumanlar/literatur/Kaynaklar/`](dokumanlar/literatur/Kaynaklar/) ve LaTeX rapor kaynaklarına [`rapor/RDTemplate.tex`](rapor/RDTemplate.tex) konumlarından ulaşılabilir.
@@ -392,15 +400,18 @@ python scripts/embed.py bge-m3
 # 3. Dil modeli deneyleri için üst-10 reranker bağlamlarının hazırlanması
 python scripts/build_contexts.py
 
-# 4. Değerlendirme betikleri
-python scripts/eval_retrieval.py     # 167 soruluk retrieval & reranker matrisi
-python scripts/generate_ollama.py    # Yerel Ollama GGUF modelleri ile yanıt üretimi
-python scripts/evaluate_answers.py   # Sayı isabeti, token F1, atıf ve ret metrikleri
-python scripts/eval_linkler.py       # Link yönlendirme modülü değerlendirmesi
-python scripts/eval_belge_yukle.py   # Geçici PDF eki modülü değerlendirmesi
-python scripts/eval_takip.py         # Çok turlu takip sorusu yeniden yazımı değerlendirmesi
-python scripts/run_e2e.py            # Uçtan uca hat değerlendirmesi
-python scripts/eval_uygulama.py      # Çalışan uygulamanın API'si üzerinden uçtan uca test (python -m app açıkken)
+# 4. Değerlendirme ve optimizasyon betikleri
+python scripts/eval_retrieval.py       # 167 soruluk retrieval & reranker matrisi
+python scripts/ollama_metin_modeli.py  # Gemma-4-E4B'den mmproj çıkarıp gemma4-e4b-metin üretimi
+python scripts/generate_ollama.py      # Yerel Ollama GGUF modelleri ile yanıt üretimi
+python scripts/evaluate_answers.py     # Sayı isabeti, token F1, atıf ve ret metrikleri
+python scripts/llm_judge.py            # DeepSeek V4.1 Flash ile kör LLM hakem değerlendirmesi
+python scripts/eval_linkler.py         # Link yönlendirme modülü değerlendirmesi
+python scripts/eval_belge_yukle.py     # Geçici PDF eki modülü değerlendirmesi
+python scripts/eval_takip.py           # Çok turlu takip sorusu yeniden yazımı değerlendirmesi
+python scripts/model_degisim.py        # Çalışma zamanında dinamik model değişimi ölçümü
+python scripts/run_e2e.py              # Uçtan uca hat değerlendirmesi
+python scripts/eval_uygulama.py        # Çalışan uygulamanın API'si üzerinden uçtan uca test (python -m app açıkken)
 
 # 5. Uygulama birim ve entegrasyon testleri
 pytest -q
