@@ -73,12 +73,14 @@ def _kaynak(c, skor):
 YENIDEN_YAZ_SISTEM = (
     "Bir üniversite öğrenci işleri sohbet asistanı için soru yeniden yazıcısısın. Sohbet geçmişine bakarak "
     "kullanıcının son sorusunu, geçmişi görmeyen biri tarafından anlaşılacak tek başına bir soruya çevir. "
-    "Kurallar: 1) \"o, bu, orada, aynı\" gibi göndermeleri geçmişteki asıl konuyla değiştir; son soruda konunun "
-    "ya da programın adı geçmiyorsa geçmişten ekle. 2) Geçmişte ya da son soruda "
-    "geçmeyen bilgi ekleme; özellikle öğrencinin lisans mı lisansüstü mü olduğunu yalnızca açıkça belliyse yaz. "
-    "3) Son soru zaten tek başına anlaşılıyorsa ya da yeni bir konuya geçiyorsa geçmişten bir şey ekleme. "
-    "4) Her durumda hitap, selamlaşma ve dolgu sözcüklerini çıkar; ağız ya da argo yazımı ve yazım hatalarını "
-    "düzelt, gündelik kısaltmaları açık adıyla yaz; sorunun anlamını değiştirme. "
+    "Kurallar: 1) Son soru zaten kendi konusunu içerip tek başına anlaşılıyorsa ya da yeni bir konuya "
+    "geçiyorsa geçmişten hiçbir koşul, kişisel durum veya ayrıntı ekleme. 2) Yalnızca son soruda \"o, bu, "
+    "orada, aynı\" gibi göndermeler varsa ya da konunun/programın adı eksik olduğu için tek başına "
+    "anlaşılmıyorsa, geçmişten yalnızca eksik olan temel konu ya da program adını ekle; son soruda açıkça "
+    "atıf yapılmayan önceki kişisel durumları ve özel koşulları yeni soruya taşıma. 3) Geçmişte ya da son "
+    "soruda geçmeyen bilgi ekleme; özellikle öğrencinin lisans mı lisansüstü mü olduğunu yalnızca açıkça "
+    "belliyse yaz. 4) Her durumda hitap, selamlaşma ve dolgu sözcüklerini çıkar; ağız ya da argo yazımı ve "
+    "yazım hatalarını düzelt, gündelik kısaltmaları açık adıyla yaz; sorunun anlamını değiştirme. "
     "Soruyu yanıtlama; yalnızca yeniden yazılmış soruyu tek satır olarak yaz.")
 
 # Geçmiş olmayan ilk soru için: yalnızca dil düzeltmesi. Gündelik ifadeler reranker skorunu düşürüyor
@@ -94,8 +96,17 @@ GECMIS_TUR = 2  # yeniden yazımda kullanılan son soru-cevap turu sayısı
 GECMIS_YANIT_KAR = 400  # geçmişteki yanıtlar kısaltılır
 
 
+def _gecerli_gecmis(gecmis):
+    """Bilgi bulunamayan (ret) turları yeniden yazım geçmişinden ayıklar."""
+    return [
+        t for t in (gecmis or [])
+        if "belgelerde bilgi bulunamad" not in (t.get("yanit") or "").lower()
+    ]
+
+
 def yeniden_yaz_mesajlari(soru, gecmis):
     """gecmis: [{"soru", "yanit"}, ...] eskiden yeniye. Geçmiş boşsa yalnızca dil düzeltmesi yapılır."""
+    gecmis = _gecerli_gecmis(gecmis)
     if not gecmis:
         return [{"role": "system", "content": SORU_DUZELT_SISTEM},
                 {"role": "user", "content": f"Soru: {soru}\n\nDüzeltilmiş soru:"}]
@@ -175,6 +186,7 @@ class Pipeline:
     def yeniden_yaz(self, soru, gecmis, model=None):
         """Takip sorusunu geçmişe bakarak tek başına anlaşılır hale getirir (yüklü dil modeliyle, ~0,5-1 sn).
         Geçmiş yoksa ya da model boş dönerse soru aynen döner. Döner: (yeni_soru, sure_sn)"""
+        gecmis = _gecerli_gecmis(gecmis)
         if not gecmis:
             return soru, 0.0
         t0 = time.time()
@@ -200,6 +212,7 @@ class Pipeline:
         with self.kilit:
             t0 = time.time()
             asil_soru = soru
+            gecmis = _gecerli_gecmis(gecmis)
             soru, t_yaz = self.yeniden_yaz(soru, gecmis, ad)
             if gecmis:
                 yield {"tip": "yeniden_yazim", "soru": asil_soru, "yeni_soru": soru, "sure_sn": round(t_yaz, 3)}

@@ -2976,8 +2976,12 @@
               scrollBottom();
             } else if (evName === "done") {
               renderFinalEntry(entry, msgId, data);
-              state.gecmis.push({ soru: data.yeni_soru || cleaned, yanit: data.yanit || "" });  // yeniden yazıldıysa o hali
-              if (state.gecmis.length > 6) state.gecmis = state.gecmis.slice(-6);
+              // Bilgi bulunamayan turlar geçmişe eklenmez; aksi halde yanıtsız sorunun koşulları
+              // ve hatalı yeniden yazımları sonraki sorulara taşınıp kendini tekrarlıyor.
+              if (!data.bulunamadi) {
+                state.gecmis.push({ soru: data.yeni_soru || cleaned, yanit: data.yanit || "" });
+                if (state.gecmis.length > 6) state.gecmis = state.gecmis.slice(-6);
+              }
             } else if (evName === "error") {
               throw new Error(data.mesaj || "Bilinmeyen akış hatası");
             }

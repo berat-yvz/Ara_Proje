@@ -448,7 +448,13 @@ class RAGPipeline:
         #    Geçmişteki önceki soru, o turda yeniden yazıldıysa yeniden yazılmış haliyle gelir (arayüz öyle saklar).
         asil = req.soru
         soru = asil
-        gecmis = [{"soru": t.soru, "yanit": t.yanit} for t in req.gecmis]
+        # Bilgi bulunamayan (ret) turları geçmişten ayıkla: aksi halde yanıtsız sorunun koşulları
+        # sonraki soruların yeniden yazımına sızarak zincirleme "bulunamadı" döngüsü oluşturuyor.
+        gecmis = [
+            {"soru": t.soru, "yanit": t.yanit}
+            for t in req.gecmis
+            if not (t.yanit.strip() and is_refusal(t.yanit))
+        ]
         rewrite_ms = 0.0
         search_kw = dict(emb_key=eff["emb_key"], reranker_key=eff["reranker_key"], threshold=eff["threshold"],
                          top_n=eff["top_n"], birim=eff["birim"])
@@ -466,10 +472,19 @@ class RAGPipeline:
             except Exception:
                 logger.warning("Soru yeniden yazımı başarısız; özgün soru kullanılıyor", exc_info=True)
             rewrite_ms = _ms(t0)
-            yield {"event": "rewrite", "data": {"soru": asil, "yeni_soru": soru, "sure_ms": rewrite_ms}}
             if soru != asil or search_res is None:
                 yield {"event": "status", "data": {"asama": "retrieval", "mesaj": "Mevzuat belgeleri aranıyor..."}}
                 search_res = await self.search.asearch(soru, **search_kw)
+                # Takip yeniden yazımı eski bağlamı yanlış taşıyıp skoru eşiğin altına düşürdüyse,
+                # özgün soruyu tek başına dene; eşiği geçiyorsa bozulan yeniden yazımı geri al.
+                if gecmis and soru != asil and not search_res.esik_gecti:
+                    asil_res = await self.search.asearch(asil, **search_kw)
+                    if asil_res.esik_gecti:
+                        logger.info("Yeniden yazılan soru eşik altında kaldı; özgün soru kullanılıyor.")
+                        soru = asil
+                        search_res = asil_res
+            if soru != asil:
+                yield {"event": "rewrite", "data": {"soru": asil, "yeni_soru": soru, "sure_ms": rewrite_ms}}
         if search_res is None:  # geçmiş var ama dil modeli yok (mock)
             yield {"event": "status", "data": {"asama": "retrieval", "mesaj": "Mevzuat belgeleri aranıyor..."}}
             search_res = await self.search.asearch(soru, **search_kw)
